@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { cache } from "react";
 import { formatPeriod, getBankPeriods, getImportedGroup } from "./bank-catalog";
-import { isRandomPeriod, RANDOM_PERIOD, selectRandomQuestions } from "./random-practice";
+import { isRandomPeriod, RANDOM_PERIOD, selectRandomPractice } from "./random-practice";
 import { getPracticePaper, getQuestionCatalog, questionTypes, type CatalogQuestion, type PracticePaper, type QuestionType } from "./practice-papers";
 import { levels, type JLPTLevel, type PracticeQuestion } from "./practice-question";
 import { isPracticeQuestion, isRecord } from "./question-validation";
@@ -32,7 +32,7 @@ export async function loadPracticePaper(source: "original" | "imported", level: 
     return { id: `${source === "imported" ? "imported-" : ""}${level}-${period}-${type}`, source, level, year: period,
       typeLabel: questionTypes.find(item => item.value === type)!.label, periodLabel: "随机练习",
       sourceLabel: source === "imported" ? "用户提供题库" : "原创模拟题库", excludedCount: 0,
-      questions: selectRandomQuestions(papers.flatMap(paper => paper.questions), period) };
+      ...selectRandomPractice(papers.flatMap(paper => paper.questions), period) };
   }
   if (source === "original") return { ...getPracticePaper(level, period, type), source, periodLabel: formatPeriod(period), sourceLabel: "原创模拟题库", excludedCount: 0 };
   const selectedTypes: readonly Exclude<QuestionType, "all">[] = type === "all" ? ["vocabulary", "grammar", "reading", "listening"] : [type];

@@ -1,17 +1,19 @@
 import type { PracticeQuestion } from "./practice-question";
-import { articleGroupKey } from "../app/practice/article-questions";
+import type { PracticePaper } from "./practice-papers";
+import { articleGroupKey, sourcePaper } from "../app/practice/article-questions";
+import { classifyFrequencySubtype, officialFrequencySubtypes } from "../lib/frequency-subtypes.mjs";
 
 export const RANDOM_PERIOD = "random";
 export const RANDOM_QUESTION_TARGET = 20;
 
 /** Generate only on an explicit start/restart, never during rendering or prefetch. */
 export function createRandomPeriod(): string {
-  return `random-${globalThis.crypto.randomUUID().replaceAll("-", "")}`;
+  return `random-v2-${globalThis.crypto.randomUUID().replaceAll("-", "")}`;
 }
 
-/** The seed stays in the saved year/URL, so existing backup snapshots need no new fields. */
+/** Older seeds still use the original draw so their saved questions and positions can be restored. */
 export function isRandomPeriod(period: string): boolean {
-  return period === RANDOM_PERIOD || /^random-[a-f0-9]{32}$/.test(period);
+  return period === RANDOM_PERIOD || /^random-(?:v2-)?[a-f0-9]{32}$/.test(period);
 }
 
 export function questionPeriod(question: Pick<PracticeQuestion, "id">): string | undefined {
@@ -29,26 +31,135 @@ function randomGenerator(seed: string): () => number {
   };
 }
 
-/** Shuffle whole passages/shared audio; keep each group's original subquestion order. */
-export function selectRandomQuestions(pool: readonly PracticeQuestion[], seed: string, target = RANDOM_QUESTION_TARGET): PracticeQuestion[] {
+function shuffle<T>(items: Iterable<T>, random: () => number): T[] {
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const next = Math.floor(random() * (index + 1));
+    [shuffled[index], shuffled[next]] = [shuffled[next], shuffled[index]];
+  }
+  return shuffled;
+}
+
+type QuestionGroup = PracticeQuestion[];
+type Subtype = { id: string; label: string };
+type SubtypeGroups = { subtype: Subtype; groups: QuestionGroup[] };
+const categoryKeys = { 词汇: "vocabulary", 语法: "grammar", 阅读: "reading", 听力: "listening" } as const;
+const subtypeOrder = new Map(officialFrequencySubtypes.map(({ id }, index) => [id, index]));
+const compareSubtypes = (a: SubtypeGroups, b: SubtypeGroups) =>
+  (subtypeOrder.get(a.subtype.id) ?? subtypeOrder.size) - (subtypeOrder.get(b.subtype.id) ?? subtypeOrder.size);
+
+function questionSubtype(question: PracticeQuestion): Subtype | undefined {
+  const instruction = (question.instruction ?? "").replace(/<[^>]*>|&nbsp;|&#160;/gi, " ").normalize("NFKC");
+  const number = instruction.match(/[問问][題题]\s*(\d+)/)?.[1];
+  const subtype = classifyFrequencySubtype(question, instruction, categoryKeys[question.category], number);
+  return subtypeOrder.has(subtype.id) ? subtype : undefined;
+}
+
+function groupBySubtype(groups: readonly QuestionGroup[]): SubtypeGroups[] {
+  const types = groups.map(group => {
+    for (const question of group) {
+      const subtype = questionSubtype(question);
+      if (subtype) return subtype;
+    }
+  });
+  const buckets = new Map<string, SubtypeGroups>();
+  groups.forEach((group, index) => {
+    let subtype = types[index];
+    const previous = types[index - 1];
+    // A missing heading can inherit its subtype when both neighbors in the same paper agree.
+    if (!subtype && previous && previous.id === types[index + 1]?.id) {
+      const paper = sourcePaper(group[0]);
+      if (sourcePaper(groups[index - 1][0]) === paper && sourcePaper(groups[index + 1][0]) === paper) {
+        subtype = previous;
+      }
+    }
+    subtype ??= { id: `${group[0].category}-other`, label: "练习题" };
+    const bucket = buckets.get(subtype.id) ?? { subtype, groups: [] };
+    bucket.groups.push(group);
+    buckets.set(subtype.id, bucket);
+  });
+  return [...buckets.values()];
+}
+
+function chooseBalancedGroups(buckets: readonly SubtypeGroups[], target: number, limit: number, random: () => number): SubtypeGroups[] {
+  type Allocation = { sections: SubtypeGroups[]; cost: number };
+  let totals = new Map<number, Allocation>([[0, { sections: [], cost: 0 }]]);
+  for (const { subtype, groups } of shuffle(buckets, random)) {
+    // Find the reachable question counts without splitting any passage or recording.
+    const choices = new Map<number, QuestionGroup[]>([[0, []]]);
+    for (const group of shuffle(groups, random)) {
+      for (const [count, selected] of [...choices]) {
+        const next = count + group.length;
+        if (next <= limit && !choices.has(next)) choices.set(next, [...selected, group]);
+      }
+    }
+    const combined = new Map<number, Allocation>();
+    for (const [total, allocation] of totals) {
+      for (const [count, selected] of choices) {
+        const next = total + count;
+        if (next > limit) continue;
+        // For a fixed total, prefer broader coverage, then minimize variance between subtypes.
+        const coverage = allocation.sections.length + Number(count > 0);
+        const cost = allocation.cost + count ** 2;
+        const prior = combined.get(next);
+        if (prior && (prior.sections.length > coverage || prior.sections.length === coverage && prior.cost <= cost)) continue;
+        const sections = count > 0 ? [...allocation.sections, { subtype, groups: selected }] : allocation.sections;
+        combined.set(next, { sections, cost });
+      }
+    }
+    totals = combined;
+  }
+  // The total can exceed the target by at most the size of one group minus one.
+  for (let count = target; count <= limit; count++) {
+    const allocation = totals.get(count);
+    if (allocation) return allocation.sections;
+  }
+  throw new Error("No valid random practice allocation");
+}
+
+export function selectRandomPractice(pool: readonly PracticeQuestion[], seed: string, target = RANDOM_QUESTION_TARGET): Pick<PracticePaper, "questions" | "randomSubtypes"> {
   if (!seed || !Number.isSafeInteger(target) || target < 1) throw new Error("Invalid random practice selection");
-  const groups = new Map<string, PracticeQuestion[]>(), seen = new Set<string>();
+  const groups = new Map<string, QuestionGroup>();
+  const seen = new Set<string>();
   for (const question of pool) {
     if (seen.has(question.id)) continue;
     seen.add(question.id);
     const key = JSON.stringify([questionPeriod(question) ?? question.level, articleGroupKey(question)]);
     const group = groups.get(key) ?? [];
-    group.push(question); groups.set(key, group);
+    group.push(question);
+    groups.set(key, group);
   }
-  const shuffled = [...groups.values()], random = randomGenerator(seed);
-  for (let index = shuffled.length - 1; index > 0; index--) {
-    const next = Math.floor(random() * (index + 1));
-    [shuffled[index], shuffled[next]] = [shuffled[next], shuffled[index]];
+  const random = randomGenerator(seed);
+  const buckets = groupBySubtype([...groups.values()]).sort(compareSubtypes);
+  let questions: PracticeQuestion[];
+  if (/^random-[a-f0-9]{32}$/.test(seed)) {
+    questions = [];
+    for (const group of shuffle(groups.values(), random)) {
+      questions.push(...group);
+      if (questions.length >= target) break;
+    }
+  } else if (seen.size <= target) {
+    questions = buckets.flatMap(({ groups }) => shuffle(groups, random).flat());
+  } else {
+    const largestGroup = Math.max(...[...groups.values()].map(group => group.length));
+    const selected = chooseBalancedGroups(buckets, target, Math.min(seen.size, target + largestGroup - 1), random);
+    questions = selected.sort(compareSubtypes).flatMap(({ groups }) => groups.flat());
   }
-  const selected: PracticeQuestion[] = [];
-  for (const group of shuffled) {
-    selected.push(...group);
-    if (selected.length >= target) break;
-  }
-  return selected;
+  const selectedIds = new Set(questions.map(question => question.id));
+  const sections = buckets.flatMap(({ subtype, groups }) => {
+    const ids = groups.flat().map(question => question.id).filter(id => selectedIds.has(id));
+    return ids.length ? [{ label: subtype.label, ids }] : [];
+  });
+  return {
+    questions,
+    randomSubtypes: Object.fromEntries(sections.flatMap(({ label, ids }, index) => ids.map(id => [id, { index, label }]))),
+  };
+}
+
+export function orderPracticeQuestions(paper: PracticePaper): PracticePaper {
+  const subtypes = paper.randomSubtypes;
+  if (!subtypes) return paper;
+  // Legacy snapshots still match the original draw. Only the practice view is grouped.
+  const questions = [...paper.questions].sort((a, b) => subtypes[a.id].index - subtypes[b.id].index);
+  return { ...paper, questions };
 }

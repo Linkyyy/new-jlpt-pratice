@@ -3,10 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { updateStudyAttempt, type StudyAttempt, type StudyPatch } from "@/lib/study-store";
 
-export function useStudyPersistence(attempt: StudyAttempt, state: StudyPatch, initialError: string | null = null) {
+export function useStudyPersistence(attempt: StudyAttempt, questionId: string, state: Omit<StudyPatch, "questionIndex">, initialError: string | null = null) {
   const previous = useRef<StudyPatch>(attempt);
   const [error, setError] = useState(initialError);
-  const { answers, status, questionIndex, deadline, elapsedSeconds, timedOut, fontSize, mobileFontSize } = state;
+  const { answers, status, deadline, elapsedSeconds, timedOut, fontSize, mobileFontSize } = state;
+  // The saved position always refers to the question order in the attempt snapshot.
+  const questionIndex = attempt.questions.findIndex(question => question.id === questionId);
   const save = useCallback(() => {
     const next = { answers, status, questionIndex, deadline, elapsedSeconds, timedOut, fontSize, mobileFontSize };
     const old = previous.current;

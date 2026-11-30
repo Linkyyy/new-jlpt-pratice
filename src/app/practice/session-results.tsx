@@ -60,7 +60,7 @@ export default function SessionResults({ paper, answers, headingRef, onReview, o
       </div>
       <h2 className="mt-7 font-bold">{t("逐题回顾")}</h2>
       <p className="mt-2 text-xs leading-6 text-slate-500">{t("绿色为答对，红色为答错，灰色为未作答。点击题号查看答案与解析。")}</p>
-      <QuestionOverview questions={paper.questions} onSelect={onReview} label={t("逐题回顾")} results getStatus={(question) => answers[question.id] === undefined ? "empty" : question.correctOptionId === null ? "answered" : answers[question.id] === question.correctOptionId ? "correct" : "incorrect"} />
+      <QuestionOverview paper={paper} onSelect={onReview} label={t("逐题回顾")} results getStatus={(question) => answers[question.id] === undefined ? "empty" : question.correctOptionId === null ? "answered" : answers[question.id] === question.correctOptionId ? "correct" : "incorrect"} />
       <div className="mt-7 flex flex-col gap-3 sm:flex-row">
         <button type="button" onClick={onRestart} className="min-h-12 rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">{t(exam ? "重新考试" : "重新练习")}</button>
         <Link href={paper.source === "favorites" ? "/favorites" : "/"} className="min-h-12 rounded-xl border border-slate-300 bg-white px-5 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">{t(paper.source === "favorites" ? "返回收藏题库" : "选择其他练习")}</Link>

@@ -31,16 +31,18 @@ const papers = load(path.join(root, "src/data/imported-papers.server.ts"));
 const article = load(path.join(root, "src/app/practice/article-questions.ts"));
 const restore = load(path.join(root, "src/lib/restore-practice-paper.ts"));
 const validation = load(path.join(root, "src/lib/backup-validation.ts"));
-const seed = number => `random-${number.toString(16).padStart(32, "0")}`;
+const digits = number => number.toString(16).padStart(32, "0");
+const seed = number => `random-v2-${digits(number)}`;
 const ids = questions => questions.map(question => question.id).join("|");
 
 test("random period validation accepts only the sentinel or a bounded seed and generated rounds are unique", () => {
   assert.equal(random.isRandomPeriod("random"), true);
   assert.equal(random.isRandomPeriod(seed(1)), true);
-  for (const value of ["", "202412", "random-", "random-../", `random-${"f".repeat(33)}`, `random-${"g".repeat(32)}`]) assert.equal(random.isRandomPeriod(value), false);
+  assert.equal(random.isRandomPeriod(`random-${digits(1)}`), true);
+  for (const value of ["", "202412", "random-", "random-../", `random-${"f".repeat(33)}`, `random-v2-${"g".repeat(32)}`, `random-v3-${digits(1)}`]) assert.equal(random.isRandomPeriod(value), false);
   const rounds = Array.from({ length: 20 }, () => random.createRandomPeriod());
   assert.equal(new Set(rounds).size, rounds.length);
-  assert.ok(rounds.every(random.isRandomPeriod));
+  assert.ok(rounds.every(round => round.startsWith("random-v2-") && random.isRandomPeriod(round)));
   assert.equal(catalog.formatPeriod(seed(1)), "随机练习");
 });
 
@@ -72,18 +74,61 @@ test("fixed seeds reproduce selection and order, new seeds vary the round, and s
   assert.equal(JSON.stringify(first.questions), JSON.stringify(originals.map(item => item.question)));
 });
 
+test("different source sessions share a subtype and N2 vocabulary distributes its 20 questions across all six subtypes", async () => {
+  const expected = ["汉字读音", "表记", "词语构成", "文脉规定", "近义替换", "用法"];
+  for (const number of [1, 2, 9, 25]) {
+    const paper = await papers.loadPracticePaper("imported", "N2", seed(number), "vocabulary");
+    const counts = new Map();
+    const labels = Array.from(paper.questions, question => paper.randomSubtypes[question.id].label);
+    for (const label of labels) counts.set(label, (counts.get(label) ?? 0) + 1);
+    assert.deepEqual([...counts.keys()], expected);
+    assert.deepEqual(labels, [...counts].flatMap(([label, count]) => Array(count).fill(label)));
+    assert.deepEqual([...counts.values()].sort(), [3, 3, 3, 3, 4, 4]);
+    assert.ok(expected.some(label => new Set(paper.questions.filter(question => paper.randomSubtypes[question.id].label === label).map(random.questionPeriod)).size > 1));
+  }
+});
+
+test("question shortages are redistributed and reading quotas use whole passages", () => {
+  const makeGroup = (part, passage, size) => Array.from({ length: size }, (_, index) => ({
+    id: `imported:202412:N2:3:${passage}:${index + 1}`, level: "N2", category: "阅读",
+    instruction: `<p>問題&nbsp;${part}</p>`, passage, prompt: "Question",
+  }));
+  const pool = [
+    ...Array.from({ length: 12 }, (_, index) => makeGroup("１０", String(index + 1), 1)).flat(),
+    ...makeGroup("１１", "13", 3),
+    ...makeGroup("１４", "14", 2), ...makeGroup("１４", "15", 2), ...makeGroup("１４", "16", 2),
+  ];
+  const { questions, randomSubtypes } = random.selectRandomPractice(pool, seed(5), 12);
+  const counts = Array.from(questions, question => randomSubtypes[question.id].label);
+  assert.equal(counts.length, 12);
+  assert.equal(counts.filter(label => label === "内容理解（短篇）").length, 5);
+  assert.equal(counts.filter(label => label === "内容理解（中篇）").length, 3);
+  assert.equal(counts.filter(label => label === "信息检索").length, 4);
+});
+
+test("a missing listening heading between the same source subtype inherits that subtype", async () => {
+  const paper = await papers.loadPracticePaper("imported", "N2", "202112", "listening");
+  const pool = paper.questions.slice(-3);
+  assert.equal(pool[1].instruction, undefined);
+  const { questions, randomSubtypes } = random.selectRandomPractice(pool, seed(6));
+  assert.equal(questions.length, 3);
+  assert.ok(questions.every(question => randomSubtypes[question.id].label === "综合理解"));
+});
+
 test("reading, long grammar and shared listening groups are complete, adjacent and in their original order", async () => {
   for (const type of ["reading", "grammar", "listening"]) {
     const pools = await Promise.all(catalog.getBankPeriods("imported", "N2").map(period => papers.loadPracticePaper("imported", "N2", period, type)));
     const pool = pools.flatMap(paper => paper.questions);
     for (const number of [3, 12, 25]) {
-      const selected = random.selectRandomQuestions(pool, seed(number)), snapshot = ids(pool);
+      const { questions: selected, randomSubtypes } = random.selectRandomPractice(pool, seed(number));
+      const snapshot = ids(pool);
       assert.ok(selected.length >= 20);
       for (const question of selected) {
         const group = pool.filter(item => article.articleGroupKey(item) === article.articleGroupKey(question));
         const start = selected.findIndex(item => item.id === group[0].id);
         assert.ok(start >= 0);
         assert.equal(ids(selected.slice(start, start + group.length)), ids(group));
+        assert.ok(group.every(item => randomSubtypes[item.id].index === randomSubtypes[question.id].index));
       }
       assert.equal(ids(pool), snapshot);
     }
@@ -92,13 +137,32 @@ test("reading, long grammar and shared listening groups are complete, adjacent a
 
 test("identical passages from different sessions remain separate and a long group is never truncated", () => {
   const pool = ["202407", "202412"].flatMap(period => Array.from({ length: 4 }, (_, index) => ({ id: `imported:${period}:N3:3:1:${index + 1}`, level: "N3", category: "阅读", passage: "Same passage", prompt: "Question", options: [{ id: "A", text: "A" }], correctOptionId: "A", explanation: ["A"] })));
-  const selected = random.selectRandomQuestions(pool, seed(4), 1);
+  const selected = random.selectRandomPractice(pool, seed(4), 1).questions;
   assert.equal(selected.length, 4);
   assert.equal(new Set(selected.map(random.questionPeriod)).size, 1);
   assert.equal(article.articleGroup(pool, selected[0]).length, 4);
-  assert.equal(random.selectRandomQuestions([], seed(1)).length, 0);
-  assert.equal(random.selectRandomQuestions([...pool, ...pool], seed(1)).length, pool.length);
-  assert.throws(() => random.selectRandomQuestions(pool, seed(1), 0));
+  assert.equal(random.selectRandomPractice([], seed(1)).questions.length, 0);
+  assert.equal(random.selectRandomPractice([...pool, ...pool], seed(1)).questions.length, pool.length);
+  assert.throws(() => random.selectRandomPractice(pool, seed(1), 0));
+});
+
+test("legacy seeds preserve the question order saved by the original shuffle", async () => {
+  const paper = await papers.loadPracticePaper("original", "N2", `random-${digits(9)}`, "vocabulary");
+  assert.deepEqual(Array.from(paper.questions, question => question.id), [
+    "N2-2025-词汇-1", "N2-2025-词汇-3", "N2-2026-词汇-3",
+    "N2-2025-词汇-2", "N2-2026-词汇-2", "N2-2026-词汇-1",
+  ]);
+});
+
+test("legacy questions can be grouped for display without changing their saved order or content", async () => {
+  const paper = await papers.loadPracticePaper("imported", "N2", `random-${digits(9)}`, "reading");
+  const saved = ids(paper.questions);
+  const displayed = random.orderPracticeQuestions(paper);
+  const sections = Array.from(displayed.questions, question => paper.randomSubtypes[question.id].index);
+  assert.deepEqual(sections, [...sections].sort((a, b) => a - b));
+  assert.notEqual(ids(displayed.questions), saved);
+  assert.deepEqual(new Set(displayed.questions), new Set(paper.questions));
+  assert.equal(ids(paper.questions), saved);
 });
 
 test("random snapshots retain their seed and restore through the unchanged backup format without reshuffling", async () => {

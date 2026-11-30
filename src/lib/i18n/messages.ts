@@ -385,7 +385,7 @@ export const messages: readonly (readonly [string, string, string])[] = [
   ["全部题库随机", "全実施回からランダム", "Random across all sessions"],
   ["约 {0} 题", "約 {0} 問", "About {0} questions"],
   ["累计已练 {0} 题", "演習済み {0} 問", "Practiced {0} questions"],
-  ["从当前等级、单项的全部场次随机抽取约 20 题；题组完整保留，题量不足时使用全部题目。", "選択したレベル・分野の全実施回から約20問を抽出します。長文・共通音声の問題はまとめて出題し、20問未満の場合は全問を使用します。", "Draws about 20 questions across sessions for this level and category. Passage and shared-audio groups stay together; smaller pools use all questions."],
+  ["从当前等级、单项的全部场次按子题型均衡抽取约 20 题。题组完整保留，题量不足时使用全部题目。", "選択したレベル・分野の全実施回から、出題形式が偏らないように約20問を抽出します。長文や共通音声の問題はまとめて出題し、20問未満の場合は全問を使用します。", "Draws about 20 questions across sessions for this level and category, balanced by subtype. Passage and shared-audio groups stay together. Smaller pools use all questions."],
   ["题目来源：{0}", "出典：{0}", "Question source: {0}"],
   ["继续上次", "前回の続き", "Resume last session"],
   ["上次未完成", "前回の未完了セッション", "Last unfinished session"],

@@ -9,8 +9,7 @@ import { getBankLevels, getBankPeriods, type QuestionBankSource } from "@/data/b
 import { loadPracticePaper } from "@/data/imported-papers.server";
 import StudySession from "./study-session";
 import { practiceModes, type PracticeMode } from "@/data/practice-modes";
-import { isRandomPeriod, RANDOM_PERIOD } from "@/data/random-practice";
-import { randomUUID } from "node:crypto";
+import { createRandomPeriod, isRandomPeriod, RANDOM_PERIOD } from "@/data/random-practice";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
@@ -58,7 +57,7 @@ async function SelectedExercise({ searchParams }: PageProps<"/practice">) {
 
   if (year === RANDOM_PERIOD) {
     await connection();
-    const search = new URLSearchParams({ source, level, year: `random-${randomUUID().replaceAll("-", "")}`, type, mode, fresh: "1" });
+    const search = new URLSearchParams({ source, level, year: createRandomPeriod(), type, mode, fresh: "1" });
     redirect(`/practice?${search}`);
   }
 

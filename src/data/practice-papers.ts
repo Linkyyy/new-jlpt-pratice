@@ -29,6 +29,7 @@ export interface PracticePaper {
   readonly periodLabel?: string;
   readonly sourceLabel?: string;
   readonly excludedCount?: number;
+  readonly randomSubtypes?: Readonly<Record<string, { readonly index: number; readonly label: string }>>;
 }
 
 // JSON 只存放内容，TypeScript 负责验证并转换为页面使用的明确类型。

@@ -119,7 +119,7 @@ export default function PracticeHome() {
                 </select>
               </label>
             </div>
-            {random && <p className="mt-3 text-xs leading-6 text-slate-500">{t("从当前等级、单项的全部场次随机抽取约 20 题；题组完整保留，题量不足时使用全部题目。")}</p>}
+            {random && <p className="mt-3 text-xs leading-6 text-slate-500">{t("从当前等级、单项的全部场次按子题型均衡抽取约 20 题。题组完整保留，题量不足时使用全部题目。")}</p>}
             {source === "original" && type === "all" && <p className="mt-3 text-xs leading-6 text-amber-800">{t("原创卷尚无听力题，整卷估分会标记为不完整。完整整卷请选用户提供题库。")}</p>}
             {mode === "exam" && !random && <p className="mt-3 text-xs leading-6 text-slate-500">{t("训练时长：{0} 分钟", { 0: getExamDuration(questionCount) / 60 })}</p>}
             <div className="mt-5 flex flex-wrap items-center gap-3">

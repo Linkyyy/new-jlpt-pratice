@@ -59,6 +59,8 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
   const durationSeconds = getExamDuration(paper.questions.length);
   const timer = useExamTimer(durationSeconds, () => finishExam(true), attempt.deadline);
   const question = paper.questions[questionIndex];
+  const random = isRandomPeriod(paper.year);
+  const sourcePeriod = random ? questionPeriod(question) : undefined;
   const article = usesArticleDrawer(question, paper.questions);
   const selectedOptionId = answers[question.id] ?? null;
   const answeredCount = paper.questions.filter((item) => answers[item.id] !== undefined).length;
@@ -67,7 +69,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
   const finished = phase === "finished";
   const lastQuestion = questionIndex === paper.questions.length - 1;
   const savedAnswers = useMemo(() => Object.fromEntries(Object.entries(answers).filter(([, id]) => id).map(([id, selectedOptionId]) => [id, { selectedOptionId: selectedOptionId!, submitted: finished }])), [answers, finished]);
-  const saveError = useStudyPersistence(attempt, { answers: savedAnswers, status: finished ? "completed" : phase === "ready" ? "ready" : "active", questionIndex, deadline: phase === "running" ? timer.deadline : null, elapsedSeconds, timedOut, ...savedFontSizes }, initialSaveError);
+  const saveError = useStudyPersistence(attempt, question.id, { answers: savedAnswers, status: finished ? "completed" : phase === "ready" ? "ready" : "active", deadline: phase === "running" ? timer.deadline : null, elapsedSeconds, timedOut, ...savedFontSizes }, initialSaveError);
 
   useEffect(() => {
     const previous = previousView.current;
@@ -208,14 +210,14 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
             <QuestionFeedback question={question} paper={paper} />
               </FloatingSettings>
             }>
-            <QuestionOverview questions={paper.questions} currentIndex={questionIndex} onSelect={goToQuestion} getStatus={(item) => answers[item.id] !== undefined ? finished ? item.correctOptionId === null ? "answered" : answers[item.id] === item.correctOptionId ? "correct" : "incorrect" : "answered" : "empty"} />
+            <QuestionOverview paper={paper} currentIndex={questionIndex} onSelect={goToQuestion} getStatus={(item) => answers[item.id] !== undefined ? finished ? item.correctOptionId === null ? "answered" : answers[item.id] === item.correctOptionId ? "correct" : "incorrect" : "answered" : "empty"} />
 
 </ResponsivePanel>
             <div className="session-content">
         <ReadingWorkspace question={question} questions={paper.questions} questionIndex={questionIndex} reviewing={finished} onNavigate={goToQuestion} getStatus={(item) => answers[item.id] !== undefined ? finished ? item.correctOptionId === null ? "answered" : answers[item.id] === item.correctOptionId ? "correct" : "incorrect" : "answered" : "empty"}>
             <section {...swipe} aria-labelledby="question-title" className="question-card relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
-              <h1 ref={headingRef} tabIndex={-1} id="question-title" className="pr-12 scroll-mt-24 text-xl font-bold outline-none sm:text-2xl">{t("第 {0} 题 · {1}", { 0: questionIndex + 1, 1: t(question.category) })}{question.sourceQuestionNumber != null && t(" · 原题号 {0}", { 0: question.sourceQuestionNumber })}</h1>
-              {isRandomPeriod(paper.year) && questionPeriod(question) && <p className="mt-1 text-xs leading-5 text-slate-500">{t("题目来源：{0}", { 0: t(formatPeriod(questionPeriod(question)!)) })}</p>}
+              <h1 ref={headingRef} tabIndex={-1} id="question-title" className="pr-12 scroll-mt-24 text-xl font-bold outline-none sm:text-2xl">{t("第 {0} 题 · {1}", { 0: questionIndex + 1, 1: t(question.category) })}{!random && question.sourceQuestionNumber != null && t(" · 原题号 {0}", { 0: question.sourceQuestionNumber })}</h1>
+              {sourcePeriod && <p className="mt-1 text-xs leading-5 text-slate-500">{t("题目来源：{0}", { 0: t(formatPeriod(sourcePeriod)) })}</p>}
               <p id="answer-help" className="sr-only">{t(finished ? "考后回顾：可查看正确答案和解析，不能修改答案。" : "考试模式：交卷前不显示正误或解析。选项可修改，也可先跳题。")}</p>
               <FavoriteButton key={`favorite-${question.id}`} questionId={question.id} />
               <QuestionBody question={question} part={article ? "question" : "all"} />

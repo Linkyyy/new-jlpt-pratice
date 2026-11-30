@@ -6,7 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { createRandomPeriod, isRandomPeriod } from "@/data/random-practice";
+import { createRandomPeriod, isRandomPeriod, orderPracticeQuestions } from "@/data/random-practice";
 import type { PracticePaper } from "@/data/practice-papers";
 import type { PracticeMode } from "@/data/practice-modes";
 import { createStudyAttempt, readStudySnapshot, type StudyAttempt } from "@/lib/study-store";
@@ -39,15 +39,16 @@ export default function StudySession({ paper, mode, initialQuestionIndex = 0, re
       setMessage(snapshot.error ?? "这份作答记录不存在或题库已更新，无法恢复。历史成绩仍可在学习记录中查看。");
       return;
     }
-    const activePaper = restoredPaper ?? paper;
-    const requestedIndex = requested ? activePaper.questions.findIndex(q => q.id === paper.questions[initialQuestionIndex]?.id) : null;
-    if (requestedIndex === -1) {
+    const activePaper = orderPracticeQuestions(restoredPaper ?? paper);
+    const resumeQuestionId = requested ? paper.questions[initialQuestionIndex]?.id : saved?.questions[saved.questionIndex]?.id;
+    const index = resumeQuestionId === undefined ? 0 : activePaper.questions.findIndex(q => q.id === resumeQuestionId);
+    if (requested && index === -1) {
       setMessage("这道题不在这次历史作答中，请从学习记录重新选择。");
       return;
     }
     const created = saved ? { attempt: saved, error: snapshot.error } : createStudyAttempt(paper, mode);
     setMessage(null);
-    setSession({ ...created, paper: activePaper, index: requestedIndex ?? created.attempt.questionIndex });
+    setSession({ ...created, paper: activePaper, index });
     initialized.current = `${paper.id}:${mode}:${created.attempt.id}`;
     const url = new URL(window.location.href);
     url.searchParams.set("attempt", created.attempt.id);

@@ -64,11 +64,15 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
   const resultRef = useRef<HTMLHeadingElement>(null);
   const previousView = useRef({ questionIndex, showResults });
   const question = paper.questions[questionIndex];
+  const random = isRandomPeriod(paper.year);
+  const sourcePeriod = random ? questionPeriod(question) : undefined;
   const article = usesArticleDrawer(question, paper.questions);
   const group = articleGroup(paper.questions, question);
   const groupComplete = group.every(({ item }) => answers[item.id] !== undefined);
-  const firstGroupDraft = group.find(({ item }) => answers[item.id] === undefined);
-  const nextArticleIndex = Math.max(...group.map(({ index }) => index)) + 1;
+  const nextGroupDraft = (random ? group.find(({ item, index }) => index > questionIndex && answers[item.id] === undefined) : undefined)
+    ?? group.find(({ item }) => answers[item.id] === undefined);
+  const advanceByArticle = article && !random;
+  const nextQuestionIndex = advanceByArticle ? group[group.length - 1].index + 1 : questionIndex + 1;
   const answer = answers[question.id];
   const selectedOptionId = answer?.selectedOptionId ?? null;
   const submitted = answer?.submitted ?? false;
@@ -85,7 +89,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
   const lastQuestion = questionIndex === totalQuestions - 1;
   const hasProgress = Object.keys(answers).length > 0 && !finished;
   const previousAnswer = useRef({ id: question.id, submitted });
-  const saveError = useStudyPersistence(attempt, { answers, status: finished ? "completed" : "active", questionIndex, deadline: null, elapsedSeconds: 0, timedOut: false, ...savedFontSizes }, initialSaveError);
+  const saveError = useStudyPersistence(attempt, question.id, { answers, status: finished ? "completed" : "active", deadline: null, elapsedSeconds: 0, timedOut: false, ...savedFontSizes }, initialSaveError);
 
   useEffect(() => {
     const previous = previousView.current;
@@ -184,15 +188,14 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
     }
     if (article && !submitted) {
       if (groupComplete) submitAnswers();
-      else if (selectedOptionId !== null && firstGroupDraft) goToQuestion(firstGroupDraft.index);
+      else if (selectedOptionId !== null && nextGroupDraft) goToQuestion(nextGroupDraft.index);
       return;
     }
     if (!submitted) {
       submitAnswers();
       return;
     }
-    if (article && nextArticleIndex < totalQuestions) goToQuestion(nextArticleIndex);
-    else if (!article && !lastQuestion) goToQuestion(questionIndex + 1);
+    if (nextQuestionIndex < totalQuestions) goToQuestion(nextQuestionIndex);
     else if (remainingQuestions > 0) goToQuestion(firstIncompleteIndex);
     else finishPaper();
   }
@@ -244,7 +247,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
         <QuestionFeedback question={question} paper={paper} />
           </FloatingSettings>
         }>
-          <QuestionOverview questions={paper.questions} currentIndex={questionIndex} onSelect={goToQuestion} getStatus={(item) => {
+          <QuestionOverview paper={paper} currentIndex={questionIndex} onSelect={goToQuestion} getStatus={(item) => {
             const answer = answers[item.id];
             return answer?.submitted ? item.correctOptionId === null ? "answered" : answer.selectedOptionId === item.correctOptionId ? "correct" : "incorrect" : answer ? "draft" : "empty";
           }} />
@@ -259,8 +262,8 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
             return answer?.submitted ? item.correctOptionId === null ? "answered" : answer.selectedOptionId === item.correctOptionId ? "correct" : "incorrect" : answer ? "draft" : "empty";
           }} translateInline={submitted || finished}>
         <section {...swipe} aria-labelledby="question-title" className="question-card relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
-          <h1 ref={headingRef} tabIndex={-1} id="question-title" className="pr-12 scroll-mt-6 text-xl font-bold outline-none sm:text-2xl">{t("第 {0} 题 · {1}", { 0: questionIndex + 1, 1: t(question.category) })}{question.sourceQuestionNumber != null && t(" · 原题号 {0}", { 0: question.sourceQuestionNumber })}</h1>
-          {isRandomPeriod(paper.year) && questionPeriod(question) && <p className="mt-1 text-xs leading-5 text-slate-500">{t("题目来源：{0}", { 0: t(formatPeriod(questionPeriod(question)!)) })}</p>}
+          <h1 ref={headingRef} tabIndex={-1} id="question-title" className="pr-12 scroll-mt-6 text-xl font-bold outline-none sm:text-2xl">{t("第 {0} 题 · {1}", { 0: questionIndex + 1, 1: t(question.category) })}{!random && question.sourceQuestionNumber != null && t(" · 原题号 {0}", { 0: question.sourceQuestionNumber })}</h1>
+          {sourcePeriod && <p className="mt-1 text-xs leading-5 text-slate-500">{t("题目来源：{0}", { 0: t(formatPeriod(sourcePeriod)) })}</p>}
           <p id="answer-help" className="sr-only">{t(finished ? "解析回顾：本次练习已交卷，答案不可修改。" : submitted ? "本题已提交，答案已锁定。查看解析后可继续作答或交卷。" : article ? "先完成本篇所有小题，再一次提交本篇答案。切换小题会保留选择。" : instantFeedback ? "点击选项立即显示答案和解析，并锁定本题；已有草稿可再次点击已选项进行判定。" : "选择答案后提交，切题会保留选择。")}</p>
           <FavoriteButton key={`favorite-${question.id}`} questionId={question.id} />
           <QuestionBody question={question} part={article ? "question" : "all"} />
@@ -272,21 +275,17 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
             <div className="answer-actions mt-5">
               {buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex - 1)} disabled={questionIndex === 0} className={secondaryButton}>{t("← 上一题")}</button>}
               {finished ? (
-                !lastQuestion && buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex + 1)} className={`${primaryButton} flex-1`}>{t("下一题 →")}</button>
+                !lastQuestion && buttonsEnabled && <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t("下一题 →")}</button>
               ) : article && !submitted ? (
-                !groupComplete && buttonsEnabled && selectedOptionId !== null && firstGroupDraft ? <button type="button" onClick={() => goToQuestion(firstGroupDraft.index)} className={`${primaryButton} flex-1`}>{t("下一小题 →")}</button> : <button type="submit" disabled={!groupComplete} className={`${primaryButton} flex-1`}>{t(question.category === "听力" ? "提交本组答案" : "提交本篇答案")}</button>
-              ) : article && nextArticleIndex < totalQuestions ? (
-                buttonsEnabled && <button type="button" onClick={() => goToQuestion(nextArticleIndex)} className={`${primaryButton} flex-1`}>{t("下一篇 →")}</button>
-              ) : article ? (
-                remainingQuestions === 0 ? <button type="button" onClick={finishPaper} className={`${primaryButton} flex-1`}>{t("完成并交卷")}</button> : buttonsEnabled && <button type="button" onClick={() => goToQuestion(firstIncompleteIndex)} className={`${primaryButton} flex-1`}>{t("继续未完成题（")}{remainingQuestions}）</button>
+                !groupComplete && buttonsEnabled && selectedOptionId !== null && nextGroupDraft ? <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t("下一小题 →")}</button> : <button type="submit" disabled={!groupComplete} className={`${primaryButton} flex-1`}>{t(question.category === "听力" ? "提交本组答案" : "提交本篇答案")}</button>
               ) : !submitted ? (
                 <>
                   {!instantFeedback && <button type="submit" disabled={selectedOptionId === null} className={`${primaryButton} flex-1`}>{t("提交答案")}</button>}
                   {instantFeedback && <p className="flex-1 self-center text-sm text-slate-500">{t("点击选项即可查看解析")}</p>}
                   {buttonsEnabled && !lastQuestion && <button type="button" onClick={() => goToQuestion(questionIndex + 1)} className={secondaryButton}>{t("跳过")}</button>}
                 </>
-              ) : !lastQuestion ? (
-                buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex + 1)} className={`${primaryButton} flex-1`}>{t("下一题 →")}</button>
+              ) : nextQuestionIndex < totalQuestions ? (
+                buttonsEnabled && <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t(advanceByArticle ? "下一篇 →" : "下一题 →")}</button>
               ) : remainingQuestions > 0 ? (
                 buttonsEnabled && <button type="button" onClick={() => goToQuestion(firstIncompleteIndex)} className={`${primaryButton} flex-1`}>{t("继续未完成题（")}{remainingQuestions}）</button>
               ) : <button type="button" onClick={finishPaper} className={`${primaryButton} flex-1`}>{t("完成并交卷")}</button>}
