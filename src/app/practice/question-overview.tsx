@@ -49,8 +49,8 @@ export default function QuestionOverview({ paper, currentIndex, onSelect, getSta
         if (!groups) return null;
         return <section key={category} aria-label={t(`${category}题目`)} className="overview-category">
           <h3 className="overview-category-title">— {t(category)} —</h3>
-          {[...groups.entries()].map(([key, group], groupIndex) => <div key={key} className="overview-group">
-            <p className="overview-group-label">{paper.randomSubtypes && <>{t("问题{0}", { 0: groupIndex + 1 })} · </>}{t(group.label)}</p>
+          {[...groups.entries()].map(([key, group]) => <div key={key} className="overview-group">
+            <p className="overview-group-label">{t(group.label)}</p>
             <div className="overview-numbers">
               {group.items.map(({ question, index }) => {
                 const status = getStatus(question);

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { webcrypto } from "node:crypto";
+import { createHash, webcrypto } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -32,17 +32,18 @@ const article = load(path.join(root, "src/app/practice/article-questions.ts"));
 const restore = load(path.join(root, "src/lib/restore-practice-paper.ts"));
 const validation = load(path.join(root, "src/lib/backup-validation.ts"));
 const digits = number => number.toString(16).padStart(32, "0");
-const seed = number => `random-v2-${digits(number)}`;
+const seed = number => `random-v3-${digits(number)}`;
 const ids = questions => questions.map(question => question.id).join("|");
 
 test("random period validation accepts only the sentinel or a bounded seed and generated rounds are unique", () => {
   assert.equal(random.isRandomPeriod("random"), true);
   assert.equal(random.isRandomPeriod(seed(1)), true);
   assert.equal(random.isRandomPeriod(`random-${digits(1)}`), true);
-  for (const value of ["", "202412", "random-", "random-../", `random-${"f".repeat(33)}`, `random-v2-${"g".repeat(32)}`, `random-v3-${digits(1)}`]) assert.equal(random.isRandomPeriod(value), false);
+  assert.equal(random.isRandomPeriod(`random-v2-${digits(1)}`), true);
+  for (const value of ["", "202412", "random-", "random-../", `random-${"f".repeat(33)}`, `random-v2-${"g".repeat(32)}`, `random-v4-${digits(1)}`]) assert.equal(random.isRandomPeriod(value), false);
   const rounds = Array.from({ length: 20 }, () => random.createRandomPeriod());
   assert.equal(new Set(rounds).size, rounds.length);
-  assert.ok(rounds.every(round => round.startsWith("random-v2-") && random.isRandomPeriod(round)));
+  assert.ok(rounds.every(round => round.startsWith("random-v3-") && random.isRandomPeriod(round)));
   assert.equal(catalog.formatPeriod(seed(1)), "随机练习");
 });
 
@@ -75,7 +76,7 @@ test("fixed seeds reproduce selection and order, new seeds vary the round, and s
 });
 
 test("different source sessions share a subtype and N2 vocabulary distributes its 20 questions across all six subtypes", async () => {
-  const expected = ["汉字读音", "表记", "词语构成", "文脉规定", "近义替换", "用法"];
+  const expected = ["问题1", "问题2", "问题3", "问题4", "问题5", "问题6"];
   for (const number of [1, 2, 9, 25]) {
     const paper = await papers.loadPracticePaper("imported", "N2", seed(number), "vocabulary");
     const counts = new Map();
@@ -86,6 +87,19 @@ test("different source sessions share a subtype and N2 vocabulary distributes it
     assert.deepEqual([...counts.values()].sort(), [3, 3, 3, 3, 4, 4]);
     assert.ok(expected.some(label => new Set(paper.questions.filter(question => paper.randomSubtypes[question.id].label === label).map(random.questionPeriod)).size > 1));
   }
+});
+
+test("source problem numbers override instruction wording and sort numerically across sessions", () => {
+  const pool = [
+    ["202412", "問題10 読み方"],
+    ["202407", "問題2 読み方"],
+    ["202412", "<p>問題&nbsp;１　使い方</p>"],
+    ["202407", "问题1 読み方"],
+  ].map(([period, instruction], index) => ({
+    id: `imported:${period}:N2:1:1:${index + 1}`, level: "N2", category: "词汇", instruction,
+  }));
+  const { questions, randomSubtypes } = random.selectRandomPractice(pool, seed(1));
+  assert.deepEqual(Array.from(questions, question => randomSubtypes[question.id].label), ["问题1", "问题1", "问题2", "问题10"]);
 });
 
 test("question shortages are redistributed and reading quotas use whole passages", () => {
@@ -101,9 +115,9 @@ test("question shortages are redistributed and reading quotas use whole passages
   const { questions, randomSubtypes } = random.selectRandomPractice(pool, seed(5), 12);
   const counts = Array.from(questions, question => randomSubtypes[question.id].label);
   assert.equal(counts.length, 12);
-  assert.equal(counts.filter(label => label === "内容理解（短篇）").length, 5);
-  assert.equal(counts.filter(label => label === "内容理解（中篇）").length, 3);
-  assert.equal(counts.filter(label => label === "信息检索").length, 4);
+  assert.equal(counts.filter(label => label === "问题10").length, 5);
+  assert.equal(counts.filter(label => label === "问题11").length, 3);
+  assert.equal(counts.filter(label => label === "问题14").length, 4);
 });
 
 test("a missing listening heading between the same source subtype inherits that subtype", async () => {
@@ -112,7 +126,7 @@ test("a missing listening heading between the same source subtype inherits that 
   assert.equal(pool[1].instruction, undefined);
   const { questions, randomSubtypes } = random.selectRandomPractice(pool, seed(6));
   assert.equal(questions.length, 3);
-  assert.ok(questions.every(question => randomSubtypes[question.id].label === "综合理解"));
+  assert.ok(questions.every(question => randomSubtypes[question.id].label === "问题5"));
 });
 
 test("reading, long grammar and shared listening groups are complete, adjacent and in their original order", async () => {
@@ -152,6 +166,15 @@ test("legacy seeds preserve the question order saved by the original shuffle", a
     "N2-2025-词汇-1", "N2-2025-词汇-3", "N2-2026-词汇-3",
     "N2-2025-词汇-2", "N2-2026-词汇-2", "N2-2026-词汇-1",
   ]);
+});
+
+test("v2 attempts keep the exact question IDs and snapshot order from before numbered grouping", async () => {
+  const paper = await papers.loadPracticePaper("imported", "N2", `random-v2-${digits(9)}`, "reading");
+  assert.equal(createHash("sha256").update(ids(paper.questions)).digest("hex"),
+    "6784a6ee7a500eca4eb9fd0ae086830409ed07b47071a04bf8e4dba177b63b30");
+  const display = random.orderPracticeQuestions(paper);
+  assert.deepEqual([...new Set(Array.from(display.questions, question => paper.randomSubtypes[question.id].label))],
+    ["问题10", "问题11", "问题12", "问题13", "问题14"]);
 });
 
 test("legacy questions can be grouped for display without changing their saved order or content", async () => {

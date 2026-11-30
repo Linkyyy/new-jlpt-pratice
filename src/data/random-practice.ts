@@ -8,12 +8,12 @@ export const RANDOM_QUESTION_TARGET = 20;
 
 /** Generate only on an explicit start/restart, never during rendering or prefetch. */
 export function createRandomPeriod(): string {
-  return `random-v2-${globalThis.crypto.randomUUID().replaceAll("-", "")}`;
+  return `random-v3-${globalThis.crypto.randomUUID().replaceAll("-", "")}`;
 }
 
 /** Older seeds still use the original draw so their saved questions and positions can be restored. */
 export function isRandomPeriod(period: string): boolean {
-  return period === RANDOM_PERIOD || /^random-(?:v2-)?[a-f0-9]{32}$/.test(period);
+  return period === RANDOM_PERIOD || /^random-(?:v[23]-)?[a-f0-9]{32}$/.test(period);
 }
 
 export function questionPeriod(question: Pick<PracticeQuestion, "id">): string | undefined {
@@ -41,24 +41,31 @@ function shuffle<T>(items: Iterable<T>, random: () => number): T[] {
 }
 
 type QuestionGroup = PracticeQuestion[];
-type Subtype = { id: string; label: string };
+type Subtype = { id: string; label: string; problemNumber?: number };
 type SubtypeGroups = { subtype: Subtype; groups: QuestionGroup[] };
 const categoryKeys = { 词汇: "vocabulary", 语法: "grammar", 阅读: "reading", 听力: "listening" } as const;
 const subtypeOrder = new Map(officialFrequencySubtypes.map(({ id }, index) => [id, index]));
 const compareSubtypes = (a: SubtypeGroups, b: SubtypeGroups) =>
   (subtypeOrder.get(a.subtype.id) ?? subtypeOrder.size) - (subtypeOrder.get(b.subtype.id) ?? subtypeOrder.size);
 
-function questionSubtype(question: PracticeQuestion): Subtype | undefined {
-  const instruction = (question.instruction ?? "").replace(/<[^>]*>|&nbsp;|&#160;/gi, " ").normalize("NFKC");
-  const number = instruction.match(/[問问][題题]\s*(\d+)/)?.[1];
+function legacyQuestionSubtype(question: PracticeQuestion, instruction: string, number?: string): Subtype | undefined {
   const subtype = classifyFrequencySubtype(question, instruction, categoryKeys[question.category], number);
   return subtypeOrder.has(subtype.id) ? subtype : undefined;
 }
 
-function groupBySubtype(groups: readonly QuestionGroup[]): SubtypeGroups[] {
+function numberedProblem(question: PracticeQuestion, _instruction: string, number?: string): Subtype | undefined {
+  const problemNumber = Number(number);
+  if (Number.isSafeInteger(problemNumber) && problemNumber > 0) {
+    return { id: `${question.category}:${problemNumber}`, label: `问题${problemNumber}`, problemNumber };
+  }
+}
+
+function groupBySubtype(groups: readonly QuestionGroup[], classify: typeof legacyQuestionSubtype): SubtypeGroups[] {
   const types = groups.map(group => {
     for (const question of group) {
-      const subtype = questionSubtype(question);
+      const instruction = (question.instruction ?? "").replace(/<[^>]*>|&nbsp;|&#160;/gi, " ").normalize("NFKC");
+      const number = instruction.match(/[問问][題题]\s*(\d+)/)?.[1];
+      const subtype = classify(question, instruction, number);
       if (subtype) return subtype;
     }
   });
@@ -130,7 +137,9 @@ export function selectRandomPractice(pool: readonly PracticeQuestion[], seed: st
     groups.set(key, group);
   }
   const random = randomGenerator(seed);
-  const buckets = groupBySubtype([...groups.values()]).sort(compareSubtypes);
+  const questionGroups = [...groups.values()];
+  const problems = groupBySubtype(questionGroups, numberedProblem).sort((a, b) =>
+    (a.subtype.problemNumber ?? Number.MAX_SAFE_INTEGER) - (b.subtype.problemNumber ?? Number.MAX_SAFE_INTEGER));
   let questions: PracticeQuestion[];
   if (/^random-[a-f0-9]{32}$/.test(seed)) {
     questions = [];
@@ -138,15 +147,21 @@ export function selectRandomPractice(pool: readonly PracticeQuestion[], seed: st
       questions.push(...group);
       if (questions.length >= target) break;
     }
-  } else if (seen.size <= target) {
-    questions = buckets.flatMap(({ groups }) => shuffle(groups, random).flat());
   } else {
-    const largestGroup = Math.max(...[...groups.values()].map(group => group.length));
-    const selected = chooseBalancedGroups(buckets, target, Math.min(seen.size, target + largestGroup - 1), random);
-    questions = selected.sort(compareSubtypes).flatMap(({ groups }) => groups.flat());
+    // Reproduce the previous draw exactly for v2 snapshots. Display uses source problem numbers for every version.
+    const legacy = seed.startsWith("random-v2-");
+    const buckets = legacy ? groupBySubtype(questionGroups, legacyQuestionSubtype).sort(compareSubtypes) : problems;
+    if (seen.size <= target) {
+      questions = buckets.flatMap(({ groups }) => shuffle(groups, random).flat());
+    } else {
+      const largestGroup = Math.max(...questionGroups.map(group => group.length));
+      const selected = chooseBalancedGroups(buckets, target, Math.min(seen.size, target + largestGroup - 1), random);
+      const order = new Map(buckets.map(({ subtype }, index) => [subtype.id, index]));
+      questions = selected.sort((a, b) => order.get(a.subtype.id)! - order.get(b.subtype.id)!).flatMap(({ groups }) => groups.flat());
+    }
   }
   const selectedIds = new Set(questions.map(question => question.id));
-  const sections = buckets.flatMap(({ subtype, groups }) => {
+  const sections = problems.flatMap(({ subtype, groups }) => {
     const ids = groups.flat().map(question => question.id).filter(id => selectedIds.has(id));
     return ids.length ? [{ label: subtype.label, ids }] : [];
   });
