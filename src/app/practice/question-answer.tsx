@@ -38,7 +38,7 @@ export default function QuestionAnswer({ question, selectedOptionId, locked, rev
               <label key={option.id} className={`answer-option flex min-h-12 sm:min-h-16 flex-wrap items-center gap-3 rounded-xl border-2 p-3 sm:p-4 transition-colors focus-within:ring-2 focus-within:ring-indigo-500 focus-within:ring-offset-2 ${appearance} ${locked ? "cursor-default" : "cursor-pointer hover:border-indigo-400"}`}>
                 <input type="radio" name="answer" value={option.id} checked={selected} onChange={() => { if (!locked) onSelect(option.id); }} onClick={() => { if (!locked && selected) onSelect(option.id); }} className="h-4 w-4 shrink-0 accent-indigo-600" />
                 <span className="text-sm font-bold text-slate-500">{option.label ?? option.id}</span>
-                <RichContent text={option.text} html={question.richText} lang="ja" className="question-text flex-1" />
+                <RichContent text={option.text} html={question.richText} lang="ja" inkPart={`option-${option.id}`} className="question-text flex-1" />
                 {selected && <span className="text-xs font-semibold">{t(revealAnswer ? "你的选择" : "已选中")}</span>}
                 {correctAnswer && <span className="text-xs font-semibold text-emerald-700">{t("正确答案")}</span>}
               </label>
@@ -53,7 +53,7 @@ export default function QuestionAnswer({ question, selectedOptionId, locked, rev
           <p className="mt-2 text-sm text-slate-600">{t("你的选择：")}{optionLabel(question, selectedOptionId)} {t("· 正确答案：")}{question.correctOptionId === null ? t("待补充") : optionLabel(question, question.correctOptionId)}</p>
           <h3 className="mt-5 font-semibold">{t(question.richText ? "题库解析" : "中文解析")}</h3>
           {showTranslation && <PassageTranslationButton questionId={question.id} />}
-          {question.explanation.map((paragraph, index) => <RichContent key={index} text={paragraph} html={question.richText} className="question-text mt-2 text-slate-700" />)}
+          {question.explanation.map((paragraph, index) => <RichContent key={index} text={paragraph} html={question.richText} inkPart={`explanation-${index}`} className="question-text mt-2 text-slate-700" />)}
         </section>
       )}
     </>

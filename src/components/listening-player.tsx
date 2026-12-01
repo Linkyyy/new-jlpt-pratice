@@ -75,7 +75,7 @@ function AudioControls({ url }: { url: string | null }) {
 
   const ready = Number.isFinite(duration) && duration > 0;
   return (
-    <section aria-label={t("听力播放器")} className="mt-5">
+    <section aria-label={t("听力播放器")} data-pen-control className="mt-5">
       {url ? <>
         <audio ref={audioRef} preload="none" aria-label={t("本题听力音频")}
           onPlay={() => setPlaying(true)} onPause={() => { setPlaying(false); setLoading(false); }}

@@ -61,7 +61,7 @@ def open_pen_setting(page, mobile):
     if mobile:
         page.locator(".answer-card-panel > .panel-trigger").click()
     page.get_by_role("button", name="练习设置", exact=True).click()
-    return page.get_by_role("checkbox", name="显示长文悬浮画笔")
+    return page.get_by_role("checkbox", name="显示画笔")
 
 
 def check_drawer_header(sheet, handle):
@@ -88,16 +88,17 @@ def check_drawer_header(sheet, handle):
 
 
 def check_clear_ink(page, touch, pen):
-    toolbar = page.locator(".passage-pen-tools")
+    article = page.locator(".reading-article")
+    toolbar = article.locator(".passage-pen-tools")
     clear = toolbar.get_by_role("button", name="清除本篇全部笔迹")
-    ink = page.locator(".passage-ink g polyline")
+    ink = article.locator(".passage-ink g polyline")
     pen.tap()
     assert clear.is_disabled()
     assert not toolbar.inner_text().strip()
     assert toolbar.bounding_box()["width"] <= 140
     assert toolbar.locator("button svg").count() == 3
 
-    surface = page.locator(".passage-pen-surface").bounding_box()
+    surface = article.locator(".passage-pen-surface").bounding_box()
     top = max(surface["y"], page.locator(".session-content").bounding_box()["y"])
     bottom = min(surface["y"] + surface["height"], toolbar.bounding_box()["y"])
     for offset in (24, 60, 96):
@@ -144,6 +145,7 @@ def check_passage(browser, base, question_id, width, height, exam=False):
         handle.click()
         assert handle.get_attribute("aria-expanded") == "true"
         check_drawer_header(sheet, handle)
+        expect(sheet.get_by_role("button", name="题目画笔", exact=True)).to_be_visible()
         opened = sheet.bounding_box()
         assert opened["height"] <= 180, "The default drawer is too tall"
         touch = page.context.new_cdp_session(page) if mobile else None
@@ -191,7 +193,53 @@ def check_passage(browser, base, question_id, width, height, exam=False):
             option = open_pen_setting(page, mobile)
             assert not option.is_checked()
             option.check()
-            assert page.locator(".passage-pen-tools button[aria-pressed='false']").count() == 1
+            expect(pen).to_have_attribute("aria-pressed", "false")
+    finally:
+        page.close()
+
+
+def check_question_pen(browser, base):
+    page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    try:
+        query = urlencode(dict(source="imported", year="202412", level="N2", type="vocabulary", fresh=1))
+        page.goto(f"{base}/practice?{query}", wait_until="domcontentloaded")
+        question = page.locator("[data-pen-scope='question']")
+        pen = question.get_by_role("button", name="题目画笔", exact=True)
+        ink = question.locator(".passage-ink g polyline")
+        option = question.locator(".answer-option").first
+        radio = option.get_by_role("radio")
+        title = page.locator("#question-title").inner_text()
+        pen.tap()
+        option.scroll_into_view_if_needed()
+
+        box = option.bounding_box()
+        x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        touch = page.context.new_cdp_session(page)
+        touch.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+        touch.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x - 100, "y": y}]})
+        touch.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        expect(ink).to_have_count(1)
+        expect(page.locator("#question-title")).to_have_text(title)
+        expect(radio).not_to_be_checked()
+
+        option.tap()
+        expect(ink).to_have_count(2)
+        expect(radio).not_to_be_checked()
+        question.get_by_role("button", name="撤销上一笔").tap()
+        expect(ink).to_have_count(1)
+        pen.tap()
+        option.tap()
+        expect(radio).to_be_checked()
+        page.get_by_role("button", name="提交答案", exact=True).tap()
+        page.get_by_role("button", name="下一题 →", exact=True).tap()
+        expect(ink).to_have_count(0)
+        page.get_by_role("button", name="← 上一题", exact=True).tap()
+        expect(ink).to_have_count(1)
+
+        page.reload(wait_until="domcontentloaded")
+        expect(ink).to_have_count(1)
+        question.get_by_role("button", name="清除本题全部笔迹").tap()
+        expect(ink).to_have_count(0)
     finally:
         page.close()
 
@@ -205,4 +253,5 @@ if __name__ == "__main__":
         check_passage(browser, base_url, reading, 390, 844)
         check_passage(browser, base_url, grammar, 844, 390, exam=True)
         check_passage(browser, base_url, grammar, 1280, 800)
+        check_question_pen(browser, base_url)
         browser.close()

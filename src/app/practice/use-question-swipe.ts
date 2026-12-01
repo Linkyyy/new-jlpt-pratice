@@ -11,7 +11,7 @@ export function useQuestionSwipe(onNavigate: (direction: -1 | 1) => void, enable
     suppressClick.current = false;
     gesture.current = null;
     if (!enabled || event.touches.length !== 1 || document.querySelector("dialog:modal")) return;
-    if (event.target instanceof Element && event.target.closest("button, a, input, select, textarea, audio, video, [contenteditable]")) return;
+    if (event.target instanceof Element && event.target.closest("button, a, input, select, textarea, audio, video, [contenteditable], [data-drawing]")) return;
     const touch = event.touches[0];
     gesture.current = { x: touch.clientX, y: touch.clientY, maxY: 0, started: Date.now() };
   }

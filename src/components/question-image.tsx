@@ -22,7 +22,7 @@ export default function QuestionImage({ reference }: { reference: string }) {
     </div> : <div className="relative min-h-32">
       {!loaded && <div role="status" aria-label={t("正在加载图片……")} className="absolute inset-0 animate-pulse rounded-xl bg-slate-100 motion-reduce:animate-none" />}
       <button type="button" disabled={!loaded} onClick={() => setViewing(true)} aria-label={t("全屏查看题目图片")} title={t("全屏查看题目图片")} aria-haspopup="dialog" aria-expanded={viewing} className="block w-full cursor-zoom-in rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500 disabled:cursor-wait">
-        <Image key={src} src={src} alt={t("题目配图")} width={1024} height={768} unoptimized loading="lazy" onLoad={event => { setSize({ width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight }); setLoaded(true); }} onError={() => setFailed(true)} className={`h-auto max-h-[80vh] w-full object-contain ${loaded ? "" : "opacity-0"}`} />
+        <Image key={src} src={src} alt={t("题目配图")} data-ink-image={reference} width={1024} height={768} unoptimized loading="lazy" onLoad={event => { setSize({ width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight }); setLoaded(true); }} onError={() => setFailed(true)} className={`h-auto max-h-[80vh] w-full object-contain ${loaded ? "" : "opacity-0"}`} />
       </button>
     </div>}
     {viewing && src && <QuestionImageViewer src={src} {...size} onClose={() => setViewing(false)} />}

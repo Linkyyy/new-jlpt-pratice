@@ -166,11 +166,11 @@ body:has(dialog:modal) { overflow: hidden; }
   .session-content > section, .session-content .question-card { padding: 14px; }
   .session-content .question-card > h1 { padding-right: 36px; font-size: 15px; line-height: 24px; scroll-margin-top: 12px; }
   .session-content .question-card > .absolute { top: 6px; right: 6px; }
-  .session-content .question-card > .question-instruction { margin-top: 12px; padding: 10px; line-height: 1.6; }
-  .session-content .question-card > .question-text { margin-top: 14px; }
+  .session-content .question-card .question-instruction { margin-top: 12px; padding: 10px; line-height: 1.6; }
+  .session-content .question-card .question-prompt { margin-top: 14px; }
   .session-content .question-text { line-height: 1.65; }
   .session-content .question-passage { line-height: 1.9; }
-  .session-content .question-card > form, .session-content .question-card > div.mt-7 { margin-top: 16px; }
+  .session-content .question-card .question-answers { margin-top: 16px; }
   .question-instruction p:first-child { margin-top: 0; }
   .question-instruction p:last-child { margin-bottom: 0; }
   .question-card .answer-option { padding: 10px; gap: 10px; }
@@ -244,9 +244,8 @@ body:has(dialog:modal) { overflow: hidden; }
 .reading-workspace-written .reading-sheet-content .question-card { padding: 6px 2px 0; }
 .reading-workspace-written .question-card > h1 { font-size: .9375rem; line-height: 1.4; }
 .reading-workspace-written .question-card .question-text { font-size: max(14px, calc(var(--practice-font-size, 18px) - 2px)); line-height: 1.5; }
-.reading-workspace-written .question-card > .question-text,
-.reading-workspace-written .question-card > form,
-.reading-workspace-written .question-card > .mt-7,
+.reading-workspace-written .question-card .question-prompt,
+.reading-workspace-written .question-card .question-answers,
 .reading-workspace-written .question-card .answer-actions { margin-top: 8px; }
 .reading-workspace-written .question-card .answer-option { min-height: 42px; gap: 6px; padding: 5px 9px; }
 .reading-workspace-written .question-card .answer-option:not(:last-child) { margin-block-end: 4px; }
@@ -300,14 +299,18 @@ body:has(dialog:modal) { overflow: hidden; }
 }
 
 .passage-pen-tools { display: flex; align-items: center; justify-content: flex-end; gap: 4px; pointer-events: none; }
-.reading-workspace-written .passage-pen-tools {
+.reading-workspace-written .reading-article .passage-pen-tools {
   position: fixed;
   z-index: 21;
   right: max(12px, env(safe-area-inset-right));
   bottom: calc(var(--written-sheet-bottom, var(--answer-card-height, 0px)) + var(--written-sheet-height, 36px) + 8px);
 }
 /* Favorite cards can share a page. Each floating pen stays with its own passage. */
-.favorite-question .passage-pen-tools { position: sticky; top: 8px; z-index: 3; height: 0; align-items: flex-start; }
+.favorite-question [data-pen-scope="passage"] > .passage-pen-tools { position: sticky; top: 8px; z-index: 3; height: 0; align-items: flex-start; }
+[data-pen-scope="question"] > .passage-pen-tools { position: sticky; top: 4px; z-index: 3; width: max-content; margin-inline-start: auto; }
+[data-pen-scope="question"] > .passage-pen-tools ~ .passage-pen-surface > .flow-root > :is(.question-instruction, .question-prompt):first-child { margin-top: 4px; }
+/* The shared listening navigator already stays at the top of its drawer. */
+.reading-workspace:not(.reading-workspace-written) .reading-sheet-content .passage-pen-tools { position: static; }
 .passage-pen-tools button { pointer-events: auto; touch-action: manipulation; display: grid; flex: none; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--accent-text); box-shadow: 0 2px 8px rgb(15 23 42 / 18%); }
 .passage-pen-tools button svg { pointer-events: none; }
 .passage-pen-tools button[aria-pressed] { border-color: var(--accent-line); background: var(--accent-surface); }
@@ -316,25 +319,26 @@ body:has(dialog:modal) { overflow: hidden; }
 .passage-pen-tools button:disabled { color: var(--muted); opacity: .65; }
 .passage-pen-surface { position: relative; }
 .passage-pen-surface[data-drawing] { cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
+.passage-pen-surface[data-drawing] .answer-option { cursor: crosshair; }
 .passage-ink { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; fill: none; stroke: #cc5229; stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; }
 .passage-ink polyline { vector-effect: non-scaling-stroke; }
 html[data-theme="dark"] .passage-ink { stroke: #ffac79; }
 @media (max-width: 1023px) {
   .session-layout .reading-workspace-written { padding-bottom: var(--written-sheet-height, 36px); }
-  .session-layout .reading-workspace-written:has(.passage-pen-surface img) { padding-bottom: calc(var(--written-sheet-height, 36px) + 24px); }
+  .session-layout .reading-workspace-written:has(.reading-article .passage-pen-surface img) { padding-bottom: calc(var(--written-sheet-height, 36px) + 24px); }
   .session-content:has(> .reading-workspace-written) { scroll-padding-bottom: calc(var(--written-sheet-height, 36px) + 8px); }
 }
 @media (min-width: 1024px) {
   .session-layout:has(.reading-workspace-written) { padding-bottom: var(--written-sheet-height, 36px); }
   .session-content:has(> .reading-workspace-written) ~ .session-progress { padding-bottom: 0; }
-  .reading-workspace-written .passage-pen-tools { right: max(40px, calc((100vw - 1536px) / 2 + 8px)); }
+  .reading-workspace-written .reading-article .passage-pen-tools { right: max(40px, calc((100vw - 1536px) / 2 + 8px)); }
 }
 @media (max-width: 360px) and (max-height: 680px) {
   .session-layout > .session-content { padding: 8px; }
   .session-content .question-card { padding: 12px; }
-  .session-content .question-card > .question-instruction { padding: 8px; font-size: 13px; line-height: 1.5; }
-  .session-content .question-card > .question-text { margin-top: 10px; }
-  .session-content .question-card > form, .session-content .question-card > div.mt-7 { margin-top: 12px; }
+  .session-content .question-card .question-instruction { padding: 8px; font-size: 13px; line-height: 1.5; }
+  .session-content .question-card .question-prompt { margin-top: 10px; }
+  .session-content .question-card .question-answers { margin-top: 12px; }
   .session-content .answer-option { min-height: 44px; padding: 7px 10px; }
   .session-content .answer-actions { margin-top: 10px; }
 }

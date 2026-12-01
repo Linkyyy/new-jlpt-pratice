@@ -10,6 +10,6 @@ export default function PassagePenSetting() {
     <input type="checkbox" name="passage-pen" checked={passagePenEnabled}
       onChange={event => setUserPreferences("practice", { passagePenEnabled: event.target.checked })}
       className="h-4 w-4 shrink-0 accent-indigo-600" />
-    {t("显示长文悬浮画笔")}
+    {t("显示画笔")}
   </label>;
 }

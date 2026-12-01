@@ -23,7 +23,7 @@ export default function FavoriteQuestion({ questionId, item, folderName, loading
   const explanation = q && <>
     <p className="text-sm font-semibold">{t("正确答案：")}{q.correctOptionId === null ? t("待补充") : q.options.find(option => option.id === q.correctOptionId)?.label ?? q.correctOptionId}</p>
     <PassageTranslationButton questionId={q.id} />
-    {q.explanation.map((text, index) => <RichContent key={index} text={text} html={q.richText} className="question-text mt-2 text-slate-700" />)}
+    {q.explanation.map((text, index) => <RichContent key={index} text={text} html={q.richText} inkPart={`explanation-${index}`} className="question-text mt-2 text-slate-700" />)}
   </>;
   return <article data-question-id={questionId} className="favorite-question relative rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
     <button type="button" onClick={onBack} className="mb-3 min-h-11 text-sm font-semibold text-indigo-600 lg:hidden">{t("← 返回一览")}</button>
@@ -32,9 +32,10 @@ export default function FavoriteQuestion({ questionId, item, folderName, loading
     {wrongCount !== undefined && <p className="mt-2 text-xs text-rose-600">{t("答错 {count} 次", { count: wrongCount })}</p>}
     <FavoriteButton questionId={questionId} />
     {!q && loading ? <LoadingSkeleton label="正在读取收藏题目" variant="question" /> : !q ? <p className="mt-4 break-words text-sm leading-7 text-slate-500">{questionId}{t("。收藏记录已保留，可通过星标管理收藏。")}</p> : <>
-      <QuestionBody question={q} />
-      <ol lang="ja" className="mt-4 grid gap-2">{q.options.map(option => <li key={option.id} className="flex items-start gap-2 rounded-xl border border-slate-200 px-3 py-3"><span className="pt-0.5 text-sm font-semibold text-slate-500">{option.label ?? option.id}.</span><RichContent text={option.text} html={q.richText} className="question-text flex-1" /></li>)}</ol>
-      <details className="mt-4 rounded-xl bg-slate-50 p-4"><summary className="cursor-pointer text-sm font-semibold text-indigo-700">{t("查看答案与解析")}</summary><div className="mt-3">{explanation}</div></details>
+      <QuestionBody question={q}>
+        <ol lang="ja" className="mt-4 grid gap-2">{q.options.map(option => <li key={option.id} className="flex items-start gap-2 rounded-xl border border-slate-200 px-3 py-3"><span className="pt-0.5 text-sm font-semibold text-slate-500">{option.label ?? option.id}.</span><RichContent text={option.text} html={q.richText} inkPart={`option-${option.id}`} className="question-text flex-1" /></li>)}</ol>
+        <details className="mt-4 rounded-xl bg-slate-50 p-4"><summary className="cursor-pointer text-sm font-semibold text-indigo-700">{t("查看答案与解析")}</summary><div className="mt-3">{explanation}</div></details>
+      </QuestionBody>
       <div className="mt-4 flex flex-wrap items-center gap-4"><Link href={`/favorites/practice?${new URLSearchParams({ view: collectionView, question: q.id, ...(collectionView !== "favorites" ? { fresh: "1" } : {}) })}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-indigo-600">{t("练习本题 →")}</Link></div>
     </>}
   </article>;

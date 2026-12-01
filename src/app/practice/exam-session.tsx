@@ -220,8 +220,11 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
               {sourcePeriod && <p className="mt-1 text-xs leading-5 text-slate-500">{t("题目来源：{0}", { 0: t(formatPeriod(sourcePeriod)) })}</p>}
               <p id="answer-help" className="sr-only">{t(finished ? "考后回顾：可查看正确答案和解析，不能修改答案。" : "考试模式：交卷前不显示正误或解析。选项可修改，也可先跳题。")}</p>
               <FavoriteButton key={`favorite-${question.id}`} questionId={question.id} />
-              <QuestionBody question={question} part={article ? "question" : "all"} />
-              <div key={`answer-${question.id}`} className="mt-7"><QuestionAnswer question={question} selectedOptionId={selectedOptionId} locked={finished} revealAnswer={finished} onSelect={selectOption} /></div>
+              <QuestionBody question={question} part={article ? "question" : "all"}>
+                <div className="question-answers mt-7">
+                  <QuestionAnswer question={question} selectedOptionId={selectedOptionId} locked={finished} revealAnswer={finished} onSelect={selectOption} />
+                </div>
+              </QuestionBody>
               <div className="answer-actions mt-5">
                 {buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex - 1)} disabled={questionIndex === 0} className={secondaryButton}>{t("← 上一题")}</button>}
                 {!lastQuestion ? buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex + 1)} className={`${primaryButton} flex-1`}>{t("下一题 →")}</button> : finished ? <button type="button" onClick={() => setShowResults(true)} className={`${primaryButton} flex-1`}>{t("返回结算")}</button> : <button type="button" onClick={() => requestConfirmation("submit")} className={`${primaryButton} flex-1`}>{t("交卷")}</button>}

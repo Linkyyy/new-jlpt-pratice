@@ -104,8 +104,8 @@ function renderNodes(nodes: readonly ContentNode[], plan?: InsertPlan): ReactNod
   });
 }
 
-export default function RichContent({ text, html = false, className = "", lang, insertAfter }: { text: string; html?: boolean; className?: string; lang?: string; insertAfter?: readonly TextInsert[] }) {
+export default function RichContent({ text, html = false, className = "", lang, insertAfter, inkPart }: { text: string; html?: boolean; className?: string; lang?: string; insertAfter?: readonly TextInsert[]; inkPart?: string }) {
   const nodes = html ? parseContent(text) : [{ type: "text", value: text } satisfies TextNode];
   const plan = insertAfter?.length ? planInserts(nodes, insertAfter) : undefined;
-  return <div lang={lang} className={`min-w-0 max-w-full break-words [&_p]:my-2 [&_u]:underline [&_table]:border-collapse [&_td]:border [&_td]:border-slate-300 [&_td]:p-2 [&_th]:border [&_th]:border-slate-300 [&_th]:p-2 [&_ul]:list-inside [&_ul]:list-disc ${className}`}>{renderNodes(nodes, plan)}</div>;
+  return <div lang={lang} data-ink-part={inkPart} className={`min-w-0 max-w-full break-words [&_p]:my-2 [&_u]:underline [&_table]:border-collapse [&_td]:border [&_td]:border-slate-300 [&_td]:p-2 [&_th]:border [&_th]:border-slate-300 [&_th]:p-2 [&_ul]:list-inside [&_ul]:list-disc ${className}`}>{renderNodes(nodes, plan)}</div>;
 }
