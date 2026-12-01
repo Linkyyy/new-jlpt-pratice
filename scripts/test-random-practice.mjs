@@ -31,9 +31,76 @@ const papers = load(path.join(root, "src/data/imported-papers.server.ts"));
 const article = load(path.join(root, "src/app/practice/article-questions.ts"));
 const restore = load(path.join(root, "src/lib/restore-practice-paper.ts"));
 const validation = load(path.join(root, "src/lib/backup-validation.ts"));
+const collections = load(path.join(root, "src/app/favorites/collection-practice.ts"));
 const digits = number => number.toString(16).padStart(32, "0");
 const seed = number => `random-v3-${digits(number)}`;
 const ids = questions => questions.map(question => question.id).join("|");
+
+function collectionQuestion(number, category, part, fields = {}) {
+  return { id: `imported:202412:N2:1:${number}:${number}`, level: "N2", category, instruction: `問題 ${part}`, sourceQuestionNumber: number, ...fields };
+}
+
+test("collection modes retain default priorities and limit only to supported counts", () => {
+  const { collectionPracticeOrder, collectionPracticeLimit } = collections;
+  assert.equal(collectionPracticeOrder("favorites", null), "paper");
+  assert.equal(collectionPracticeOrder("mistakes", "unknown"), "wrong");
+  assert.equal(collectionPracticeOrder("due", null), "due");
+  assert.equal(collectionPracticeOrder("mistakes", "random"), "random");
+  assert.equal(collectionPracticeLimit("random", undefined), "20");
+  assert.equal(collectionPracticeLimit("random", "all"), "all");
+  assert.equal(collectionPracticeLimit("wrong", "1000"), "all");
+});
+
+test("collection priorities rank across types and keep shared material in source order", () => {
+  const vocab = collectionQuestion(1, "词汇", 1);
+  const grammar = collectionQuestion(31, "语法", 7);
+  const first = collectionQuestion(61, "阅读", 11, { passage: "Shared material" });
+  const second = collectionQuestion(62, "阅读", 11, { passage: "Shared material", instruction: undefined });
+  const pool = Object.freeze([second, grammar, vocab, first]);
+  const insights = new Map([
+    [second.id, { wrongCount: 8, dueAt: 30, lastAnsweredAt: 10 }],
+    [vocab.id, { wrongCount: 3, dueAt: 10, lastAnsweredAt: 20 }],
+    [grammar.id, { wrongCount: 1, dueAt: 20, lastAnsweredAt: 30 }],
+  ]);
+  const select = order => collections.selectCollectionQuestions(pool, insights, order, "all", "");
+  assert.equal(ids(select("wrong")), ids([first, second, vocab, grammar]));
+  assert.equal(ids(select("recent")), ids([grammar, vocab, first, second]));
+  assert.equal(ids(select("due")), ids([vocab, grammar, first, second]));
+  assert.equal(collections.collectionOverviewGroups(select("wrong"), false), undefined);
+  assert.equal(collections.collectionOverviewGroups(select("paper"), false).get(second.id).label, "问题11");
+  assert.equal(ids(pool), ids([second, grammar, vocab, first]));
+});
+
+test("mixed collection random practice balances source sections and preserves the same order in the card", () => {
+  const specifications = [
+    ["词汇", 1, "N1"], ["词汇", 1, "N3"], ["词汇", 2, "N1"], ["词汇", 10, "N1"], ["语法", 7, "N2"],
+  ];
+  const pool = specifications.flatMap(([category, part, level], index) =>
+    Array.from({ length: 8 }, (_, offset) => {
+      const number = 10 * index + offset + 1;
+      const period = offset % 2 ? "202407" : "202412";
+      return collectionQuestion(number, category, part, { level, id: `imported:${period}:${level}:1:${number}:${number}` });
+    })).reverse();
+  const select = number => collections.selectCollectionQuestions(pool, new Map(), "random", "10", seed(number));
+  const selected = select(2);
+  assert.equal(selected.length, 10);
+  assert.equal(new Set(selected.map(question => question.id)).size, 10);
+  assert.equal(ids(select(2)), ids(selected));
+  assert.notEqual(ids(select(3)), ids(selected));
+  const card = collections.collectionOverviewGroups(selected, true);
+  const visible = Array.from(selected, question => card.get(question.id).label);
+  assert.deepEqual(visible, specifications.flatMap(([, part, level]) => [`${level} · 问题${part}`, `${level} · 问题${part}`]));
+});
+
+test("collection practice limits keep a boundary passage whole and can use the whole filtered pool", () => {
+  const pool = [
+    ...Array.from({ length: 9 }, (_, index) => collectionQuestion(index + 1, "词汇", 1)),
+    collectionQuestion(10, "阅读", 11, { passage: "Two questions" }),
+    collectionQuestion(11, "阅读", 11, { passage: "Two questions" }),
+  ];
+  assert.equal(ids(collections.selectCollectionQuestions(pool, new Map(), "paper", "10", "")), ids(pool));
+  assert.equal(collections.selectCollectionQuestions(pool.slice(0, 5), new Map(), "random", "20", seed(3)).length, 5);
+});
 
 test("random period validation accepts only the sentinel or a bounded seed and generated rounds are unique", () => {
   assert.equal(random.isRandomPeriod("random"), true);

@@ -9,6 +9,7 @@ import Link from "next/link";
 import ResponsivePanel from "@/components/responsive-panel";
 import FloatingSettings from "@/components/floating-settings";
 import PassagePenSetting from "@/components/passage-pen-setting";
+import PenProvider from "@/components/pen-provider";
 import { useRouter } from "next/navigation";
 import type { OptionId } from "@/data/practice-question";
 import type { PracticePaper } from "@/data/practice-papers";
@@ -31,6 +32,7 @@ import { useQuestionFontSize } from "./use-question-font-size";
 import { isRandomPeriod, questionPeriod } from "@/data/random-practice";
 import { formatPeriod } from "@/data/bank-catalog";
 import { setUserPreferences, useUserPreferences } from "@/lib/user-preferences";
+import { collectionReturnHref } from "../favorites/review-selection";
 
 interface PracticeExerciseProps {
   paper: PracticePaper;
@@ -65,13 +67,15 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
   const previousView = useRef({ questionIndex, showResults });
   const question = paper.questions[questionIndex];
   const random = isRandomPeriod(paper.year);
-  const sourcePeriod = random ? questionPeriod(question) : undefined;
+  const followQuestionOrder = random || paper.source === "favorites";
+  const sourcePeriod = followQuestionOrder ? questionPeriod(question) : undefined;
+  const returnHref = paper.source === "favorites" ? collectionReturnHref(paper.id) : "/";
   const article = usesArticleDrawer(question, paper.questions);
   const group = articleGroup(paper.questions, question);
   const groupComplete = group.every(({ item }) => answers[item.id] !== undefined);
-  const nextGroupDraft = (random ? group.find(({ item, index }) => index > questionIndex && answers[item.id] === undefined) : undefined)
+  const nextGroupDraft = (followQuestionOrder ? group.find(({ item, index }) => index > questionIndex && answers[item.id] === undefined) : undefined)
     ?? group.find(({ item }) => answers[item.id] === undefined);
-  const advanceByArticle = article && !random;
+  const advanceByArticle = article && !followQuestionOrder;
   const nextQuestionIndex = advanceByArticle ? group[group.length - 1].index + 1 : questionIndex + 1;
   const answer = answers[question.id];
   const selectedOptionId = answer?.selectedOptionId ?? null;
@@ -132,7 +136,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
   function confirmAction() {
     dialogRef.current?.close();
     if (confirmationAction === "restart") restartPaper();
-    if (confirmationAction === "leave") router.push(paper.source === "favorites" ? "/favorites" : "/");
+    if (confirmationAction === "leave") router.push(returnHref);
   }
 
   function goToQuestion(index: number) {
@@ -213,10 +217,11 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
   return (
     <main className="session-page min-h-screen bg-slate-50 px-4 py-4 font-sans text-slate-900 sm:px-8 sm:py-6">
       <div className="session-layout" style={{ "--practice-font-size": `${fontSize}px` } as CSSProperties}>
+        <PenProvider questionId={question.id}>
         <header className="session-header mb-8">
           {saveError && <p role="alert" className="session-save-error mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{t(saveError)} {t("当前作答尚未保存，请勿关闭页面。")}</p>}
           <div className="session-topline mb-3 flex flex-wrap items-center justify-between gap-3 text-sm">
-            <Link href={paper.source === "favorites" ? "/favorites" : "/"} onClick={handleHomeClick} className="font-semibold text-indigo-600 hover:underline">{t(paper.source === "favorites" ? "← 返回收藏题库" : "← 首页 / 选择练习")}</Link>
+            <Link href={returnHref} onClick={handleHomeClick} className="font-semibold text-indigo-600 hover:underline">{t(paper.source === "favorites" ? "← 返回收藏题库" : "← 首页 / 选择练习")}</Link>
             <span className="text-slate-500">JLPT Practice · {translatePeriod(paper.periodLabel ?? `${paper.year} 原创版`, paper.source, t)}</span>
           </div>
           <p className="hidden lg:block mb-4 text-sm text-slate-500">{t(paper.sourceLabel ?? "原创模拟题库")} · {t(finished ? "复习模式" : "练习模式")} · {t(paper.typeLabel)} · {t(finished ? "原答案与解析" : article ? "本篇小题统一提交" : instantFeedback ? "点击选项即判定并锁定答案" : "手动提交后显示解析并锁定答案")}</p>
@@ -262,7 +267,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
             return answer?.submitted ? item.correctOptionId === null ? "answered" : answer.selectedOptionId === item.correctOptionId ? "correct" : "incorrect" : answer ? "draft" : "empty";
           }} translateInline={submitted || finished}>
         <section {...swipe} aria-labelledby="question-title" className="question-card relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
-          <h1 ref={headingRef} tabIndex={-1} id="question-title" className="pr-12 scroll-mt-6 text-xl font-bold outline-none sm:text-2xl">{t("第 {0} 题 · {1}", { 0: questionIndex + 1, 1: t(question.category) })}{!random && question.sourceQuestionNumber != null && t(" · 原题号 {0}", { 0: question.sourceQuestionNumber })}</h1>
+          <h1 ref={headingRef} tabIndex={-1} id="question-title" className="pr-12 scroll-mt-6 text-xl font-bold outline-none sm:text-2xl">{t("第 {0} 题 · {1}", { 0: questionIndex + 1, 1: t(question.category) })}{!followQuestionOrder && question.sourceQuestionNumber != null && t(" · 原题号 {0}", { 0: question.sourceQuestionNumber })}</h1>
           {sourcePeriod && <p className="mt-1 text-xs leading-5 text-slate-500">{t("题目来源：{0}", { 0: t(formatPeriod(sourcePeriod)) })}</p>}
           <p id="answer-help" className="sr-only">{t(finished ? "解析回顾：本次练习已交卷，答案不可修改。" : submitted ? "本题已提交，答案已锁定。查看解析后可继续作答或交卷。" : article ? "先完成本篇所有小题，再一次提交本篇答案。切换小题会保留选择。" : instantFeedback ? "点击选项立即显示答案和解析，并锁定本题；已有草稿可再次点击已选项进行判定。" : "选择答案后提交，切题会保留选择。")}</p>
           <FavoriteButton key={`favorite-${question.id}`} questionId={question.id} />
@@ -316,6 +321,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
         </footer>
         <p className="hidden lg:col-span-2 lg:block mt-5 text-center text-xs leading-6 text-slate-500">
           {t(paper.level)} · {translatePeriod(paper.periodLabel ?? `${paper.year} 原创版`, paper.source, t)} · {t(paper.sourceLabel ?? "原创模拟题库")} · {t(paper.typeLabel)}{t("。进度与成绩保存在当前浏览器。")}</p>
+        </PenProvider>
       </div>
       <PracticeConfirmDialog dialogRef={dialogRef} action={confirmationAction} onConfirm={confirmAction} onClose={() => setConfirmationAction(null)} progressSaved={!saveError} />
     </main>

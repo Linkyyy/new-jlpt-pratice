@@ -8,6 +8,7 @@ import type { PracticeQuestion, QuestionCategory } from "@/data/practice-questio
 import { questionCategories } from "@/data/practice-question";
 import type { PracticePaper } from "@/data/practice-papers";
 import { isRandomPeriod } from "@/data/random-practice";
+import { collectionOverviewGroups } from "../favorites/collection-practice";
 import { sourcePaper } from "./article-questions";
 
 type QuestionStatus = "empty" | "draft" | "correct" | "incorrect" | "answered";
@@ -32,18 +33,34 @@ export default function QuestionOverview({ paper, currentIndex, onSelect, getSta
   const { t } = useI18n();
   const { data } = useStudyHistory();
   const trails = useMemo(() => questionTrails(data), [data]);
-  const random = isRandomPeriod(paper.year);
+  const collection = paper.source === "favorites";
+  const collectionGroups = useMemo(() => collection ? collectionOverviewGroups(paper.questions, paper.level === "混合") : undefined,
+    [collection, paper.questions, paper.level]);
+  const showSourceNumber = !collection && !isRandomPeriod(paper.year);
+
+  function renderNumber(question: PracticeQuestion, index: number) {
+    const status = getStatus(question);
+    const visited = (status === "empty" || status === "draft") && trails.has(question.id);
+    return <button key={question.id} type="button" onClick={() => onSelect(index)} aria-current={currentIndex === index ? "step" : undefined} aria-label={t("第 {0} 题，{1}{2}", { 0: index + 1, 1: t(statusLabels[status]), 2: visited ? t("，曾练习") : "" })} title={t(`${showSourceNumber && question.sourceQuestionNumber != null ? `原题号 ${question.sourceQuestionNumber}` : ""}${visited ? " · 曾练习" : ""}`)} className={`relative question-number question-${status} ${currentIndex === index ? "question-current" : ""}`}>{index + 1}{visited && <span aria-hidden="true" className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-indigo-400" />}</button>;
+  }
+
+  const className = `question-overview${paper.randomSubtypes || collectionGroups ? " overview-stacked" : ""}${results ? " overview-results" : ""}`;
+  if (collection && !collectionGroups) {
+    return <nav data-question-overview aria-label={t(label)} className={className}>
+      <div className="overview-numbers">{paper.questions.map(renderNumber)}</div>
+    </nav>;
+  }
   const categories = new Map<QuestionCategory, Map<string, { label: string; items: { question: PracticeQuestion; index: number }[] }>>();
   paper.questions.forEach((question, index) => {
     if (!categories.has(question.category)) categories.set(question.category, new Map());
     const groups = categories.get(question.category)!;
-    const subtype = paper.randomSubtypes?.[question.id];
+    const subtype = collectionGroups?.get(question.id) ?? paper.randomSubtypes?.[question.id];
     const group = subtype ? { key: String(subtype.index), label: subtype.label } : problemGroup(question);
     if (!groups.has(group.key)) groups.set(group.key, { label: group.label, items: [] });
     groups.get(group.key)!.items.push({ question, index });
   });
   return (
-    <nav data-question-overview aria-label={t(label)} className={`question-overview${paper.randomSubtypes ? " overview-random" : ""}${results ? " overview-results" : ""}`}>
+    <nav data-question-overview aria-label={t(label)} className={className}>
       {questionCategories.map((category) => {
         const groups = categories.get(category);
         if (!groups) return null;
@@ -52,11 +69,7 @@ export default function QuestionOverview({ paper, currentIndex, onSelect, getSta
           {[...groups.entries()].map(([key, group]) => <div key={key} className="overview-group">
             <p className="overview-group-label">{t(group.label)}</p>
             <div className="overview-numbers">
-              {group.items.map(({ question, index }) => {
-                const status = getStatus(question);
-                const visited = (status === "empty" || status === "draft") && trails.has(question.id);
-                return <button key={question.id} type="button" onClick={() => onSelect(index)} aria-current={currentIndex === index ? "step" : undefined} aria-label={t("第 {0} 题，{1}{2}", { 0: index + 1, 1: t(statusLabels[status]), 2: visited ? t("，曾练习") : "" })} title={t(`${!random && question.sourceQuestionNumber != null ? `原题号 ${question.sourceQuestionNumber}` : ""}${visited ? " · 曾练习" : ""}`)} className={`relative question-number question-${status} ${currentIndex === index ? "question-current" : ""}`}>{index + 1}{visited && <span aria-hidden="true" className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-indigo-400" />}</button>;
-              })}
+              {group.items.map(({ question, index }) => renderNumber(question, index))}
             </div>
           </div>)}
         </section>;

@@ -53,9 +53,26 @@ function legacyQuestionSubtype(question: PracticeQuestion, instruction: string, 
   return subtypeOrder.has(subtype.id) ? subtype : undefined;
 }
 
+function normalizedInstruction(question: PracticeQuestion): string {
+  return (question.instruction ?? "").replace(/<[^>]*>|&nbsp;|&#160;/gi, " ").normalize("NFKC");
+}
+
+function problemDigits(instruction: string): string | undefined {
+  return instruction.match(/[問问][題题]\s*(\d+)/)?.[1];
+}
+
+function positiveProblemNumber(number?: string): number | undefined {
+  const value = Number(number);
+  return Number.isSafeInteger(value) && value > 0 ? value : undefined;
+}
+
+export function sourceProblemNumber(question: PracticeQuestion): number | undefined {
+  return positiveProblemNumber(problemDigits(normalizedInstruction(question)));
+}
+
 function numberedProblem(question: PracticeQuestion, _instruction: string, number?: string): Subtype | undefined {
-  const problemNumber = Number(number);
-  if (Number.isSafeInteger(problemNumber) && problemNumber > 0) {
+  const problemNumber = positiveProblemNumber(number);
+  if (problemNumber !== undefined) {
     return { id: `${question.category}:${problemNumber}`, label: `问题${problemNumber}`, problemNumber };
   }
 }
@@ -63,9 +80,8 @@ function numberedProblem(question: PracticeQuestion, _instruction: string, numbe
 function groupBySubtype(groups: readonly QuestionGroup[], classify: typeof legacyQuestionSubtype): SubtypeGroups[] {
   const types = groups.map(group => {
     for (const question of group) {
-      const instruction = (question.instruction ?? "").replace(/<[^>]*>|&nbsp;|&#160;/gi, " ").normalize("NFKC");
-      const number = instruction.match(/[問问][題题]\s*(\d+)/)?.[1];
-      const subtype = classify(question, instruction, number);
+      const instruction = normalizedInstruction(question);
+      const subtype = classify(question, instruction, problemDigits(instruction));
       if (subtype) return subtype;
     }
   });
@@ -88,13 +104,15 @@ function groupBySubtype(groups: readonly QuestionGroup[], classify: typeof legac
   return [...buckets.values()];
 }
 
-function chooseBalancedGroups(buckets: readonly SubtypeGroups[], target: number, limit: number, random: () => number): SubtypeGroups[] {
-  type Allocation = { sections: SubtypeGroups[]; cost: number };
+type QuestionSection = { readonly groups: readonly QuestionGroup[] };
+
+function chooseBalancedGroups<T extends QuestionSection>(buckets: readonly T[], target: number, limit: number, random: () => number): T[] {
+  type Allocation = { sections: T[]; cost: number };
   let totals = new Map<number, Allocation>([[0, { sections: [], cost: 0 }]]);
-  for (const { subtype, groups } of shuffle(buckets, random)) {
+  for (const bucket of shuffle(buckets, random)) {
     // Find the reachable question counts without splitting any passage or recording.
     const choices = new Map<number, QuestionGroup[]>([[0, []]]);
-    for (const group of shuffle(groups, random)) {
+    for (const group of shuffle(bucket.groups, random)) {
       for (const [count, selected] of [...choices]) {
         const next = count + group.length;
         if (next <= limit && !choices.has(next)) choices.set(next, [...selected, group]);
@@ -110,7 +128,7 @@ function chooseBalancedGroups(buckets: readonly SubtypeGroups[], target: number,
         const cost = allocation.cost + count ** 2;
         const prior = combined.get(next);
         if (prior && (prior.sections.length > coverage || prior.sections.length === coverage && prior.cost <= cost)) continue;
-        const sections = count > 0 ? [...allocation.sections, { subtype, groups: selected }] : allocation.sections;
+        const sections = count > 0 ? [...allocation.sections, { ...bucket, groups: selected }] : allocation.sections;
         combined.set(next, { sections, cost });
       }
     }
@@ -122,6 +140,22 @@ function chooseBalancedGroups(buckets: readonly SubtypeGroups[], target: number,
     if (allocation) return allocation.sections;
   }
   throw new Error("No valid random practice allocation");
+}
+
+/** Draw whole question groups and emit them in the caller's section order. */
+export function drawQuestionGroups(sections: readonly QuestionSection[], seed: string, target = Infinity): PracticeQuestion[] {
+  const random = randomGenerator(seed);
+  let total = 0, largest = 0;
+  const ordered = sections.map((section, index) => {
+    for (const group of section.groups) {
+      total += group.length;
+      largest = Math.max(largest, group.length);
+    }
+    return { groups: section.groups, index };
+  });
+  if (total <= target) return ordered.flatMap(section => shuffle(section.groups, random).flat());
+  const selected = chooseBalancedGroups(ordered, target, Math.min(total, target + largest - 1), random);
+  return selected.sort((a, b) => a.index - b.index).flatMap(({ groups }) => groups.flat());
 }
 
 export function selectRandomPractice(pool: readonly PracticeQuestion[], seed: string, target = RANDOM_QUESTION_TARGET): Pick<PracticePaper, "questions" | "randomSubtypes"> {
@@ -136,14 +170,13 @@ export function selectRandomPractice(pool: readonly PracticeQuestion[], seed: st
     group.push(question);
     groups.set(key, group);
   }
-  const random = randomGenerator(seed);
   const questionGroups = [...groups.values()];
   const problems = groupBySubtype(questionGroups, numberedProblem).sort((a, b) =>
     (a.subtype.problemNumber ?? Number.MAX_SAFE_INTEGER) - (b.subtype.problemNumber ?? Number.MAX_SAFE_INTEGER));
   let questions: PracticeQuestion[];
   if (/^random-[a-f0-9]{32}$/.test(seed)) {
     questions = [];
-    for (const group of shuffle(groups.values(), random)) {
+    for (const group of shuffle(groups.values(), randomGenerator(seed))) {
       questions.push(...group);
       if (questions.length >= target) break;
     }
@@ -151,14 +184,7 @@ export function selectRandomPractice(pool: readonly PracticeQuestion[], seed: st
     // Reproduce the previous draw exactly for v2 snapshots. Display uses source problem numbers for every version.
     const legacy = seed.startsWith("random-v2-");
     const buckets = legacy ? groupBySubtype(questionGroups, legacyQuestionSubtype).sort(compareSubtypes) : problems;
-    if (seen.size <= target) {
-      questions = buckets.flatMap(({ groups }) => shuffle(groups, random).flat());
-    } else {
-      const largestGroup = Math.max(...questionGroups.map(group => group.length));
-      const selected = chooseBalancedGroups(buckets, target, Math.min(seen.size, target + largestGroup - 1), random);
-      const order = new Map(buckets.map(({ subtype }, index) => [subtype.id, index]));
-      questions = selected.sort((a, b) => order.get(a.subtype.id)! - order.get(b.subtype.id)!).flatMap(({ groups }) => groups.flat());
-    }
+    questions = drawQuestionGroups(buckets, seed, target);
   }
   const selectedIds = new Set(questions.map(question => question.id));
   const sections = problems.flatMap(({ subtype, groups }) => {

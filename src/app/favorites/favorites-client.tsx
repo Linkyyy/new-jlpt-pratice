@@ -7,9 +7,11 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import FloatingSettings from "@/components/floating-settings";
 import PassagePenSetting from "@/components/passage-pen-setting";
+import PenProvider from "@/components/pen-provider";
 import BackupControls from "@/components/backup-controls";
 import FontSizeSetting from "@/app/practice/font-size-setting";
 import FavoriteQuestion, { favoriteTitle } from "./favorite-question";
+import CollectionPracticeOptions from "./collection-practice-options";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import FolderManager from "@/components/folder-manager";
 import FavoriteOrganizer from "@/components/favorite-organizer";
@@ -107,8 +109,7 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
     return b.savedAt.localeCompare(a.savedAt) || a.questionId.localeCompare(b.questionId);
   });
 
-  const practiceQuery = new URLSearchParams({ view, folder: view === "favorites" ? activeFolder : "all", category, level, ...(view !== "favorites" ? { fresh: "1" } : {}) });
-  const practiceLabel = view === "mistakes" ? "练习当前错题" : view === "due" ? "开始到期复习" : "练习当前收藏";
+  const practiceCount = filtered.filter(entry => catalogById.has(entry.questionId)).length;
   const sortLabel = sort === "wrong" ? "错误次数最多" : sort === "due" ? "复习时间最早" : sort === "paper" ? "场次、等级与题号" : view === "favorites" ? "最近收藏" : "最近作答时间";
   const selectedFolder = data.folders.find(folder => folder.id === activeFolder);
   const filterSummary = [view === "favorites" && selectedFolder ? selectedFolder.id === "default" ? t("默认收藏夹") : selectedFolder.name : t("全部"), level === "all" ? null : level, category === "all" ? null : t(category)].filter(Boolean).join(" · ");
@@ -158,7 +159,8 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
               </div>
               <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-4"><p role="status" className="text-xs text-slate-500">{filtered.length} {t("题")}</p><div className="flex items-center gap-3"><button type="button" onClick={() => { setFolderId("all"); setCategory("all"); setLevel("all"); resetSelection(); }} className="min-h-11 text-sm font-semibold text-slate-500 hover:text-indigo-600">{t("清除筛选")}</button><button type="button" onClick={event => event.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover()} className="min-h-11 rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700">{t("完成")}</button></div></div>
             </FloatingSettings>
-            <div className="collection-toolbar-actions">{filtered.some(entry => catalogById.has(entry.questionId)) && !loadingImported && <Link href={`/favorites/practice?${practiceQuery}`} aria-label={t(practiceLabel)} title={t(practiceLabel)} className="collection-icon-action"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" className="text-indigo-600"><path d="m9 5 11 7-11 7Z" /></svg></Link>}
+            <div className="collection-toolbar-actions">{practiceCount > 0 && !loadingImported &&
+              <CollectionPracticeOptions key={view} view={view} folder={view === "favorites" ? activeFolder : "all"} category={category} level={level} count={practiceCount} />}
               <FloatingSettings title={t("收藏设置")} triggerClassName="collection-icon-action" icon={<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="12" cy="5" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="12" cy="19" r="1.8" /></svg>}>
                 {!desktop && <fieldset className="lg:hidden"><legend className="text-sm font-semibold">{t("查看模式")}</legend><div className="mt-2 grid gap-2">{([
                   ["preview", "摘要列表", "先看场次与题号，选中后查看题目"], ["cards", "完整卡片", "连续浏览完整题目，答案折叠显示"],
@@ -175,6 +177,7 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
           {loadingImported && <LoadingSkeleton label="正在读取用户题库中的收藏题目……" />}
           {remote.key === importedIdsKey && remote.error && <p role="alert" className="text-sm text-rose-700">{t(remote.error)}<button type="button" onClick={() => { setRemote({ key: "", items: [], error: null }); setRetry(value => value + 1); }} className="ml-2 min-h-11 px-3 underline">{t("重试")}</button></p>}
           {filtered.length === 0 ? <section className="rounded-2xl border border-slate-200 bg-white p-6 text-center"><h2 className="font-bold">{t(emptyTitle)}</h2><p className="mt-3 text-sm leading-7 text-slate-500">{t(view === "mistakes" ? "已提交的错题会自动保留在这里，无需收藏。" : view === "due" ? "完成练习后，会根据作答表现安排下一次复习。也可以调整题型和等级筛选。" : data.entries.length === 0 ? "在题目上点击星标，选择收藏夹即可。" : "试试其他收藏夹、题型或等级。")}</p><div className="mt-4 flex justify-center gap-4"><Link href="/" className="inline-flex min-h-11 items-center font-semibold text-indigo-600">{t("去选择练习 →")}</Link>{(category !== "all" || level !== "all" || view === "favorites" && activeFolder !== "all") && <button type="button" onClick={() => { setFolderId("all"); setCategory("all"); setLevel("all"); resetSelection(); }} className="min-h-11 px-4 font-semibold text-indigo-600">{t("清除筛选")}</button>}</div></section> : <div className="favorites-browser" data-mobile-detail={mobileDetail} data-view-mode={viewMode}>
+            <PenProvider questionId={viewMode === "preview" && activeId ? activeId : undefined}>
             <nav ref={listRef} aria-label={t("收藏题目一览")} className="favorites-list">
               {filtered.map((entry, index) => {
                 const item = catalogById.get(entry.questionId), folders = data.folders.filter(folder => entry.folderIds.includes(folder.id)).map(folder => folder.id === "default" ? t("默认收藏夹") : folder.name).join("、");
@@ -187,6 +190,7 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
               {viewMode !== "cards" && filtered.length > 1 && <nav aria-label={t("切换收藏题目")} className="mb-3 flex items-center justify-between gap-3 text-sm"><button type="button" onClick={() => selectQuestion(filtered[currentIndex - 1].questionId)} disabled={currentIndex <= 0} className="min-h-11 px-2 font-semibold text-indigo-600 disabled:opacity-30">{t("← 上一道收藏")}</button><span className="text-xs tabular-nums text-slate-400">{currentIndex + 1} / {filtered.length}</span><button type="button" onClick={() => selectQuestion(filtered[currentIndex + 1].questionId)} disabled={currentIndex >= filtered.length - 1} className="min-h-11 px-2 font-semibold text-indigo-600 disabled:opacity-30">{t("下一道收藏 →")}</button></nav>}
               {detailEntries.map(entry => <FavoriteQuestion key={entry.questionId} questionId={entry.questionId} item={catalogById.get(entry.questionId)} folderName={data.folders.filter(folder => entry.folderIds.includes(folder.id)).map(folder => folder.id === "default" ? t("默认收藏夹") : folder.name).join("、")} loading={loadingImported} onBack={returnToList} collectionView={view} wrongCount={insights.get(entry.questionId)?.wrongCount} />)}
             </div>}
+            </PenProvider>
           </div>}
         </>}
       </div>

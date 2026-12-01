@@ -8,6 +8,7 @@ import QuestionOverview from "./question-overview";
 import ResponsivePanel from "@/components/responsive-panel";
 import FloatingSettings from "@/components/floating-settings";
 import PassagePenSetting from "@/components/passage-pen-setting";
+import PenProvider from "@/components/pen-provider";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import type { OptionId } from "@/data/practice-question";
@@ -164,6 +165,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
   return (
     <main className="session-page min-h-screen bg-slate-50 px-4 py-4 font-sans text-slate-900 sm:px-8 sm:py-6">
       <div className="session-layout" style={{ "--practice-font-size": `${fontSize}px` } as CSSProperties}>
+        <PenProvider questionId={question.id}>
         <header className="session-header mb-6">
           {saveError && <p role="alert" className="session-save-error mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{t(saveError)} {t("当前作答尚未保存，请勿关闭页面。")}</p>}
           <div className="session-topline mb-3 flex flex-wrap items-center justify-between gap-3 text-sm">
@@ -247,6 +249,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
             <progress id="exam-progress" value={answeredCount} max={paper.questions.length} className="mt-2 block h-2 w-full overflow-hidden rounded-full border-0 [&::-moz-progress-bar]:bg-indigo-600 [&::-webkit-progress-bar]:bg-slate-200 [&::-webkit-progress-value]:bg-indigo-600" />
           </>}
         </footer>
+        </PenProvider>
       </div>
       <PracticeConfirmDialog dialogRef={dialogRef} action={confirmationAction} onConfirm={confirmAction} onClose={() => setConfirmationAction(null)} sessionLabel="考试" unansweredCount={unansweredCount} progressSaved={!saveError} />
     </main>

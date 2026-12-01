@@ -89,7 +89,7 @@ def check_drawer_header(sheet, handle):
 
 def check_clear_ink(page, touch, pen):
     article = page.locator(".reading-article")
-    toolbar = article.locator(".passage-pen-tools")
+    toolbar = page.locator(".passage-pen-tools")
     clear = toolbar.get_by_role("button", name="清除本篇全部笔迹")
     ink = article.locator(".passage-ink g polyline")
     pen.tap()
@@ -145,7 +145,8 @@ def check_passage(browser, base, question_id, width, height, exam=False):
         handle.click()
         assert handle.get_attribute("aria-expanded") == "true"
         check_drawer_header(sheet, handle)
-        expect(sheet.get_by_role("button", name="题目画笔", exact=True)).to_be_visible()
+        expect(page.locator(".passage-pen-tools")).to_have_count(1)
+        expect(sheet.locator("[data-pen-scope='question']")).to_be_visible()
         opened = sheet.bounding_box()
         assert opened["height"] <= 180, "The default drawer is too tall"
         touch = page.context.new_cdp_session(page) if mobile else None
@@ -172,6 +173,10 @@ def check_passage(browser, base, question_id, width, height, exam=False):
         assert article.evaluate("e => [e.offsetWidth, e.offsetHeight]") == article_size
 
         if mobile and not exam:
+            pen.tap()
+            expect(article.locator("[data-drawing]")).to_have_count(1)
+            expect(sheet.locator("[data-drawing]")).to_have_count(1)
+            pen.tap()
             option = sheet.locator(".answer-option").first
             option.evaluate("e => e.scrollIntoView({ block: 'center' })")
             pane_box = sheet.locator(".reading-sheet-content").bounding_box()
@@ -204,11 +209,16 @@ def check_question_pen(browser, base):
         query = urlencode(dict(source="imported", year="202412", level="N2", type="vocabulary", fresh=1))
         page.goto(f"{base}/practice?{query}", wait_until="domcontentloaded")
         question = page.locator("[data-pen-scope='question']")
-        pen = question.get_by_role("button", name="题目画笔", exact=True)
+        toolbar = page.locator(".passage-pen-tools")
+        pen = toolbar.get_by_role("button", name="画笔", exact=True)
         ink = question.locator(".passage-ink g polyline")
         option = question.locator(".answer-option").first
         radio = option.get_by_role("radio")
         title = page.locator("#question-title").inner_text()
+        button = pen.bounding_box()
+        card = page.locator(".answer-card-panel").bounding_box()
+        assert 0 <= card["y"] - button["y"] - button["height"] <= 16
+        assert 0 <= 390 - button["x"] - button["width"] <= 16
         pen.tap()
         option.scroll_into_view_if_needed()
 
@@ -225,7 +235,7 @@ def check_question_pen(browser, base):
         option.tap()
         expect(ink).to_have_count(2)
         expect(radio).not_to_be_checked()
-        question.get_by_role("button", name="撤销上一笔").tap()
+        toolbar.get_by_role("button", name="撤销上一笔").tap()
         expect(ink).to_have_count(1)
         pen.tap()
         option.tap()
@@ -238,7 +248,7 @@ def check_question_pen(browser, base):
 
         page.reload(wait_until="domcontentloaded")
         expect(ink).to_have_count(1)
-        question.get_by_role("button", name="清除本题全部笔迹").tap()
+        toolbar.get_by_role("button", name="清除本题全部笔迹").tap()
         expect(ink).to_have_count(0)
     finally:
         page.close()

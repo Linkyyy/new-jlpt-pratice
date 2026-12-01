@@ -1,9 +1,9 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode, type TouchEvent } from "react";
+import { useCallback, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode, type TouchEvent } from "react";
 import { useI18n } from "@/lib/i18n";
-import { useUserPreferences } from "@/lib/user-preferences";
 import { findInkAnchor, inkFrame, inkTextNodes, type InkScope, type InkStroke } from "./passage-pen-geometry";
+import { usePen } from "./pen-provider";
 
 const inkChanged = "jlpt-practice:passage-ink-changed";
 type InkUpdate = { key: string; strokes: InkStroke[]; saveError: boolean };
@@ -37,19 +37,16 @@ interface PassagePenProps {
 
 export default function PassagePen({ contentKey, scope = "passage", children }: PassagePenProps) {
   const { t } = useI18n();
-  const { passagePenEnabled = true } = useUserPreferences().data.practice;
+  const { drawing = false, registerArea, activateArea } = usePen() ?? {};
   const key = `jlpt-practice.${scope}-ink.v1:${contentKey}`;
-  const [drawing, setDrawing] = useState(false);
   const [strokes, setStrokes] = useState(() => readStrokes(key));
   const [saveError, setSaveError] = useState(false);
+  const surfaceRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const penButtonRef = useRef<HTMLButtonElement>(null);
   const savedRef = useRef<SVGGElement>(null);
   const previewRef = useRef<SVGPolylineElement>(null);
   const active = useRef<{ id: number; anchor: InkStroke["anchor"]; frame: InkFrame } | null>(null);
   const pan = useRef<{ scroller: Element; y: number } | null>(null);
-
-  if (!passagePenEnabled && drawing) setDrawing(false);
 
   useLayoutEffect(() => {
     if (!drawing) {
@@ -106,19 +103,20 @@ export default function PassagePen({ contentKey, scope = "passage", children }: 
     };
   }, [scope, strokes]);
 
-  function save(next: InkStroke[]) {
+  const save = useCallback((next: InkStroke[]) => {
     let failed = false;
     try {
       if (next.length) sessionStorage.setItem(key, JSON.stringify(next));
       else sessionStorage.removeItem(key);
     } catch { failed = true; }
     window.dispatchEvent(new CustomEvent<InkUpdate>(inkChanged, { detail: { key, strokes: next, saveError: failed } }));
-  }
+  }, [key]);
 
-  function clearInk() {
-    save([]);
-    penButtonRef.current?.focus({ preventScroll: true });
-  }
+  useLayoutEffect(() => {
+    const element = surfaceRef.current;
+    if (!element || !registerArea) return;
+    return registerArea({ element, scope, hasInk: strokes.length > 0, undo: () => save(strokes.slice(0, -1)), clear: () => save([]) });
+  }, [registerArea, scope, strokes, save]);
 
   function addPoint(event: PointerEvent<HTMLDivElement>) {
     const stroke = active.current;
@@ -141,6 +139,7 @@ export default function PassagePen({ contentKey, scope = "passage", children }: 
     const frame = inkFrame(content, nodes, anchor);
     if (!frame) return;
     event.preventDefault();
+    activateArea?.(event.currentTarget);
     active.current = { id: event.pointerId, anchor, frame };
     previewRef.current?.setAttribute("transform", transform(frame));
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -179,31 +178,9 @@ export default function PassagePen({ contentKey, scope = "passage", children }: 
     }
   }
 
-  const penLabel = t(scope === "question" ? "题目画笔" : "画笔");
   return <div className="passage-pen" data-pen-scope={scope}>
-    {passagePenEnabled && <div className="passage-pen-tools">
-      {(drawing || strokes.length > 0) && (
-        <button type="button" aria-label={t(scope === "question" ? "清除本题全部笔迹" : "清除本篇全部笔迹")} disabled={!strokes.length} onClick={clearInk}>
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7" />
-          </svg>
-        </button>
-      )}
-      {drawing && (
-        <button type="button" aria-label={t("撤销上一笔")} disabled={!strokes.length} onClick={() => save(strokes.slice(0, -1))}>
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12" transform="translate(0 -2)" />
-          </svg>
-        </button>
-      )}
-      <button ref={penButtonRef} type="button" aria-label={penLabel} title={penLabel} aria-pressed={drawing} onClick={() => setDrawing(!drawing)}>
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="m14.5 5.5 4 4M3 21l4.5-1 13-13a2.8 2.8 0 0 0-4-4l-13 13L3 21Z" />
-        </svg>
-      </button>
-    </div>}
     {saveError && <p role="status" className="sr-only">{t("笔迹仅在当前页面保留。")}</p>}
-    <div className="passage-pen-surface" data-drawing={drawing || undefined} onPointerDown={begin} onPointerMove={addPoint}
+    <div ref={surfaceRef} className="passage-pen-surface" data-drawing={drawing || undefined} onPointerDown={begin} onPointerMove={addPoint}
       onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}
       onTouchStart={panWithTwoFingers} onTouchMove={panWithTwoFingers}
       onClickCapture={event => {

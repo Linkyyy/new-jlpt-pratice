@@ -7,6 +7,15 @@ export function collectionView(value: unknown): CollectionView {
   return value === "mistakes" || value === "due" ? value : "favorites";
 }
 
+export function collectionPracticeView(paperId: string): CollectionView {
+  return paperId === "mistakes-practice" ? "mistakes" : paperId === "due-practice" ? "due" : "favorites";
+}
+
+export function collectionReturnHref(paperId: string): string {
+  const view = collectionPracticeView(paperId);
+  return view === "favorites" ? "/favorites" : `/favorites?view=${view}`;
+}
+
 /** Derive review entries from study history without adding them to favorites. */
 export function collectionEntries(favorites: FavoritesData, insights: ReadonlyMap<string, QuestionInsight>, view: CollectionView, now: number): readonly FavoriteEntry[] {
   if (view === "favorites") return favorites.entries;

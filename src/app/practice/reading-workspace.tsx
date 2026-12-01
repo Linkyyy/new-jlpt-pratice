@@ -80,19 +80,19 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
     const article = articleRef.current;
     const content = article?.closest<HTMLElement>(".session-content");
     const layout = content?.closest<HTMLElement>(".session-layout");
-    if (listening || !sheet || !article || !content || !layout) return;
+    if (!sheet || !article || !content || !layout) return;
     let previousTop: number | undefined;
     const measure = () => {
       const scrollsInPanel = getComputedStyle(content).overflowY === "auto";
       const bottom = scrollsInPanel ? Math.max(0, window.innerHeight - content.getBoundingClientRect().bottom) : 0;
-      layout.style.setProperty("--written-sheet-bottom", `${bottom}px`);
+      layout.style.setProperty("--reading-sheet-bottom", `${bottom}px`);
       const bounds = sheet.getBoundingClientRect();
-      layout.style.setProperty("--written-sheet-height", `${bounds.height}px`);
+      layout.style.setProperty("--reading-sheet-height", `${bounds.height}px`);
 
       // If the reader had reached the ending, keep it above the rising drawer and pen.
-      if (previousTop !== undefined && bounds.top < previousTop) {
+      if (!listening && previousTop !== undefined && bounds.top < previousTop) {
         const end = passageEnding(article).getBoundingClientRect();
-        const pen = article.querySelector(".passage-pen-tools")?.getBoundingClientRect();
+        const pen = layout.querySelector(":scope > .passage-pen-tools")?.getBoundingClientRect();
         const overlapsPen = pen && end.right > pen.left && end.left < pen.right;
         const limit = (overlapsPen ? pen.top : bounds.top) - 8;
         if (end.bottom <= previousTop + 1 && end.bottom > limit) {
@@ -107,8 +107,8 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
     observer.observe(content);
     return () => {
       observer.disconnect();
-      layout.style.removeProperty("--written-sheet-height");
-      layout.style.removeProperty("--written-sheet-bottom");
+      layout.style.removeProperty("--reading-sheet-height");
+      layout.style.removeProperty("--reading-sheet-bottom");
     };
   }, [listening]);
 
