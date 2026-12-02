@@ -63,6 +63,10 @@ function collectText(nodes: readonly ContentNode[]): TextNode[] {
   return nodes.flatMap(node => node.type === "element" ? collectText(childrenInRenderOrder(node)) : node.value ? [node] : []);
 }
 
+export function richContentText(html: string): string {
+  return collectText(parseContent(html)).map(node => node.value).join("");
+}
+
 function planInserts(nodes: readonly ContentNode[], inserts: readonly TextInsert[]): InsertPlan | undefined {
   const textNodes = collectText(nodes);
   const compact = (text: string) => text.replace(/\s/gu, "");

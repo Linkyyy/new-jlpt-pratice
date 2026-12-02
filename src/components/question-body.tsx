@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 
 import QuestionImage from "./question-image";
 import type { PracticeQuestion } from "@/data/practice-question";
-import RichContent from "./rich-content";
+import RichContent, { richContentText } from "./rich-content";
 import ListeningPlayer from "./listening-player";
 import PassagePen from "./passage-pen";
 import InlinePassageTranslation from "./inline-passage-translation";
@@ -21,7 +21,11 @@ interface QuestionBodyProps {
 
 export default function QuestionBody({ question, part = "all", audioGroupId, inlineTranslation, children }: QuestionBodyProps) {
   const { t } = useI18n();
-  const referencesPassage = part === "question" && question.passage?.trim() === question.prompt.trim();
+  const passageText = question.passage;
+  const comparableText = (text: string) => (question.richText ? richContentText(text) : text).replace(/\s/gu, "");
+  const referencesPassage = part !== "passage" && passageText !== undefined && passageText.trim() !== "" && (
+    passageText === question.prompt || comparableText(passageText) === comparableText(question.prompt)
+  );
   const prompt = referencesPassage
     ? question.category === "语法" ? t("请选择文章中{0}的答案。", { 0: question.sourceQuestionNumber != null ? t("第 {0} 空", { 0: question.sourceQuestionNumber }) : t("当前空格") }) : t("请根据上方文章选择答案。")
     : question.prompt;
@@ -47,7 +51,7 @@ export default function QuestionBody({ question, part = "all", audioGroupId, inl
     {shared && materials}
     <PassagePen key={question.id} contentKey={question.id} scope="question">
       {!shared && materials}
-      <RichContent text={prompt} html={question.richText} lang="ja" inkPart={referencesPassage ? "passage-reference" : "prompt"} className="question-prompt question-text mt-4 sm:mt-7 whitespace-pre-line" />
+      <RichContent text={prompt} html={question.richText && !referencesPassage} lang={referencesPassage ? undefined : "ja"} inkPart={referencesPassage ? "passage-reference" : "prompt"} className="question-prompt question-text mt-4 sm:mt-7 whitespace-pre-line" />
       {question.media?.questionImages?.map(src => <QuestionImage key={src} reference={src} />)}
       {children}
     </PassagePen>

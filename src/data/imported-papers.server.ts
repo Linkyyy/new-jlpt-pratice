@@ -7,8 +7,10 @@ import { getPracticePaper, getQuestionCatalog, questionTypes, type CatalogQuesti
 import { levels, type JLPTLevel, type PracticeQuestion } from "./practice-question";
 import { isPracticeQuestion, isRecord } from "./question-validation";
 import passageExplanations from "./passage-explanations.zh.json";
+import sentenceOrderingExplanations from "./sentence-ordering-explanations.zh.json";
 
 const chineseNotes = new Map(Object.entries(passageExplanations));
+const orderedSentences = new Map(Object.entries(sentenceOrderingExplanations));
 
 const readGroup = cache(async (level: JLPTLevel, period: string, type: QuestionType): Promise<readonly PracticeQuestion[]> => {
   const group = getImportedGroup(level, period, type);
@@ -20,8 +22,13 @@ const readGroup = cache(async (level: JLPTLevel, period: string, type: QuestionT
   if (!questions.every(isPracticeQuestion) || questions.length !== group.availableCount || questions.some((question) => question.level !== level)) throw new Error("Invalid imported question data");
   return questions.map(question => {
     const note = chineseNotes.get(question.id);
-    if (!note) return question;
-    return { ...question, explanation: [note, ...question.explanation.filter(text => text !== "该题库未提供解析。")] };
+    const orderedSentence = orderedSentences.get(question.id);
+    if (!note && !orderedSentence) return question;
+    return {
+      ...question,
+      ...(orderedSentence && { orderedSentence }),
+      explanation: note ? [note, ...question.explanation.filter(text => text !== "该题库未提供解析。")] : question.explanation,
+    };
   });
 });
 

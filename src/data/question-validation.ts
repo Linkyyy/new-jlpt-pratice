@@ -17,6 +17,7 @@ export function isPracticeQuestion(value: unknown): value is PracticeQuestion {
     || !Array.isArray(value.options) || value.options.length < 2 || value.options.length > 4 || !Array.isArray(value.explanation) || !value.explanation.every((item: unknown) => typeof item === "string")) return false;
   const options: unknown[] = value.options;
   return options.every(isOption) && new Set(options.map((option) => option.id)).size === options.length && (value.correctOptionId === null && value.category === "听力" || options.some((option) => option.id === value.correctOptionId))
+    && (value.orderedSentence === undefined || isRecord(value.orderedSentence) && typeof value.orderedSentence.original === "string" && typeof value.orderedSentence.translation === "string")
     && (value.richText === undefined || typeof value.richText === "boolean")
     && (value.sourceQuestionNumber === undefined || value.sourceQuestionNumber === null || typeof value.sourceQuestionNumber === "number" && Number.isInteger(value.sourceQuestionNumber))
     && (value.sourceId === undefined || typeof value.sourceId === "number" && Number.isInteger(value.sourceId))

@@ -254,6 +254,42 @@ def check_question_pen(browser, base):
         page.close()
 
 
+def check_desktop_question_pen(browser, base, width, height):
+    page = browser.new_page(viewport={"width": width, "height": height})
+    try:
+        query = urlencode(dict(source="imported", year="202412", level="N2", type="vocabulary", fresh=1))
+        page.goto(f"{base}/practice?{query}", wait_until="domcontentloaded")
+        toolbar = page.locator(".passage-pen-tools")
+        pen = page.get_by_role("button", name="画笔", exact=True)
+        expect(pen).to_have_count(1)
+        expect(toolbar).to_have_css("position", "fixed")
+        button = pen.bounding_box()
+        card = page.locator(".question-card").bounding_box()
+        assert card["x"] + card["width"] < button["x"]
+        assert button["x"] + button["width"] <= width
+        assert card["y"] <= button["y"] < card["y"] + card["height"]
+
+        pen.click()
+        expect(toolbar.locator("button")).to_have_count(3)
+        expect(toolbar).to_have_css("flex-direction", "column")
+        opened = toolbar.bounding_box()
+        assert opened["width"] == button["width"]
+        assert opened["y"] >= 0 and opened["y"] + opened["height"] <= height
+        assert pen.bounding_box() == button
+
+        option = page.locator(".question-card .answer-option").first
+        option.click()
+        expect(page.locator(".question-card .passage-ink g polyline")).to_have_count(1)
+        pen.click()
+        option.click()
+        expect(option.get_by_role("radio")).to_be_checked()
+
+        page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+        assert pen.bounding_box() == button
+    finally:
+        page.close()
+
+
 if __name__ == "__main__":
     base_url = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3000").rstrip("/")
     reading = "imported:201507:N1:3:5346:56"
@@ -264,4 +300,6 @@ if __name__ == "__main__":
         check_passage(browser, base_url, grammar, 844, 390, exam=True)
         check_passage(browser, base_url, grammar, 1280, 800)
         check_question_pen(browser, base_url)
+        check_desktop_question_pen(browser, base_url, 1024, 640)
+        check_desktop_question_pen(browser, base_url, 1720, 900)
         browser.close()

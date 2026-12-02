@@ -5,8 +5,8 @@ import { useI18n } from "@/lib/i18n";
 
 import Link from "next/link";
 import FavoriteButton from "@/components/favorite-button";
-import PassageTranslationButton from "@/components/passage-translation";
 import QuestionBody from "@/components/question-body";
+import QuestionExplanation from "@/components/question-explanation";
 import RichContent from "@/components/rich-content";
 import { formatPeriod } from "@/data/bank-catalog";
 import type { CatalogQuestion } from "@/data/practice-papers";
@@ -22,8 +22,7 @@ export default function FavoriteQuestion({ questionId, item, folderName, loading
   const q = item?.question;
   const explanation = q && <>
     <p className="text-sm font-semibold">{t("正确答案：")}{q.correctOptionId === null ? t("待补充") : q.options.find(option => option.id === q.correctOptionId)?.label ?? q.correctOptionId}</p>
-    <PassageTranslationButton questionId={q.id} />
-    {q.explanation.map((text, index) => <RichContent key={index} text={text} html={q.richText} inkPart={`explanation-${index}`} className="question-text mt-2 text-slate-700" />)}
+    <QuestionExplanation question={q} />
   </>;
   return <article data-question-id={questionId} className="favorite-question relative rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
     <button type="button" onClick={onBack} className="mb-3 min-h-11 text-sm font-semibold text-indigo-600 lg:hidden">{t("← 返回一览")}</button>

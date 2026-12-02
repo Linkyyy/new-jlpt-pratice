@@ -973,6 +973,7 @@ export const messages: readonly (readonly [string, string, string])[] = [
   ["按段查看", "段落で見る", "By paragraph"],
   ["按句查看", "文ごとに見る", "By sentence"],
   ["日文原文", "日本語の原文", "Japanese original"],
+  ["完整句子", "完成した文", "Completed sentence"],
   ["中文参考译文", "中国語の参考訳", "Chinese reference translation"],
   ["显示本段译文", "この段落の訳を表示", "Show this translation"],
   ["隐藏本段译文", "この段落の訳を非表示", "Hide this translation"],

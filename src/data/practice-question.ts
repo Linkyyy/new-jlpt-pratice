@@ -20,6 +20,7 @@ export interface PracticeQuestion {
   readonly options: readonly PracticeOption[];
   readonly correctOptionId: OptionId | null;
   readonly explanation: readonly string[];
+  readonly orderedSentence?: { readonly original: string; readonly translation: string };
   readonly instruction?: string;
   readonly richText?: boolean;
   readonly sourceQuestionNumber?: number | null;

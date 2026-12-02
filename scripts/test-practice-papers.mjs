@@ -55,6 +55,31 @@ test("passage explanations reach practice and favorites with the original analys
   }
 });
 
+test("imported sentence-ordering questions include the full Japanese text and a Chinese translation", async () => {
+  const explanations = require("../src/data/sentence-ordering-explanations.zh.json");
+  const ids = [];
+  for (const { level, period } of manifest.groups.filter(group => group.type === "grammar")) {
+    const paper = await papers.loadPracticePaper("imported", level, period, "grammar");
+    for (const question of paper.questions) {
+      if (!/[★☆]/.test(question.prompt)) {
+        assert.equal(question.orderedSentence, undefined, question.id);
+        continue;
+      }
+      ids.push(question.id);
+      assert.deepEqual(question.orderedSentence, explanations[question.id]);
+      assert.match(question.orderedSentence.original, /[ぁ-んァ-ン]/u, question.id);
+      assert.doesNotMatch(question.orderedSentence.original, /[_＿★☆]/u, question.id);
+      assert.match(question.orderedSentence.translation, /\p{Script=Han}/u, question.id);
+    }
+  }
+  assert.deepEqual(ids.sort(), Object.keys(explanations).sort());
+
+  const id = "imported:202412:N2:2:43:43";
+  const [{ question }] = await papers.loadFavoriteQuestions([id]);
+  assert.match(question.orderedSentence.original, /修理にかかる費用を考えるともう買い替え/);
+  assert.match(question.orderedSentence.translation, /微波炉.*维修费.*换台新的/);
+});
+
 test("full imported papers include listening after the written sections", async () => {
   const paper = await papers.loadPracticePaper("imported", "N2", "202412", "all");
   assert.equal(paper.id, "imported-N2-202412-all");
