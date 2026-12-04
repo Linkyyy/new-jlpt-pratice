@@ -6,18 +6,20 @@ import { updateStudyAttempt, type StudyAttempt, type StudyPatch } from "@/lib/st
 export function useStudyPersistence(attempt: StudyAttempt, questionId: string, state: Omit<StudyPatch, "questionIndex">, initialError: string | null = null) {
   const previous = useRef<StudyPatch>(attempt);
   const [error, setError] = useState(initialError);
-  const { answers, status, deadline, elapsedSeconds, timedOut, fontSize, mobileFontSize } = state;
+  const { answers, status, deadline, examDurationSeconds, examStartedAt, elapsedSeconds, timedOut, fontSize, mobileFontSize } = state;
   // The saved position always refers to the question order in the attempt snapshot.
   const questionIndex = attempt.questions.findIndex(question => question.id === questionId);
   const save = useCallback(() => {
-    const next = { answers, status, questionIndex, deadline, elapsedSeconds, timedOut, fontSize, mobileFontSize };
+    const next = { answers, status, questionIndex, deadline, examDurationSeconds, examStartedAt, elapsedSeconds, timedOut, fontSize, mobileFontSize };
     const old = previous.current;
     const changes = Object.fromEntries(Object.entries(answers).filter(([id, answer]) => answer?.selectedOptionId !== old.answers[id]?.selectedOptionId || answer?.submitted !== old.answers[id]?.submitted));
-    if (!Object.keys(changes).length && status === old.status && questionIndex === old.questionIndex && deadline === old.deadline && elapsedSeconds === old.elapsedSeconds && timedOut === old.timedOut && fontSize === old.fontSize && mobileFontSize === old.mobileFontSize) return;
+    if (!Object.keys(changes).length && status === old.status && questionIndex === old.questionIndex && deadline === old.deadline
+      && examDurationSeconds === old.examDurationSeconds && examStartedAt === old.examStartedAt && elapsedSeconds === old.elapsedSeconds && timedOut === old.timedOut
+      && fontSize === old.fontSize && mobileFontSize === old.mobileFontSize) return;
     const result = updateStudyAttempt(attempt.id, { ...next, answers: changes });
     if (result.ok) { previous.current = next; setError(null); }
     else setError(result.error);
-  }, [attempt.id, answers, status, questionIndex, deadline, elapsedSeconds, timedOut, fontSize, mobileFontSize]);
+  }, [attempt.id, answers, status, questionIndex, deadline, examDurationSeconds, examStartedAt, elapsedSeconds, timedOut, fontSize, mobileFontSize]);
   useEffect(() => { save(); }, [save]);
   useEffect(() => {
     window.addEventListener("pagehide", save);

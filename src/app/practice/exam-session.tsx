@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import type { OptionId } from "@/data/practice-question";
 import type { PracticePaper } from "@/data/practice-papers";
-import { formatDuration, getExamDuration } from "@/data/practice-modes";
+import { formatDuration, getExamDuration, getLegacyExamDuration, type ExamQuestionCounts } from "@/data/practice-modes";
 import PracticeConfirmDialog, { type ConfirmationAction } from "./practice-confirm-dialog";
 import QuestionAnswer from "./question-answer";
 import ReadingWorkspace from "./reading-workspace";
@@ -41,7 +41,7 @@ const primaryButton = "min-h-12 rounded-xl bg-indigo-600 px-5 py-3 font-semibold
 const secondaryButton = "min-h-12 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40";
 
 export default function ExamSession({ paper, attempt, initialSaveError, initialQuestionIndex = 0, onRestart }: { paper: PracticePaper; attempt: StudyAttempt; initialSaveError: string | null; initialQuestionIndex?: number; onRestart: () => void }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { fontSize, setFontSize, savedFontSizes } = useQuestionFontSize(attempt);
   const router = useRouter();
   const [phase, setPhase] = useState<ExamPhase>(attempt.status === "completed" ? "finished" : attempt.status === "active" ? "running" : "ready");
@@ -57,10 +57,19 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
   const headingRef = useRef<HTMLHeadingElement>(null);
   const finishedRef = useRef(attempt.status === "completed");
   const previousView = useRef({ phase, questionIndex, showResults });
-  const durationSeconds = getExamDuration(paper.questions.length);
-  const timer = useExamTimer(durationSeconds, () => finishExam(true), attempt.deadline);
-  const question = paper.questions[questionIndex];
   const random = isRandomPeriod(paper.year);
+  const scaleToQuestionCount = random || paper.source !== "imported";
+  const durationSeconds = useMemo(() => {
+    if (attempt.examTiming === "untimed") return null;
+    if (attempt.examDurationSeconds !== undefined) return attempt.examDurationSeconds;
+    if (attempt.status === "active") return getLegacyExamDuration(attempt.questions.length);
+    const counts: ExamQuestionCounts = {};
+    for (const { category } of paper.questions) counts[category] = (counts[category] ?? 0) + 1;
+    return getExamDuration(paper.questions[0].level, counts, scaleToQuestionCount);
+  }, [attempt, paper, scaleToQuestionCount]);
+  const timed = durationSeconds !== null;
+  const timer = useExamTimer(durationSeconds, () => finishExam(true), attempt.deadline, attempt.examStartedAt);
+  const question = paper.questions[questionIndex];
   const sourcePeriod = random ? questionPeriod(question) : undefined;
   const article = usesArticleDrawer(question, paper.questions);
   const selectedOptionId = answers[question.id] ?? null;
@@ -70,7 +79,16 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
   const finished = phase === "finished";
   const lastQuestion = questionIndex === paper.questions.length - 1;
   const savedAnswers = useMemo(() => Object.fromEntries(Object.entries(answers).filter(([, id]) => id).map(([id, selectedOptionId]) => [id, { selectedOptionId: selectedOptionId!, submitted: finished }])), [answers, finished]);
-  const saveError = useStudyPersistence(attempt, question.id, { answers: savedAnswers, status: finished ? "completed" : phase === "ready" ? "ready" : "active", deadline: phase === "running" ? timer.deadline : null, elapsedSeconds, timedOut, ...savedFontSizes }, initialSaveError);
+  const saveError = useStudyPersistence(attempt, question.id, {
+    answers: savedAnswers,
+    status: finished ? "completed" : phase === "ready" ? "ready" : "active",
+    deadline: phase === "running" ? timer.deadline : null,
+    examDurationSeconds: phase === "ready" ? undefined : durationSeconds ?? undefined,
+    examStartedAt: timer.startedAt,
+    elapsedSeconds,
+    timedOut,
+    ...savedFontSizes,
+  }, initialSaveError);
 
   useEffect(() => {
     const previous = previousView.current;
@@ -170,9 +188,9 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
           {saveError && <p role="alert" className="session-save-error mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{t(saveError)} {t("当前作答尚未保存，请勿关闭页面。")}</p>}
           <div className="session-topline mb-3 flex flex-wrap items-center justify-between gap-3 text-sm">
             <Link href="/" onClick={handleHomeClick} className="font-semibold text-indigo-600 hover:underline">{t("← 首页 / 选择练习")}</Link>
-            <span className="ml-auto flex min-w-0 items-center gap-2">
-              <span className="truncate text-slate-500">JLPT Practice · {translatePeriod(paper.periodLabel ?? `${paper.year} 原创版`, paper.source, t)}</span>
-              <strong className="session-level shrink-0 text-slate-700">{question.level}</strong>
+            <span className="ml-auto flex min-w-0 items-center text-slate-500">
+              <span className="truncate">JLPT Practice · {translatePeriod(paper.periodLabel ?? `${paper.year} 原创版`, paper.source, t)}</span>
+              <span className="session-level shrink-0">{locale === "en" && "\u00a0"}{question.level}</span>
             </span>
           </div>
           <p className="mb-4 text-sm text-slate-500">{t(paper.sourceLabel ?? "原创模拟题库")} · {t(finished ? "复习模式" : "考试模式")} · {t(paper.typeLabel)}</p>
@@ -182,7 +200,8 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
 
         {finished && !showResults && <ReviewToolbar onReturn={() => setShowResults(true)} />}
         {phase === "running" && <div className="session-timer sticky top-0 z-10 mb-5 flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-sm backdrop-blur">
-          <p className={`text-sm font-semibold ${timer.remainingSeconds <= 60 ? "text-rose-700" : "text-slate-700"}`}>{t("剩余时间")}<span role="timer" aria-live="off" data-remaining-seconds={timer.remainingSeconds} className="ml-1 font-mono text-lg tabular-nums">{formatDuration(timer.remainingSeconds)}</span></p>
+          {timed ? <p className={`text-sm font-semibold ${timer.remainingSeconds <= 60 ? "text-rose-700" : "text-slate-700"}`}>{t("剩余时间")}<span role="timer" aria-live="off" data-remaining-seconds={timer.remainingSeconds} className="ml-1 font-mono text-lg tabular-nums">{formatDuration(timer.remainingSeconds)}</span></p>
+            : <p className="text-sm font-semibold text-slate-700">{t("不限时")}</p>}
           <button type="button" onClick={() => requestConfirmation("submit")} className={primaryButton}>{t("交卷")}</button>
         </div>}
 
@@ -190,15 +209,14 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
           <section className="session-content exam-ready lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="exam-ready-title">
             <h1 ref={headingRef} tabIndex={-1} id="exam-ready-title" className="scroll-mt-6 text-2xl font-bold outline-none">{t("准备开始考试")}</h1>
             <p className="mt-4 text-slate-600">{t(paper.level)} · {translatePeriod(paper.periodLabel ?? `${paper.year} 原创版`, paper.source, t)} · {t(paper.typeLabel)} {t("· 共")}{paper.questions.length} {t("题")}</p>
-            <p className="mt-3 text-lg font-semibold text-indigo-700">{t("训练时长：")}{durationSeconds / 60} {t("分钟")}</p>
+            <p className="mt-3 text-lg font-semibold text-indigo-700">{timed ? t("训练时长：{0} 分钟", { 0: durationSeconds / 60 }) : t("不限时")}</p>
             <ul className="mt-5 list-disc space-y-3 pl-5 text-sm leading-7 text-slate-600">
-              <li>{t("点击“开始考试”才开始计时；当前尚未计时。")}</li>
               <li>{t("选项自动保存在当前浏览器，可自由切题并修改，交卷前不显示答案和解析。")}</li>
-              <li>{t("计时不会因切题、确认弹窗或切到后台而暂停。时间到后自动交卷。")}</li>
-              <li>{t("提前交卷需要确认；未作答题目不计分，交卷后不可修改答案。")}</li>
-              <li>{t("刷新或离开后可从首页续考，考试仍按原截止时间计时；到期恢复时自动交卷。")}</li>
+              {timed && <li>{t("点击“开始考试”开始倒计时，时间到后自动交卷。切题、打开弹窗或切到后台时，倒计时继续。")}</li>}
+              <li>{t("手动交卷需要确认。未作答题目不计分，交卷后答案锁定。")}</li>
+              <li>{t(timed ? "刷新或离开后可从首页续考，考试仍按原截止时间计时；到期恢复时自动交卷。" : "刷新或离开后可从首页续考。")}</li>
             </ul>
-            <p className="mt-5 text-xs leading-6 text-slate-500">{t(paper.source === "imported" ? "本卷来自用户提供题库；未接入的媒体题不计入本次作答。" : "这是原创精简文字卷，不含听力。")}{t("训练时长、题量和评分均不等同于正式 JLPT 考试。")}</p>
+            <p className="mt-5 text-xs leading-6 text-slate-500">{t(paper.source === "imported" ? "本卷来自用户提供题库；未接入的媒体题不计入本次作答。" : "这是原创精简文字卷，不含听力。")} {timed && t(scaleToQuestionCount ? "时长按题型和本卷题量折算。" : "时长参照 JLPT 整卷时间分配。")}</p>
             <button type="button" onClick={startExam} className={`${primaryButton} mt-6 w-full sm:w-auto`}>{t("开始考试")}</button>
           </section>
         ) : showResults ? (
@@ -254,7 +272,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
         </footer>
         </PenProvider>
       </div>
-      <PracticeConfirmDialog dialogRef={dialogRef} action={confirmationAction} onConfirm={confirmAction} onClose={() => setConfirmationAction(null)} sessionLabel="考试" unansweredCount={unansweredCount} progressSaved={!saveError} />
+      <PracticeConfirmDialog dialogRef={dialogRef} action={confirmationAction} onConfirm={confirmAction} onClose={() => setConfirmationAction(null)} sessionLabel="考试" countdownContinues={timed} unansweredCount={unansweredCount} progressSaved={!saveError} />
     </main>
   );
 }

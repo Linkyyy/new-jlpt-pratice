@@ -50,14 +50,17 @@ async function SelectedExercise({ searchParams }: PageProps<"/practice">) {
   const year = params.year ?? getBankPeriods(source, level)[0];
   const type = params.type ?? "all";
   const mode = params.mode ?? "practice";
+  const examTiming = mode === "exam" ? params.timing ?? "timed" : "timed";
 
   if (typeof year !== "string" || !getBankLevels(source).includes(level) || !getBankPeriods(source, level).includes(year) && !isRandomPeriod(year) || !isQuestionType(type) || !isPracticeMode(mode) || isRandomPeriod(year) && type === "all") {
     return <InvalidSelection />;
   }
+  if (examTiming !== "timed" && examTiming !== "untimed") return <InvalidSelection />;
 
   if (year === RANDOM_PERIOD) {
     await connection();
     const search = new URLSearchParams({ source, level, year: createRandomPeriod(), type, mode, fresh: "1" });
+    if (mode === "exam") search.set("timing", examTiming);
     redirect(`/practice?${search}`);
   }
 
@@ -67,7 +70,7 @@ async function SelectedExercise({ searchParams }: PageProps<"/practice">) {
   const initialQuestionIndex = typeof questionId === "string" ? paper.questions.findIndex((question) => question.id === questionId) : 0;
   if (questionId !== undefined && (typeof questionId !== "string" || initialQuestionIndex < 0)) return <InvalidSelection />;
   const attemptId = typeof params.attempt === "string" ? params.attempt : undefined;
-  return <StudySession key={`${paper.id}-${mode}-${attemptId ?? ""}-${params.fresh ?? ""}-${questionId ?? ""}`} paper={paper} mode={mode} initialQuestionIndex={initialQuestionIndex} requestedQuestion={questionId !== undefined} />;
+  return <StudySession key={`${paper.id}-${mode}-${examTiming}-${attemptId ?? ""}-${params.fresh ?? ""}-${questionId ?? ""}`} paper={paper} mode={mode} examTiming={examTiming} initialQuestionIndex={initialQuestionIndex} requestedQuestion={questionId !== undefined} />;
 }
 
 export default function PracticePage(props: PageProps<"/practice">) {

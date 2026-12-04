@@ -14,18 +14,6 @@ body:has(dialog:modal) { overflow: hidden; }
   .responsive-panel { min-width: 0; align-self: start; position: sticky; top: 24px; }
   .session-layout, .favorites-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
   .session-layout > header, .favorites-layout > header, .session-timer { grid-column: 1 / -1; }
-  .session-level {
-    position: fixed;
-    top: 12px;
-    right: max(4px, (100% - 1536px) / 2 - 28px);
-    z-index: 31;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--surface);
-    padding: 1px 4px;
-    font-size: 12px;
-    line-height: 18px;
-  }
   .session-content { grid-column: 2; }
   .session-layout > .exam-ready, .session-layout > .exam-results { grid-column: 1 / -1; }
   .home-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: stretch; }

@@ -8,14 +8,14 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createRandomPeriod, isRandomPeriod, orderPracticeQuestions } from "@/data/random-practice";
 import type { PracticePaper } from "@/data/practice-papers";
-import type { PracticeMode } from "@/data/practice-modes";
+import type { ExamTiming, PracticeMode } from "@/data/practice-modes";
 import { createStudyAttempt, readStudySnapshot, type StudyAttempt } from "@/lib/study-store";
 import { restorePracticePaper } from "@/lib/restore-practice-paper";
 import PracticeExercise from "./practice-exercise";
 import ExamSession from "./exam-session";
 
-interface Props { paper: PracticePaper; mode: PracticeMode; initialQuestionIndex?: number; requestedQuestion?: boolean }
-export default function StudySession({ paper, mode, initialQuestionIndex = 0, requestedQuestion }: Props) {
+interface Props { paper: PracticePaper; mode: PracticeMode; examTiming?: ExamTiming; initialQuestionIndex?: number; requestedQuestion?: boolean }
+export default function StudySession({ paper, mode, examTiming = "timed", initialQuestionIndex = 0, requestedQuestion }: Props) {
   const { t } = useI18n();
   const params = useSearchParams();
   const router = useRouter();
@@ -27,12 +27,16 @@ export default function StudySession({ paper, mode, initialQuestionIndex = 0, re
   const initialized = useRef<string | null>(null);
   const [session, setSession] = useState<{ attempt: StudyAttempt; error: string | null; index: number; paper: PracticePaper } | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const sessionKey = `${paper.id}:${mode}:${examTiming}`;
   useEffect(() => {
-    const target = `${paper.id}:${mode}:${attemptId ?? (fresh ? "new" : "resume")}`;
+    const target = `${sessionKey}:${attemptId ?? (fresh ? "new" : "resume")}`;
     if (initialized.current === target) return;
     initialized.current = target;
     const snapshot = readStudySnapshot();
-    const saved = attemptId ? snapshot.data.attempts.find(a => a.id === attemptId) : !fresh ? [...snapshot.data.attempts].filter(a => a.status !== "completed" && restorePracticePaper(paper, a, mode) !== null).sort((a, b) => b.updatedAt - a.updatedAt)[0] : undefined;
+    const saved = attemptId ? snapshot.data.attempts.find(a => a.id === attemptId) : !fresh
+      ? snapshot.data.attempts.filter(a => a.status !== "completed" && (mode !== "exam" || (a.examTiming ?? "timed") === examTiming)
+        && restorePracticePaper(paper, a, mode) !== null).sort((a, b) => b.updatedAt - a.updatedAt)[0]
+      : undefined;
     const restoredPaper = saved ? restorePracticePaper(paper, saved, mode) : null;
     if (attemptId && (!saved || !restoredPaper)) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- Read browser storage only after hydration, before mounting the exercise.
@@ -46,24 +50,28 @@ export default function StudySession({ paper, mode, initialQuestionIndex = 0, re
       setMessage("这道题不在这次历史作答中，请从学习记录重新选择。");
       return;
     }
-    const created = saved ? { attempt: saved, error: snapshot.error } : createStudyAttempt(paper, mode);
+    const created = saved ? { attempt: saved, error: snapshot.error } : createStudyAttempt(paper, mode, examTiming);
     setMessage(null);
     setSession({ ...created, paper: activePaper, index });
-    initialized.current = `${paper.id}:${mode}:${created.attempt.id}`;
+    initialized.current = `${sessionKey}:${created.attempt.id}`;
     const url = new URL(window.location.href);
     url.searchParams.set("attempt", created.attempt.id);
+    if (created.attempt.examTiming === "untimed") url.searchParams.set("timing", "untimed");
+    else url.searchParams.delete("timing");
     url.searchParams.delete("fresh");
     url.searchParams.delete("question");
     window.history.replaceState(null, "", url);
-  }, [attemptId, fresh, initialQuestionIndex, mode, paper, requested]);
+  }, [attemptId, examTiming, fresh, initialQuestionIndex, mode, paper, requested, sessionKey]);
   function restart() {
+    const timing = session?.attempt.examTiming ?? "timed";
     if (isRandomPeriod(paper.year)) {
       const search = new URLSearchParams({ source: paper.source ?? "original", level: paper.level, year: createRandomPeriod(), type: session?.attempt.type ?? "vocabulary", mode, fresh: "1" });
+      if (mode === "exam") search.set("timing", timing);
       router.push(`/practice?${search}`);
       return;
     }
-    const created = createStudyAttempt(paper, mode);
-    initialized.current = `${paper.id}:${mode}:${created.attempt.id}`;
+    const created = createStudyAttempt(paper, mode, timing);
+    initialized.current = `${sessionKey}:${created.attempt.id}`;
     setSession({ ...created, paper, index: 0 });
     const url = new URL(window.location.href);
     url.searchParams.set("attempt", created.attempt.id);

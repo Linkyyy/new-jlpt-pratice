@@ -2,9 +2,10 @@
 
 import { useEffect, useEffectEvent, useState } from "react";
 
-export function useExamTimer(durationSeconds: number, onExpire: () => void, initialDeadline: number | null = null) {
+export function useExamTimer(durationSeconds: number | null, onExpire: () => void, initialDeadline: number | null, initialStartedAt?: number) {
   const [deadline, setDeadline] = useState<number | null>(initialDeadline);
-  const [remainingSeconds, setRemainingSeconds] = useState(() => initialDeadline === null ? durationSeconds : Math.max(0, Math.ceil((initialDeadline - Date.now()) / 1000)));
+  const [startedAt, setStartedAt] = useState(initialStartedAt);
+  const [remainingSeconds, setRemainingSeconds] = useState(() => initialDeadline === null ? durationSeconds ?? 0 : Math.max(0, Math.ceil((initialDeadline - Date.now()) / 1000)));
   const expire = useEffectEvent(onExpire);
 
   useEffect(() => {
@@ -24,21 +25,23 @@ export function useExamTimer(durationSeconds: number, onExpire: () => void, init
   }, [deadline]);
 
   function start() {
+    const now = Date.now();
+    if (durationSeconds === null) {
+      setStartedAt(now);
+      return;
+    }
     setRemainingSeconds(durationSeconds);
-    setDeadline(Date.now() + durationSeconds * 1000);
+    setDeadline(now + durationSeconds * 1000);
   }
 
   function stop(): number {
-    const remaining = deadline === null ? remainingSeconds : Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    const now = Date.now();
+    if (durationSeconds === null) return Math.max(0, Math.floor((now - (startedAt ?? now)) / 1000));
+    const remaining = deadline === null ? remainingSeconds : Math.max(0, Math.ceil((deadline - now) / 1000));
     setRemainingSeconds(remaining);
     setDeadline(null);
-    return durationSeconds - remaining;
+    return Math.max(0, durationSeconds - remaining);
   }
 
-  function reset() {
-    setDeadline(null);
-    setRemainingSeconds(durationSeconds);
-  }
-
-  return { deadline, remainingSeconds, start, stop, reset };
+  return { deadline, startedAt, remainingSeconds, start, stop };
 }

@@ -4,12 +4,19 @@ import { useSyncExternalStore } from "react";
 import { isUserPreferences } from "./backup-validation";
 import type { JLPTLevel } from "@/data/practice-question";
 import type { QuestionType } from "@/data/practice-papers";
-import type { PracticeMode } from "@/data/practice-modes";
+import type { ExamTiming, PracticeMode } from "@/data/practice-modes";
 
 export type FavoriteSort = "recent" | "wrong" | "due" | "paper";
 export interface UserPreferences {
   readonly version: 1;
-  readonly home: { readonly source: "original" | "imported"; readonly level: JLPTLevel; readonly year: string; readonly type: QuestionType; readonly mode: PracticeMode };
+  readonly home: {
+    readonly source: "original" | "imported";
+    readonly level: JLPTLevel;
+    readonly year: string;
+    readonly type: QuestionType;
+    readonly mode: PracticeMode;
+    readonly examTiming?: ExamTiming;
+  };
   readonly practice: { readonly swipeEnabled: boolean; readonly buttonsEnabled: boolean; readonly keyboardEnabled: boolean; readonly instantFeedback: boolean; readonly passagePenEnabled?: boolean; readonly fontSize: number; readonly mobileFontSize: number; readonly playbackRate: number };
   readonly favorites: { readonly mode: "preview" | "cards"; readonly fontSize: number; readonly sort: FavoriteSort; readonly mistakesSort: FavoriteSort; readonly dueSort: FavoriteSort };
   readonly frequency?: { readonly examplesExpanded: boolean; readonly previewsExpanded: boolean };

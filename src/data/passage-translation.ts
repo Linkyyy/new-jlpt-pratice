@@ -8,6 +8,7 @@ const indices: Record<(typeof levels)[number], Readonly<Record<string, number>>>
 export interface TranslatedParagraph {
   readonly original: string;
   readonly translation: string;
+  readonly completedOriginal?: string;
 }
 
 export interface PassageTranslation {
@@ -23,17 +24,27 @@ export interface PassageTranslationReview extends PassageTranslation {
   readonly sentences: readonly TranslatedSentence[];
 }
 
-export function passageTranslationLocation(questionId: string) {
+interface PassageLocation {
+  readonly level: (typeof levels)[number];
+  readonly position: number;
+}
+
+export function passageTranslationLocation(questionId: string): PassageLocation | undefined {
   for (const level of levels) {
     const index = indices[level];
     if (Object.hasOwn(index, questionId)) return { level, position: index[questionId] };
   }
 }
 
+export function passageTranslationQuestionIds({ level, position }: PassageLocation): string[] {
+  return Object.keys(indices[level]).filter(id => indices[level][id] === position);
+}
+
 function isTranslationList(value: unknown): value is TranslatedParagraph[] {
   return Array.isArray(value) && value.length > 0 && value.every(pair =>
     typeof pair?.original === "string" && !!pair.original.trim()
-    && typeof pair.translation === "string" && !!pair.translation.trim());
+    && typeof pair.translation === "string" && !!pair.translation.trim()
+    && (pair.completedOriginal === undefined || typeof pair.completedOriginal === "string" && !!pair.completedOriginal.trim()));
 }
 
 export function isPassageTranslationReview(value: unknown): value is PassageTranslationReview {

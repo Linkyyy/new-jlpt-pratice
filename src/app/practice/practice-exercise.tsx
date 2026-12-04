@@ -51,7 +51,7 @@ const primaryButton = "min-h-12 rounded-xl bg-indigo-600 px-6 py-3 font-semibold
 const secondaryButton = "min-h-12 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40";
 
 export default function PracticeExercise({ paper, attempt, initialSaveError, onRestart, initialQuestionIndex = 0 }: PracticeExerciseProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const router = useRouter();
   const [questionIndex, setQuestionIndex] = useState(initialQuestionIndex);
   const [answers, setAnswers] = useState<Partial<Record<string, AnswerState>>>(attempt.answers);
@@ -222,9 +222,9 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
           {saveError && <p role="alert" className="session-save-error mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{t(saveError)} {t("当前作答尚未保存，请勿关闭页面。")}</p>}
           <div className="session-topline mb-3 flex flex-wrap items-center justify-between gap-3 text-sm">
             <Link href={returnHref} onClick={handleHomeClick} className="font-semibold text-indigo-600 hover:underline">{t(paper.source === "favorites" ? "← 返回收藏题库" : "← 首页 / 选择练习")}</Link>
-            <span className="ml-auto flex min-w-0 items-center gap-2">
-              <span className="truncate text-slate-500">JLPT Practice · {translatePeriod(paper.periodLabel ?? `${paper.year} 原创版`, paper.source, t)}</span>
-              <strong className="session-level shrink-0 text-slate-700">{question.level}</strong>
+            <span className="ml-auto flex min-w-0 items-center text-slate-500">
+              <span className="truncate">JLPT Practice · {translatePeriod(paper.periodLabel ?? `${paper.year} 原创版`, paper.source, t)}</span>
+              <span className="session-level shrink-0">{locale === "en" && "\u00a0"}{question.level}</span>
             </span>
           </div>
           <p className="hidden lg:block mb-4 text-sm text-slate-500">{t(paper.sourceLabel ?? "原创模拟题库")} · {t(finished ? "复习模式" : "练习模式")} · {t(paper.typeLabel)} · {t(finished ? "原答案与解析" : article ? "本篇小题统一提交" : instantFeedback ? "点击选项即判定并锁定答案" : "手动提交后显示解析并锁定答案")}</p>
@@ -268,7 +268,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
         <ReadingWorkspace question={question} questions={paper.questions} questionIndex={questionIndex} reviewing={finished} onNavigate={goToQuestion} getStatus={(item) => {
             const answer = answers[item.id];
             return answer?.submitted ? item.correctOptionId === null ? "answered" : answer.selectedOptionId === item.correctOptionId ? "correct" : "incorrect" : answer ? "draft" : "empty";
-          }} translateInline={submitted || finished}>
+          }} translateInline={finished || group.every(({ item }) => answers[item.id]?.submitted)}>
         <section {...swipe} aria-labelledby="question-title" className="question-card relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
           <h1 ref={headingRef} tabIndex={-1} id="question-title" className="pr-12 scroll-mt-6 text-xl font-bold outline-none sm:text-2xl">{t("第 {0} 题 · {1}", { 0: questionIndex + 1, 1: t(question.category) })}{!followQuestionOrder && question.sourceQuestionNumber != null && t(" · 原题号 {0}", { 0: question.sourceQuestionNumber })}</h1>
           {sourcePeriod && <p className="mt-1 text-xs leading-5 text-slate-500">{t("题目来源：{0}", { 0: t(formatPeriod(sourcePeriod)) })}</p>}

@@ -8,7 +8,7 @@ import { readUserPreferences } from "./user-preferences";
 export { isStudyData } from "./backup-validation";
 import type { JLPTLevel, OptionId, QuestionCategory } from "@/data/practice-question";
 import type { PracticePaper, QuestionType } from "@/data/practice-papers";
-import type { PracticeMode } from "@/data/practice-modes";
+import type { ExamTiming, PracticeMode } from "@/data/practice-modes";
 
 export const STUDY_STORAGE_KEY = "jlpt-practice.study.v1";
 export interface StudyQuestion {
@@ -30,6 +30,7 @@ export interface StudyAttempt {
   readonly typeLabel: string;
   readonly periodLabel: string;
   readonly mode: PracticeMode;
+  readonly examTiming?: ExamTiming;
   readonly createdAt: number;
   readonly updatedAt: number;
   readonly completedAt: number | null;
@@ -38,6 +39,8 @@ export interface StudyAttempt {
   readonly status: "ready" | "active" | "completed";
   readonly questionIndex: number;
   readonly deadline: number | null;
+  readonly examDurationSeconds?: number;
+  readonly examStartedAt?: number;
   readonly elapsedSeconds: number;
   readonly timedOut: boolean;
   readonly fontSize: number;
@@ -46,7 +49,9 @@ export interface StudyAttempt {
 export interface StudyData { readonly version: 1; readonly attempts: readonly StudyAttempt[]; readonly activityDays: readonly string[] }
 interface StudySnapshot { readonly data: StudyData; readonly ready: boolean; readonly error: string | null }
 export type StudyResult = { ok: true } | { ok: false; error: string };
-export type StudyPatch = Pick<StudyAttempt, "status" | "questionIndex" | "deadline" | "elapsedSeconds" | "timedOut" | "fontSize" | "mobileFontSize"> & { answers: StudyAttempt["answers"] };
+export type StudyPatch = Pick<StudyAttempt,
+  "status" | "questionIndex" | "deadline" | "examDurationSeconds" | "examStartedAt" | "elapsedSeconds" | "timedOut" | "fontSize" | "mobileFontSize"
+> & { answers: StudyAttempt["answers"] };
 
 const empty: StudyData = { version: 1, attempts: [], activityDays: [] };
 const serverSnapshot: StudySnapshot = { data: empty, ready: false, error: null };
@@ -93,7 +98,7 @@ function commit(update: (data: StudyData) => StudyData): StudyResult {
     return { ok: true };
   } catch { return { ok: false, error: "学习记录保存失败，请检查浏览器存储权限或空间。已有记录未修改。" }; }
 }
-export function createStudyAttempt(paper: PracticePaper, mode: PracticeMode) {
+export function createStudyAttempt(paper: PracticePaper, mode: PracticeMode, examTiming: ExamTiming = "timed") {
   const now = Date.now();
   const preferences = readUserPreferences().data.practice;
   const attempt: StudyAttempt = {
@@ -101,6 +106,7 @@ export function createStudyAttempt(paper: PracticePaper, mode: PracticeMode) {
     paperId: paper.id, source: paper.source ?? "original", level: paper.level, year: paper.year,
     type: (types.find(t => paper.id.endsWith(`-${t}`)) ?? "all") as QuestionType,
     typeLabel: paper.typeLabel, periodLabel: paper.periodLabel ?? `${paper.year} 原创版`, mode,
+    ...(mode === "exam" ? { examTiming } : {}),
     createdAt: now, updatedAt: now, completedAt: null, status: mode === "exam" ? "ready" : "active",
     questionIndex: 0, answers: {}, deadline: null, elapsedSeconds: 0, timedOut: false, fontSize: preferences.fontSize, mobileFontSize: preferences.mobileFontSize,
     questions: paper.questions.map(q => ({ id: q.id, level: q.level, category: q.category, correctOptionId: q.correctOptionId, optionIds: q.options.map(o => o.id), sourceQuestionNumber: q.sourceQuestionNumber })),
@@ -145,7 +151,13 @@ export function latestStudyAttempt(data: StudyData, paperId?: string, mode?: Pra
 }
 export function studyAttemptUrl(attempt: StudyAttempt) {
   if (attempt.source === "favorites") return `/favorites/practice?attempt=${encodeURIComponent(attempt.id)}`;
-  return `/practice?${new URLSearchParams({ source: attempt.source, level: attempt.level, year: attempt.year, type: attempt.type, mode: attempt.mode, attempt: attempt.id })}`;
+  const params = new URLSearchParams({ source: attempt.source, level: attempt.level, year: attempt.year, type: attempt.type, mode: attempt.mode, attempt: attempt.id });
+  if (attempt.examTiming === "untimed") params.set("timing", "untimed");
+  return `/practice?${params}`;
+}
+export function studyModeLabel(attempt: StudyAttempt) {
+  if (attempt.mode === "practice") return "练习";
+  return attempt.examTiming === "untimed" ? "不限时考试" : "限时考试";
 }
 export function studyScore(attempt: StudyAttempt) {
   const answers: Partial<Record<string, OptionId>> = {};

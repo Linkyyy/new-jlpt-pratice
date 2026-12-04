@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   outputFileTracingIncludes: {
     "/practice": ["./src/data/imported-bank/questions/*.json"],
+    "/api/practice/passage-translation": ["./src/data/imported-bank/questions/*.json"],
     "/api/practice/favorites": ["./src/data/imported-bank/questions/*.json"],
     "/api/favorites/questions": ["./src/data/imported-bank/questions/*.json"],
     "/api/feedback": ["./src/data/imported-bank/questions/*.json", "./src/data/bank-frequency/corpus.json.gz"],

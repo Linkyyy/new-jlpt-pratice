@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import test from "node:test";
 import ts from "typescript";
+import { frequencyText } from "../src/lib/bank-frequency.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const require = createRequire(import.meta.url);
@@ -26,7 +27,59 @@ function load(filename) {
 }
 const papers = load(path.join(root, "src/data/imported-papers.server.ts"));
 const catalog = load(path.join(root, "src/data/bank-catalog.ts"));
+const { getExamDuration } = load(path.join(root, "src/data/practice-modes.ts"));
 const manifest = require("../src/data/imported-bank/index.json");
+
+test("full exam durations retain the JLPT written and listening totals", () => {
+  const written = { 词汇: 25, 语法: 19, 阅读: 22 };
+  for (const [level, writtenMinutes, listeningMinutes] of [
+    ["N1", 110, 55], ["N2", 105, 50], ["N3", 100, 40], ["N4", 80, 35], ["N5", 60, 30],
+  ]) {
+    assert.equal(getExamDuration(level, written, false), writtenMinutes * 60, level);
+    assert.equal(getExamDuration(level, { 听力: 30 }, false), listeningMinutes * 60, level);
+    assert.equal(getExamDuration(level, { ...written, 听力: 30 }, false), (writtenMinutes + listeningMinutes) * 60, level);
+  }
+});
+
+test("specialty exams shift time from vocabulary to grammar", () => {
+  for (const [level, vocabularyMinutes, grammarMinutes] of [
+    ["N1", 15, 25], ["N2", 15, 25], ["N3", 25, 30], ["N4", 20, 25], ["N5", 15, 25],
+  ]) {
+    assert.equal(getExamDuration(level, { 词汇: 25 }, false), vocabularyMinutes * 60, level);
+    assert.equal(getExamDuration(level, { 语法: 20 }, false), grammarMinutes * 60, level);
+  }
+  assert.equal(getExamDuration("N1", { 阅读: 22 }, false), 70 * 60);
+});
+
+test("short exams scale by category and actual question count", () => {
+  assert.equal(getExamDuration("N1", { 词汇: 20 }, true), 12 * 60);
+  assert.equal(getExamDuration("N1", { 阅读: 19 }, true), 61 * 60);
+  assert.equal(getExamDuration("N2", { 词汇: 3, 语法: 3, 阅读: 3 }, true), 15 * 60);
+  assert.equal(getExamDuration("N2", {}, true), 0);
+});
+
+function matchesCompletedSentence(question) {
+  const blanks = /_*[★☆]_*|_{2,}/gu;
+  const compact = text => frequencyText(text).replace(/[^\p{L}\p{N}ー々]/gu, "");
+  const prompt = frequencyText(question.prompt);
+  const parts = prompt.split(blanks).map(compact);
+  const slots = [...prompt.matchAll(blanks)].map(match => match[0]);
+  const options = question.options.map(option => ({ id: option.id, text: compact(option.text) }));
+  assert.equal(slots.length, options.length, question.id);
+  assert.equal(slots.filter(slot => /[★☆]/u.test(slot)).length, 1, question.id);
+
+  function fillSlot(index, sentence, remaining) {
+    if (!sentence.startsWith(parts[index])) return false;
+    const afterPart = sentence.slice(parts[index].length);
+    if (remaining.length === 0) return afterPart === "";
+    return remaining.some((option, i) =>
+      (!/[★☆]/u.test(slots[index]) || option.id === question.correctOptionId)
+      && afterPart.startsWith(option.text)
+      && fillSlot(index + 1, afterPart.slice(option.text.length), remaining.filter((_, j) => i !== j)));
+  }
+
+  return fillSlot(0, compact(question.orderedSentence.original), options);
+}
 
 test("passage explanations reach practice and favorites with the original analysis and answer keys", async () => {
   const notes = require("../src/data/passage-explanations.zh.json");
@@ -70,6 +123,7 @@ test("imported sentence-ordering questions include the full Japanese text and a 
       assert.match(question.orderedSentence.original, /[ぁ-んァ-ン]/u, question.id);
       assert.doesNotMatch(question.orderedSentence.original, /[_＿★☆]/u, question.id);
       assert.match(question.orderedSentence.translation, /\p{Script=Han}/u, question.id);
+      assert.ok(matchesCompletedSentence(question), `Displayed options and ★ must complete the sentence: ${question.id}`);
     }
   }
   assert.deepEqual(ids.sort(), Object.keys(explanations).sort());
@@ -78,6 +132,25 @@ test("imported sentence-ordering questions include the full Japanese text and a 
   const [{ question }] = await papers.loadFavoriteQuestions([id]);
   assert.match(question.orderedSentence.original, /修理にかかる費用を考えるともう買い替え/);
   assert.match(question.orderedSentence.translation, /微波炉.*维修费.*换台新的/);
+});
+
+test("audited answers and repeated passage prompts are fixed in practice and favorites", async () => {
+  for (const period of ["202307", "202407"]) {
+    const paper = await papers.loadPracticePaper("imported", "N2", period, "grammar");
+    for (const number of [49, 50, 51]) {
+      const question = paper.questions.find(item => item.sourceQuestionNumber === number);
+      assert.ok(question.passage.length > 500);
+      assert.equal(frequencyText(question.prompt), `(${number})`);
+    }
+  }
+
+  const ids = ["imported:202407:N2:2:133:32", "imported:201807:N3:2:7528:54"];
+  const [phone, chopsticks] = (await papers.loadFavoriteQuestions(ids)).map(item => item.question);
+  assert.equal(phone.correctOptionId, "B");
+  assert.equal(phone.options.find(option => option.id === phone.correctOptionId).text, "どれほど");
+  assert.match(phone.explanation[0], /正确答案 2「どれほど」/);
+  assert.match(chopsticks.explanation[0], /第 19 空/);
+  assert.doesNotMatch(chopsticks.explanation[0], /(?:20|21|22|23)\s*空/);
 });
 
 test("full imported papers include listening after the written sections", async () => {

@@ -23,9 +23,9 @@ test("defaults are read-only and chosen home selections, including random, survi
   const e = environment();
   assert.equal(e.api.readUserPreferences().ready, true);
   assert.equal(e.writes(), 0);
-  assert.equal(e.api.setUserPreferences("home", { source: "original", level: "N3", year: "random", type: "reading", mode: "exam" }), true);
+  assert.equal(e.api.setUserPreferences("home", { source: "original", level: "N3", year: "random", type: "reading", mode: "exam", examTiming: "untimed" }), true);
   const reloaded = environment(e.raw());
-  assert.deepEqual(JSON.parse(JSON.stringify(reloaded.api.readUserPreferences().data.home)), { source: "original", level: "N3", year: "random", type: "reading", mode: "exam" });
+  assert.deepEqual(JSON.parse(JSON.stringify(reloaded.api.readUserPreferences().data.home)), { source: "original", level: "N3", year: "random", type: "reading", mode: "exam", examTiming: "untimed" });
   assert.equal(reloaded.writes(), 0);
 });
 test("practice and favorite settings persist independently without overwriting selection", () => {
@@ -58,7 +58,7 @@ test("the floating pen defaults on and older preferences can turn it off and bac
 test("invalid preferences cannot be saved or accepted by the server backup validator", () => {
   const e = environment(); e.api.setUserPreferences("home", { level: "N4" });
   const before = e.raw();
-  for (const [section, patch] of [["home", { year: "random", type: "all" }], ["home", { year: "random-bad" }], ["home", { level: "N6" }], ["practice", { fontSize: 29 }], ["practice", { playbackRate: 2 }], ["practice", { buttonsEnabled: "false" }], ["favorites", { mode: "memorize" }], ["favorites", { fontSize: 0 }]]) {
+  for (const [section, patch] of [["home", { year: "random", type: "all" }], ["home", { year: "random-bad" }], ["home", { level: "N6" }], ["home", { examTiming: "automatic" }], ["practice", { fontSize: 29 }], ["practice", { playbackRate: 2 }], ["practice", { buttonsEnabled: "false" }], ["favorites", { mode: "memorize" }], ["favorites", { fontSize: 0 }]]) {
     assert.equal(e.api.setUserPreferences(section, patch), false);
     assert.equal(e.raw(), before);
     const data = JSON.parse(before); Object.assign(data[section], patch);

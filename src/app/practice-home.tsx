@@ -13,7 +13,7 @@ import Link from "next/link";
 import { AttemptCard, studyCard } from "@/components/study-dashboard";
 import { questionTrails, studyScore, useStudyHistory } from "@/lib/study-store";
 import { questionTypes } from "@/data/practice-papers";
-import { getExamDuration, practiceModes } from "@/data/practice-modes";
+import { examTimings, getExamDuration, getLegacyExamDuration, practiceModes, type ExamQuestionCounts } from "@/data/practice-modes";
 import { bankSources, formatPeriod, getBankCount, getBankLevels, getBankPeriods, importedBankSummary } from "@/data/bank-catalog";
 import { createRandomPeriod, isRandomPeriod, RANDOM_PERIOD, RANDOM_QUESTION_TARGET } from "@/data/random-practice";
 import { setUserPreferences, useUserPreferences } from "@/lib/user-preferences";
@@ -26,6 +26,7 @@ export default function PracticeHome() {
   const [starting, startNavigation] = useTransition();
   const preferences = useUserPreferences();
   const { level, year, type, mode } = preferences.data.home;
+  const examTiming = preferences.data.home.examTiming ?? "timed";
   const source = preferences.data.home.source === "imported" && importedBankSummary.available === 0 ? "original" : preferences.data.home.source;
   const selection = questionTypes.find((item) => item.value === type) ?? questionTypes[0];
   const bankLevels = getBankLevels(source);
@@ -38,8 +39,23 @@ export default function PracticeHome() {
   const { data, ready, error } = useStudyHistory();
   const trails = useMemo(() => questionTrails(data), [data]);
   const paperId = `${source === "imported" ? "imported-" : ""}${activeLevel}-${activePeriod}-${type}`;
-  const selectedAttempts = data.attempts.filter(a => a.mode === mode && (random ? a.source === source && a.level === activeLevel && a.type === type && isRandomPeriod(a.year) : a.paperId === paperId));
+  const selectedAttempts = data.attempts.filter(a => a.mode === mode && (mode !== "exam" || (a.examTiming ?? "timed") === examTiming)
+    && (random ? a.source === source && a.level === activeLevel && a.type === type && isRandomPeriod(a.year) : a.paperId === paperId));
   const resumable = [...selectedAttempts].filter(a => a.status !== "completed").sort((a, b) => b.updatedAt - a.updatedAt)[0];
+  let examDuration: number | undefined;
+  if (mode === "exam" && examTiming === "timed" && questionCount > 0) {
+    if (resumable?.status === "active") {
+      examDuration = resumable.examDurationSeconds ?? getLegacyExamDuration(resumable.questions.length);
+    } else if (!random) {
+      const sectionCounts: ExamQuestionCounts = {};
+      for (const item of questionTypes) {
+        if (item.category && (type === "all" || item.value === type)) {
+          sectionCounts[item.category] = getBankCount(source, activeLevel, activePeriod, item.value).available;
+        }
+      }
+      examDuration = getExamDuration(activeLevel, sectionCounts, source === "original");
+    }
+  }
   const recent = [...data.attempts].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 3);
   const completed = selectedAttempts.filter(a => a.status === "completed");
   const best = completed.map(studyScore).filter(score => !score.pendingAnswers).sort((a, b) => b.score / b.maxScore - a.score / a.maxScore)[0];
@@ -47,7 +63,9 @@ export default function PracticeHome() {
     const samePaper = random ? q.level === activeLevel && (source === "imported" ? id.startsWith("imported:") : !id.startsWith("imported:")) : source === "imported" ? id.startsWith(`imported:${activePeriod}:${activeLevel}:`) : id.startsWith(`${activeLevel}-${activePeriod}-`);
     return samePaper && (selection.category === null || q.category === selection.category);
   }).length;
-  const newUrl = `/practice?${new URLSearchParams({ source, level: activeLevel, year: activePeriod, type, mode, fresh: "1" })}`;
+  const newParams = new URLSearchParams({ source, level: activeLevel, year: activePeriod, type, mode, fresh: "1" });
+  if (mode === "exam") newParams.set("timing", examTiming);
+  const newUrl = `/practice?${newParams}`;
 
   function beginPractice(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -96,6 +114,15 @@ export default function PracticeHome() {
                 </label>)}
               </div>
             </fieldset>
+            {mode === "exam" && <fieldset className="mb-4">
+              <legend className="text-sm font-semibold">{t("计时方式")}</legend>
+              <div className="flex flex-wrap gap-x-6">
+                {examTimings.map(item => <label key={item.value} className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-700">
+                  <input type="radio" name="timing" value={item.value} checked={examTiming === item.value} onChange={() => setUserPreferences("home", { examTiming: item.value })} className="h-4 w-4 accent-indigo-600" />
+                  {t(item.label)}
+                </label>)}
+              </div>
+            </fieldset>}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
               <label className="text-sm font-semibold">
                 {t("日语等级")}<select name="level" value={activeLevel} onChange={(event) => { const next = bankLevels.find((level) => level === event.target.value); if (next) setUserPreferences("home", { level: next }); }} className={selectClassName}>
@@ -121,7 +148,7 @@ export default function PracticeHome() {
             </div>
             {random && <p className="mt-3 text-xs leading-6 text-slate-500">{t("从当前等级、单项的全部场次按子题型均衡抽取约 20 题。题组完整保留，题量不足时使用全部题目。")}</p>}
             {source === "original" && type === "all" && <p className="mt-3 text-xs leading-6 text-amber-800">{t("原创卷尚无听力题，整卷估分会标记为不完整。完整整卷请选用户提供题库。")}</p>}
-            {mode === "exam" && !random && <p className="mt-3 text-xs leading-6 text-slate-500">{t("训练时长：{0} 分钟", { 0: getExamDuration(questionCount) / 60 })}</p>}
+            {examDuration !== undefined && <p className="mt-3 text-xs leading-6 text-slate-500">{t("训练时长：{0} 分钟", { 0: examDuration / 60 })}</p>}
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <PracticeStartButton pending={starting} disabled={!ready || !preferences.ready || questionCount === 0} label={resumable ? "继续上次" : mode === "exam" ? "进入考试准备" : "开始练习"} />
               {resumable && <Link href={newUrl} onClick={restartRandom} prefetch={random ? false : undefined} className="inline-flex min-h-12 items-center rounded-xl px-3 text-sm font-semibold text-slate-500 hover:bg-slate-50 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">{t("重新开始")}</Link>}

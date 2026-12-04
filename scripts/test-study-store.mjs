@@ -189,16 +189,43 @@ test("practice drafts survive reload; only submitted answers leave trails; repea
   assert.equal(restored.api.matchesStudyPaper(completed, { ...paper, questions: [...paper.questions].reverse() }, "practice"), false);
 });
 
-test("exam deadline is durable, answers stay ungraded before handing in, blanks are retained in the final score", () => {
+test("exam deadline and duration are durable, answers stay ungraded before handing in, blanks are retained in the final score", () => {
   const s = store(), a = s.api.createStudyAttempt(paper, "exam").attempt;
   const deadline = Date.now() + 60000;
-  assert.equal(s.api.updateStudyAttempt(a.id, { ...state(a), status: "active", deadline, answers: { one: { selectedOptionId: "A", submitted: false } } }).ok, true);
+  assert.equal(s.api.updateStudyAttempt(a.id, { ...state(a), status: "active", deadline, examDurationSeconds: 60, answers: { one: { selectedOptionId: "A", submitted: false } } }).ok, true);
   const restored = store(s.read()), active = restored.read().attempts[0];
-  assert.equal(active.deadline, deadline); assert.equal(restored.api.questionTrails(restored.read()).size, 0);
+  assert.equal(active.deadline, deadline);
+  assert.equal(active.examDurationSeconds, 60);
+  assert.equal(restored.api.questionTrails(restored.read()).size, 0);
   assert.equal(restored.api.updateStudyAttempt(a.id, { ...state(active), status: "completed", deadline: null, elapsedSeconds: 60, timedOut: true, answers: { one: { selectedOptionId: "A", submitted: true } } }).ok, true);
   const score = restored.api.studyScore(restored.read().attempts[0]);
   assert.equal(score.percent, 50); assert.equal(score.unanswered, 1); assert.equal(score.wrong, 0);
   assert.equal(restored.api.questionTrails(restored.read()).size, 1);
+});
+
+test("untimed exams save their start and drafts across reloads without a deadline", () => {
+  const clock = controlledClock(), s = store(undefined, clock.Clock);
+  const a = s.api.createStudyAttempt(paper, "exam", "untimed").attempt;
+  assert.equal(a.status, "ready");
+  assert.equal(new URL(s.api.studyAttemptUrl(a), "https://test.local").searchParams.get("timing"), "untimed");
+  assert.equal(s.api.updateStudyAttempt(a.id, { ...state(a), status: "active" }).ok, false);
+  const examStartedAt = clock.tick(1000);
+  const draft = { one: { selectedOptionId: "A", submitted: false } };
+  assert.equal(s.api.updateStudyAttempt(a.id, { ...state(a), status: "active", examStartedAt, answers: draft }).ok, true);
+
+  clock.tick(90 * 60 * 1000);
+  const restored = store(s.read(), clock.Clock), active = restored.read().attempts[0];
+  assert.equal(active.examTiming, "untimed");
+  assert.equal(active.deadline, null);
+  assert.equal(active.examStartedAt, examStartedAt);
+  assert.equal(restored.api.questionTrails(restored.read()).size, 0);
+  assert.equal(restored.api.updateStudyAttempt(a.id, { ...state(active), deadline: clock.Clock.now() + 60000 }).ok, false);
+  assert.equal(restored.api.updateStudyAttempt(a.id, { ...state(active), status: "completed", elapsedSeconds: 5400, answers: { one: { selectedOptionId: "A", submitted: true } } }).ok, true);
+  const completed = restored.read().attempts[0];
+  assert.equal(completed.examStartedAt, examStartedAt);
+  assert.equal(completed.elapsedSeconds, 5400);
+  assert.equal(completed.timedOut, false);
+  assert.equal(restored.api.studyScore(completed).correct, 1);
 });
 
 test("group drafts are saved without credit, group submissions are atomic and cannot be rewritten", () => {

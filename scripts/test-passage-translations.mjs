@@ -29,6 +29,20 @@ runInNewContext(ts.transpileModule(richSource, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
 }).outputText, { exports: richContent, require: createRequire(import.meta.url) });
 
+function loadDataModule(file, dependencies) {
+  const exports = {};
+  runInNewContext(ts.transpileModule(readFileSync(new URL(file, data), "utf8"), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  }).outputText, { exports, require: name => dependencies[name] });
+  return exports;
+}
+
+const grammarAnswers = loadDataModule("grammar-answers.ts", { "@/components/rich-content": richContent });
+const { hasReadingBlank, reviewPassageTranslation } = loadDataModule("passage-answers.ts", {
+  "./grammar-answers": grammarAnswers,
+  "./passage-sentences": { passageSentences },
+});
+
 for (const group of manifest.groups.filter(group => levels.includes(group.level) && ["grammar", "reading"].includes(group.type))) {
   for (const question of read(`imported-bank/questions/${group.file}`).questions) questions.set(question.id, question);
 }
@@ -143,4 +157,88 @@ test("N2 and N3 translations preserve their grammar blanks", () => {
       for (const blank of blanks(original)) assert.ok(translated.includes(blank), `${level} ${position} blank ${blank}`);
     }
   }
+});
+
+test("filled translations retain the source for inline placement and annotate every grammar blank", () => {
+  const markers = /[（(]\s*(\d{2})(?:-?([a-z]))?\s*[）)]/giu;
+  let checkedQuestions = 0;
+  for (const { index, passages } of Object.values(corpus)) {
+    const groups = new Map();
+    for (const [id, position] of Object.entries(index)) {
+      const question = questions.get(id);
+      if (question?.category !== "语法") continue;
+      const group = groups.get(position) ?? [];
+      group.push(question);
+      groups.set(position, group);
+    }
+    for (const [position, group] of groups) {
+      checkedQuestions += group.length;
+      const passage = passages[position];
+      const review = reviewPassageTranslation(passage, group);
+      for (const [base, filled] of [[passage.paragraphs, review.paragraphs], [passageSentences(passage), review.sentences]]) {
+        for (const [i, { original, translation }] of base.entries()) {
+          assert.equal(filled[i].original, original, group[0].id);
+          for (const [marker, number, part] of translation.matchAll(markers)) {
+            assert.ok(filled[i].translation.includes(`（${number}${part ? `-${part}` : ""}：`), `${group[0].id} ${marker}`);
+            assert.ok(!filled[i].translation.includes(marker), `${group[0].id} ${marker}`);
+          }
+          for (const [marker] of original.matchAll(markers)) {
+            assert.ok(filled[i].completedOriginal && !filled[i].completedOriginal.includes(marker), `${group[0].id} ${marker}`);
+          }
+        }
+      }
+    }
+  }
+  assert.ok(checkedQuestions > 400);
+});
+
+function passageReview(id) {
+  const { level } = questions.get(id);
+  const { index, passages } = corpus[level];
+  const group = Object.keys(index).filter(key => index[key] === index[id]).map(key => questions.get(key));
+  return reviewPassageTranslation(passages[index[id]], group);
+}
+
+test("grammar translation uses the printed blank, real option fragments and bare source markers", () => {
+  const printed = passageReview("imported:201807:N3:2:7528:54");
+  assert.ok(printed.paragraphs.some(entry => entry.translation.includes("（19：しか）") && entry.completedOriginal.includes("箸しかない")));
+
+  const paired = passageReview("imported:201107:N1:2:6184:43");
+  const translation = paired.paragraphs.map(entry => entry.translation).join("");
+  assert.match(translation, /（43-a：たしかに）/);
+  assert.match(translation, /（43-b：ことは間違いない）/);
+
+  const bare = passageReview("imported:201907:N2:2:1061:48");
+  assert.ok(bare.paragraphs.some(entry => entry.translation.includes("（48：増えているそうです）")
+    && entry.completedOriginal.includes("自治体なども増えているそうです。")));
+});
+
+test("reading cloze translations fill unnumbered and circled blanks with the keyed option", () => {
+  const subject = passageReview("imported:201007:N1:3:6402:48");
+  assert.ok(subject.paragraphs.some(entry => entry.completedOriginal === "年末年始の休業日のお知らせ"
+    && entry.translation.includes("（年末年始の休業日のお知らせ）")));
+
+  const circled = passageReview("imported:201907:N3:3:7337:67");
+  assert.ok(circled.sentences.some(entry => entry.translation.includes("（②：つまり）") && entry.completedOriginal?.includes("つまり消費者")));
+
+  const punctual = passageReview("imported:201207:N2:3:2777:64");
+  assert.ok(punctual.paragraphs.some(entry => entry.completedOriginal?.includes("よくなりました。人間")
+    && entry.translation.includes("一番前にとび出ていなくてもよくなりました。")));
+
+  const existingChinese = passageReview("imported:202412:N3:3:133310827175965:36");
+  assert.ok(existingChinese.paragraphs.some(entry => entry.completedOriginal?.includes("ことの良さを教えて")
+    && entry.translation.includes("古い家を利用し、直して使っていくことの良さ。")));
+
+  const ordinary = passages[index["imported:201507:N1:3:5346:56"]];
+  assert.equal(hasReadingBlank(ordinary), false);
+});
+
+test("standalone grammar fills the correct text in one or both blanks", () => {
+  const { completedGrammarSentence } = grammarAnswers;
+  const single = questions.get("imported:201407:N1:2:5535:31");
+  assert.match(completedGrammarSentence(single), /先頭に立って実行してまいります。/);
+  const paired = questions.get("imported:201907:N2:2:1047:34");
+  assert.match(completedGrammarSentence(paired), /好きで好きでたまらない。/);
+  assert.equal(completedGrammarSentence(questions.get("imported:201607:N1:2:5117:41")), undefined);
+  assert.equal(completedGrammarSentence(questions.get("imported:202412:N2:2:43:43")), undefined);
 });

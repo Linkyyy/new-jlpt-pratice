@@ -6,7 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import ScoreReport from "@/components/score-report";
 import { isRandomPeriod } from "@/data/random-practice";
 import Link from "next/link";
-import { studyAttemptUrl, studyScore, useStudyHistory } from "@/lib/study-store";
+import { studyAttemptUrl, studyModeLabel, studyScore, useStudyHistory } from "@/lib/study-store";
 import { attemptTitle, studyDate } from "@/components/study-dashboard";
 
 export default function StudyDetail({ id }: { id: string }) {
@@ -20,7 +20,7 @@ export default function StudyDetail({ id }: { id: string }) {
   const choice = (id: string | undefined | null, questionId: string) => id ? questionId.startsWith("imported:") ? String(id.charCodeAt(0) - 64) : id : "—";
   return <main className="min-h-screen bg-slate-50 px-4 py-6 text-slate-900 sm:p-8"><div className="mx-auto max-w-3xl">
     <div><Link href="/history" className="text-sm font-semibold text-indigo-600">{t("← 学习记录")}</Link></div>
-    <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8"><h1 className="text-xl font-bold">{attemptTitle(attempt, t)}</h1><p className="mt-2 text-sm text-slate-500">{studyDate(attempt.createdAt, locale)} · {t(attempt.mode === "exam" ? "考试" : "练习")} · {t(completed ? "已完成" : "未完成")}{t(attempt.timedOut ? " · 到时交卷" : "")}</p>
+    <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8"><h1 className="text-xl font-bold">{attemptTitle(attempt, t)}</h1><p className="mt-2 text-sm text-slate-500">{studyDate(attempt.createdAt, locale)} · {t(studyModeLabel(attempt))} · {t(completed ? "已完成" : "未完成")}{t(attempt.timedOut ? " · 到时交卷" : "")}</p>
       {completed ? <><ScoreReport result={score} /><p className="mt-3 text-sm leading-6 text-slate-600">{t("答对 {0} 题，答错 {1} 题，未作答 {2} 题，共 {3} 题。", { 0: score.correct, 1: score.wrong, 2: score.unanswered, 3: score.total })}{score.pendingSubmitted > 0 && <> · {t("已作答待核对 {0} 题", {0: score.pendingSubmitted})}</>}{score.gradedTotal > 0 && <> · {t("正确率")} {score.percent}%</>}</p></> : <p className="mt-6 text-slate-600">{t("已")}{t(attempt.mode === "exam" ? "选择" : "提交")} {attempt.mode === "exam" ? Object.keys(attempt.answers).length : score.answered} / {score.total} {t("题")}{t(attempt.mode === "exam" && attempt.deadline ? "，离开期间仍计时。" : "")}</p>}
       <Link href={studyAttemptUrl(attempt)} className="mt-6 inline-flex min-h-12 items-center rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white">{t(completed ? "查看题目与解析" : "继续作答")} →</Link>
     </section>

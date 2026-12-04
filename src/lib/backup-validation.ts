@@ -55,6 +55,7 @@ function isAttempt(v: unknown): v is StudyAttempt {
     || !Array.isArray(v.questions) || !v.questions.length || !v.questions.every(isQuestion) || new Set(v.questions.map(q => q.id)).size !== v.questions.length
     || !record(v.answers) || !Number.isSafeInteger(v.questionIndex) || Number(v.questionIndex) < 0 || Number(v.questionIndex) >= v.questions.length
     || !(v.deadline === null || timestamp(v.deadline)) || !Number.isSafeInteger(v.elapsedSeconds) || Number(v.elapsedSeconds) < 0
+    || v.examDurationSeconds !== undefined && (v.mode !== "exam" || !Number.isSafeInteger(v.examDurationSeconds) || Number(v.examDurationSeconds) <= 0)
     || typeof v.timedOut !== "boolean" || !Number.isInteger(v.fontSize) || Number(v.fontSize) < 14 || Number(v.fontSize) > 28
     || v.mobileFontSize !== undefined && (!Number.isInteger(v.mobileFontSize) || Number(v.mobileFontSize) < 14 || Number(v.mobileFontSize) > 28)) return false;
   const questions = new Map((v.questions as StudyQuestion[]).map(q => [q.id, q]));
@@ -62,7 +63,11 @@ function isAttempt(v: unknown): v is StudyAttempt {
     && (a.submittedAt === undefined || a.submitted && timestamp(a.submittedAt) && a.submittedAt >= Number(v.createdAt) && a.submittedAt <= Number(v.updatedAt)))) return false;
   if (v.status === "completed" && (!timestamp(v.completedAt) || v.completedAt < v.createdAt || v.deadline !== null)) return false;
   if (v.status !== "completed" && v.completedAt !== null) return false;
-  if (v.mode === "exam" && v.status === "active" && v.deadline === null) return false;
+  if (v.examTiming !== undefined && (v.mode !== "exam" || (v.examTiming !== "timed" && v.examTiming !== "untimed"))) return false;
+  if (v.examTiming === "untimed") {
+    if (v.deadline !== null || v.examDurationSeconds !== undefined || v.timedOut) return false;
+    if (v.status === "ready" ? v.examStartedAt !== undefined : !timestamp(v.examStartedAt)) return false;
+  } else if (v.examStartedAt !== undefined || v.mode === "exam" && v.status === "active" && v.deadline === null) return false;
   if (v.mode === "practice" && (v.status === "ready" || v.deadline !== null)) return false;
   if (v.mode === "exam" && v.status !== "completed" && Object.values(v.answers).some(a => (a as StudyAnswer).submitted)) return false;
   if (v.status === "completed" && (Object.values(v.answers).some(a => !(a as StudyAnswer).submitted) || v.mode === "practice" && Object.keys(v.answers).length !== v.questions.length)) return false;
@@ -92,6 +97,7 @@ export function isUserPreferences(value: unknown): value is UserPreferences {
   return ["original", "imported"].includes(String(home.source)) && levels.includes(String(home.level))
     && typeof home.year === "string" && /^(?:|\d{4}|\d{6}|random)$/.test(home.year) && types.includes(String(home.type))
     && (home.year !== "random" || home.type !== "all") && ["practice", "exam"].includes(String(home.mode))
+    && (home.examTiming === undefined || home.examTiming === "timed" || home.examTiming === "untimed")
     && ["swipeEnabled", "buttonsEnabled", "keyboardEnabled", "instantFeedback"].every(key => typeof practice[key] === "boolean")
     && (practice.passagePenEnabled === undefined || typeof practice.passagePenEnabled === "boolean")
     && size(practice.fontSize) && size(practice.mobileFontSize) && [0.75, 1, 1.25, 1.5].includes(practice.playbackRate as number)

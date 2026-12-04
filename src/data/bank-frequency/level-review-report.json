@@ -26373,34 +26373,6 @@
     },
     {
       "kind": "word",
-      "label": "替る",
-      "reading": "かわる",
-      "levels": [
-        "N3"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1590820",
-          "levels": [
-            "N1",
-            "N2",
-            "N3"
-          ],
-          "sourceSpellings": [
-            "替わる",
-            "代わる",
-            "換わる",
-            "替る",
-            "代る",
-            "換る"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "獲る",
       "reading": "える",
       "levels": [
@@ -36682,6 +36654,12 @@
       "kind": "word",
       "label": "のぞく",
       "reading": "のぞく",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "真夏",
+      "reading": "まなつ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -53690,12 +53668,6 @@
     },
     {
       "kind": "word",
-      "label": "真夏",
-      "reading": "まなつ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "木陰",
       "reading": "こかげ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -67406,12 +67378,6 @@
     },
     {
       "kind": "word",
-      "label": "引ける",
-      "reading": "ひける",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "ナレーション",
       "reading": "なれーしょん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -68787,11 +68753,11 @@
   ],
   "totals": {
     "word": {
-      "total": 14074,
+      "total": 14072,
       "before": 5683,
-      "addedSourced": 1097,
+      "addedSourced": 1096,
       "addedEstimates": 273,
-      "after": 7053
+      "after": 7052
     },
     "grammar": {
       "total": 222,

@@ -78,8 +78,8 @@ function PassageTranslationReader({ questionId }: TranslationButtonProps) {
           {entry ? <>
             {passage?.transcribedImage && <p className="mb-2 text-xs text-slate-500">{t("以下原文转录自题目图片。")}</p>}
             {bySentence && passage?.sentences[index]?.combined && <p className="mb-2 text-xs text-slate-500">{t("这几句原文合在一起对照。")}</p>}
-            <p className="text-xs font-semibold text-slate-500">{t("日文原文")}</p>
-            <p lang="ja" className="mt-1 whitespace-pre-line break-words text-base leading-8">{entry.original}</p>
+            <p className="text-xs font-semibold text-slate-500">{t(entry.completedOriginal ? "填入答案后的日文" : "日文原文")}</p>
+            <p lang="ja" className="mt-1 whitespace-pre-line break-words text-base leading-8">{entry.completedOriginal ?? entry.original}</p>
             <button type="button" aria-expanded={revealed} aria-controls={`${id}-zh`} className={`mt-4 ${control}`} onClick={() => setRevealed(!revealed)}>
               {t(bySentence ? (revealed ? "隐藏本句译文" : "显示本句译文") : (revealed ? "隐藏本段译文" : "显示本段译文"))}
             </button>

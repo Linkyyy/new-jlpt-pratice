@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "revision": "626b1966d1403dee483c30452a9f6dda9d23ece705a30f1242f56e5c82cbb826",
+  "revision": "8e9eb85fde6eefbcc283ed7ebc650736c3bbe8a27edfa70ad9cf56d913edf9cf",
   "summary": {
     "questions": 9552,
     "papers": 102,
-    "units": 41488,
-    "terms": 14480,
+    "units": 41482,
+    "terms": 14478,
     "listeningQuestions": 2870,
     "transcripts": 2869,
-    "excludedFragments": 2571,
+    "excludedFragments": 2567,
     "grammarExpressions": 238,
     "idiomExpressions": 262
   },
   "definitionSummary": {
-    "matched": 14276,
+    "matched": 14274,
     "missing": 204,
-    "total": 14480
+    "total": 14478
   },
   "referenceSource": {
     "name": "Jonathan Waller / Tanos · Stephen Kraus (yomitan-jlpt-vocab)",
@@ -76,11 +76,11 @@
     "reviewRevision": "2026-10-22-whole-word-pos-and-orthography"
   },
   "qualitySummary": {
-    "excludedTerms": 2291,
+    "excludedTerms": 2283,
     "reasons": {
-      "personal_or_organization_name": 421,
-      "unverified_word_or_spelling": 1861,
-      "symbol_or_placeholder": 9
+      "personal_or_organization_name": 420,
+      "unverified_word_or_spelling": 1855,
+      "symbol_or_placeholder": 8
     }
   },
   "levels": [

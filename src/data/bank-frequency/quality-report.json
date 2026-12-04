@@ -1,10 +1,10 @@
 {
-  "revision": "626b1966d1403dee483c30452a9f6dda9d23ece705a30f1242f56e5c82cbb826",
-  "excludedTerms": 2291,
+  "revision": "8e9eb85fde6eefbcc283ed7ebc650736c3bbe8a27edfa70ad9cf56d913edf9cf",
+  "excludedTerms": 2283,
   "reasons": {
-    "personal_or_organization_name": 421,
-    "unverified_word_or_spelling": 1861,
-    "symbol_or_placeholder": 9
+    "personal_or_organization_name": 420,
+    "unverified_word_or_spelling": 1855,
+    "symbol_or_placeholder": 8
   },
   "excluded": [
     {
@@ -3729,11 +3729,11 @@
       "pos": "名词",
       "kind": "word",
       "reason": "personal_or_organization_name",
-      "occurrences": 3,
+      "occurrences": 2,
       "examples": [
         "imported:201112:N2:1:2842:23",
-        "imported:201112:N2:2:2864:45",
-        "imported:201507:N1:3:5355:65"
+        "imported:201507:N1:3:5355:65",
+        "imported:201507:N1:3:5356:66"
       ]
     },
     {
@@ -4180,7 +4180,7 @@
       "pos": "名词",
       "kind": "word",
       "reason": "unverified_word_or_spelling",
-      "occurrences": 10,
+      "occurrences": 8,
       "examples": [
         "imported:201112:N3:4:8888:88",
         "imported:201207:N3:4:8786:88",
@@ -9773,17 +9773,6 @@
         "imported:201412:N2:4:2266:86",
         "imported:201712:N1:4:4833:74",
         "imported:202607:N1:1:217157047615338:22"
-      ]
-    },
-    {
-      "label": "グラム",
-      "reading": "ぐらむ",
-      "pos": "名词",
-      "kind": "word",
-      "reason": "personal_or_organization_name",
-      "occurrences": 1,
-      "examples": [
-        "imported:201412:N3:2:8239:51"
       ]
     },
     {
@@ -15865,17 +15854,6 @@
       ]
     },
     {
-      "label": "ージー",
-      "reading": "ーじー",
-      "pos": "名词",
-      "kind": "word",
-      "reason": "symbol_or_placeholder",
-      "occurrences": 1,
-      "examples": [
-        "imported:201907:N1:2:4483:38"
-      ]
-    },
-    {
       "label": "顏",
       "reading": "顏",
       "pos": "名词",
@@ -17481,17 +17459,6 @@
       ]
     },
     {
-      "label": "バスケットボ",
-      "reading": "ばすけっとぼ",
-      "pos": "名词",
-      "kind": "word",
-      "reason": "unverified_word_or_spelling",
-      "occurrences": 1,
-      "examples": [
-        "imported:202107:N1:2:4173:39"
-      ]
-    },
-    {
       "label": "パラ",
       "reading": "ぱら",
       "pos": "名词",
@@ -18017,17 +17984,6 @@
       ]
     },
     {
-      "label": "シビ",
-      "reading": "しび",
-      "pos": "名词",
-      "kind": "word",
-      "reason": "unverified_word_or_spelling",
-      "occurrences": 1,
-      "examples": [
-        "imported:202107:N3:2:7018:52"
-      ]
-    },
-    {
       "label": "デュボワガスパール",
       "reading": "でゅぼわがすぱーる",
       "pos": "名词",
@@ -18472,17 +18428,6 @@
       ]
     },
     {
-      "label": "パンコン",
-      "reading": "ぱんこん",
-      "pos": "名词",
-      "kind": "word",
-      "reason": "unverified_word_or_spelling",
-      "occurrences": 1,
-      "examples": [
-        "imported:202112:N2:2:651:45"
-      ]
-    },
-    {
       "label": "パラージペーテル",
       "reading": "ぱらーじぺーてる",
       "pos": "名词",
@@ -18857,17 +18802,6 @@
         "imported:202207:N1:1:3951:24",
         "imported:202507:N1:3:198263127228294:60",
         "imported:202507:N1:3:84796260791749:61"
-      ]
-    },
-    {
-      "label": "インクピュー",
-      "reading": "いんくぴゅー",
-      "pos": "名词",
-      "kind": "word",
-      "reason": "unverified_word_or_spelling",
-      "occurrences": 1,
-      "examples": [
-        "imported:202207:N1:2:3963:36"
       ]
     },
     {
@@ -19302,7 +19236,7 @@
       "pos": "名词",
       "kind": "word",
       "reason": "unverified_word_or_spelling",
-      "occurrences": 3,
+      "occurrences": 2,
       "examples": [
         "imported:202207:N2:3:572:67",
         "imported:202207:N2:3:573:68",
@@ -20001,23 +19935,12 @@
       ]
     },
     {
-      "label": "ソフアー",
-      "reading": "そふあー",
-      "pos": "名词",
-      "kind": "word",
-      "reason": "unverified_word_or_spelling",
-      "occurrences": 1,
-      "examples": [
-        "imported:202307:N2:2:347:44"
-      ]
-    },
-    {
       "label": "ベルナールマリー",
       "reading": "べるなーるまりー",
       "pos": "名词",
       "kind": "word",
       "reason": "unverified_word_or_spelling",
-      "occurrences": 4,
+      "occurrences": 1,
       "examples": [
         "imported:202307:N2:2:351:48",
         "imported:202307:N2:2:352:49",
@@ -20840,7 +20763,7 @@
       "pos": "名词",
       "kind": "word",
       "reason": "unverified_word_or_spelling",
-      "occurrences": 4,
+      "occurrences": 1,
       "examples": [
         "imported:202407:N2:2:149:48",
         "imported:202407:N2:2:150:49",
@@ -21795,17 +21718,6 @@
       "occurrences": 1,
       "examples": [
         "imported:202507:N1:2:122457154898792:35"
-      ]
-    },
-    {
-      "label": "铺",
-      "reading": "铺",
-      "pos": "名词",
-      "kind": "word",
-      "reason": "unverified_word_or_spelling",
-      "occurrences": 1,
-      "examples": [
-        "imported:202507:N1:2:86474754702316:37"
       ]
     },
     {
@@ -27436,7 +27348,7 @@
       "surface": "繊細",
       "label": "繊細",
       "pos": "名詞",
-      "occurrences": 9
+      "occurrences": 6
     },
     {
       "reason": "na_adjective_pos",
@@ -27534,7 +27446,7 @@
       "surface": "好き",
       "label": "好き",
       "pos": "名詞",
-      "occurrences": 436
+      "occurrences": 433
     },
     {
       "reason": "na_adjective_pos",
@@ -27604,7 +27516,7 @@
       "surface": "可能",
       "label": "可能",
       "pos": "名詞",
-      "occurrences": 338
+      "occurrences": 335
     },
     {
       "reason": "na_adjective_pos",
@@ -27674,7 +27586,7 @@
       "surface": "温暖",
       "label": "温暖",
       "pos": "名詞",
-      "occurrences": 33
+      "occurrences": 24
     },
     {
       "reason": "na_adjective_pos",
@@ -27779,7 +27691,7 @@
       "surface": "きれい",
       "label": "きれい",
       "pos": "名詞",
-      "occurrences": 177
+      "occurrences": 174
     },
     {
       "reason": "na_adjective_pos",
@@ -27877,7 +27789,7 @@
       "surface": "大変",
       "label": "大変",
       "pos": "名詞",
-      "occurrences": 304
+      "occurrences": 301
     },
     {
       "reason": "na_adjective_pos",
@@ -28094,7 +28006,7 @@
       "surface": "様々",
       "label": "様々",
       "pos": "名詞",
-      "occurrences": 110
+      "occurrences": 107
     },
     {
       "reason": "na_adjective_pos",
@@ -28171,7 +28083,7 @@
       "surface": "自然",
       "label": "自然",
       "pos": "名詞",
-      "occurrences": 438
+      "occurrences": 435
     },
     {
       "reason": "na_adjective_pos",
@@ -28332,7 +28244,7 @@
       "surface": "身近",
       "label": "身近",
       "pos": "名詞",
-      "occurrences": 57
+      "occurrences": 54
     },
     {
       "reason": "na_adjective_pos",
@@ -28899,7 +28811,7 @@
       "surface": "貴重",
       "label": "貴重",
       "pos": "名詞",
-      "occurrences": 33
+      "occurrences": 30
     },
     {
       "reason": "na_adjective_pos",
@@ -28920,7 +28832,7 @@
       "surface": "手軽",
       "label": "手軽",
       "pos": "名詞",
-      "occurrences": 23
+      "occurrences": 20
     },
     {
       "reason": "na_adjective_pos",
@@ -34400,7 +34312,7 @@
   "morphologySummary": {
     "na_adjective_pos": {
       "forms": 787,
-      "occurrences": 13540
+      "occurrences": 13501
     },
     "unsupported_adjective_stem": {
       "forms": 88,
@@ -46573,11 +46485,11 @@
     "retainedAmbiguous": []
   },
   "audit": {
-    "total": 14480,
-    "polysemy": 2253,
+    "total": 14478,
+    "polysemy": 2252,
     "token": 467,
-    "level": 7894,
-    "ungraded": 7022,
+    "level": 7893,
+    "ungraded": 7021,
     "estimates": 486,
     "multipleGrades": 15
   }
