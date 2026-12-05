@@ -4,25 +4,20 @@ import { useI18n } from "@/lib/i18n";
 import { translatePeriod } from "@/lib/i18n/translate";
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
-import QuestionOverview from "./question-overview";
+import type { QuestionStatus } from "./question-overview";
+import SessionAnswerCard from "./session-answer-card";
 import Link from "next/link";
-import ResponsivePanel from "@/components/responsive-panel";
-import FloatingSettings from "@/components/floating-settings";
-import PassagePenSetting from "@/components/passage-pen-setting";
 import PenProvider from "@/components/pen-provider";
 import { useRouter } from "next/navigation";
-import type { OptionId } from "@/data/practice-question";
+import type { OptionId, PracticeQuestion } from "@/data/practice-question";
 import type { PracticePaper } from "@/data/practice-papers";
 import PracticeConfirmDialog, { type ConfirmationAction } from "./practice-confirm-dialog";
 import QuestionAnswer from "./question-answer";
 import ReadingWorkspace from "./reading-workspace";
 import { articleGroup, usesArticleDrawer } from "./article-questions";
 import ReviewToolbar from "./review-toolbar";
-import NavigationSettings from "./navigation-settings";
-import FontSizeSetting from "./font-size-setting";
 import { useQuestionSwipe } from "./use-question-swipe";
 import { useQuestionKeyboard } from "./use-question-keyboard";
-import QuestionFeedback from "@/components/question-feedback";
 import SessionResults, { type SelectedAnswers } from "./session-results";
 import FavoriteButton from "@/components/favorite-button";
 import QuestionBody from "@/components/question-body";
@@ -31,7 +26,7 @@ import { useStudyPersistence } from "./use-study-persistence";
 import { useQuestionFontSize } from "./use-question-font-size";
 import { isRandomPeriod, questionPeriod } from "@/data/random-practice";
 import { formatPeriod } from "@/data/bank-catalog";
-import { setUserPreferences, useUserPreferences } from "@/lib/user-preferences";
+import { useUserPreferences } from "@/lib/user-preferences";
 import { collectionReturnHref } from "../favorites/review-selection";
 
 interface PracticeExerciseProps {
@@ -139,6 +134,14 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
     if (confirmationAction === "leave") router.push(returnHref);
   }
 
+  function questionStatus(item: PracticeQuestion): QuestionStatus {
+    const current = answers[item.id];
+    if (!current) return "empty";
+    if (!current.submitted) return "draft";
+    if (item.correctOptionId === null) return "answered";
+    return current.selectedOptionId === item.correctOptionId ? "correct" : "incorrect";
+  }
+
   function goToQuestion(index: number) {
     if (index < 0 || index >= totalQuestions) return;
     setQuestionIndex(index);
@@ -233,42 +236,14 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
         </header>
 
         {finished && !showResults && <ReviewToolbar onReturn={() => setShowResults(true)} />}
-        <ResponsivePanel title={t("答题卡")} className="answer-card-panel" trigger={t(`答题卡 · 已提交 ${completedQuestions}/${totalQuestions}`)} headerAction={
-          <FloatingSettings title={t(finished ? "复习设置" : "练习设置")}>
-        <fieldset>
-          <legend className="sr-only">{t("答题与显示")}</legend>
-          <div className="grid gap-3">
-            {!finished && <>
-            <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm leading-6">
-              <input type="checkbox" name="instant-feedback" checked={instantFeedback} disabled={finished} onChange={(event) => setUserPreferences("practice", { instantFeedback: event.target.checked })} className="mt-1 h-4 w-4 shrink-0 accent-indigo-600 disabled:cursor-not-allowed" />
-              <span><span className="block font-semibold">{t("点击选项即显示答案")}</span></span>
-            </label>
-            </>}
-            <FontSizeSetting value={fontSize} onChange={setFontSize} />
-            <PassagePenSetting />
-          </div>
-          <p className="mt-3 text-xs leading-6 text-slate-500">{t("文章题完成全部小题后统一提交，即时判定仅用于独立题。已提交答案保持锁定。")}</p>
-        </fieldset>
-        <NavigationSettings swipeEnabled={swipeEnabled} buttonsEnabled={buttonsEnabled} keyboardEnabled={keyboardEnabled} onSwipeChange={value => setUserPreferences("practice", { swipeEnabled: value })} onButtonsChange={value => setUserPreferences("practice", { buttonsEnabled: value })} onKeyboardChange={value => setUserPreferences("practice", { keyboardEnabled: value })} />
-        {preferences.error && <p role="alert" className="mt-2 text-xs text-amber-800">{t(preferences.error)}</p>}
-        <p className="mt-4 text-xs leading-6 text-slate-500">{t("进度自动保存在当前浏览器，可从首页继续练习。")}{t(Boolean(paper.excludedCount) && ` ${paper.excludedCount} 题因资源缺失未计入本次练习。`)}</p>
-        <QuestionFeedback question={question} paper={paper} />
-          </FloatingSettings>
-        }>
-          <QuestionOverview paper={paper} currentIndex={questionIndex} onSelect={goToQuestion} getStatus={(item) => {
-            const answer = answers[item.id];
-            return answer?.submitted ? item.correctOptionId === null ? "answered" : answer.selectedOptionId === item.correctOptionId ? "correct" : "incorrect" : answer ? "draft" : "empty";
-          }} />
-</ResponsivePanel>
+        <SessionAnswerCard paper={paper} mode="practice" reviewing={finished} trigger={t(`答题卡 · 已提交 ${completedQuestions}/${totalQuestions}`)}
+          questionIndex={questionIndex} getStatus={questionStatus} onSelect={goToQuestion} fontSize={fontSize} onFontSizeChange={setFontSize} />
         <div className="session-content">
         {showResults ? (
           <SessionResults paper={paper} answers={selectedAnswers} headingRef={headingRef} onReview={goToQuestion} onRestart={() => requestConfirmation("restart")} />
         ) : (
           <>
-        <ReadingWorkspace question={question} questions={paper.questions} questionIndex={questionIndex} reviewing={finished} onNavigate={goToQuestion} getStatus={(item) => {
-            const answer = answers[item.id];
-            return answer?.submitted ? item.correctOptionId === null ? "answered" : answer.selectedOptionId === item.correctOptionId ? "correct" : "incorrect" : answer ? "draft" : "empty";
-          }} translateInline={finished || group.every(({ item }) => answers[item.id]?.submitted)}>
+        <ReadingWorkspace question={question} questions={paper.questions} questionIndex={questionIndex} reviewing={finished} onNavigate={goToQuestion} getStatus={questionStatus} translateInline={finished || group.every(({ item }) => answers[item.id]?.submitted)}>
         <section {...swipe} aria-labelledby="question-title" className="question-card relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
           <h1 ref={headingRef} tabIndex={-1} id="question-title" className="pr-12 scroll-mt-6 text-xl font-bold outline-none sm:text-2xl">{t("第 {0} 题 · {1}", { 0: questionIndex + 1, 1: t(question.category) })}{!followQuestionOrder && question.sourceQuestionNumber != null && t(" · 原题号 {0}", { 0: question.sourceQuestionNumber })}</h1>
           {sourcePeriod && <p className="mt-1 text-xs leading-5 text-slate-500">{t("题目来源：{0}", { 0: t(formatPeriod(sourcePeriod)) })}</p>}

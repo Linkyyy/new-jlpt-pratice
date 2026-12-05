@@ -7,8 +7,8 @@ import type { PracticeQuestion } from "@/data/practice-question";
 import QuestionBody from "@/components/question-body";
 import { passageTranslationLocation } from "@/data/passage-translation";
 import { articleGroup, articleGroupKey, usesArticleDrawer } from "./article-questions";
+import type { QuestionStatus } from "./question-overview";
 
-type QuestionStatus = "empty" | "draft" | "correct" | "incorrect" | "answered";
 const statusLabels: Record<QuestionStatus, string> = { empty: "未作答", draft: "待提交", correct: "回答正确", incorrect: "回答错误", answered: "已作答" };
 interface ReadingWorkspaceProps {
   question: PracticeQuestion;
@@ -17,7 +17,7 @@ interface ReadingWorkspaceProps {
   reviewing?: boolean;
   onNavigate: (index: number) => void;
   getStatus: (question: PracticeQuestion) => QuestionStatus;
-  translateInline?: boolean;
+  translateInline: boolean;
   children: ReactNode;
 }
 
@@ -71,8 +71,10 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
   const group = articleGroup(questions, question);
   const listening = question.category === "听力";
   const translationId = group[0].item.id;
-  const translation = translateInline !== undefined ? passageTranslationLocation(translationId) : undefined;
-  const inlineTranslation = translation && { questionId: translationId, enabled: Boolean(translateInline), bySentence: translation.level === "N1" };
+  const translation = passageTranslationLocation(translationId);
+  const hasPassageText = Boolean(question.passage?.trim());
+  const [bySentence, setBySentence] = useState(translation?.level === "N1");
+  const inlineTranslation = translation && { questionId: translationId, enabled: translateInline, bySentence: hasPassageText && bySentence };
   const articleTitle = listening ? "听力材料" : question.category === "语法" ? "语法文章" : "阅读文章";
 
   useLayoutEffect(() => {
@@ -240,7 +242,12 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
   return (
     <div className={`reading-workspace${listening ? "" : " reading-workspace-written"}`}>
       <article ref={articleRef} tabIndex={listening ? undefined : 0} aria-label={t(articleTitle)} className="reading-article rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
-        <h2 className="text-lg font-bold">{t(articleTitle)}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <h2 className="text-lg font-bold">{t(articleTitle)}</h2>
+          {translateInline && translation && hasPassageText && <button type="button" onClick={() => setBySentence(value => !value)} className="min-h-11 rounded-lg border border-slate-200 px-3 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 focus-visible:outline-2 focus-visible:outline-indigo-500">
+            {t(bySentence ? "按段查看" : "按句查看")}
+          </button>}
+        </div>
         <p className="mt-2 text-xs leading-6 text-slate-500">{t(listening ? "本段共" : "本篇共")}{group.length} {t("题 · 拖动底部题目栏调整高度，点击可展开或收起。")}</p>
         <QuestionBody question={question} part="passage" audioGroupId={listening ? articleGroupKey(question) : undefined} inlineTranslation={inlineTranslation} />
       </article>

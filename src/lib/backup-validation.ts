@@ -64,8 +64,20 @@ function isAttempt(v: unknown): v is StudyAttempt {
   if (v.status === "completed" && (!timestamp(v.completedAt) || v.completedAt < v.createdAt || v.deadline !== null)) return false;
   if (v.status !== "completed" && v.completedAt !== null) return false;
   if (v.examTiming !== undefined && (v.mode !== "exam" || (v.examTiming !== "timed" && v.examTiming !== "untimed"))) return false;
+  if (v.examStage !== undefined) {
+    if (v.mode !== "exam" || v.type !== "all" || v.status === "ready"
+      || v.examStage !== "written" && v.examStage !== "break" && v.examStage !== "listening"
+      || v.status === "completed" && v.examStage !== "listening") return false;
+    const firstListening = v.questions.findIndex(question => question.category === "听力");
+    if (firstListening <= 0) return false;
+    const listening = v.questions.slice(firstListening);
+    if (listening.some(question => question.category !== "听力")) return false;
+    if (v.status === "active" && (v.examStage === "written" ? Number(v.questionIndex) >= firstListening : Number(v.questionIndex) < firstListening)) return false;
+    const answers = v.answers;
+    if (v.examStage !== "listening" && listening.some(question => answers[question.id] !== undefined)) return false;
+  }
   if (v.examTiming === "untimed") {
-    if (v.deadline !== null || v.examDurationSeconds !== undefined || v.timedOut) return false;
+    if ((v.examStage === "break" ? v.deadline === null : v.deadline !== null) || v.examDurationSeconds !== undefined || v.timedOut) return false;
     if (v.status === "ready" ? v.examStartedAt !== undefined : !timestamp(v.examStartedAt)) return false;
   } else if (v.examStartedAt !== undefined || v.mode === "exam" && v.status === "active" && v.deadline === null) return false;
   if (v.mode === "practice" && (v.status === "ready" || v.deadline !== null)) return false;

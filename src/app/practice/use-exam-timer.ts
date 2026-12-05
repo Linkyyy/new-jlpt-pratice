@@ -2,21 +2,29 @@
 
 import { useEffect, useEffectEvent, useState } from "react";
 
+function secondsUntil(deadline: number) {
+  return Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+}
+
 export function useExamTimer(durationSeconds: number | null, onExpire: () => void, initialDeadline: number | null, initialStartedAt?: number) {
   const [deadline, setDeadline] = useState<number | null>(initialDeadline);
   const [startedAt, setStartedAt] = useState(initialStartedAt);
-  const [remainingSeconds, setRemainingSeconds] = useState(() => initialDeadline === null ? durationSeconds ?? 0 : Math.max(0, Math.ceil((initialDeadline - Date.now()) / 1000)));
+  const [remainingSeconds, setRemainingSeconds] = useState(() => initialDeadline === null ? durationSeconds ?? 0 : secondsUntil(initialDeadline));
   const expire = useEffectEvent(onExpire);
 
   useEffect(() => {
     if (deadline === null) return;
+    const end = deadline;
     function updateTime() {
-      const remaining = Math.max(0, Math.ceil(((deadline ?? 0) - Date.now()) / 1000));
+      const remaining = secondsUntil(end);
       setRemainingSeconds(remaining);
-      if (remaining === 0) expire();
+      if (remaining === 0) {
+        window.clearInterval(interval);
+        expire();
+      }
     }
-    updateTime();
     const interval = window.setInterval(updateTime, 1000);
+    updateTime();
     document.addEventListener("visibilitychange", updateTime);
     return () => {
       window.clearInterval(interval);
@@ -24,20 +32,22 @@ export function useExamTimer(durationSeconds: number | null, onExpire: () => voi
     };
   }, [deadline]);
 
-  function start() {
-    const now = Date.now();
-    if (durationSeconds === null) {
-      setStartedAt(now);
+  function start(limit = durationSeconds, startTime = Date.now()) {
+    if (limit === null) {
+      setStartedAt(startTime);
+      setDeadline(null);
+      setRemainingSeconds(0);
       return;
     }
-    setRemainingSeconds(durationSeconds);
-    setDeadline(now + durationSeconds * 1000);
+    const end = startTime + limit * 1000;
+    setRemainingSeconds(secondsUntil(end));
+    setDeadline(end);
   }
 
   function stop(): number {
     const now = Date.now();
     if (durationSeconds === null) return Math.max(0, Math.floor((now - (startedAt ?? now)) / 1000));
-    const remaining = deadline === null ? remainingSeconds : Math.max(0, Math.ceil((deadline - now) / 1000));
+    const remaining = deadline === null ? remainingSeconds : secondsUntil(deadline);
     setRemainingSeconds(remaining);
     setDeadline(null);
     return Math.max(0, durationSeconds - remaining);

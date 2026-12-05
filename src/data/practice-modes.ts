@@ -12,6 +12,7 @@ export const examTimings = [
 ] as const;
 export type ExamTiming = (typeof examTimings)[number]["value"];
 export type ExamQuestionCounts = Partial<Record<QuestionCategory, number>>;
+export const EXAM_BREAK_SECONDS = 30 * 60;
 
 // Specialty practice assigns more time to grammar and reading. The combined
 // written and listening limits match the JLPT totals.

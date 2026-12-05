@@ -228,6 +228,54 @@ test("untimed exams save their start and drafts across reloads without a deadlin
   assert.equal(restored.api.studyScore(completed).correct, 1);
 });
 
+const fullExam = { ...paper, id: "N2-2026-all", typeLabel: "整卷练习", questions: [
+  ...paper.questions,
+  { ...paper.questions[0], id: "listening", category: "听力" },
+] };
+
+test("a full exam preserves the break and locks the written section across tabs", () => {
+  const clock = controlledClock(), s = store(undefined, clock.Clock);
+  const { attempt } = s.api.createStudyAttempt(fullExam, "exam");
+  const written = { ...state(attempt), status: "active", examStage: "written", examDurationSeconds: 120,
+    deadline: clock.Clock.now() + 120_000, answers: { one: { selectedOptionId: "A", submitted: false } } };
+  assert.equal(s.api.updateStudyAttempt(attempt.id, written).ok, true);
+  assert.equal(s.api.updateStudyAttempt(attempt.id, { ...written, questionIndex: 2 }).ok, false);
+
+  const rest = { ...written, questionIndex: 2, examStage: "break", deadline: clock.tick(25_000) + 1_800_000, elapsedSeconds: 25, answers: {} };
+  assert.equal(s.api.updateStudyAttempt(attempt.id, rest).ok, true);
+  const restored = store(s.read(), clock.Clock), saved = restored.read().attempts[0];
+  assert.equal(saved.examStage, "break");
+  assert.equal(saved.deadline, rest.deadline);
+  assert.equal(restored.api.questionTrails(restored.read()).size, 0);
+  assert.equal(restored.api.updateStudyAttempt(attempt.id, written).ok, false);
+  assert.equal(restored.api.updateStudyAttempt(attempt.id, { ...rest, deadline: rest.deadline + 1000 }).ok, false);
+  assert.equal(restored.api.updateStudyAttempt(attempt.id, { ...rest, answers: { one: { selectedOptionId: "B", submitted: false } } }).ok, false);
+
+  const listening = { ...rest, examStage: "listening", examDurationSeconds: 60, deadline: clock.tick(30_000) + 60_000 };
+  assert.equal(restored.api.updateStudyAttempt(attempt.id, listening).ok, true);
+  assert.equal(restored.api.updateStudyAttempt(attempt.id, rest).ok, false);
+  assert.equal(restored.api.updateStudyAttempt(attempt.id, { ...listening, status: "completed", deadline: null, elapsedSeconds: 30, answers: {
+    one: { selectedOptionId: "A", submitted: true }, listening: { selectedOptionId: "A", submitted: true },
+  } }).ok, true);
+  const completed = restored.read().attempts[0];
+  assert.equal(completed.elapsedSeconds, 30);
+  assert.equal(restored.api.studyScore(completed).correct, 2);
+});
+
+test("untimed full exams store a deadline for the break only", () => {
+  const clock = controlledClock(), s = store(undefined, clock.Clock);
+  const { attempt } = s.api.createStudyAttempt(fullExam, "exam", "untimed");
+  const written = { ...state(attempt), status: "active", examStage: "written", examStartedAt: clock.Clock.now() };
+  assert.equal(s.api.updateStudyAttempt(attempt.id, written).ok, true);
+  const rest = { ...written, examStage: "break", questionIndex: 2, elapsedSeconds: 10, deadline: clock.tick(10_000) + 1_800_000 };
+  assert.equal(s.api.updateStudyAttempt(attempt.id, { ...rest, deadline: null }).ok, false);
+  assert.equal(s.api.updateStudyAttempt(attempt.id, rest).ok, true);
+  const listening = { ...rest, examStage: "listening", examStartedAt: clock.tick(1_801_000) };
+  assert.equal(s.api.updateStudyAttempt(attempt.id, listening).ok, false);
+  assert.equal(s.api.updateStudyAttempt(attempt.id, { ...listening, deadline: null }).ok, true);
+  assert.equal(s.api.isStudyData(s.read()), true);
+});
+
 test("group drafts are saved without credit, group submissions are atomic and cannot be rewritten", () => {
   const s = store(), a = s.api.createStudyAttempt(paper, "practice").attempt;
   const draft = { one: { selectedOptionId: "A", submitted: false }, two: { selectedOptionId: "B", submitted: false } };

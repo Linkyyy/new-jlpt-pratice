@@ -44,7 +44,7 @@ export default function PracticeHome() {
   const resumable = [...selectedAttempts].filter(a => a.status !== "completed").sort((a, b) => b.updatedAt - a.updatedAt)[0];
   let examDuration: number | undefined;
   if (mode === "exam" && examTiming === "timed" && questionCount > 0) {
-    if (resumable?.status === "active") {
+    if (resumable?.status === "active" && !resumable.examStage) {
       examDuration = resumable.examDurationSeconds ?? getLegacyExamDuration(resumable.questions.length);
     } else if (!random) {
       const sectionCounts: ExamQuestionCounts = {};

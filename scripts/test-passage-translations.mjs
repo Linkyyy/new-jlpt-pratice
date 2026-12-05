@@ -136,13 +136,14 @@ test("sentence and paragraph buttons fit the rendered original, including passag
       if (passage.transcribedImage || checked.has(position)) continue;
       checked.add(position);
       const { passage: text, richText: html } = questions.get(questionId);
-      const entries = level === "N1" ? passageSentences(passage) : passage.paragraphs;
-      const insertAfter = entries.map(({ original }) => ({ original, content: createElement("i", { "data-test-translation-end": "" }) }));
       const base = renderToStaticMarkup(createElement(richContent.default, { text, html }));
-      const annotated = renderToStaticMarkup(createElement(richContent.default, { text, html, insertAfter }));
-      assert.equal((annotated.match(/data-test-translation-end=/g) ?? []).length, insertAfter.length, questionId);
-      const stripAnnotation = annotated.replace(/<i data-test-translation-end=""><\/i>|<span data-passage-node="\d+" data-passage-offset="\d+">|<\/span>/g, "");
-      assert.equal(stripAnnotation, base.replace(/<\/span>/g, ""), questionId);
+      for (const entries of [passage.paragraphs, passageSentences(passage)]) {
+        const insertAfter = entries.map(({ original }) => ({ original, content: createElement("i", { "data-test-translation-end": "" }) }));
+        const annotated = renderToStaticMarkup(createElement(richContent.default, { text, html, insertAfter }));
+        assert.equal((annotated.match(/data-test-translation-end=/g) ?? []).length, insertAfter.length, questionId);
+        const stripAnnotation = annotated.replace(/<i data-test-translation-end=""><\/i>|<span data-passage-node="\d+" data-passage-offset="\d+">|<\/span>/g, "");
+        assert.equal(stripAnnotation, base.replace(/<\/span>/g, ""), questionId);
+      }
     }
   }
 });

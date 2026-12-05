@@ -20,6 +20,8 @@ export interface StudyQuestion {
   readonly sourceQuestionNumber?: number | null;
 }
 export interface StudyAnswer { readonly selectedOptionId: OptionId; readonly submitted: boolean; readonly submittedAt?: number }
+const examStageOrder = { written: 0, break: 1, listening: 2 } as const;
+export type ExamStage = keyof typeof examStageOrder;
 export interface StudyAttempt {
   readonly id: string;
   readonly paperId: string;
@@ -31,6 +33,7 @@ export interface StudyAttempt {
   readonly periodLabel: string;
   readonly mode: PracticeMode;
   readonly examTiming?: ExamTiming;
+  readonly examStage?: ExamStage;
   readonly createdAt: number;
   readonly updatedAt: number;
   readonly completedAt: number | null;
@@ -50,7 +53,7 @@ export interface StudyData { readonly version: 1; readonly attempts: readonly St
 interface StudySnapshot { readonly data: StudyData; readonly ready: boolean; readonly error: string | null }
 export type StudyResult = { ok: true } | { ok: false; error: string };
 export type StudyPatch = Pick<StudyAttempt,
-  "status" | "questionIndex" | "deadline" | "examDurationSeconds" | "examStartedAt" | "elapsedSeconds" | "timedOut" | "fontSize" | "mobileFontSize"
+  "status" | "questionIndex" | "examStage" | "deadline" | "examDurationSeconds" | "examStartedAt" | "elapsedSeconds" | "timedOut" | "fontSize" | "mobileFontSize"
 > & { answers: StudyAttempt["answers"] };
 
 const empty: StudyData = { version: 1, attempts: [], activityDays: [] };
@@ -123,6 +126,15 @@ export function updateStudyAttempt(id: string, patch: StudyPatch): StudyResult {
     if (Object.entries(patch.answers).some(([key, value]) => value?.selectedOptionId !== current.answers[key]?.selectedOptionId || value?.submitted !== current.answers[key]?.submitted)) return { ok: false, error: "这次作答已交卷，历史成绩不可修改。" };
     return { ok: true };
   }
+  if (current.examStage && (!patch.examStage || examStageOrder[patch.examStage] < examStageOrder[current.examStage]
+    || current.examStage === patch.examStage && patch.status === "active"
+      && (current.deadline !== patch.deadline || current.examStartedAt !== patch.examStartedAt))) {
+    return { ok: false, error: "考试进度已在其他页面更新，请刷新后继续。" };
+  }
+  if ((current.examStage === "break" || current.examStage === "listening") && current.questions.some(question => {
+    const answer = patch.answers[question.id];
+    return question.category !== "听力" && answer !== undefined && answer.selectedOptionId !== current.answers[question.id]?.selectedOptionId;
+  })) return { ok: false, error: "笔试已提交，请刷新后继续。" };
   if (current.mode === "practice" && Object.entries(patch.answers).some(([key, answer]) => current.answers[key]?.submitted && answer && (answer.selectedOptionId !== current.answers[key]?.selectedOptionId || !answer.submitted))) return { ok: false, error: "这道题已在其他页面提交，请刷新以同步记录。" };
   return commit(data => {
     const latest = data.attempts.find(a => a.id === id)!;

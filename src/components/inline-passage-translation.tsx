@@ -47,7 +47,7 @@ export default function InlinePassageTranslation({ questionId, enabled, bySenten
   return <>
     {text ? <RichContent text={text} html={html} lang="ja" className={className} insertAfter={entries?.map(entry => ({
       original: entry.original,
-      content: <TranslationToggle entry={entry} bySentence={bySentence} />,
+      content: <TranslationToggle key={bySentence ? "sentence" : "paragraph"} entry={entry} bySentence={bySentence} />,
     }))} /> : entries && <div className={className}>
       <p className="text-xs text-slate-500">{t("以下原文转录自题目图片。")}</p>
       {entries.map((entry, index) => <p key={index} className="mt-3" lang="ja">{entry.original}<TranslationToggle entry={entry} bySentence={false} /></p>)}

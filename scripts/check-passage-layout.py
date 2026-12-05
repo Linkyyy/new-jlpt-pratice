@@ -233,8 +233,15 @@ def check_question_pen(browser, base):
         expect(radio).not_to_be_checked()
 
         option.tap()
+        expect(radio).to_be_checked()
+        expect(ink).to_have_count(1)
+        second_radio = question.locator(".answer-option").nth(1).get_by_role("radio")
+        second_radio.tap()
+        expect(second_radio).to_be_checked()
+        expect(pen).to_have_attribute("aria-pressed", "true")
+        question.locator(".question-prompt").tap()
         expect(ink).to_have_count(2)
-        expect(radio).not_to_be_checked()
+        expect(second_radio).to_be_checked()
         toolbar.get_by_role("button", name="撤销上一笔").tap()
         expect(ink).to_have_count(1)
         pen.tap()
@@ -278,11 +285,32 @@ def check_desktop_question_pen(browser, base, width, height):
         assert pen.bounding_box() == button
 
         option = page.locator(".question-card .answer-option").first
+        option_radio = option.get_by_role("radio")
+        ink = page.locator(".question-card .passage-ink g polyline")
         option.click()
-        expect(page.locator(".question-card .passage-ink g polyline")).to_have_count(1)
+        expect(option_radio).to_be_checked()
+        expect(ink).to_have_count(0)
+
+        second = page.locator(".question-card .answer-option").nth(1)
+        second.scroll_into_view_if_needed()
+        box = second.bounding_box()
+        x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x - 60, y, steps=6)
+        page.mouse.up()
+        expect(ink).to_have_count(1)
+        expect(option_radio).to_be_checked()
+        second_radio = second.get_by_role("radio")
+        expect(second_radio).not_to_be_checked()
+        second_radio.focus()
+        page.keyboard.press("Space")
+        expect(second_radio).to_be_checked()
+        expect(ink).to_have_count(1)
+        expect(pen).to_have_attribute("aria-pressed", "true")
         pen.click()
         option.click()
-        expect(option.get_by_role("radio")).to_be_checked()
+        expect(option_radio).to_be_checked()
 
         page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
         assert pen.bounding_box() == button
