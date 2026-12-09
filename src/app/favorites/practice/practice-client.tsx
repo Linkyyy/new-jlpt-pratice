@@ -23,6 +23,7 @@ interface Selection {
   order: CollectionPracticeOrder;
   limit: CollectionPracticeLimit;
   attemptId: string | null;
+  requestedQuestionId: string | null;
 }
 
 export default function FavoritePracticeClient() {
@@ -51,7 +52,8 @@ export default function FavoritePracticeClient() {
   const orderLabel = collectionPracticeOrders.find(item => item.value === order)!.label;
   const typeLabel = saved?.typeLabel ?? (params.has("order") ? `${baseLabel} · ${orderLabel}` : baseLabel);
   return <SelectedFavorites key={params.toString()} initialIds={ids} initialInsights={insights} folderName={folderName}
-    paperId={saved?.paperId ?? `${view}-practice`} typeLabel={typeLabel} {...{ category, level, view, order, limit, attemptId }} />;
+    paperId={saved?.paperId ?? `${view}-practice`} typeLabel={typeLabel} requestedQuestionId={saved ? params.get("question") : null}
+    {...{ category, level, view, order, limit, attemptId }} />;
 }
 
 function Feedback({ message, retry }: { message: string; retry?: () => void }) {
@@ -59,7 +61,7 @@ function Feedback({ message, retry }: { message: string; retry?: () => void }) {
   return <main className="min-h-screen bg-slate-50 p-6 text-slate-900"><section className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-6"><h1 className="text-xl font-bold">{t("收藏题练习")}</h1><p role="status" className="mt-4 leading-7 text-slate-600">{t(message)}</p><div className="mt-5 flex flex-wrap gap-4">{retry && <button type="button" onClick={retry} className="min-h-11 px-3 font-semibold text-indigo-600">{t("重新加载")}</button>}<Link href="/favorites" className="inline-flex min-h-11 items-center font-semibold text-indigo-600">{t("返回收藏题库")}</Link></div></section></main>;
 }
 
-function SelectedFavorites({ initialIds, initialInsights, folderName, category, level, attemptId, view, order, limit, paperId, typeLabel }: Selection & {
+function SelectedFavorites({ initialIds, initialInsights, folderName, category, level, attemptId, requestedQuestionId, view, order, limit, paperId, typeLabel }: Selection & {
   initialIds: readonly string[];
   initialInsights: ReadonlyMap<string, QuestionInsight>;
   folderName: string;
@@ -102,7 +104,8 @@ function SelectedFavorites({ initialIds, initialInsights, folderName, category, 
     void load();
     return () => controller.abort();
   }, [ids, insights, label, category, level, retry, attemptId, view, order, limit, paperId, typeLabel]);
-  if (state.paper) return <StudySession paper={state.paper} mode="practice" />;
+  if (state.paper) return <StudySession paper={state.paper} mode="practice" requestedQuestion={requestedQuestionId !== null}
+    initialQuestionIndex={requestedQuestionId === null ? 0 : state.paper.questions.findIndex(question => question.id === requestedQuestionId)} />;
   if (!state.message) return <LoadingSkeleton label="正在准备所选收藏题目……" variant="question" fullPage />;
   return <Feedback message={state.message} retry={() => { setState({}); setRetry((value) => value + 1); }} />;
 }

@@ -55,6 +55,21 @@ test("random practice URLs preserve the saved seed and restarting creates indepe
   assert.equal(s.read().attempts[1].year, nextYear);
 });
 
+test("history answer-sheet links address a question within the saved attempt", () => {
+  const { api } = store();
+  const exam = api.createStudyAttempt(paper, "exam", "untimed").attempt;
+  const examUrl = new URL(api.studyAttemptUrl(exam, "two"), "https://test.local");
+  assert.equal(examUrl.pathname, "/practice");
+  assert.equal(examUrl.searchParams.get("attempt"), exam.id);
+  assert.equal(examUrl.searchParams.get("question"), "two");
+  assert.equal(examUrl.searchParams.get("timing"), "untimed");
+  const collection = api.createStudyAttempt({ ...paper, id: "favorites-practice", source: "favorites", year: "favorites" }, "practice").attempt;
+  const collectionUrl = new URL(api.studyAttemptUrl(collection, "one"), "https://test.local");
+  assert.equal(collectionUrl.pathname, "/favorites/practice");
+  assert.equal(collectionUrl.searchParams.get("attempt"), collection.id);
+  assert.equal(collectionUrl.searchParams.get("question"), "one");
+});
+
 test("new attempts use remembered font sizes while saved attempts keep their own sizes", () => {
   const s = store(), first = s.api.createStudyAttempt(paper, "practice").attempt;
   s.preferences.setUserPreferences("practice", { fontSize: 24, mobileFontSize: 20 });

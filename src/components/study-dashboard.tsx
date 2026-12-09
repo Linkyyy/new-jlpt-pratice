@@ -4,6 +4,7 @@ import { useI18n } from "@/lib/i18n";
 import { translatePeriod } from "@/lib/i18n/translate";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Locale } from "@/lib/display-preferences";
 import { studyAttemptUrl, studyModeLabel, studyScore, studySummary, type StudyAttempt, type StudyData } from "@/lib/study-store";
 
@@ -13,19 +14,22 @@ export function attemptTitle(attempt: StudyAttempt, t: (text: string) => string 
   return `${t(attempt.level)} · ${period} · ${t(attempt.typeLabel)}`;
 }
 export function studyDate(time: number, locale: Locale = "zh") { return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : locale, { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(time); }
-export function AttemptCard({ attempt }: { attempt: StudyAttempt }) {
+export function AttemptCard({ attempt, children }: { attempt: StudyAttempt; children?: ReactNode }) {
   const { t, locale } = useI18n();
   const score = studyScore(attempt), completed = attempt.status === "completed";
   const chosen = Object.keys(attempt.answers).length;
-  return <article className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4">
-    <div className="min-w-0 flex-1">
-      <Link href={`/history/${encodeURIComponent(attempt.id)}`} className="block text-sm font-semibold leading-6 text-slate-900 hover:text-indigo-600">{attemptTitle(attempt, t)}</Link>
-      <p className="mt-1 text-xs leading-5 text-slate-500">{studyDate(attempt.completedAt ?? attempt.updatedAt, locale)} · {t(studyModeLabel(attempt))} · {t(completed ? score.pendingAnswers ? `已提交 ${score.answered}/${score.total} 题` : `答对 ${score.correct}/${score.total} 题` : attempt.status === "ready" ? "待开始" : `已${attempt.mode === "exam" ? "选择" : "提交"} ${attempt.mode === "exam" ? chosen : score.answered}/${score.total} 题`)}</p>
+  return <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
+    <div className="flex items-center justify-between gap-4">
+      <div className="min-w-0 flex-1">
+        <Link href={`/history/${encodeURIComponent(attempt.id)}`} className="block text-sm font-semibold leading-6 text-slate-900 hover:text-indigo-600">{attemptTitle(attempt, t)}</Link>
+        <p className="mt-1 text-xs leading-5 text-slate-500">{studyDate(attempt.completedAt ?? attempt.updatedAt, locale)} · {t(studyModeLabel(attempt))} · {t(completed ? score.pendingAnswers ? `已提交 ${score.answered}/${score.total} 题` : `答对 ${score.correct}/${score.total} 题` : attempt.status === "ready" ? "待开始" : `已${attempt.mode === "exam" ? "选择" : "提交"} ${attempt.mode === "exam" ? chosen : score.answered}/${score.total} 题`)}</p>
+      </div>
+      <div className="shrink-0 text-right">
+        {completed && (score.pendingAnswers ? <p className="text-xs font-semibold text-slate-500">{t(score.gradedTotal > 0 ? "部分答案待核对" : "参考答案待补充")}</p> : <p className="text-lg font-bold tabular-nums text-indigo-600">{score.score}<span className="ml-0.5 text-sm font-normal">/ {score.maxScore}</span></p>)}
+        <div className="flex items-center justify-end gap-2"><Link href={studyAttemptUrl(attempt)} className="inline-flex min-h-9 items-center text-sm font-semibold text-indigo-600 hover:underline">{t(completed ? "复习 →" : "继续 →")}</Link></div>
+      </div>
     </div>
-    <div className="shrink-0 text-right">
-      {completed && (score.pendingAnswers ? <p className="text-xs font-semibold text-slate-500">{t(score.gradedTotal > 0 ? "部分答案待核对" : "参考答案待补充")}</p> : <p className="text-lg font-bold tabular-nums text-indigo-600">{score.score}<span className="ml-0.5 text-sm font-normal">/ {score.maxScore}</span></p>)}
-      <div className="flex items-center justify-end gap-2"><Link href={studyAttemptUrl(attempt)} className="inline-flex min-h-9 items-center text-sm font-semibold text-indigo-600 hover:underline">{t(completed ? "复习 →" : "继续 →")}</Link></div>
-    </div>
+    {children}
   </article>;
 }
 export function StudyStats({ data, ready }: { data: StudyData; ready: boolean }) {

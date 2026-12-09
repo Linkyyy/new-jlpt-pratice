@@ -36,7 +36,7 @@ const examPanel = "session-content exam-ready lg:col-span-2 rounded-2xl border b
 const primaryButton = "min-h-12 rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600";
 const secondaryButton = "min-h-12 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40";
 
-export default function ExamSession({ paper, attempt, initialSaveError, initialQuestionIndex = 0, onRestart }: { paper: PracticePaper; attempt: StudyAttempt; initialSaveError: string | null; initialQuestionIndex?: number; onRestart: () => void }) {
+export default function ExamSession({ paper, attempt, initialSaveError, initialQuestionIndex = 0, initialReview = false, onRestart }: { paper: PracticePaper; attempt: StudyAttempt; initialSaveError: string | null; initialQuestionIndex?: number; initialReview?: boolean; onRestart: () => void }) {
   const { t, locale } = useI18n();
   const { fontSize, setFontSize, savedFontSizes } = useQuestionFontSize(attempt);
   const router = useRouter();
@@ -54,7 +54,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
     return Math.max(listeningStart, initialQuestionIndex);
   });
   const [answers, setAnswers] = useState<SelectedAnswers>(() => Object.fromEntries(Object.entries(attempt.answers).filter(([, a]) => a).map(([id, a]) => [id, a!.selectedOptionId])));
-  const [showResults, setShowResults] = useState(attempt.status === "completed");
+  const [showResults, setShowResults] = useState(attempt.status === "completed" && !initialReview);
   const [timedOut, setTimedOut] = useState(attempt.timedOut);
   const [elapsedSeconds, setElapsedSeconds] = useState(attempt.elapsedSeconds);
   const preferences = useUserPreferences();

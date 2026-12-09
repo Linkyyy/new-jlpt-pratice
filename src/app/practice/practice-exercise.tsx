@@ -32,6 +32,7 @@ import { collectionReturnHref } from "../favorites/review-selection";
 interface PracticeExerciseProps {
   paper: PracticePaper;
   initialQuestionIndex?: number;
+  initialReview?: boolean;
   attempt: StudyAttempt;
   initialSaveError: string | null;
   onRestart: () => void;
@@ -45,13 +46,13 @@ interface AnswerState {
 const primaryButton = "min-h-12 rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500";
 const secondaryButton = "min-h-12 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40";
 
-export default function PracticeExercise({ paper, attempt, initialSaveError, onRestart, initialQuestionIndex = 0 }: PracticeExerciseProps) {
+export default function PracticeExercise({ paper, attempt, initialSaveError, onRestart, initialQuestionIndex = 0, initialReview = false }: PracticeExerciseProps) {
   const { t, locale } = useI18n();
   const router = useRouter();
   const [questionIndex, setQuestionIndex] = useState(initialQuestionIndex);
   const [answers, setAnswers] = useState<Partial<Record<string, AnswerState>>>(attempt.answers);
   const [finished, setFinished] = useState(attempt.status === "completed");
-  const [showResults, setShowResults] = useState(attempt.status === "completed");
+  const [showResults, setShowResults] = useState(attempt.status === "completed" && !initialReview);
   const preferences = useUserPreferences();
   const { instantFeedback, swipeEnabled, buttonsEnabled, keyboardEnabled } = preferences.data.practice;
   const { fontSize, setFontSize, savedFontSizes } = useQuestionFontSize(attempt);

@@ -1,6 +1,6 @@
 import type { PracticeQuestion } from "@/data/practice-question";
 
-export function sourcePaper(question: PracticeQuestion): string {
+export function sourcePaper(question: Pick<PracticeQuestion, "id" | "level">): string {
   return question.id.startsWith("imported:") ? question.id.split(":").slice(0, 4).join(":") : question.id.match(/^N[1-5]-\d{4}/)?.[0] ?? question.level;
 }
 

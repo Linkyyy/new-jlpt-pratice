@@ -161,10 +161,15 @@ export function matchesStudyPaper(attempt: StudyAttempt, paper: PracticePaper, m
 export function latestStudyAttempt(data: StudyData, paperId?: string, mode?: PracticeMode) {
   return [...data.attempts].filter(a => a.status === "active" && (!paperId || a.paperId === paperId) && (!mode || a.mode === mode)).sort((a, b) => b.updatedAt - a.updatedAt)[0];
 }
-export function studyAttemptUrl(attempt: StudyAttempt) {
-  if (attempt.source === "favorites") return `/favorites/practice?attempt=${encodeURIComponent(attempt.id)}`;
+export function studyAttemptUrl(attempt: StudyAttempt, questionId?: string) {
+  if (attempt.source === "favorites") {
+    const params = new URLSearchParams({ attempt: attempt.id });
+    if (questionId) params.set("question", questionId);
+    return `/favorites/practice?${params}`;
+  }
   const params = new URLSearchParams({ source: attempt.source, level: attempt.level, year: attempt.year, type: attempt.type, mode: attempt.mode, attempt: attempt.id });
   if (attempt.examTiming === "untimed") params.set("timing", "untimed");
+  if (questionId) params.set("question", questionId);
   return `/practice?${params}`;
 }
 export function studyModeLabel(attempt: StudyAttempt) {

@@ -7,7 +7,7 @@ import ScoreReport from "@/components/score-report";
 import QuestionTypeReport from "@/components/question-type-report";
 import { calculatePracticeScore } from "@/lib/practice-scoring";
 import Link from "next/link";
-import QuestionOverview from "./question-overview";
+import QuestionOverview, { submittedQuestionStatus } from "./question-overview";
 import { useState, type RefObject } from "react";
 import { saveFavorites, useFavorites } from "@/lib/favorites-store";
 import { type OptionId } from "@/data/practice-question";
@@ -61,7 +61,7 @@ export default function SessionResults({ paper, answers, headingRef, onReview, o
       </div>
       <h2 className="mt-7 font-bold">{t("逐题回顾")}</h2>
       <p className="mt-2 text-xs leading-6 text-slate-500">{t("绿色为答对，红色为答错，灰色为未作答。点击题号查看答案与解析。")}</p>
-      <QuestionOverview paper={paper} onSelect={onReview} label={t("逐题回顾")} results getStatus={(question) => answers[question.id] === undefined ? "empty" : question.correctOptionId === null ? "answered" : answers[question.id] === question.correctOptionId ? "correct" : "incorrect"} />
+      <QuestionOverview paper={paper} onSelect={onReview} label="逐题回顾" results getStatus={(question) => submittedQuestionStatus(question.correctOptionId, answers[question.id])} />
       <div className="mt-7 flex flex-col gap-3 sm:flex-row">
         <button type="button" onClick={onRestart} className="min-h-12 rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">{t(exam ? "重新考试" : paper.source === "favorites" ? "再练一遍" : "重新练习")}</button>
         <Link href={paper.source === "favorites" ? collectionReturnHref(paper.id) : "/"} className="min-h-12 rounded-xl border border-slate-300 bg-white px-5 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">{t(paper.source === "favorites" ? "返回收藏题库" : "选择其他练习")}</Link>
