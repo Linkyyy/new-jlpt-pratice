@@ -85,20 +85,31 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
     if (!sheet || !article || !content || !layout) return;
     let previousTop: number | undefined;
     const measure = () => {
-      const scrollsInPanel = getComputedStyle(content).overflowY === "auto";
-      const bottom = scrollsInPanel ? Math.max(0, window.innerHeight - content.getBoundingClientRect().bottom) : 0;
+      const contentStyle = getComputedStyle(content);
+      const scrollsInPanel = contentStyle.overflowY === "auto";
+      const contentBounds = content.getBoundingClientRect();
+      const bottom = scrollsInPanel ? Math.max(0, window.innerHeight - contentBounds.bottom) : 0;
       layout.style.setProperty("--reading-sheet-bottom", `${bottom}px`);
       const bounds = sheet.getBoundingClientRect();
       layout.style.setProperty("--reading-sheet-height", `${bounds.height}px`);
 
-      // If the reader had reached the ending, keep it above the rising drawer and pen.
-      if (!listening && previousTop !== undefined && bounds.top < previousTop) {
-        const end = passageEnding(article).getBoundingClientRect();
-        const pen = layout.querySelector(":scope > .passage-pen-tools")?.getBoundingClientRect();
-        const overlapsPen = pen && end.right > pen.left && end.left < pen.right;
-        const limit = (overlapsPen ? pen.top : bounds.top) - 8;
-        if (end.bottom <= previousTop + 1 && end.bottom > limit) {
-          (scrollsInPanel ? content : document.scrollingElement)?.scrollBy(0, end.bottom - limit);
+      const priorTop = previousTop;
+      const rising = priorTop !== undefined && bounds.top < priorTop;
+      if (!listening && (scrollsInPanel || rising)) {
+        const ending = passageEnding(article);
+        const end = ending.getBoundingClientRect();
+        if (scrollsInPanel && ending instanceof Range) {
+          // Keep the last line inside the article viewport even at the end of its scroll range.
+          const trailingSpace = article.getBoundingClientRect().bottom - end.top + parseFloat(contentStyle.paddingBottom);
+          layout.style.setProperty("--reading-end-padding-limit", `${Math.max(0, contentBounds.height - trailingSpace - 4)}px`);
+        } else {
+          layout.style.removeProperty("--reading-end-padding-limit");
+        }
+        if (rising && end.bottom <= priorTop + 1) {
+          const pen = layout.querySelector(":scope > .passage-pen-tools")?.getBoundingClientRect();
+          const overlapsPen = pen && end.right > pen.left && end.left < pen.right;
+          const limit = Math.min(bounds.top, overlapsPen ? pen.top : Infinity) - 8;
+          if (end.bottom > limit) (scrollsInPanel ? content : document.scrollingElement)?.scrollBy(0, end.bottom - limit);
         }
       }
       previousTop = bounds.top;
@@ -107,10 +118,12 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
     const observer = new ResizeObserver(measure);
     observer.observe(sheet, { box: "border-box" });
     observer.observe(content);
+    if (!listening) observer.observe(article);
     return () => {
       observer.disconnect();
       layout.style.removeProperty("--reading-sheet-height");
       layout.style.removeProperty("--reading-sheet-bottom");
+      layout.style.removeProperty("--reading-end-padding-limit");
     };
   }, [listening]);
 

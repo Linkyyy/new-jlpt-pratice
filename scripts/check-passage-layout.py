@@ -87,6 +87,30 @@ def check_drawer_header(sheet, handle):
     assert abs(nav_box["y"] + nav_box["height"] / 2 - handle_box["y"] - handle_box["height"] / 2) < 1
 
 
+def check_mobile_question_content(page, sheet, touch, short_viewport):
+    pane = sheet.locator(".reading-sheet-content")
+    client, content = pane.evaluate("e => [e.clientHeight, e.scrollHeight]")
+    if not short_viewport:
+        assert content <= client + 1, "The sample reading question and all its options should fit on a portrait phone"
+        return
+
+    # A short landscape viewport should still leave room to scroll through the full question.
+    assert client >= 100, "The landscape drawer leaves too little room for the question"
+    box = pane.bounding_box()
+    for _ in range(12):
+        if pane.evaluate("e => e.scrollHeight - e.clientHeight - e.scrollTop < 2"):
+            break
+        swipe_up(touch, box["x"] + box["width"] / 2, box["y"] + box["height"] - 8, box["height"])
+        page.wait_for_timeout(80)
+    else:
+        raise AssertionError("Touch scrolling did not reach the end of the question")
+    last_option = pane.locator(".answer-option").last
+    option_box = last_option.bounding_box()
+    assert box["y"] <= option_box["y"] and option_box["y"] + option_box["height"] <= box["y"] + box["height"]
+    last_option.tap()
+    expect(last_option.locator("input")).to_be_checked()
+
+
 def check_clear_ink(page, touch, pen):
     article = page.locator(".reading-article")
     toolbar = page.locator(".passage-pen-tools")
@@ -121,6 +145,7 @@ def check_clear_ink(page, touch, pen):
 
 def check_passage(browser, base, question_id, width, height, exam=False):
     mobile = width < 1024
+    short_mobile = mobile and height <= 480
     page = browser.new_page(viewport={"width": width, "height": height}, is_mobile=mobile, has_touch=mobile)
     try:
         _, year, level, kind, _, _ = question_id.split(":")
@@ -148,28 +173,47 @@ def check_passage(browser, base, question_id, width, height, exam=False):
         expect(page.locator(".passage-pen-tools")).to_have_count(1)
         expect(sheet.locator("[data-pen-scope='question']")).to_be_visible()
         opened = sheet.bounding_box()
-        assert opened["height"] <= 180, "The default drawer is too tall"
         touch = page.context.new_cdp_session(page) if mobile else None
+        if touch:
+            check_mobile_question_content(page, sheet, touch, short_mobile)
+        else:
+            assert opened["height"] <= 180, "The default desktop drawer is too tall"
+        if short_mobile:
+            handle.tap()
+            expect(handle).to_have_attribute("aria-expanded", "false")
         scroll_to_end(page, touch)
         assert_ending_visible(page)
+        if short_mobile:
+            handle.tap()
+            expect(handle).to_have_attribute("aria-expanded", "true")
+            assert_ending_visible(page)
+            opened = sheet.bounding_box()
 
         grip = handle.locator(".reading-grip").bounding_box()
         x, y = grip["x"] + grip["width"] / 2, grip["y"] + grip["height"] / 2
+        at_maximum = touch and opened["height"] >= sheet.evaluate("e => parseFloat(getComputedStyle(e).maxHeight)") - 1
         if touch:
-            swipe_up(touch, x, y, height)
+            swipe_up(touch, x, y, -100 if at_maximum else height)
         else:
             page.mouse.move(x, y)
             page.mouse.down()
             page.mouse.move(x, 12, steps=12)
             page.mouse.up()
-        raised = sheet.bounding_box()
-        assert raised["height"] > opened["height"]
-        assert abs((raised["y"] + raised["height"]) - (opened["y"] + opened["height"])) < 1
-        assert_ending_visible(page)  # Raising the drawer must keep an already visible ending in view.
+        resized = sheet.bounding_box()
+        if at_maximum:
+            assert resized["height"] < opened["height"]
+        else:
+            assert resized["height"] > opened["height"]
+        assert abs((resized["y"] + resized["height"]) - (opened["y"] + opened["height"])) < 1
+        assert_ending_visible(page)  # Resizing the drawer must keep an already visible ending in view.
         scroll_to_end(page, touch)
         assert_ending_visible(page)
         assert pen.evaluate(on_screen)
-        assert pen.bounding_box()["y"] + pen.bounding_box()["height"] <= raised["y"]
+        pen_box = pen.bounding_box()
+        if short_mobile:
+            assert pen_box["y"] >= resized["y"] + resized["height"]
+        else:
+            assert pen_box["y"] + pen_box["height"] <= resized["y"]
         assert article.evaluate("e => [e.offsetWidth, e.offsetHeight]") == article_size
 
         if mobile and not exam:
