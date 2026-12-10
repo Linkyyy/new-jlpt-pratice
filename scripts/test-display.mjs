@@ -6,7 +6,7 @@ import test from "node:test";
 import ts from "typescript";
 
 const require = createRequire(import.meta.url);
-const modules = ["display-preferences", "display-boot", "i18n/messages", "i18n/translate"];
+const modules = ["display-config", "display-preferences", "display-boot", "i18n/messages", "i18n/translate"];
 const compiled = Object.fromEntries(modules.map(name => [name, ts.transpileModule(fs.readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText]));
 function environment(blocked = false) {
   const values = new Map([["jlpt-practice.study.v1", "study-sentinel"], ["jlpt-practice.favorites.v1", "favorites-sentinel"]]);
@@ -14,7 +14,11 @@ function environment(blocked = false) {
   function load(name) {
     if (!loaded[name]) {
       const exports = {}; loaded[name] = exports;
-      vm.runInNewContext(compiled[name], { exports, Intl, Date, require: specifier => specifier === "./messages" ? load("i18n/messages") : require(specifier), window: { localStorage: {
+      vm.runInNewContext(compiled[name], { exports, Intl, Date, require: specifier => {
+        if (specifier === "./messages") return load("i18n/messages");
+        if (specifier === "./display-config") return load("display-config");
+        return require(specifier);
+      }, window: { localStorage: {
         getItem: key => { if (blocked) throw new Error("Blocked"); return values.get(key) ?? null; },
         setItem: (key, value) => { if (blocked) throw new Error("Blocked"); values.set(key, value); },
       } } });
@@ -32,6 +36,10 @@ test("preferences validate supported locales/themes and do not alter learning da
   assert.equal(p.setDisplayPreferences({ locale: "en" }), true);
   const saved = JSON.parse(e.values.get(p.DISPLAY_STORAGE_KEY));
   assert.deepEqual(saved, { locale: "en", theme: "dark" });
+  for (const theme of ["green", "warm"]) {
+    assert.equal(p.setDisplayPreferences({ theme }), true);
+    assert.equal(p.parseDisplayPreferences(e.values.get(p.DISPLAY_STORAGE_KEY)).theme, theme);
+  }
   assert.equal(e.values.get("jlpt-practice.study.v1"), "study-sentinel");
   assert.equal(e.values.get("jlpt-practice.favorites.v1"), "favorites-sentinel");
   assert.equal(environment(true).load("display-preferences").setDisplayPreferences({ theme: "dark" }), false);
@@ -62,7 +70,7 @@ test("named values preserve custom folder names and source question text", () =>
   assert.equal(t("「貢献」の読み方はどれですか。", "en"), "「貢献」の読み方はどれですか。");
 });
 
-test("pre-paint bootstrap respects explicit light/dark, follows system, and tolerates bad storage", () => {
+test("pre-paint bootstrap respects saved themes, follows system, and tolerates bad storage", () => {
   const { displayBootScript } = environment().load("display-boot");
   function boot(raw, dark, blocked = false) {
     const element = { dataset: {}, lang: "zh-CN" };
@@ -71,6 +79,9 @@ test("pre-paint bootstrap respects explicit light/dark, follows system, and tole
   }
   assert.equal(boot('{"theme":"dark","locale":"en"}', false).dataset.theme, "dark");
   assert.equal(boot('{"theme":"light","locale":"ja"}', true).dataset.theme, "light");
+  for (const theme of ["green", "warm"]) {
+    assert.equal(boot(JSON.stringify({ theme }), true).dataset.theme, theme);
+  }
   assert.equal(boot('{"theme":"system"}', true).dataset.theme, "dark");
   assert.equal(boot("broken", true).dataset.theme, "dark");
   assert.equal(boot(null, false, true).dataset.theme, "light");

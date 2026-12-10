@@ -73,6 +73,66 @@ html[data-theme="dark"] :is(.text-indigo-400, .text-indigo-500, .text-indigo-600
 html[data-theme="dark"] dialog::backdrop { background: rgb(0 0 0 / 65%); }
 html[data-theme="dark"] select, html[data-theme="dark"] input { color-scheme: dark; }
 html[data-theme="dark"] ::selection { background: #625777; color: #f1eadf; }
+
+html[data-theme="green"] {
+  --surface: #f4f8f0;
+  --surface-muted: #e9f1e5;
+  --soft-surface: #e0ebda;
+  --line: #cfddc9;
+  --ink: #22362b;
+  --muted: #526657;
+  --subtle: #3e5346;
+  --accent-surface: #e0eee8;
+  --accent-line: #b4d1c4;
+  --accent-text: #2d654c;
+  --accent-focus: #42795e;
+  --color-slate-300: #b5c9b2;
+  --color-indigo-100: #d2e6da;
+  --color-indigo-300: #9cbfac;
+  --color-indigo-400: #629278;
+  --color-indigo-700: #244d38;
+}
+
+html[data-theme="warm"] {
+  --surface: #fff9ee;
+  --surface-muted: #f5eddf;
+  --soft-surface: #eee4d3;
+  --line: #e0d3be;
+  --ink: #382b22;
+  --muted: #6b594a;
+  --subtle: #514236;
+  --accent-surface: #f4e6d2;
+  --accent-line: #dabe9d;
+  --accent-text: #774b2b;
+  --accent-focus: #916442;
+  --color-slate-300: #cdbda2;
+  --color-indigo-100: #efdfc7;
+  --color-indigo-300: #cbaa85;
+  --color-indigo-400: #a9825b;
+  --color-indigo-700: #633c24;
+}
+
+html:is([data-theme="green"], [data-theme="warm"]) {
+  --background: var(--surface-muted);
+  --foreground: var(--ink);
+  --color-white: var(--surface);
+  --color-slate-50: var(--surface-muted);
+  --color-slate-100: var(--soft-surface);
+  --color-slate-200: var(--line);
+  --color-slate-400: var(--muted);
+  --color-slate-500: var(--muted);
+  --color-slate-600: var(--subtle);
+  --color-slate-700: var(--subtle);
+  --color-slate-800: var(--ink);
+  --color-slate-900: var(--ink);
+  --color-indigo-50: var(--accent-surface);
+  --color-indigo-200: var(--accent-line);
+  --color-indigo-500: var(--accent-focus);
+  --color-indigo-600: var(--accent-text);
+  --color-indigo-800: var(--color-indigo-700);
+  --color-indigo-900: var(--ink);
+}
+
 .display-settings { display: inline-flex; flex-shrink: 0; }
 .session-topline .display-settings > .floating-settings > .settings-toggle { width: 32px; height: 32px; border-radius: 9px; }
 @media (max-width: 1023px) {

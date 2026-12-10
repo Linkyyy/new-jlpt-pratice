@@ -1,11 +1,12 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { DISPLAY_STORAGE_KEY, isTheme, type Theme } from "./display-config";
+
+export { DISPLAY_STORAGE_KEY, type Theme } from "./display-config";
 
 export type Locale = "zh" | "ja" | "en";
-export type Theme = "system" | "light" | "dark";
 export interface DisplayPreferences { readonly locale: Locale; readonly theme: Theme }
-export const DISPLAY_STORAGE_KEY = "jlpt-practice.display.v1";
 export const defaultDisplay: DisplayPreferences = { locale: "zh", theme: "system" };
 const listeners = new Set<() => void>();
 let rawCache: string | null | undefined, snapshot = defaultDisplay;
@@ -14,7 +15,7 @@ export function parseDisplayPreferences(raw: string | null): DisplayPreferences 
     const value: unknown = JSON.parse(raw ?? "null");
     if (!value || typeof value !== "object") return defaultDisplay;
     const v = value as Record<string, unknown>;
-    return { locale: v.locale === "ja" || v.locale === "en" ? v.locale : "zh", theme: v.theme === "light" || v.theme === "dark" ? v.theme : "system" };
+    return { locale: v.locale === "ja" || v.locale === "en" ? v.locale : "zh", theme: isTheme(v.theme) ? v.theme : defaultDisplay.theme };
   } catch { return defaultDisplay; }
 }
 function read() {

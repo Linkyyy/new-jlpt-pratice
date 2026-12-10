@@ -100,7 +100,7 @@ export function isLearningBackup(value: unknown): value is LearningBackup {
 }
 
 export function isDisplayPreferences(value: unknown): value is DisplayPreferences {
-  return isRecord(value) && ["zh", "ja", "en"].includes(String(value.locale)) && ["system", "light", "dark"].includes(String(value.theme));
+  return isRecord(value) && ["zh", "ja", "en"].includes(String(value.locale)) && ["system", "light", "dark", "green", "warm"].includes(String(value.theme));
 }
 export function isUserPreferences(value: unknown): value is UserPreferences {
   if (!isRecord(value) || value.version !== 1 || !isRecord(value.home) || !isRecord(value.practice) || !isRecord(value.favorites)) return false;

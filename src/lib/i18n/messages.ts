@@ -673,6 +673,8 @@ export const messages: readonly (readonly [string, string, string])[] = [
   ["跟随系统", "システムに合わせる", "System"],
   ["日间", "ライト", "Light"],
   ["夜间护眼", "夜間・目にやさしい", "Night comfort"],
+  ["绿色护眼", "グリーン（目にやさしい）", "Soft green"],
+  ["暖米色", "ウォームベージュ", "Warm beige"],
   ["界面语言", "表示言語", "Language"],
   ["仅切换界面语言，题目与原有解析保持原文。", "表示言語のみ変更します。問題と元の解説は原文のままです。", "Only interface text changes. Questions and original explanations stay unchanged."],
   ["当前设置已生效，但浏览器未允许保存。", "設定は適用されましたが、ブラウザーに保存できません。", "Settings applied, but this browser could not save them."],

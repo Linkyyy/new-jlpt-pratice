@@ -21,9 +21,9 @@ import { setUserPreferences, useUserPreferences } from "@/lib/user-preferences";
 const selectClassName = "mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-slate-900 focus:border-indigo-500 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500";
 const toolLinks = [
   { label: "题库词频统计", href: "https://new-jlpt-pratice.applicat.cloud/frequency" },
-  { label: "PasteBoard Plus", href: "https://pasteboard-plus.vercel.app/#" },
-  { label: "手书", href: "https://tekaku-website.vercel.app/" },
-  { label: "pastepin", href: "https://pastepin.vercel.app/" },
+  { label: "PasteBoard Plus", href: "https://pasteboard-plus.applicat.cloud/" },
+  { label: "手书", href: "https://tekaku-website.applicat.cloud/" },
+  { label: "Pastepin", href: "https://pastepin.applicat.cloud/" },
 ];
 
 export default function PracticeHome() {

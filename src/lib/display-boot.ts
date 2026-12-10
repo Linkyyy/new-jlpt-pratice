@@ -1,2 +1,15 @@
-// Runs before paint so a saved night theme never flashes a white page.
-export const displayBootScript = `(function(){try{var v=JSON.parse(localStorage.getItem('jlpt-practice.display.v1')||'null')||{};var d=v.theme==='dark'||v.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.lang=v.locale==='ja'?'ja':v.locale==='en'?'en':'zh-CN';}catch(e){document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}})();`;
+import { DISPLAY_STORAGE_KEY, themeOptions } from "./display-config";
+
+const manualThemes = themeOptions.map(([theme]) => theme).filter(theme => theme !== "system");
+
+// Apply the saved theme before the first paint.
+export const displayBootScript = `(function () {
+  var root = document.documentElement;
+  var theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  try {
+    var saved = JSON.parse(localStorage.getItem(${JSON.stringify(DISPLAY_STORAGE_KEY)}) || "null") || {};
+    if (${JSON.stringify(manualThemes)}.includes(saved.theme)) theme = saved.theme;
+    root.lang = saved.locale === "ja" ? "ja" : saved.locale === "en" ? "en" : "zh-CN";
+  } catch {}
+  root.dataset.theme = theme;
+})();`;
