@@ -4,7 +4,7 @@ import LoadingSkeleton from "@/components/loading-skeleton";
 import { useI18n } from "@/lib/i18n";
 
 import Link from "next/link";
-import FavoriteButton from "@/components/favorite-button";
+import QuestionActions from "@/components/question-actions";
 import QuestionBody from "@/components/question-body";
 import QuestionExplanation from "@/components/question-explanation";
 import RichContent from "@/components/rich-content";
@@ -26,10 +26,14 @@ export default function FavoriteQuestion({ questionId, item, folderName, loading
   </>;
   return <article data-question-id={questionId} className="favorite-question relative rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
     <button type="button" onClick={onBack} className="mb-3 min-h-11 text-sm font-semibold text-indigo-600 lg:hidden">{t("← 返回一览")}</button>
-    <h2 tabIndex={-1} className="favorite-detail-title pr-12 text-sm font-semibold leading-6 text-slate-700 outline-none">{t(item ? favoriteTitle(item) : loading ? "正在读取收藏题目" : "收藏的题目暂不可用")}</h2>
-    <p className="mt-1 pr-10 text-xs leading-5 text-slate-400">{folderName}{t(item && ` · ${item.source === "imported" ? "用户提供题库" : "原创模拟题库"}`)}</p>
-    {wrongCount !== undefined && <p className="mt-2 text-xs text-rose-600">{t("答错 {count} 次", { count: wrongCount })}</p>}
-    <FavoriteButton questionId={questionId} />
+    <header className="flex items-start justify-between gap-2">
+      <div className="min-w-0">
+        <h2 tabIndex={-1} className="favorite-detail-title text-sm font-semibold leading-6 text-slate-700 outline-none">{t(item ? favoriteTitle(item) : loading ? "正在读取收藏题目" : "收藏的题目暂不可用")}</h2>
+        <p className="mt-1 text-xs leading-5 text-slate-400">{folderName}{t(item && ` · ${item.source === "imported" ? "用户提供题库" : "原创模拟题库"}`)}</p>
+        {wrongCount !== undefined && <p className="mt-2 text-xs text-rose-600">{t("答错 {count} 次", { count: wrongCount })}</p>}
+      </div>
+      <QuestionActions questionId={questionId} question={q} />
+    </header>
     {!q && loading ? <LoadingSkeleton label="正在读取收藏题目" variant="question" /> : !q ? <p className="mt-4 break-words text-sm leading-7 text-slate-500">{questionId}{t("。收藏记录已保留，可通过星标管理收藏。")}</p> : <>
       <QuestionBody question={q}>
         <ol lang="ja" className="mt-4 grid gap-2">{q.options.map(option => <li key={option.id} className="flex items-start gap-2 rounded-xl border border-slate-200 px-3 py-3"><span className="pt-0.5 text-sm font-semibold text-slate-500">{option.label ?? option.id}.</span><RichContent text={option.text} html={q.richText} inkPart={`option-${option.id}`} className="question-text flex-1" /></li>)}</ol>

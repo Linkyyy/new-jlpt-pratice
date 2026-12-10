@@ -39,6 +39,18 @@ test("practice and favorite settings persist independently without overwriting s
   assert.equal(data.practice.fontSize, 24); assert.equal(data.practice.mobileFontSize, 20); assert.equal(data.practice.playbackRate, 1.25);
   assert.equal(data.favorites.mode, "cards"); assert.equal(data.favorites.sort, "paper"); assert.equal(data.favorites.dueSort, "due");
 });
+test("home section switches are optional for older preferences and persist independently", () => {
+  const e = environment();
+  assert.equal(validation.isUserPreferences(e.api.readUserPreferences().data), true);
+  assert.equal(e.api.setUserPreferences("home", { showStudySuggestions: false }), true);
+  assert.equal(e.api.setUserPreferences("home", { showRecentAttempts: false }), true);
+  const reloaded = environment(e.raw());
+  assert.equal(reloaded.api.setUserPreferences("home", { showStudySuggestions: true }), true);
+  const { home } = environment(reloaded.raw()).api.readUserPreferences().data;
+  assert.equal(home.showStudySuggestions, true);
+  assert.equal(home.showRecentAttempts, false);
+  assert.equal(reloaded.api.setUserPreferences("home", { showRecentAttempts: "false" }), false);
+});
 test("the floating pen defaults on and older preferences can turn it off and back on", () => {
   const defaults = environment().api.defaultPreferences;
   assert.equal(defaults.practice.passagePenEnabled, true);

@@ -3,6 +3,7 @@ import { useId, useRef, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import {useTermStudy,updateTermStudy,rateTermStudy,batchTermStudy,saveTermGroup,deleteTermGroup,type TermStudyInput} from '@/lib/term-study-store';
 import FloatingSettings from '@/components/floating-settings';
+import CountedTab from '@/components/counted-tab';
 import Pagination from '@/components/pagination';
 import { usePaginationScroll } from '@/components/use-pagination-scroll';
 import {createAnkiText,createWordListText,createTermCsv,downloadTermBlob,downloadTermText} from '@/lib/term-card-export';
@@ -60,7 +61,21 @@ export default function TermStudyCollection({onSelect}: {onSelect: (term: TermId
       <div className="flex items-center justify-between gap-3"><h2 id={`${id}-title`} className="text-lg font-bold">{t('词条收藏与复习')}</h2><button type="button" onClick={()=>dialog.current?.close()} aria-label={t('关闭词条清单')} className="settings-toggle">✕</button></div>
       {(error||snapshot.error)&&<p role="alert" className="mt-3 text-sm text-rose-700">{t(error||snapshot.error!)}</p>}{notice&&<p role="status" className="mt-3 text-xs text-indigo-600">{t(notice)}</p>}
       {session?current?<div className="mt-5"><div className="flex items-center justify-between text-xs text-slate-500"><span>{t('词条复习')} · {index+1} / {session.length}</span><button type="button" className={button} onClick={()=>setSession(null)}>{t('返回清单')}</button></div><article className="mt-4 rounded-2xl bg-slate-50 p-5"><h3 className="break-words text-2xl font-bold" lang="ja">{current.label}</h3><p className="mt-2 text-sm text-slate-500">{current.reading} · {t(current.pos)}</p>{revealed?<div className="mt-5 space-y-3 whitespace-pre-line text-sm leading-7"><p>{current.meaning||t('释义待补充')}</p>{current.usage&&<p>{current.usage}</p>}{current.example&&<details key={String(display.examplesExpanded)} open={display.examplesExpanded} className="border-l-2 border-indigo-300 pl-3"><summary className="cursor-pointer text-xs text-slate-500">{t('原题例句')}</summary><blockquote lang="ja">{current.example.text}</blockquote></details>}</div>:<button type="button" className={`${button} mt-5 bg-white`} onClick={()=>setRevealed(true)}>{t('显示释义')}</button>}<button type="button" className={`${button} mt-4`} onClick={()=>onSelect(current)}>{t('查看词条与原题')}</button></article><div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">{(['again','hard','good','easy'] as const).map(rating=><button type="button" key={rating} disabled={!revealed} onClick={()=>review(rating)} className={`${button} flex-col gap-0 border border-slate-200 py-2`}><span>{t(({again:'忘记',hard:'模糊',good:'记得',easy:'熟悉'})[rating])}</span></button>)}</div></div>:<div className="py-12 text-center"><p role="status" className="text-lg font-bold">{t('本轮复习完成')}</p><p className="mt-3 text-sm text-slate-500">{t('复习进度已保存。')}</p><button type="button" className={`${button} mt-5`} onClick={()=>setSession(null)}>{t('返回清单')}</button></div>:<>
-        <div role="tablist" aria-label={t('词条复习状态')} className="mt-5 grid grid-cols-3 gap-1 rounded-xl bg-slate-50 p-1">{reviewStates.map((value,position)=><button type="button" role="tab" id={`${id}-tab-${value}`} key={value} aria-selected={status===value} aria-controls={`${id}-terms`} tabIndex={status===value?0:-1} onKeyDown={event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?2:(position+(event.key==='ArrowRight'?1:2))%3;setStatus(reviewStates[next]);filters();event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role=tab]')[next]?.focus();}} onClick={()=>{setStatus(value);filters();}} className={`inline-flex min-h-10 min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-1 text-[11px] font-semibold sm:text-xs ${status===value?'bg-indigo-50 text-indigo-700':'text-slate-500'}`}>{t(({all:'全部',pending:'待巩固',mastered:'已掌握'})[value])}<span className="text-[11px] tabular-nums">{counts[value]}</span></button>)}</div>
+        <div role="tablist" aria-label={t('词条复习状态')} className="mt-5 flex gap-1 overflow-x-auto rounded-xl bg-slate-50 p-1">
+          {reviewStates.map((value, position) => <CountedTab key={value} role="tab" id={`${id}-tab-${value}`}
+            label={t(({ all: '全部', pending: '待巩固', mastered: '已掌握' })[value])} count={counts[value]}
+            aria-selected={status === value} aria-controls={`${id}-terms`} tabIndex={status === value ? 0 : -1}
+            onKeyDown={event => {
+              if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+              event.preventDefault();
+              const next = event.key === 'Home' ? 0 : event.key === 'End' ? 2 : (position + (event.key === 'ArrowRight' ? 1 : 2)) % 3;
+              setStatus(reviewStates[next]);
+              filters();
+              event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role=tab]')[next]?.focus();
+            }}
+            onClick={() => { setStatus(value); filters(); }}
+            className={`min-h-10 rounded-lg text-[11px] font-semibold sm:text-xs ${status === value ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500'}`} />)}
+        </div>
         <div className="mt-4 flex items-center gap-2" role="group" aria-label={t('词条搜索与筛选')}>
           <input aria-label={t('搜索收藏词条')} title={t('搜索词条或读音')} placeholder={t('搜索词条或读音')} value={search} onChange={event=>{setSearch(event.target.value);filters();}} className="min-h-11 w-full min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 text-sm"/>
           <FrequencyDisplaySettings compact><div className="space-y-3">

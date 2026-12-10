@@ -1,6 +1,7 @@
 "use client";
 
 import LoadingSkeleton from "@/components/loading-skeleton";
+import CountedTab from "@/components/counted-tab";
 import { useI18n } from "@/lib/i18n";
 
 import Link from "next/link";
@@ -146,7 +147,9 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
         </header>
         {!ready || !history.ready || !now ? <LoadingSkeleton label="正在读取本地收藏……" /> : error ? <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm leading-7 text-rose-700">{t(error)}</p> : <>
           <nav aria-label={t("收藏与复习分类")} className="collection-tabs">
-            {([["favorites", "我的收藏", data.entries.length], ["mistakes", "错题本", [...insights.values()].filter(item => item.wrongCount > 0).length], ["due", "待复习", [...insights.values()].filter(item => item.wrongCount > 0 && item.dueAt <= now).length]] as const).map(([value, label, count]) => <button type="button" key={value} aria-pressed={view === value} onClick={() => changeView(value)} className={view === value ? "collection-tab-current" : ""}>{t(label)}<span className="ml-2 text-xs tabular-nums">{count}</span></button>)}
+            {([["favorites", "我的收藏", data.entries.length], ["mistakes", "错题本", [...insights.values()].filter(item => item.wrongCount > 0).length], ["due", "待复习", [...insights.values()].filter(item => item.wrongCount > 0 && item.dueAt <= now).length]] as const).map(([value, label, count]) => (
+              <CountedTab key={value} label={t(label)} count={count} aria-pressed={view === value} onClick={() => changeView(value)} className={view === value ? "collection-tab-current" : ""} />
+            ))}
           </nav>
           {history.error && <p role="alert" className="text-sm text-rose-700">{t(history.error)}</p>}
           <section aria-label={t("收藏工具栏")} className="collection-toolbar">

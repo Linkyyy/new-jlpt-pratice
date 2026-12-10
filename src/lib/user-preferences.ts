@@ -16,6 +16,8 @@ export interface UserPreferences {
     readonly type: QuestionType;
     readonly mode: PracticeMode;
     readonly examTiming?: ExamTiming;
+    readonly showStudySuggestions?: boolean;
+    readonly showRecentAttempts?: boolean;
   };
   readonly practice: { readonly swipeEnabled: boolean; readonly buttonsEnabled: boolean; readonly keyboardEnabled: boolean; readonly instantFeedback: boolean; readonly passagePenEnabled?: boolean; readonly fontSize: number; readonly mobileFontSize: number; readonly playbackRate: number };
   readonly favorites: { readonly mode: "preview" | "cards"; readonly fontSize: number; readonly sort: FavoriteSort; readonly mistakesSort: FavoriteSort; readonly dueSort: FavoriteSort };

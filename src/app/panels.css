@@ -6,6 +6,30 @@ body:has(dialog:modal) { overflow: hidden; }
 .panel-heading { position: sticky; top: -20px; z-index: 1; background: var(--surface); padding-block: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 .panel-close { min-width: 44px; min-height: 44px; border-radius: 12px; background: var(--soft-surface); }
 .panel-trigger:focus-visible, .panel-overview:focus-visible, .panel-close:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 3px; }
+
+.counted-tab {
+  position: relative;
+  display: inline-flex;
+  flex: 1 0 0;
+  min-inline-size: calc(var(--tab-label-width, 0px) + 16px);
+  align-items: center;
+  justify-content: center;
+  column-gap: 4px;
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+.counted-tab-label, .counted-tab-count { flex: none; }
+.counted-tab-count { padding-inline: 3px; font-size: 12px; line-height: 14px; font-variant-numeric: tabular-nums; }
+.counted-tab[data-corner-count] { padding-block: 14px 4px; }
+.counted-tab[data-corner-count] .counted-tab-count {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 4px;
+  border-radius: 999px;
+  background: var(--accent-surface);
+  color: var(--accent-text);
+}
+
 .session-layout, .favorites-layout { max-width: 1536px; margin-inline: auto; }
 .session-content, .favorites-content { min-width: 0; }
 @media (min-width: 1024px) {
@@ -188,8 +212,7 @@ body:has(dialog:modal) { overflow: hidden; }
     scroll-padding-block: 12px;
   }
   .session-content > section, .session-content .question-card { padding: 14px; }
-  .session-content .question-card > h1 { padding-right: 36px; font-size: 15px; line-height: 24px; scroll-margin-top: 12px; }
-  .session-content .question-card > .absolute { top: 6px; right: 6px; }
+  .session-content .question-card .question-title { font-size: 15px; line-height: 24px; scroll-margin-top: 12px; }
   .session-content .question-card .question-instruction { margin-top: 12px; padding: 10px; line-height: 1.6; }
   .session-content .question-card .question-prompt { margin-top: 14px; }
   .session-content .question-text { line-height: 1.65; }
@@ -294,7 +317,7 @@ body:has(dialog:modal) { overflow: hidden; }
 .reading-sheet-toolbar .question-number:focus-visible { outline-offset: 2px; }
 .reading-workspace-written .reading-sheet-content { padding: 0 10px 6px; scroll-padding-block: 4px; }
 .reading-workspace-written .reading-sheet-content .question-card { padding: 6px 2px 0; }
-.reading-workspace-written .question-card > h1 { font-size: .9375rem; line-height: 1.4; }
+.reading-workspace-written .question-card .question-title { font-size: .9375rem; line-height: 1.4; }
 .reading-workspace-written .question-card .question-text { font-size: max(14px, calc(var(--practice-font-size, 18px) - 2px)); line-height: 1.5; }
 .reading-workspace-written .question-card .question-prompt,
 .reading-workspace-written .question-card .question-answers,

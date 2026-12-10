@@ -2,7 +2,6 @@
 
 import FloatingSettings from "@/components/floating-settings";
 import PassagePenSetting from "@/components/passage-pen-setting";
-import QuestionFeedback from "@/components/question-feedback";
 import ResponsivePanel from "@/components/responsive-panel";
 import type { PracticeMode } from "@/data/practice-modes";
 import type { PracticePaper } from "@/data/practice-papers";
@@ -32,7 +31,6 @@ export default function SessionAnswerCard({ paper, mode, reviewing, trigger, que
   const preferences = useUserPreferences();
   const { instantFeedback, swipeEnabled, buttonsEnabled, keyboardEnabled } = preferences.data.practice;
   const practicing = mode === "practice" && !reviewing;
-  const question = paper.questions[questionIndex];
   const settingsTitle = t(reviewing ? "复习设置" : mode === "exam" ? "考试设置" : "练习设置");
   const excludedCount = paper.excludedCount ?? 0;
   const excludedMessage = mode === "exam" ? "{0} 题因资源缺失未计入本次考试。" : " {0} 题因资源缺失未计入本次练习。";
@@ -60,7 +58,6 @@ export default function SessionAnswerCard({ paper, mode, reviewing, trigger, que
         {practicing ? t("进度自动保存在当前浏览器，可从首页继续练习。") : <>{t(paper.sourceLabel)} · {translatePeriod(paper.periodLabel ?? paper.year, paper.source, t)}。</>}
         {excludedCount > 0 && <> {t(excludedMessage, { 0: excludedCount })}</>}
       </p>
-      <QuestionFeedback question={question} paper={paper} />
     </FloatingSettings>
   }>
     <QuestionOverview paper={paper} currentIndex={questionIndex} questionRange={questionRange} onSelect={onSelect} getStatus={getStatus} />

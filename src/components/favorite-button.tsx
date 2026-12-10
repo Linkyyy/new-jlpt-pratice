@@ -43,7 +43,7 @@ export default function FavoriteButton({ questionId }: { questionId: string }) {
   }
 
   return (
-    <div className="absolute right-4 top-4 sm:right-6 sm:top-6">
+    <>
       <button type="button" onClick={openDialog} disabled={!ready || storageError !== null} aria-label={t(entry ? `管理收藏：${folderName}` : "收藏本题")} title={t(storageError ?? (entry ? `已收藏 · ${folderName}` : "收藏本题"))} className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-50 ${entry ? "text-amber-500" : "text-slate-400 hover:text-amber-500"}`}>
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill={entry ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="m12 3 2.78 5.63L21 9.54l-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.93 1.06-6.2L3 9.54l6.22-.91L12 3Z" /></svg>
       </button>
@@ -73,6 +73,6 @@ export default function FavoriteButton({ questionId }: { questionId: string }) {
           {entry && <button type="button" onClick={remove} className="min-h-11 w-full rounded-lg px-3 py-2 text-sm font-medium text-rose-700 hover:bg-rose-50">{t("取消收藏")}</button>}
         </form>
       </dialog>
-    </div>
+    </>
   );
 }
