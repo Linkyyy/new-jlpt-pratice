@@ -1,4 +1,5 @@
 import { createElement, Fragment, type ReactNode } from "react";
+import { JapaneseWordText } from "./japanese-dictionary";
 
 interface TextNode { type: "text"; value: string }
 interface ElementNode { type: "element"; tag: string; children: ContentNode[]; colSpan?: number; rowSpan?: number }
@@ -67,8 +68,7 @@ export function richContentText(html: string): string {
   return collectText(parseContent(html)).map(node => node.value).join("");
 }
 
-function planInserts(nodes: readonly ContentNode[], inserts: readonly TextInsert[]): InsertPlan | undefined {
-  const textNodes = collectText(nodes);
+function planInserts(textNodes: readonly TextNode[], inserts: readonly TextInsert[]): InsertPlan | undefined {
   const compact = (text: string) => text.replace(/\s/gu, "");
   const parts = inserts.map(part => compact(part.original));
   if (parts.some(part => !part) || compact(textNodes.map(node => node.value).join("")) !== parts.join("")) return undefined;
@@ -89,13 +89,16 @@ function planInserts(nodes: readonly ContentNode[], inserts: readonly TextInsert
   return result;
 }
 
-function renderNodes(nodes: readonly ContentNode[], plan?: InsertPlan): ReactNode[] {
+function renderNodes(nodes: readonly ContentNode[], plan?: InsertPlan, lookupNodes?: ReadonlyMap<TextNode, number>): ReactNode[] {
   return nodes.map((node, index) => {
     if (node.type === "text") {
       const entry = plan?.get(node);
-      if (!entry) return node.value;
+      const sourceNode = lookupNodes?.get(node);
+      if (!entry) return sourceNode === undefined ? node.value : <JapaneseWordText key={index} text={node.value} sourceNode={sourceNode} />;
       let start = 0;
-      const fragment = (from: number, to: number) => <span data-passage-node={entry.sourceIndex} data-passage-offset={from}>{node.value.slice(from, to)}</span>;
+      const fragment = (from: number, to: number) => <span data-passage-node={entry.sourceIndex} data-passage-offset={from}>
+        {sourceNode === undefined ? node.value.slice(from, to) : <JapaneseWordText text={node.value.slice(from, to)} sourceNode={sourceNode} sourceOffset={from} />}
+      </span>;
       const parts = entry.inserts.map(({ at, content }) => {
         const piece = <Fragment key={at}>{fragment(start, at)}{content}</Fragment>;
         start = at;
@@ -103,13 +106,16 @@ function renderNodes(nodes: readonly ContentNode[], plan?: InsertPlan): ReactNod
       });
       return <Fragment key={index}>{parts}{start < node.value.length && fragment(start, node.value.length)}</Fragment>;
     }
-    const content = createElement(node.tag, { key: index, ...(node.colSpan ? { colSpan: node.colSpan } : {}), ...(node.rowSpan ? { rowSpan: node.rowSpan } : {}) }, ...renderNodes(childrenInRenderOrder(node), plan));
+    const content = createElement(node.tag, { key: index, ...(node.colSpan ? { colSpan: node.colSpan } : {}), ...(node.rowSpan ? { rowSpan: node.rowSpan } : {}) }, ...renderNodes(childrenInRenderOrder(node), plan, node.tag === "rt" ? undefined : lookupNodes));
     return node.tag === "table" ? <div key={index} className="my-3 max-w-full overflow-x-auto">{content}</div> : content;
   });
 }
 
 export default function RichContent({ text, html = false, className = "", lang, insertAfter, inkPart, lookup }: { text: string; html?: boolean; className?: string; lang?: string; insertAfter?: readonly TextInsert[]; inkPart?: string; lookup?: boolean }) {
   const nodes = html ? parseContent(text) : [{ type: "text", value: text } satisfies TextNode];
-  const plan = insertAfter?.length ? planInserts(nodes, insertAfter) : undefined;
-  return <div lang={lang} data-ink-part={inkPart} data-ja-lookup={lookup ? "" : undefined} className={`min-w-0 max-w-full break-words [&_p]:my-2 [&_u]:underline [&_table]:border-collapse [&_td]:border [&_td]:border-slate-300 [&_td]:p-2 [&_th]:border [&_th]:border-slate-300 [&_th]:p-2 [&_ul]:list-inside [&_ul]:list-disc ${className}`}>{renderNodes(nodes, plan)}</div>;
+  const textNodes = lookup || insertAfter?.length ? collectText(nodes) : [];
+  const plan = insertAfter?.length ? planInserts(textNodes, insertAfter) : undefined;
+  // Word spans keep the same source coordinates as inline translations and saved ink.
+  const lookupNodes = lookup ? new Map(textNodes.map((node, index) => [node, index])) : undefined;
+  return <div lang={lang} data-ink-part={inkPart} data-ja-lookup={lookup ? "" : undefined} className={`min-w-0 max-w-full break-words [&_p]:my-2 [&_u]:underline [&_table]:border-collapse [&_td]:border [&_td]:border-slate-300 [&_td]:p-2 [&_th]:border [&_th]:border-slate-300 [&_th]:p-2 [&_ul]:list-inside [&_ul]:list-disc ${className}`}>{renderNodes(nodes, plan, lookupNodes)}</div>;
 }

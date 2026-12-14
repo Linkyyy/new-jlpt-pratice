@@ -181,11 +181,16 @@ body:has(dialog:modal) { overflow: hidden; }
   color: var(--ink);
   box-shadow: 0 8px 32px rgb(15 23 42 / 20%);
 }
-.dictionary-tap-hint { display: none; }
-@media (pointer: coarse) {
-  .dictionary-select-hint { display: none; }
-  .dictionary-tap-hint { display: inline; }
+[data-ja-word] {
+  margin-inline-end: .12em;
+  cursor: pointer;
+  text-decoration: underline dotted var(--accent-focus);
+  text-underline-offset: .16em;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: var(--accent-surface);
 }
+[data-ja-word]:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 2px; }
+[data-drawing] [data-ja-word] { cursor: inherit; text-decoration: none; }
 
 .session-layout:has(.session-timer) .reading-sheet,
 .session-layout:has(.session-review) .reading-sheet { --sheet-top-space: 100px; }

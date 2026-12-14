@@ -1,10 +1,64 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useI18n } from "@/lib/i18n";
-import { japaneseDictionaryUrl, japaneseWordRanges, lookupJapanese, selectedJapaneseWords, type DictionaryResult } from "@/lib/japanese-dictionary";
-import { textCaretFromPoint } from "@/lib/text-caret";
+import { japaneseDictionaryUrl, japaneseWordRanges, lookupJapanese, selectedJapaneseWord, type DictionaryResult } from "@/lib/japanese-dictionary";
+
+const wordTapQuery = "(any-pointer: coarse), (max-width: 1023px)";
+const WordTapContext = createContext<((token: HTMLElement, x: number, y: number) => boolean) | null>(null);
+
+function subscribeWordTaps(listener: () => void) {
+  const media = window.matchMedia(wordTapQuery);
+  media.addEventListener("change", listener);
+  return () => media.removeEventListener("change", listener);
+}
+
+function wordTapsEnabled() {
+  return navigator.maxTouchPoints > 0 || window.matchMedia(wordTapQuery).matches;
+}
+
+export function JapaneseDictionaryHint() {
+  const { t } = useI18n();
+  const tapWord = useContext(WordTapContext);
+  return <p className="mt-2 text-xs text-slate-500">{t(tapWord ? "点按日文词语查词" : "划选日文查词")}</p>;
+}
+
+export function JapaneseWordText({ text, sourceNode, sourceOffset = 0 }: { text: string; sourceNode?: number; sourceOffset?: number }) {
+  const tapWord = useContext(WordTapContext);
+  if (!tapWord) return text;
+  const terms = japaneseWordRanges(text);
+  if (!terms.length) return text;
+
+  function click(event: ReactMouseEvent<HTMLElement>) {
+    const pointer = event.nativeEvent as PointerEvent;
+    if (pointer.pointerType === "mouse" && window.getSelection()?.isCollapsed === false) return;
+    if (tapWord?.(event.currentTarget, event.clientX, event.clientY)) event.preventDefault();
+  }
+  function activate(event: ReactKeyboardEvent<HTMLElement>) {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    if (tapWord?.(event.currentTarget, bounds.left, bounds.bottom)) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }
+  function fragment(start: number, end: number, word = false) {
+    return <span key={start} data-passage-node={sourceNode} data-passage-offset={sourceNode === undefined ? undefined : sourceOffset + start}
+      data-ja-word={word ? "" : undefined} role={word ? "button" : undefined} tabIndex={word ? 0 : undefined}
+      onClick={word ? click : undefined} onKeyDown={word ? activate : undefined}>{text.slice(start, end)}</span>;
+  }
+
+  const fragments: ReactNode[] = [];
+  let offset = 0;
+  for (const { start, end } of terms) {
+    if (offset < start) fragments.push(fragment(offset, start));
+    fragments.push(fragment(start, end, true));
+    offset = end;
+  }
+  if (offset < text.length) fragments.push(fragment(offset, text.length));
+  return <span>{fragments}</span>;
+}
 
 interface Lookup {
   id: number;
@@ -12,7 +66,8 @@ interface Lookup {
   range: Range;
   x: number;
   y: number;
-  words: string[];
+  word: string;
+  nearby?: string[];
 }
 
 function lookupRegion(node: EventTarget | null) {
@@ -25,30 +80,30 @@ function rectAtPoint(range: Range, x: number, y: number) {
   return Array.from(range.getClientRects()).find(rect => rect.left <= x && x <= rect.right && rect.top <= y && y <= rect.bottom);
 }
 
-function tappedWord(region: HTMLElement, x: number, y: number) {
-  const caret = textCaretFromPoint(x, y);
-  if (!(caret?.node instanceof Text) || lookupRegion(caret.node) !== region) return null;
-
-  const range = document.createRange();
-  for (const { word, start, end } of japaneseWordRanges(caret.node.data)) {
-    if (caret.offset < start || caret.offset > end) continue;
-    range.setStart(caret.node, start);
-    range.setEnd(caret.node, end);
-    // The browser's caret can land on either side of a character.
-    if (rectAtPoint(range, x, y)) return { word, range };
-  }
-  return null;
-}
-
-export default function JapaneseDictionary() {
+export default function JapaneseDictionary({ children }: { children: ReactNode }) {
+  const canTapWords = useSyncExternalStore(subscribeWordTaps, wordTapsEnabled, () => false);
   const [lookup, setLookup] = useState<Lookup | null>(null);
+  const nextId = useRef(0);
   const close = useCallback(() => setLookup(null), []);
+  const open = useCallback((request: Omit<Lookup, "id">) => setLookup({ ...request, id: ++nextId.current }), []);
+  const tapWord = useCallback((token: HTMLElement, x: number, y: number) => {
+    const region = lookupRegion(token);
+    const word = token.textContent;
+    if (!region || !word) return false;
+    const range = document.createRange();
+    range.selectNodeContents(token);
+    const nearby = [];
+    const previous = token.previousSibling;
+    const next = token.nextSibling;
+    if (previous instanceof HTMLElement && previous.hasAttribute("data-ja-word")) nearby.push(previous.textContent + word);
+    if (next instanceof HTMLElement && next.hasAttribute("data-ja-word")) nearby.push(word + next.textContent);
+    open({ region, range, x, y, word, nearby });
+    return true;
+  }, [open]);
 
   useEffect(() => {
-    const touch = window.matchMedia("(pointer: coarse)");
     let selectionFrame = 0;
     let selectedFrom: HTMLElement | null = null;
-    let nextId = 0;
 
     function startSelection(event: PointerEvent) {
       window.cancelAnimationFrame(selectionFrame);
@@ -70,35 +125,27 @@ export default function JapaneseDictionary() {
         if (lookupRegion(range.startContainer) !== region || lookupRegion(range.endContainer) !== region) return;
         const fragment = range.cloneContents();
         fragment.querySelectorAll("[data-passage-insert], rt").forEach(element => element.remove());
-        const words = selectedJapaneseWords(fragment.textContent ?? "");
-        if (words.length) setLookup({ id: ++nextId, region, range, x, y, words });
+        const word = selectedJapaneseWord(fragment.textContent ?? "");
+        if (word) open({ region, range, x, y, word });
       });
-    }
-
-    function tap(event: MouseEvent) {
-      if (!touch.matches || event.detail === 0 || window.getSelection()?.isCollapsed === false) return;
-      const region = lookupRegion(event.target);
-      if (!region) return;
-      const { clientX: x, clientY: y } = event;
-      const match = tappedWord(region, x, y);
-      if (match) setLookup({ id: ++nextId, region, range: match.range, x, y, words: [match.word] });
     }
 
     document.addEventListener("pointerdown", startSelection, true);
     document.addEventListener("pointerup", finishSelection, true);
-    document.addEventListener("click", tap, true);
     return () => {
       window.cancelAnimationFrame(selectionFrame);
       document.removeEventListener("pointerdown", startSelection, true);
       document.removeEventListener("pointerup", finishSelection, true);
-      document.removeEventListener("click", tap, true);
     };
-  }, [close]);
+  }, [close, open]);
 
-  return lookup && <DictionaryPopup key={lookup.id} lookup={lookup} close={close} />;
+  return <WordTapContext.Provider value={canTapWords ? tapWord : null}>
+    {children}
+    {lookup && <DictionaryPopup key={lookup.id} lookup={lookup} close={close} />}
+  </WordTapContext.Provider>;
 }
 
-type LookupState = { status: "loading" | "failed" } | { status: "ready"; results: DictionaryResult[] };
+type LookupState = { status: "loading" | "failed" } | { status: "ready"; result: DictionaryResult };
 
 function DictionaryPopup({ lookup, close }: { lookup: Lookup; close: () => void }) {
   const { t } = useI18n();
@@ -112,8 +159,8 @@ function DictionaryPopup({ lookup, close }: { lookup: Lookup; close: () => void 
       request.abort();
       setState({ status: "failed" });
     }, 12000);
-    lookupJapanese(lookup.words, request.signal).then(results => {
-      if (!request.signal.aborted) setState({ status: "ready", results });
+    lookupJapanese(lookup.word, request.signal, lookup.nearby).then(result => {
+      if (!request.signal.aborted) setState({ status: "ready", result });
     }).catch(() => {
       if (!request.signal.aborted) setState({ status: "failed" });
     }).finally(() => window.clearTimeout(timeout));
@@ -179,6 +226,10 @@ function DictionaryPopup({ lookup, close }: { lookup: Lookup; close: () => void 
     };
   }, [lookup, close]);
 
+  const result = state.status === "ready" ? state.result : undefined;
+  const query = result?.query ?? lookup.word;
+  const headword = result?.entries[0]?.word ?? query;
+
   return createPortal(<aside ref={popup} role="dialog" aria-label={t("日语查词")} className="dictionary-lookup">
     <header className="mb-2 flex items-center justify-between gap-2">
       <h2 className="text-sm font-semibold">{t("日语查词")}</h2>
@@ -189,23 +240,21 @@ function DictionaryPopup({ lookup, close }: { lookup: Lookup; close: () => void 
       <p role="status" className="text-slate-600">{t("查词失败，请重试。")}</p>
       <button type="button" onClick={() => { setState({ status: "loading" }); setRetry(attempt => attempt + 1); }} className="min-h-11 shrink-0 px-2 font-semibold text-indigo-600">{t("重试")}</button>
     </div>}
-    <div aria-live="polite" aria-busy={state.status === "loading"} className="divide-y divide-slate-200">
-      {lookup.words.map((word, index) => {
-        const result = state.status === "ready" ? state.results[index] : undefined;
-        return <section key={word} className="py-2">
-          <div className="flex items-center justify-between gap-2">
-            <h3 lang="ja" className="min-w-0 break-words font-bold">{word}</h3>
-            <a href={japaneseDictionaryUrl(word)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 shrink-0 items-center gap-1 px-1 text-sm font-semibold text-indigo-600 hover:underline">{t("详情")} <span aria-hidden="true">↗</span></a>
-          </div>
-          {result?.status === "not_found" && <p className="mt-1 text-sm text-slate-600">{t("词库中未找到这个词。")}</p>}
-          {result?.status === "ok" && <ul className="mt-1 space-y-2 text-sm">
-            {result.entries.map(({ word: headword, reading, meanings }, entryIndex) => <li key={entryIndex}>
-              <p lang="ja"><strong>{headword}</strong>{reading && reading !== headword && <span className="ml-2 text-slate-500">{reading}</span>}</p>
-              {meanings.length > 0 && <ul lang="zh-CN" className="mt-1 space-y-1 text-slate-700">{meanings.map(meaning => <li key={meaning}>{meaning}</li>)}</ul>}
-            </li>)}
-          </ul>}
-        </section>;
-      })}
-    </div>
+    <section aria-live="polite" aria-busy={state.status === "loading"} className="py-2">
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          {query !== lookup.word && <p className="text-xs text-slate-500">{t("相近词")}</p>}
+          <h3 lang="ja" className="break-words font-bold">{headword}</h3>
+        </div>
+        <a href={japaneseDictionaryUrl(query)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 shrink-0 items-center gap-1 px-1 text-sm font-semibold text-indigo-600 hover:underline">{t("详情")} <span aria-hidden="true">↗</span></a>
+      </div>
+      {result?.status === "not_found" && <p className="mt-1 text-sm text-slate-600">{t("词库中未找到这个词。")}</p>}
+      {result?.status === "ok" && <ul className="mt-1 space-y-2 text-sm">
+        {result.entries.map(({ reading, meanings }, entryIndex) => <li key={entryIndex}>
+          {reading && reading !== headword && <p lang="ja" className="text-slate-500">{reading}</p>}
+          {meanings.length > 0 && <ul lang="zh-CN" className="mt-1 space-y-1 text-slate-700">{meanings.map(meaning => <li key={meaning}>{meaning}</li>)}</ul>}
+        </li>)}
+      </ul>}
+    </section>
   </aside>, lookup.region.closest("dialog[open]") ?? document.body);
 }

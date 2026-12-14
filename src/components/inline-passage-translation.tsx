@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { fetchPassageTranslation, type PassageTranslationReview, type TranslatedSentence } from "@/data/passage-translation";
 import { useI18n } from "@/lib/i18n";
+import { JapaneseWordText } from "./japanese-dictionary";
 import RichContent from "./rich-content";
 
 function TranslationToggle({ entry, bySentence }: { entry: TranslatedSentence; bySentence: boolean }) {
@@ -51,7 +52,10 @@ export default function InlinePassageTranslation({ questionId, enabled, bySenten
       content: <TranslationToggle key={bySentence ? "sentence" : "paragraph"} entry={entry} bySentence={bySentence} />,
     }))} /> : entries && <div className={className}>
       <p className="text-xs text-slate-500">{t("以下原文转录自题目图片。")}</p>
-      {entries.map((entry, index) => <p key={index} className="mt-3" lang="ja" data-ja-lookup={lookup ? "" : undefined}>{entry.original}<TranslationToggle entry={entry} bySentence={false} /></p>)}
+      {entries.map((entry, index) => <p key={index} className="mt-3" lang="ja" data-ja-lookup={lookup ? "" : undefined}>
+        {lookup ? <JapaneseWordText text={entry.original} sourceNode={index + 1} /> : entry.original}
+        <TranslationToggle entry={entry} bySentence={false} />
+      </p>)}
     </div>}
     {enabled && passage === "failed" && <p role="status" className="mt-2 text-sm text-slate-600" data-passage-insert="">
       {t("暂时无法加载文章译文。")}

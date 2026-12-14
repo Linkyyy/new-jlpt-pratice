@@ -3,6 +3,7 @@
 import { useI18n } from "@/lib/i18n";
 import { completedGrammarSentence } from "@/data/grammar-answers";
 import type { PracticeQuestion } from "@/data/practice-question";
+import { JapaneseDictionaryHint } from "@/components/japanese-dictionary";
 import PassageTranslationButton from "@/components/passage-translation";
 import RichContent from "@/components/rich-content";
 
@@ -22,10 +23,7 @@ export default function QuestionExplanation({ question, showTranslation = true }
         <dd><RichContent text={orderedSentence.translation} lang="zh-CN" inkPart="ordered-sentence-translation" className="question-text mt-1 whitespace-pre-line text-slate-700" /></dd>
       </div>}
     </dl>}
-    <p className="mt-2 text-xs text-slate-500">
-      <span className="dictionary-select-hint">{t("划选日文查词")}</span>
-      <span className="dictionary-tap-hint">{t("点按日文词语查词")}</span>
-    </p>
+    <JapaneseDictionaryHint />
     {showTranslation && <PassageTranslationButton questionId={question.id} />}
     {explanation.map((paragraph, index) => <RichContent key={index} text={paragraph} html={richText} lookup inkPart={`explanation-${index}`} className="question-text mt-2 text-slate-700" />)}
   </>;

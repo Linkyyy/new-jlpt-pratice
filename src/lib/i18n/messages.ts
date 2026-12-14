@@ -1010,6 +1010,7 @@ export const messages: readonly (readonly [string, string, string])[] = [
   ["正在查词…", "検索中…", "Looking up…"],
   ["查词失败，请重试。", "辞書の検索に失敗しました。もう一度お試しください。", "Lookup failed. Please try again."],
   ["词库中未找到这个词。", "辞書に該当する語句が見つかりません。", "This word was not found in the dictionary."],
+  ["相近词", "近い語句", "Related word"],
   ["详情", "詳細", "Details"],
   ["译", "訳", "Tr"],
   ["按段查看", "段落で見る", "By paragraph"],

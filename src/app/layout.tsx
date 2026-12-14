@@ -24,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head><script dangerouslySetInnerHTML={{ __html: displayBootScript }} /><script dangerouslySetInnerHTML={{__html: startupBootScript}} /></head>
-      <body className="min-h-full flex flex-col"><Script src="/vendor/popover-polyfill-0.7.3.min.js" strategy="beforeInteractive" /><StartupStatus /><Suspense fallback={null}><DisplaySync /></Suspense><PopupPositioning /><JapaneseDictionary />{children}</body>
+      <body className="min-h-full flex flex-col"><Script src="/vendor/popover-polyfill-0.7.3.min.js" strategy="beforeInteractive" /><StartupStatus /><Suspense fallback={null}><DisplaySync /></Suspense><PopupPositioning /><JapaneseDictionary>{children}</JapaneseDictionary></body>
     </html>
   );
 }

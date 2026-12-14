@@ -14,12 +14,24 @@ export function japaneseWordRanges(text: string) {
     .map(({ segment, index }) => ({ word: segment, start: index, end: index + segment.length }));
 }
 
-export function selectedJapaneseWords(text: string): string[] {
+export function selectedJapaneseWord(text: string): string | null {
   const selection = text.trim().replace(/^[\s\p{P}]+|[\s\p{P}]+$/gu, "");
-  const words = japaneseWordRanges(selection).map(({ word }) => word);
-  // Preserve short compounds the reader selected, even when the segmenter splits them.
-  if (words.length > 1 && selection.length <= 24 && /^[\p{L}\p{M}\p{N}]+$/u.test(selection)) words.unshift(selection);
-  return [...new Set(words)];
+  return lookupLetters.test(selection) ? selection : null;
+}
+
+function relatedJapaneseWords(word: string, nearby: readonly string[]) {
+  const normalized = word.normalize("NFKC").replace(/\s+/gu, " ").toLowerCase();
+  const kanaVariant = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(normalized)
+    ? normalized.replace(/[ぁ-ゖァ-ヶ]/g, kana => String.fromCharCode(kana.charCodeAt(0) + (kana <= "ゖ" ? 0x60 : -0x60)))
+    : normalized;
+  // Skip isolated kana particles when choosing a term within a longer selection.
+  const terms = japaneseWordRanges(normalized).filter(term => term.word.length > 1 || /\p{Script=Han}/u.test(term.word));
+  const compounds = terms.flatMap(({ start, end }, index) => {
+    const next = terms[index + 1];
+    return next?.start === end ? [normalized.slice(start, next.end)] : [];
+  });
+  const parts = [...compounds, ...terms.map(term => term.word)].sort((left, right) => right.length - left.length);
+  return [...new Set([normalized, ...nearby, kanaVariant, ...parts])].filter(candidate => candidate !== word);
 }
 
 export function japaneseDictionaryUrl(word: string) {
@@ -48,7 +60,10 @@ function parseResult(value: unknown, query: string): DictionaryResult {
     }) : [];
     return [{ word: entry.word, reading: typeof entry.reading === "string" ? entry.reading : undefined, meanings: [...new Set(meanings)] }];
   });
-  return { query, status: "ok", entries };
+  const headword = (entries.find(entry => entry.word === query)
+    ?? entries.find(entry => entry.reading === query)
+    ?? entries[0])?.word;
+  return { query, status: "ok", entries: entries.filter(entry => entry.word === headword) };
 }
 
 async function lookupBatch(words: string[], signal: AbortSignal) {
@@ -68,7 +83,7 @@ async function lookupBatch(words: string[], signal: AbortSignal) {
   return words.map((query, index) => parseResult(results[index], query));
 }
 
-export async function lookupJapanese(words: readonly string[], signal: AbortSignal): Promise<DictionaryResult[]> {
+async function cachedLookups(words: readonly string[], signal: AbortSignal): Promise<DictionaryResult[]> {
   const results = new Map<string, DictionaryResult>();
   const missing: string[] = [];
   for (const word of new Set(words)) {
@@ -76,8 +91,8 @@ export async function lookupJapanese(words: readonly string[], signal: AbortSign
     if (cached) results.set(word, cached);
     else missing.push(word);
   }
-  for (let index = 0; index < missing.length; index += batchSize) {
-    const batch = await lookupBatch(missing.slice(index, index + batchSize), signal);
+  if (missing.length) {
+    const batch = await lookupBatch(missing, signal);
     for (const result of batch) {
       results.set(result.query, result);
       cache.set(result.query, result);
@@ -85,4 +100,17 @@ export async function lookupJapanese(words: readonly string[], signal: AbortSign
     }
   }
   return words.map(word => results.get(word)!);
+}
+
+export async function lookupJapanese(word: string, signal: AbortSignal, nearby: readonly string[] = []): Promise<DictionaryResult> {
+  const [exact] = await cachedLookups([word], signal);
+  if (exact.status === "ok") return exact;
+
+  const alternatives = relatedJapaneseWords(word, nearby);
+  for (let index = 0; index < alternatives.length; index += batchSize) {
+    const batch = await cachedLookups(alternatives.slice(index, index + batchSize), signal);
+    const match = batch.find(result => result.status === "ok");
+    if (match) return match;
+  }
+  return exact;
 }

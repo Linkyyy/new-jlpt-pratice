@@ -25,9 +25,10 @@ const sentenceModule = ts.transpileModule(readFileSync(new URL("passage-sentence
 const { passageSentences } = await import(`data:text/javascript;base64,${Buffer.from(sentenceModule).toString("base64")}`);
 const richContent = {};
 const richSource = readFileSync(new URL("../src/components/rich-content.tsx", import.meta.url), "utf8");
+const require = createRequire(import.meta.url);
 runInNewContext(ts.transpileModule(richSource, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
-}).outputText, { exports: richContent, require: createRequire(import.meta.url) });
+}).outputText, { exports: richContent, require: name => name === "./japanese-dictionary" ? { JapaneseWordText: ({ text }) => text } : require(name) });
 
 function loadDataModule(file, dependencies) {
   const exports = {};
