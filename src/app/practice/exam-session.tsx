@@ -301,7 +301,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
                 <QuestionActions key={question.id} questionId={question.id} question={question} />
               </header>
               <p id="answer-help" className="sr-only">{t(finished ? "考后回顾：可查看正确答案和解析，不能修改答案。" : "考试模式：交卷前不显示正误或解析。选项可修改，也可先跳题。")}</p>
-              <QuestionBody question={question} part={article ? "question" : "all"}>
+              <QuestionBody question={question} part={article ? "question" : "all"} lookup={finished}>
                 <div className="question-answers mt-7">
                   <QuestionAnswer question={question} selectedOptionId={selectedOptionId} locked={finished} revealAnswer={finished} onSelect={selectOption} showTranslation={!article} />
                 </div>

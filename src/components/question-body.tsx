@@ -15,11 +15,12 @@ interface QuestionBodyProps {
   question: PracticeQuestion;
   part?: "all" | "passage" | "question";
   audioGroupId?: string;
+  lookup?: boolean;
   inlineTranslation?: { questionId: string; enabled: boolean; bySentence: boolean };
   children?: ReactNode;
 }
 
-export default function QuestionBody({ question, part = "all", audioGroupId, inlineTranslation, children }: QuestionBodyProps) {
+export default function QuestionBody({ question, part = "all", audioGroupId, inlineTranslation, lookup, children }: QuestionBodyProps) {
   const { t } = useI18n();
   const passageText = question.passage;
   const comparableText = (text: string) => (question.richText ? richContentText(text) : text).replace(/\s/gu, "");
@@ -32,11 +33,11 @@ export default function QuestionBody({ question, part = "all", audioGroupId, inl
   const written = isWrittenPassage(question);
   const shared = part === "passage" || part === "all" && written;
   const passageKey = shared && (written || question.passage?.trim() || question.media?.images.length) ? articleGroupKey(question) : null;
-  const instruction = question.instruction && <RichContent text={question.instruction} html={question.richText} lang="ja" inkPart="instruction" className="question-instruction mt-5 rounded-xl border border-indigo-100 bg-indigo-50 p-3 text-indigo-900" />;
+  const instruction = question.instruction && <RichContent text={question.instruction} html={question.richText} lang="ja" lookup={lookup} inkPart="instruction" className="question-instruction mt-5 rounded-xl border border-indigo-100 bg-indigo-50 p-3 text-indigo-900" />;
   const passageClassName = `question-text question-passage mt-6 ${part === "passage" && question.richText && question.passage ? "whitespace-normal" : "whitespace-pre-line"} rounded-xl bg-slate-50 p-4 sm:p-5`;
-  const translation = inlineTranslation && <InlinePassageTranslation key={inlineTranslation.questionId} {...inlineTranslation} text={question.passage} html={question.richText} className={passageClassName} />;
+  const translation = inlineTranslation && <InlinePassageTranslation key={inlineTranslation.questionId} {...inlineTranslation} text={question.passage} html={question.richText} lookup={lookup} className={passageClassName} />;
   const passage = <>
-    {question.passage && (translation || <RichContent text={question.passage} html={question.richText} lang="ja" inkPart={shared ? undefined : "passage"} className={passageClassName} />)}
+    {question.passage && (translation || <RichContent text={question.passage} html={question.richText} lang="ja" lookup={lookup} inkPart={shared ? undefined : "passage"} className={passageClassName} />)}
     {question.media?.images.map(src => <QuestionImage key={src} reference={src} />)}
     {!question.passage && translation}
   </>;
@@ -51,7 +52,7 @@ export default function QuestionBody({ question, part = "all", audioGroupId, inl
     {shared && materials}
     <PassagePen key={question.id} contentKey={question.id} scope="question">
       {!shared && materials}
-      <RichContent text={prompt} html={question.richText && !referencesPassage} lang={referencesPassage ? undefined : "ja"} inkPart={referencesPassage ? "passage-reference" : "prompt"} className="question-prompt question-text mt-4 sm:mt-7 whitespace-pre-line" />
+      <RichContent text={prompt} html={question.richText && !referencesPassage} lang={referencesPassage ? undefined : "ja"} lookup={lookup && !referencesPassage} inkPart={referencesPassage ? "passage-reference" : "prompt"} className="question-prompt question-text mt-4 sm:mt-7 whitespace-pre-line" />
       {question.media?.questionImages?.map(src => <QuestionImage key={src} reference={src} />)}
       {children}
     </PassagePen>

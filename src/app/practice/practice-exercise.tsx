@@ -255,7 +255,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
           </header>
           <p id="answer-help" className="sr-only">{t(finished ? "解析回顾：本次练习已交卷，答案不可修改。" : submitted ? "本题已提交，答案已锁定。查看解析后可继续作答或交卷。" : article ? "先完成本篇所有小题，再一次提交本篇答案。切换小题会保留选择。" : instantFeedback ? "点击选项立即显示答案和解析，并锁定本题；已有草稿可再次点击已选项进行判定。" : "选择答案后提交，切题会保留选择。")}</p>
           <form key={`answer-${question.id}`} onSubmit={handleSubmit}>
-            <QuestionBody question={question} part={article ? "question" : "all"}>
+            <QuestionBody question={question} part={article ? "question" : "all"} lookup={submitted || finished}>
               <div className="question-answers mt-7">
                 <QuestionAnswer question={question} selectedOptionId={selectedOptionId} locked={submitted || finished} revealAnswer={submitted || finished} onSelect={selectOption} feedbackRef={resultRef} showTranslation={!article} />
               </div>

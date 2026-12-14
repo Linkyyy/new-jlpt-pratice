@@ -1,3 +1,5 @@
+import { textCaretFromPoint } from "@/lib/text-caret";
+
 // Ink follows the character or image under the start of a stroke when the page reflows.
 export type InkAnchor = { kind: "text"; node: number; offset: number; part?: string }
   | { kind: "image"; index: number; reference?: string }
@@ -34,12 +36,10 @@ export function findInkAnchor(content: HTMLElement, nodes: InkTextPart[], target
     const images = Array.from(content.querySelectorAll("img"));
     return { kind: "image", index: images.indexOf(target), reference: scope === "question" ? target.dataset.inkImage : undefined };
   }
-  const caret = document.caretPositionFromPoint?.(x, y);
-  const range = caret ? null : document.caretRangeFromPoint?.(x, y);
-  const node = caret?.offsetNode ?? range?.startContainer;
-  const part = nodes.find(candidate => candidate.text === node);
+  const caret = textCaretFromPoint(x, y);
+  const part = caret && nodes.find(candidate => candidate.text === caret.node);
   if (!part) return { kind: "surface" };
-  return { kind: "text", node: part.node, offset: part.offset + Math.min(caret?.offset ?? range?.startOffset ?? 0, part.text.length - 1), part: part.part };
+  return { kind: "text", node: part.node, offset: part.offset + Math.min(caret.offset, part.text.length - 1), part: part.part };
 }
 
 export function inkFrame(content: HTMLElement, nodes: InkTextPart[], anchor: InkAnchor) {

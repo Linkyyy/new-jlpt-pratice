@@ -262,7 +262,7 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
           </button>}
         </div>
         <p className="mt-2 text-xs leading-6 text-slate-500">{t(listening ? "本段共" : "本篇共")}{group.length} {t("题 · 拖动底部题目栏调整高度，点击可展开或收起。")}</p>
-        <QuestionBody question={question} part="passage" audioGroupId={listening ? articleGroupKey(question) : undefined} inlineTranslation={inlineTranslation} />
+        <QuestionBody question={question} part="passage" audioGroupId={listening ? articleGroupKey(question) : undefined} inlineTranslation={inlineTranslation} lookup={translateInline} />
       </article>
       <section ref={sheetRef} style={height === null ? undefined : { height }} aria-label={t(listening ? "听力题目抽屉" : question.category === "语法" ? "语法题目抽屉" : "阅读题目抽屉")} className={`reading-sheet ${expanded ? "reading-sheet-expanded" : ""}${height === null && !listening ? " reading-sheet-auto" : ""}`}>
         {listening ? handle : <div ref={toolbarRef} className="reading-sheet-toolbar">{expanded && subquestions}{handle}</div>}

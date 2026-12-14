@@ -24,10 +24,11 @@ interface InlinePassageTranslationProps {
   bySentence: boolean;
   text?: string;
   html?: boolean;
+  lookup?: boolean;
   className: string;
 }
 
-export default function InlinePassageTranslation({ questionId, enabled, bySentence, text, html, className }: InlinePassageTranslationProps) {
+export default function InlinePassageTranslation({ questionId, enabled, bySentence, text, html, lookup, className }: InlinePassageTranslationProps) {
   const { t } = useI18n();
   const [passage, setPassage] = useState<PassageTranslationReview | "failed" | null>(null);
   const [retry, setRetry] = useState(0);
@@ -45,12 +46,12 @@ export default function InlinePassageTranslation({ questionId, enabled, bySenten
 
   const entries = enabled && passage && passage !== "failed" ? (bySentence ? passage.sentences : passage.paragraphs) : undefined;
   return <>
-    {text ? <RichContent text={text} html={html} lang="ja" className={className} insertAfter={entries?.map(entry => ({
+    {text ? <RichContent text={text} html={html} lang="ja" lookup={lookup} className={className} insertAfter={entries?.map(entry => ({
       original: entry.original,
       content: <TranslationToggle key={bySentence ? "sentence" : "paragraph"} entry={entry} bySentence={bySentence} />,
     }))} /> : entries && <div className={className}>
       <p className="text-xs text-slate-500">{t("以下原文转录自题目图片。")}</p>
-      {entries.map((entry, index) => <p key={index} className="mt-3" lang="ja">{entry.original}<TranslationToggle entry={entry} bySentence={false} /></p>)}
+      {entries.map((entry, index) => <p key={index} className="mt-3" lang="ja" data-ja-lookup={lookup ? "" : undefined}>{entry.original}<TranslationToggle entry={entry} bySentence={false} /></p>)}
     </div>}
     {enabled && passage === "failed" && <p role="status" className="mt-2 text-sm text-slate-600" data-passage-insert="">
       {t("暂时无法加载文章译文。")}

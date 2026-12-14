@@ -167,6 +167,26 @@ body:has(dialog:modal) { overflow: hidden; }
 .floating-settings-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 @media (max-width: 1023px) { .floating-settings-window { inset: auto 16px 16px auto; } }
 
+.dictionary-lookup {
+  position: fixed;
+  z-index: 60;
+  width: min(360px, var(--dictionary-width, calc(100vw - 24px)));
+  max-height: min(350px, var(--dictionary-height, calc(100vh - 24px)));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 8px 32px rgb(15 23 42 / 20%);
+}
+.dictionary-tap-hint { display: none; }
+@media (pointer: coarse) {
+  .dictionary-select-hint { display: none; }
+  .dictionary-tap-hint { display: inline; }
+}
+
 .session-layout:has(.session-timer) .reading-sheet,
 .session-layout:has(.session-review) .reading-sheet { --sheet-top-space: 100px; }
 @media (max-width: 1023px) {
