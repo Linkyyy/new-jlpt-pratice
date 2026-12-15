@@ -24,7 +24,7 @@ export default function QuestionExplanation({ question, showTranslation = true }
       </div>}
     </dl>}
     <JapaneseDictionaryHint />
-    {showTranslation && <PassageTranslationButton questionId={question.id} />}
+    {showTranslation && <PassageTranslationButton questionId={question.id} segmentOriginal={question.category === "阅读"} />}
     {explanation.map((paragraph, index) => <RichContent key={index} text={paragraph} html={richText} lookup="selection" inkPart={`explanation-${index}`} className="question-text mt-2 text-slate-700" />)}
   </>;
 }

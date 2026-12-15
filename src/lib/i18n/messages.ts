@@ -1009,7 +1009,7 @@ export const messages: readonly (readonly [string, string, string])[] = [
   ["逐句翻译", "一文ずつ翻訳", "Sentence translation"],
   ["日语查词", "日本語辞書", "Japanese dictionary"],
   ["划选日文查词", "日本語の語句を選択して検索", "Select Japanese text to look it up"],
-  ["点按题干或选项查词", "問題文や選択肢の語句をタップして検索", "Tap words in the question or choices to look them up"],
+  ["点按题干、选项或阅读原文查词", "問題文、選択肢、読解本文の語句をタップして検索", "Tap words in the question, choices, or passage to look them up"],
   ["启用查词", "辞書検索を有効にする", "Enable dictionary lookup"],
   ["正在查词…", "検索中…", "Looking up…"],
   ["查词失败，请重试。", "辞書の検索に失敗しました。もう一度お試しください。", "Lookup failed. Please try again."],

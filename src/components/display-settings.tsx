@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { usePathname } from "next/navigation";
-import { themeOptions } from "@/lib/display-config";
+import { themeOptions, type Theme } from "@/lib/display-config";
 import { readDisplayPreferences, setDisplayPreferences, useDisplayPreferences } from "@/lib/display-preferences";
 import { useI18n } from "@/lib/i18n";
 import { setUserPreferences, useUserPreferences } from "@/lib/user-preferences";
 import FloatingSettings from "./floating-settings";
+import SettingSwitch from "./setting-switch";
 
 export function DisplaySync() {
   const { theme, locale } = useDisplayPreferences();
@@ -36,29 +37,59 @@ export default function DisplaySettings() {
   </FloatingSettings></div>;
 }
 
+const languages = [
+  { value: "zh", label: "中文", glyph: "中", lang: "zh-CN" },
+  { value: "ja", label: "日本語", glyph: "あ", lang: "ja" },
+  { value: "en", label: "English", glyph: "Aa", lang: "en" },
+] as const;
+
+function ThemePreview({ theme }: { theme: Exclude<Theme, "system"> }) {
+  return <span data-palette={theme} className="theme-preview" aria-hidden="true">
+    <span className="theme-preview-line" />
+    <span className="theme-preview-action" />
+  </span>;
+}
+
+const choiceClass = "flex h-full min-h-11 flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2 py-2 text-center text-xs font-semibold text-slate-700 peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:text-indigo-800 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-indigo-500";
+
 export function DisplayPreferenceFields() {
+  const fieldId = useId();
   const preferences = useDisplayPreferences();
   const homePreferences = useUserPreferences();
   const { t } = useI18n();
   const [storageError, setStorageError] = useState(false);
   return <>
-    <label className="block text-sm font-semibold">
-      {t("主题")}
-      <select aria-label={t("主题")} value={preferences.theme} onChange={e => setStorageError(!setDisplayPreferences({ theme: e.target.value as typeof preferences.theme }))} className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-base">
-        {themeOptions.map(([value, label]) => <option key={value} value={value}>{t(label)}</option>)}
-      </select>
-    </label>
-    <label className="mt-5 block text-sm font-semibold">{t("界面语言")}<select aria-label={t("界面语言")} value={preferences.locale} onChange={e => setStorageError(!setDisplayPreferences({ locale: e.target.value as typeof preferences.locale }))} className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-base"><option value="zh">中文</option><option value="ja">日本語</option><option value="en">English</option></select></label>
+    <fieldset>
+      <legend className="text-sm font-semibold">{t("主题")}</legend>
+      <div className="mt-2 grid grid-cols-3 gap-2">
+        {themeOptions.map(([value, label]) => <label key={value} className="min-w-0 cursor-pointer">
+          <input type="radio" className="peer sr-only" name={`${fieldId}-theme`} value={value} checked={preferences.theme === value}
+            onChange={() => setStorageError(!setDisplayPreferences({ theme: value }))} />
+          <span className={choiceClass}>
+            <span className="flex w-full max-w-14 gap-0.5" aria-hidden="true">
+              {value === "system" ? <><ThemePreview theme="light" /><ThemePreview theme="dark" /></> : <ThemePreview theme={value} />}
+            </span>
+            {t(label)}
+          </span>
+        </label>)}
+      </div>
+    </fieldset>
+    <fieldset className="mt-5">
+      <legend className="text-sm font-semibold">{t("界面语言")}</legend>
+      <div className="mt-2 grid grid-cols-3 gap-2">
+        {languages.map(({ value, label, glyph, lang }) => <label key={value} className="min-w-0 cursor-pointer" lang={lang}>
+          <input type="radio" className="peer sr-only" name={`${fieldId}-locale`} value={value} checked={preferences.locale === value}
+            onChange={() => setStorageError(!setDisplayPreferences({ locale: value }))} />
+          <span className={choiceClass}><span aria-hidden="true" className="grid h-7 min-w-8 place-items-center rounded-md bg-slate-100 text-base font-bold text-slate-800">{glyph}</span>{label}</span>
+        </label>)}
+      </div>
+    </fieldset>
     <p className="mt-4 text-xs leading-6 text-slate-500">{t("仅切换界面语言，题目与原有解析保持原文。")}</p>
     <fieldset className="mt-4 border-t border-slate-200 pt-2">
       <legend className="sr-only">{t("首页显示")}</legend>
       {([ ["showStudySuggestions", "显示做题建议"], ["showRecentAttempts", "显示最近作答"] ] as const).map(([key, label]) => (
-        <label key={key} className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm font-semibold">
-          {t(label)}
-          <input type="checkbox" role="switch" className="peer sr-only" checked={homePreferences.data.home[key] ?? true}
-            onChange={event => setUserPreferences("home", { [key]: event.target.checked })} />
-          <span aria-hidden="true" className="relative h-6 w-11 shrink-0 rounded-full bg-slate-300 transition-colors after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:transition-transform after:content-[''] peer-checked:bg-indigo-600 peer-checked:after:translate-x-5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-indigo-600" />
-        </label>
+        <SettingSwitch key={key} label={t(label)} checked={homePreferences.data.home[key] ?? true}
+          onChange={checked => setUserPreferences("home", { [key]: checked })} />
       ))}
       {homePreferences.error && <p role="status" className="mt-2 text-xs text-amber-800">{t(homePreferences.error)}</p>}
     </fieldset>

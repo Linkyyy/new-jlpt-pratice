@@ -23,7 +23,7 @@ export function JapaneseDictionaryHint() {
   const { t } = useI18n();
   const tapWord = useContext(WordTapContext);
   const { dictionaryLookupEnabled = true } = useUserPreferences().data.practice;
-  return dictionaryLookupEnabled && <p className="mt-2 text-xs text-slate-500">{t(tapWord ? "点按题干或选项查词" : "划选日文查词")}</p>;
+  return dictionaryLookupEnabled && <p className="mt-2 text-xs text-slate-500">{t(tapWord ? "点按题干、选项或阅读原文查词" : "划选日文查词")}</p>;
 }
 
 export function JapaneseWordText({ text, sourceNode, sourceOffset = 0 }: { text: string; sourceNode?: number; sourceOffset?: number }) {
@@ -234,6 +234,7 @@ function DictionaryPopup({ lookup, close }: { lookup: Lookup; close: () => void 
   const result = state.status === "ready" ? state.result : undefined;
   const query = result?.query ?? lookup.word;
   const headword = result?.entries[0]?.word ?? query;
+  const primaryReading = result?.entries[0]?.reading;
 
   return createPortal(<aside ref={popup} role="dialog" aria-label={t("日语查词")} className="dictionary-lookup">
     <header className="mb-2 flex items-center justify-between gap-2">
@@ -249,15 +250,22 @@ function DictionaryPopup({ lookup, close }: { lookup: Lookup; close: () => void 
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
           {query !== lookup.word && <p className="text-xs text-slate-500">{t(result?.inflection ? "动词原形" : "相近词")}</p>}
-          <h3 lang="ja" className="break-words font-bold">{headword}</h3>
+          <h3 lang="ja" className="flex flex-wrap items-baseline gap-x-2 break-words font-bold">
+            <span>{headword}</span>
+            {primaryReading && primaryReading !== headword && <span className="text-sm font-normal text-slate-500">{primaryReading}</span>}
+          </h3>
         </div>
         <a href={japaneseDictionaryUrl(query)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 shrink-0 items-center gap-1 px-1 text-sm font-semibold text-indigo-600 hover:underline">{t("详情")} <span aria-hidden="true">↗</span></a>
       </div>
       {result?.status === "not_found" && <p className="mt-1 text-sm text-slate-600">{t("词库中未找到这个词。")}</p>}
       {result?.status === "ok" && <ul className="mt-1 space-y-2 text-sm">
         {result.entries.map(({ reading, pos, meanings }, entryIndex) => <li key={entryIndex}>
-          {reading && reading !== headword && <p lang="ja" className="text-slate-500">{reading}</p>}
-          {pos && <p lang="zh-CN" className="text-xs text-slate-500">{pos}</p>}
+          {reading && reading !== primaryReading && reading !== headword && <p lang="ja" className="text-slate-500">{reading}</p>}
+          {pos && <p lang="zh-CN" className="mb-1 flex flex-wrap gap-1">
+            {pos.split("/").map(value => value.trim()).filter(Boolean).map((tag, index) => (
+              <span key={index} className="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-800">{tag}</span>
+            ))}
+          </p>}
           {meanings.length > 0 && <ul lang="zh-CN" className="mt-1 space-y-1 text-slate-700">{meanings.map(meaning => <li key={meaning}>{meaning}</li>)}</ul>}
         </li>)}
       </ul>}
