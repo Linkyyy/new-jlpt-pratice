@@ -89,9 +89,14 @@ export default function PracticeHome() {
   return (
     <main className="flex-1 bg-slate-50 px-4 py-5 font-sans text-slate-900 sm:px-8 sm:py-8">
       <div className="mx-auto max-w-7xl space-y-5">
-        <header className="flex flex-wrap items-center justify-between gap-3 pb-1">
+        <header className="hidden flex-wrap items-center justify-between gap-3 pb-1 lg:flex">
           <p className="text-sm font-bold tracking-widest text-indigo-600">JLPT Practice</p>
-          <nav aria-label={t("个人学习")} className="hidden items-center gap-2 lg:flex"><Link href="/history" aria-label={t("学习记录")} title={t("学习记录")} className={actionButtonClass}><ActionLabel icon="history">{t("学习记录")}</ActionLabel></Link><Link href="/favorites" aria-label={t("我的收藏")} title={t("我的收藏")} className={actionButtonClass}><ActionLabel icon="favorites">{t("我的收藏")}</ActionLabel></Link><DisplaySettings /></nav>
+          <nav aria-label={t("个人学习")} className="flex items-center gap-2">
+            <Link href="/history" className={actionButtonClass}><ActionLabel icon="history">{t("学习记录")}</ActionLabel></Link>
+            <Link href="/favorites" className={actionButtonClass}><ActionLabel icon="favorites">{t("我的收藏")}</ActionLabel></Link>
+            <Link href="/settings" className={actionButtonClass}><ActionLabel icon="settings">{t("设置")}</ActionLabel></Link>
+            <DisplaySettings />
+          </nav>
         </header>
         {error && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{t(error)}</p>}
         {preferences.error && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{t(preferences.error)}</p>}

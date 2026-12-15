@@ -10,7 +10,6 @@ import FloatingSettings from "@/components/floating-settings";
 import DictionaryLookupSetting from "@/components/dictionary-lookup-setting";
 import PassagePenSetting from "@/components/passage-pen-setting";
 import PenProvider from "@/components/pen-provider";
-import BackupControls from "@/components/backup-controls";
 import FontSizeSetting from "@/app/practice/font-size-setting";
 import FavoriteQuestion, { favoriteTitle } from "./favorite-question";
 import CollectionPracticeOptions from "./collection-practice-options";
@@ -142,9 +141,9 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
   return (
     <main aria-busy={loadingImported} className="favorites-page min-h-screen bg-slate-50 px-4 py-4 font-sans text-slate-900 sm:px-8 sm:py-6">
       <div className="favorites-shell" style={{ "--practice-font-size": `${fontSize}px` } as CSSProperties}>
-        <header className="favorites-header">
-          <div><Link href="/" className="hidden min-h-11 items-center text-sm font-semibold text-indigo-600 hover:underline lg:inline-flex">{t("← 首页")}</Link><h1 className="text-2xl font-bold">{t("收藏与错题")}<span className="ml-2 text-sm font-normal text-slate-500">{entries.length} {t("题")}</span></h1></div>
-          <div className="flex flex-wrap items-center gap-3"><BackupControls /></div>
+        <header className="sr-only lg:not-sr-only lg:shrink-0">
+          <Link href="/" className="hidden min-h-11 items-center text-sm font-semibold text-indigo-600 hover:underline lg:inline-flex">{t("← 首页")}</Link>
+          <h1 className="text-2xl font-bold">{t("收藏与错题")}<span className="ml-2 text-sm font-normal text-slate-500">{entries.length} {t("题")}</span></h1>
         </header>
         {!ready || !history.ready || !now ? <LoadingSkeleton label="正在读取本地收藏……" /> : error ? <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm leading-7 text-rose-700">{t(error)}</p> : <>
           <nav aria-label={t("收藏与复习分类")} className="collection-tabs">

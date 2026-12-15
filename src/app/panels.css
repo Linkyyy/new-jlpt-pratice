@@ -23,12 +23,23 @@ body:has(dialog:modal) { overflow: hidden; }
     box-shadow: 0 4px 16px color-mix(in srgb, var(--overlay) 18%, transparent);
   }
   .mobile-nav-menu {
-    padding: 12px 16px;
+    position: fixed;
+    inset: auto var(--mobile-nav-right) var(--mobile-nav-clearance) auto;
+    margin: 0;
+    width: min(208px, calc(100vw - 32px));
+    max-height: calc(100dvh - var(--mobile-nav-clearance) - 12px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 6px;
     border: 1px solid var(--line);
+    border-radius: 14px;
     background: var(--surface);
-    color: var(--ink);
+    box-shadow: 0 8px 32px color-mix(in srgb, var(--overlay) 20%, transparent);
   }
-  .mobile-nav-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  @supports not selector(:popover-open) {
+    .mobile-nav-menu:not(.\:popover-open) { display: none; }
+  }
+  .mobile-nav-brand { margin-bottom: 4px; padding: 10px; border-bottom: 1px solid var(--line); }
   .mobile-nav-menu a { display: flex; min-height: 44px; align-items: center; gap: 10px; border-radius: 9px; padding: 6px 10px; color: var(--muted); font-size: 14px; font-weight: 600; }
   .mobile-nav-menu a:hover { background: var(--surface-muted); }
   .mobile-nav-menu a[aria-current="page"] { color: var(--accent-text); background: var(--accent-surface); }

@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { fetchPassageTranslation, passageTranslationLocation, type PassageTranslationReview } from "@/data/passage-translation";
 import { useI18n } from "@/lib/i18n";
 import { JapaneseWordText } from "./japanese-dictionary";
+import PassageTranslationMode from "./passage-translation-mode";
 
 const controlStyle = "rounded-lg border border-slate-200 font-semibold text-indigo-600 focus-visible:outline-2 focus-visible:outline-indigo-500 disabled:opacity-40";
 const control = `min-h-11 px-3 text-sm ${controlStyle}`;
@@ -63,18 +64,20 @@ function PassageTranslationReader({ questionId, segmentOriginal }: TranslationBu
   }
 
   return <>
-    <button type="button" aria-haspopup="dialog" aria-controls={id} className={`mt-2 ${control}`} onClick={open}>{t("逐段翻译")}</button>
+    <button type="button" aria-haspopup="dialog" aria-controls={id} className="mt-2 min-h-11 rounded-xl border border-indigo-200 bg-indigo-50 px-4 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500" onClick={open}>{t("逐段翻译")}</button>
     <dialog ref={dialog} id={id} aria-labelledby={`${id}-title`} className="mobile-drawer mobile-drawer-framed passage-translation-dialog">
       <div className="passage-translation-frame">
-        <header className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-2">
-          <h2 id={`${id}-title`} className="text-base font-bold">{t(bySentence ? "逐句翻译" : "逐段翻译")}</h2>
-          <div className="flex items-center gap-2">
-            {passage && !passage.transcribedImage && <button type="button" className={control} onClick={() => {
-              setView(bySentence ? "paragraph" : "sentence");
-              showEntry(0);
-            }}>{t(bySentence ? "按段查看" : "按句查看")}</button>}
+        <header className="border-b border-slate-200 px-4 py-2">
+          <div className="flex items-center justify-between gap-3">
+            <h2 id={`${id}-title`} className="text-base font-bold">{t(bySentence ? "逐句翻译" : "逐段翻译")}</h2>
             <button autoFocus type="button" aria-label={t("关闭")} className={`min-w-11 ${control}`} onClick={() => dialog.current?.close()}>×</button>
           </div>
+          {passage && !passage.transcribedImage && passage.sentences.length > 0 && <div className="mt-2">
+            <PassageTranslationMode bySentence={bySentence} onChange={sentence => {
+              setView(sentence ? "sentence" : "paragraph");
+              showEntry(0);
+            }} />
+          </div>}
         </header>
         <div ref={scroll} className="min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6">
           {entry ? <>

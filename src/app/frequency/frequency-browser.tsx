@@ -8,7 +8,6 @@ import FrequencyDisplaySettings from './frequency-display-settings';
 import {defaultFrequencyDisplay,useUserPreferences} from '@/lib/user-preferences';
 import type {TermCardExample} from '@/lib/term-study-data';
 import SourceExcerpt from './source-excerpt';
-import CloudBackup from '@/components/cloud-backup';
 import {parseTermStudyKey, termStudyKey} from '@/lib/term-study-data';
 import FrequencyPdfOptionsDialog from './frequency-pdf-options';
 import { defaultFrequencyPdfOptions, type FrequencyPdfOptions } from '@/lib/frequency-pdf-options.mjs';
@@ -196,7 +195,7 @@ export default function FrequencyBrowser({ metadata }: { metadata: FrequencyMeta
   const mainError = parsed.error || error;
   const activeFilters = (['source', 'level', 'grade', 'exclusive', 'period', 'category', 'subtype', 'field', 'pos', 'order', 'min', 'max'] as const).filter(key => filters[key] !== defaultFrequencyFilters[key]).length;
   return <main className="min-h-screen bg-slate-50 px-4 py-5 text-slate-900 sm:px-8 sm:py-8"><div className="mx-auto max-w-6xl space-y-5">
-    <div className="flex items-center justify-between gap-2"><Link href="/" className="inline-flex min-h-10 items-center text-sm font-semibold text-indigo-600">{t('← 首页')}</Link><div className="flex items-center gap-2"><CloudBackup disabled={false} /><TermStudyCollection onSelect={term => setSelected({query: new URLSearchParams({kind: term.kind}).toString(), entry: termStudyKey(term)})} /></div></div>
+    <div className="flex items-center justify-between gap-2"><Link href="/" className="inline-flex min-h-10 items-center text-sm font-semibold text-indigo-600">{t('← 首页')}</Link><div className="flex items-center gap-2"><TermStudyCollection onSelect={term => setSelected({query: new URLSearchParams({kind: term.kind}).toString(), entry: termStudyKey(term)})} /></div></div>
     <header><div className="mt-2 flex flex-wrap items-end gap-x-4 gap-y-2"><h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t('题库词频统计')}</h1><p className="pb-0.5 text-xs text-slate-500">{t('从题库正文看高频词与表达')}</p></div></header>
     <section aria-label={t('统计筛选')} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
       <div role="group" aria-label={t('统计内容')} className="grid grid-cols-3 gap-1 rounded-xl bg-slate-50 p-1">{kindLabels.map(([kind, label]) => <button type="button" key={kind} aria-pressed={filters.kind === kind} onClick={() => update({ kind, pos: kind === 'word' ? filters.pos : 'all' })} className={`min-h-11 rounded-lg px-2 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 ${filters.kind === kind ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:bg-white'}`}>{t(label)}</button>)}</div>

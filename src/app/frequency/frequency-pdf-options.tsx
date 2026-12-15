@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from 'react';
+import SettingSwitch from '@/components/setting-switch';
 import { useI18n } from '@/lib/i18n';
 import { defaultFrequencyPdfOptions, frequencyPdfFields, type FrequencyPdfField, type FrequencyPdfOptions } from '@/lib/frequency-pdf-options.mjs';
 
@@ -24,7 +25,14 @@ export default function FrequencyPdfOptionsDialog({options, onChange, onExport, 
         <label className="text-xs font-semibold text-slate-600">{t('方向')}<select aria-label={t('方向')} className={selectClass} value={options.orientation} onChange={event => onChange({...options, orientation: event.target.value as FrequencyPdfOptions['orientation']})}><option value="portrait">{t('纵向')}</option><option value="landscape">{t('横向')}</option></select></label>
         <label className="text-xs font-semibold text-slate-600">{t('字号')}<select aria-label={t('字号')} className={selectClass} value={options.fontSize} onChange={event => onChange({...options, fontSize: Number(event.target.value) as FrequencyPdfOptions['fontSize']})}>{[9, 11, 13].map(size => <option key={size} value={size}>{size} pt</option>)}</select></label>
       </div>
-      <fieldset className="mt-5"><legend className="text-sm font-semibold">{t('显示内容')}</legend><p className="mt-1 text-xs leading-5 text-slate-500">{t('词条始终显示，其余内容按需勾选。')}</p><div className="mt-3 grid grid-cols-2 gap-2">{frequencyPdfFields.map(field => <label key={field} className="flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm"><input type="checkbox" checked={options.fields.includes(field)} onChange={event => onChange({...options, fields: event.target.checked ? [...options.fields, field] : options.fields.filter(value => value !== field)})} className="h-4 w-4 accent-indigo-600" />{t(fieldNames[field])}</label>)}</div></fieldset>
+      <fieldset className="mt-5">
+        <legend className="text-sm font-semibold">{t('显示内容')}</legend>
+        <p className="mt-1 text-xs leading-5 text-slate-500">{t('词条始终显示，其余内容可按需开启。')}</p>
+        <div className="mt-3 grid gap-x-6 sm:grid-cols-2">
+          {frequencyPdfFields.map(field => <SettingSwitch key={field} label={t(fieldNames[field])} checked={options.fields.includes(field)}
+            onChange={checked => onChange({...options, fields: checked ? [...options.fields, field] : options.fields.filter(value => value !== field)})} />)}
+        </div>
+      </fieldset>
       <p className="mt-4 text-xs leading-5 text-slate-500">{t('按当前筛选与排序导出全部结果；来源与许可说明保留在文档开头。')}</p>
       {error && <p role="alert" className="mt-3 text-sm text-rose-700">{t(error)}</p>}
       <div className="sticky bottom-0 mt-5 flex items-center justify-between gap-3 bg-white pt-3"><button type="button" onClick={() => onChange({...defaultFrequencyPdfOptions, fields: [...defaultFrequencyPdfOptions.fields]})} className="min-h-11 px-2 text-sm font-semibold text-slate-500">{t('恢复默认')}</button><button type="submit" disabled={busy} className="min-h-11 rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white disabled:opacity-50">{t(busy ? '正在导出……' : '导出 PDF')}</button></div>

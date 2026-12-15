@@ -4,6 +4,7 @@ import { useI18n } from "@/lib/i18n";
 
 import { useRef, useState, type FormEvent } from "react";
 import { DEFAULT_FOLDER_ID, removeFavorite, saveFavorite, useFavorites } from "@/lib/favorites-store";
+import SettingSwitch from "./setting-switch";
 
 export default function FavoriteButton({ questionId }: { questionId: string }) {
   const { t } = useI18n();
@@ -61,8 +62,7 @@ export default function FavoriteButton({ questionId }: { questionId: string }) {
               </label>)}
             </div>
           </fieldset>
-          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold">
-            <input type="checkbox" checked={createNew} onChange={(event) => setCreateNew(event.target.checked)} className="h-4 w-4 accent-indigo-600" />{t("新建收藏夹")}</label>
+          <SettingSwitch label={t("新建收藏夹")} checked={createNew} onChange={setCreateNew} />
           {createNew && <label className="block text-sm font-semibold">{t("新收藏夹名称")}<input value={newFolderName} onChange={(event) => setNewFolderName(event.target.value)} maxLength={40} required className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-3 py-2 text-base" placeholder={t("例如：易混淆语法")} />
           </label>}
           {error && <p role="alert" className="text-sm text-rose-700">{t(error)}</p>}

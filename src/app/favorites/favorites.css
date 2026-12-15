@@ -1,5 +1,4 @@
 .favorites-shell { max-width: 1536px; margin-inline: auto; display: flex; flex-direction: column; gap: 16px; }
-.favorites-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .collection-tabs { display: flex; min-width: 0; flex-shrink: 0; gap: 6px; padding: 4px; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .collection-tabs button { min-height: 44px; border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
 .collection-tabs button:hover { background: var(--surface-muted); }
@@ -33,7 +32,6 @@
 @media (min-width: 1024px) {
   .favorites-page { height: 100dvh; min-height: 0; overflow: hidden; }
   .favorites-shell { height: 100%; min-height: 0; }
-  .favorites-header { flex-shrink: 0; }
   .favorites-browser { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 20px; }
   .favorites-list, .favorites-detail-pane { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
   .favorites-detail-pane { position: relative; padding: 3px 4px 3px 0; scroll-padding-top: 3px; }

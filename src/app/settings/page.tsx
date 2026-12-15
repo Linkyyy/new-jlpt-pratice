@@ -1,6 +1,7 @@
 import { DisplayPreferenceFields } from "@/components/display-settings";
 import DictionaryLookupSetting from "@/components/dictionary-lookup-setting";
 import MobileSettingsResources from "./mobile-settings-resources";
+import SettingsBackup from "./settings-backup";
 import SettingsPage from "./settings-page";
 
 export default function Page() {
@@ -9,6 +10,7 @@ export default function Page() {
       <DisplayPreferenceFields />
       <div className="mt-2 border-t border-slate-200 pt-1"><DictionaryLookupSetting /></div>
     </section>
+    <SettingsBackup />
     <MobileSettingsResources />
   </SettingsPage>;
 }

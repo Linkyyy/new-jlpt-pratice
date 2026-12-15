@@ -5,6 +5,7 @@ import { useI18n } from "@/lib/i18n";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import type { PracticeQuestion } from "@/data/practice-question";
 import QuestionBody from "@/components/question-body";
+import PassageTranslationMode from "@/components/passage-translation-mode";
 import { passageTranslationLocation } from "@/data/passage-translation";
 import { articleGroup, articleGroupKey, usesArticleDrawer } from "./article-questions";
 import type { QuestionStatus } from "./question-overview";
@@ -257,9 +258,7 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
       <article ref={articleRef} tabIndex={listening ? undefined : 0} aria-label={t(articleTitle)} className="reading-article rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <h2 className="text-lg font-bold">{t(articleTitle)}</h2>
-          {translateInline && translation && hasPassageText && <button type="button" onClick={() => setBySentence(value => !value)} className="min-h-11 rounded-lg border border-slate-200 px-3 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 focus-visible:outline-2 focus-visible:outline-indigo-500">
-            {t(bySentence ? "按段查看" : "按句查看")}
-          </button>}
+          {translateInline && translation && hasPassageText && <PassageTranslationMode bySentence={bySentence} onChange={setBySentence} />}
         </div>
         <p className="mt-2 text-xs leading-6 text-slate-500">{t(listening ? "本段共" : "本篇共")}{group.length} {t("题 · 拖动底部题目栏调整高度，点击可展开或收起。")}</p>
         <QuestionBody question={question} part="passage" audioGroupId={listening ? articleGroupKey(question) : undefined} inlineTranslation={inlineTranslation} lookup={translateInline} />

@@ -4,6 +4,7 @@ import FloatingSettings from "@/components/floating-settings";
 import DictionaryLookupSetting from "@/components/dictionary-lookup-setting";
 import PassagePenSetting from "@/components/passage-pen-setting";
 import ResponsivePanel from "@/components/responsive-panel";
+import SettingSwitch from "@/components/setting-switch";
 import type { PracticeMode } from "@/data/practice-modes";
 import type { PracticePaper } from "@/data/practice-papers";
 import type { PracticeQuestion } from "@/data/practice-question";
@@ -41,10 +42,8 @@ export default function SessionAnswerCard({ paper, mode, reviewing, trigger, que
       <fieldset>
         <legend className="sr-only">{t("答题与显示")}</legend>
         <div className="grid gap-3">
-          {practicing && <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm font-semibold leading-6">
-            <input type="checkbox" name="instant-feedback" checked={instantFeedback} onChange={event => setUserPreferences("practice", { instantFeedback: event.target.checked })} className="mt-1 h-4 w-4 shrink-0 accent-indigo-600" />
-            {t("点击选项即显示答案")}
-          </label>}
+          {practicing && <SettingSwitch label={t("点击选项即显示答案")} name="instant-feedback" checked={instantFeedback}
+            onChange={value => setUserPreferences("practice", { instantFeedback: value })} />}
           <FontSizeSetting value={fontSize} onChange={onFontSizeChange} />
           <PassagePenSetting />
           <DictionaryLookupSetting />
@@ -56,10 +55,11 @@ export default function SessionAnswerCard({ paper, mode, reviewing, trigger, que
         onButtonsChange={value => setUserPreferences("practice", { buttonsEnabled: value })}
         onKeyboardChange={value => setUserPreferences("practice", { keyboardEnabled: value })} />
       {preferences.error && <p role="alert" className="mt-2 text-xs text-amber-800">{t(preferences.error)}</p>}
-      <p className="mt-4 text-xs leading-6 text-slate-500">
-        {practicing ? t("进度自动保存在当前浏览器，可从首页继续练习。") : <>{t(paper.sourceLabel)} · {translatePeriod(paper.periodLabel ?? paper.year, paper.source, t)}。</>}
+      {(!practicing || excludedCount > 0) && <p className="mt-4 text-xs leading-6 text-slate-500">
+        {!practicing && <>{t(paper.sourceLabel)} · {translatePeriod(paper.periodLabel ?? paper.year, paper.source, t)}。</>}
         {excludedCount > 0 && <> {t(excludedMessage, { 0: excludedCount })}</>}
-      </p>
+      </p>}
+      {practicing && <p className="mt-4 hidden text-xs leading-6 text-slate-500 lg:block">{t("进度自动保存在当前浏览器，可从首页继续练习。")}</p>}
     </FloatingSettings>
   }>
     <QuestionOverview paper={paper} currentIndex={questionIndex} questionRange={questionRange} onSelect={onSelect} getStatus={getStatus} />
