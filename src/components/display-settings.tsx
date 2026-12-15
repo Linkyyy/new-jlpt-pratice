@@ -6,6 +6,8 @@ import { themeOptions, type Theme } from "@/lib/display-config";
 import { readDisplayPreferences, setDisplayPreferences, useDisplayPreferences } from "@/lib/display-preferences";
 import { useI18n } from "@/lib/i18n";
 import { setUserPreferences, useUserPreferences } from "@/lib/user-preferences";
+import ActionLabel, { actionButtonClass } from "./action-label";
+import DictionaryLookupSetting from "./dictionary-lookup-setting";
 import FloatingSettings from "./floating-settings";
 import SettingSwitch from "./setting-switch";
 
@@ -30,11 +32,11 @@ export function DisplaySync() {
   }, [locale, path, t]);
   return null;
 }
-export default function DisplaySettings() {
+export default function SettingsPopover() {
   const { t } = useI18n();
-  return <div className="display-settings"><FloatingSettings title={t("外观与语言")} icon={<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></svg>}>
-    <DisplayPreferenceFields />
-  </FloatingSettings></div>;
+  return <FloatingSettings title={t("设置")} triggerClassName={actionButtonClass} trigger={<ActionLabel icon="settings">{t("设置")}</ActionLabel>}>
+    <AppPreferenceFields />
+  </FloatingSettings>;
 }
 
 const languages = [
@@ -52,7 +54,7 @@ function ThemePreview({ theme }: { theme: Exclude<Theme, "system"> }) {
 
 const choiceClass = "flex h-full min-h-11 flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2 py-2 text-center text-xs font-semibold text-slate-700 peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:text-indigo-800 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-indigo-500";
 
-export function DisplayPreferenceFields() {
+export function AppPreferenceFields() {
   const fieldId = useId();
   const preferences = useDisplayPreferences();
   const homePreferences = useUserPreferences();
@@ -93,6 +95,7 @@ export function DisplayPreferenceFields() {
       ))}
       {homePreferences.error && <p role="status" className="mt-2 text-xs text-amber-800">{t(homePreferences.error)}</p>}
     </fieldset>
+    <div className="mt-2 border-t border-slate-200 pt-1"><DictionaryLookupSetting /></div>
     {storageError && <p role="status" className="mt-2 text-xs text-amber-800">{t("当前设置已生效，但浏览器未允许保存。")}</p>}
   </>;
 }

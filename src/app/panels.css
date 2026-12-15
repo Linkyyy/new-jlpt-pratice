@@ -40,10 +40,10 @@ body:has(dialog:modal) { overflow: hidden; }
     .mobile-nav-menu:not(.\:popover-open) { display: none; }
   }
   .mobile-nav-brand { margin-bottom: 4px; padding: 10px; border-bottom: 1px solid var(--line); }
-  .mobile-nav-menu a { display: flex; min-height: 44px; align-items: center; gap: 10px; border-radius: 9px; padding: 6px 10px; color: var(--muted); font-size: 14px; font-weight: 600; }
-  .mobile-nav-menu a:hover { background: var(--surface-muted); }
-  .mobile-nav-menu a[aria-current="page"] { color: var(--accent-text); background: var(--accent-surface); }
-  .mobile-nav-trigger:focus-visible, .mobile-nav-menu a:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 2px; }
+  .mobile-nav-item { display: flex; width: 100%; min-width: 0; min-height: 44px; align-items: center; gap: 10px; border-radius: 9px; padding: 6px 10px; color: var(--muted); font-size: 14px; font-weight: 600; text-align: start; }
+  .mobile-nav-item:hover { background: var(--surface-muted); }
+  .mobile-nav-item[aria-current="page"] { color: var(--accent-text); background: var(--accent-surface); }
+  .mobile-nav-trigger:focus-visible, .mobile-nav-item:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 2px; }
   body:has(> .mobile-primary-nav) .favorites-browser > .passage-pen-tools { bottom: var(--mobile-nav-clearance); }
 }
 .panel-trigger { display: flex; min-height: 44px; width: 100%; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--accent-line); border-radius: 12px; background: var(--surface); padding: 10px 16px; color: var(--accent-text); font-size: 14px; font-weight: 600; }

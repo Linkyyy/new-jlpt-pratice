@@ -7,6 +7,7 @@ import { useStudyHistory } from "@/lib/study-store";
 import { createLearningBackup, importLearningBackup } from "@/lib/learning-backup";
 import { requestCloudBackup as api, CloudRequestError as RequestError, type CloudState } from "@/lib/cloud-backup-client";
 import ActionLabel from "./action-label";
+import HistoryDeletion, { type HistoryDeletionHandle } from "./history-deletion";
 import { LoadingSpinner } from "./loading-skeleton";
 import type { FeedbackMessage } from "./message-toast";
 
@@ -18,18 +19,18 @@ const primary = `${button} bg-indigo-600 text-white hover:bg-indigo-700`;
 const secondary = `${button} border border-slate-300 bg-white text-slate-700 hover:bg-slate-50`;
 
 function AccountIcon() {
-  return <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="shrink-0">
+  return <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="shrink-0">
     <circle cx="12" cy="8" r="3.25" /><path d="M5.5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h4a4.5 4.5 0 0 1 4.5 4.5V20" />
   </svg>;
 }
 
-export function CloudAccountButton({ className = "", beforeOpen }: { className?: string; beforeOpen?: () => void }) {
+export function CloudAccountButton({ className, beforeOpen }: { className?: string; beforeOpen?: () => void }) {
   const { t } = useI18n();
   const account = useContext(AccountContext);
   if (!account) return null;
   return <button type="button" aria-haspopup="dialog" aria-controls={account.id}
     onClick={() => { beforeOpen?.(); account.open(); }}
-    className={`inline-flex min-h-11 min-w-0 max-w-52 items-center justify-center gap-2 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 ${className}`}>
+    className={className ?? "inline-flex min-h-11 min-w-0 max-w-52 items-center justify-center gap-2 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"}>
     <AccountIcon /><span className="truncate">{account.username ?? t("登录")}</span>
   </button>;
 }
@@ -38,6 +39,8 @@ export default function CloudAccountProvider({ children }: { children: ReactNode
   const { t, locale } = useI18n();
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
+  const historyDeletion = useRef<HistoryDeletionHandle>(null);
+  const historyButton = useRef<HTMLButtonElement>(null);
   const username = useRef<HTMLInputElement>(null);
   const password = useRef<HTMLInputElement>(null);
   const confirmPassword = useRef<HTMLInputElement>(null);
@@ -86,11 +89,12 @@ export default function CloudAccountProvider({ children }: { children: ReactNode
     setShowPassword(false);
   }
 
-  function refresh() {
+  async function refresh(feedback: FeedbackMessage | null = null) {
     setConfirm(null);
-    void run("正在连接账号……", async () => {
+    await run("正在连接账号……", async () => {
       try { setState(await (sessionRequest.current ?? api("/auth"))); }
       catch (error) { setState(null); throw error; }
+      if (feedback) setMessage(feedback);
     });
   }
 
@@ -98,7 +102,7 @@ export default function CloudAccountProvider({ children }: { children: ReactNode
     setMode("login");
     clearPasswords();
     dialog.current?.showModal();
-    refresh();
+    void refresh();
   }
 
   function changeMode(next: AccountMode) {
@@ -177,7 +181,7 @@ export default function CloudAccountProvider({ children }: { children: ReactNode
       {busy && <p role="status" className="mb-3 flex items-center gap-2 text-sm text-indigo-600"><LoadingSpinner />{t(busy)}</p>}
       {message && <p role={message.error ? "alert" : "status"} className={`mb-4 rounded-xl px-3 py-2.5 text-sm leading-6 ${message.error ? "bg-rose-50 text-rose-800" : "bg-emerald-50 text-emerald-800"}`}>{t(message.text)}</p>}
       {!state?.configured && !busy && <div className="mb-4 rounded-xl bg-slate-100 px-3 py-2.5 text-sm text-slate-600">
-        {state ? <p>{t("账号服务尚未启用。")}</p> : <button type="button" onClick={refresh} className={secondary}>{t("重新加载")}</button>}
+        {state ? <p>{t("账号服务尚未启用。")}</p> : <button type="button" onClick={() => void refresh()} className={secondary}>{t("重新加载")}</button>}
       </div>}
       {!signedIn ? <form onSubmit={authenticate}>
         <div role="group" aria-label={t("账号操作")} className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
@@ -223,6 +227,17 @@ export default function CloudAccountProvider({ children }: { children: ReactNode
         {disabled && <p className="mt-3 text-xs leading-6 text-amber-800">{t("本地记录尚未就绪或无法读取，请检查存储权限后重试。")}</p>}
         <button type="button" disabled={Boolean(busy)} onClick={logout} className="mt-2 min-h-11 text-sm font-semibold text-slate-600 hover:underline focus-visible:outline-2 focus-visible:outline-indigo-500 disabled:opacity-45">{t("退出账号")}</button>
       </>}
+      <section aria-label={t("账号与数据")} className="mt-5">
+        <details className="rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm leading-6 text-slate-600">
+          <summary className="min-h-11 cursor-pointer py-2.5 font-medium text-slate-700">{t("备份与估分说明")}</summary>
+          <p className="pb-3">{t("登录云备份账号，可保存全部收藏与做题记录，并在其他设备导入。词汇与语法合计 60 分，阅读、听力各 60 分，整卷满分 180，均为练习估分。")}</p>
+        </details>
+        <button ref={historyButton} type="button" disabled={Boolean(busy) || !study.ready || Boolean(study.error)} onClick={() => historyDeletion.current?.open()}
+          className="mt-1 min-h-11 rounded-lg text-sm font-semibold text-rose-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:opacity-45">{t("清空做题记录")}</button>
+      </section>
     </dialog>
+    <HistoryDeletion ref={historyDeletion} onClose={feedback => {
+      void refresh(feedback).finally(() => historyButton.current?.focus({ preventScroll: true }));
+    }} />
   </AccountContext.Provider>;
 }

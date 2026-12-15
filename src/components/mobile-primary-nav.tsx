@@ -39,15 +39,13 @@ export default function MobilePrimaryNav() {
     </button>
     <nav ref={menu} id={menuId} popover="auto" className="mobile-nav-menu" aria-label={t("主导航")}>
       <p className="mobile-nav-brand text-sm font-bold tracking-widest text-indigo-600">JLPT Practice</p>
-      {tabs.map(tab => <Link key={tab.href} href={tab.href} aria-current={activeTab === tab ? "page" : undefined} onClick={() => menu.current?.hidePopover?.()}>
+      {tabs.map(tab => <Link key={tab.href} href={tab.href} className="mobile-nav-item" aria-current={activeTab === tab ? "page" : undefined} onClick={() => menu.current?.hidePopover?.()}>
         <ActionLabel icon={tab.icon} alwaysShowText>{t(tab.label)}</ActionLabel>
       </Link>)}
-      <div className="mt-1 border-t border-slate-200 px-1.5 pt-2 pb-1">
-        <CloudAccountButton className="w-full" beforeOpen={() => {
-          menu.current?.hidePopover?.();
-          trigger.current?.focus({ preventScroll: true });
-        }} />
-      </div>
+      <CloudAccountButton className="mobile-nav-item" beforeOpen={() => {
+        menu.current?.hidePopover?.();
+        trigger.current?.focus({ preventScroll: true });
+      }} />
     </nav>
   </div>;
 }

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import PracticeStartButton from "@/components/practice-start-button";
 import LoadingSkeleton from "@/components/loading-skeleton";
 import { BankHelp, ToolLinks } from "@/components/home-resources";
-import DisplaySettings from "@/components/display-settings";
+import SettingsPopover from "@/components/display-settings";
 import LearningNextCard from "@/components/learning-next-card";
 import ActionLabel, { actionButtonClass } from "@/components/action-label";
 import { CloudAccountButton } from "@/components/cloud-account";
@@ -95,8 +95,7 @@ export default function PracticeHome() {
           <nav aria-label={t("个人学习")} className="flex items-center gap-2">
             <Link href="/history" className={actionButtonClass}><ActionLabel icon="history">{t("学习记录")}</ActionLabel></Link>
             <Link href="/favorites" className={actionButtonClass}><ActionLabel icon="favorites">{t("我的收藏")}</ActionLabel></Link>
-            <Link href="/settings" className={actionButtonClass}><ActionLabel icon="settings">{t("设置")}</ActionLabel></Link>
-            <DisplaySettings />
+            <SettingsPopover />
             <CloudAccountButton />
           </nav>
         </header>
