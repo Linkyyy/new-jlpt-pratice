@@ -46,8 +46,7 @@ export default function StudyHistory() {
     </header>
     {error && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{t(error)}</p>}
     <StudyStats data={data} ready={ready && now > 0} now={now} />
-    <StudyReportPreview data={data} ready={ready} now={now} kind="week" />
-    <StudyReportPreview data={data} ready={ready} now={now} kind="month" />
+    <StudyReportPreview data={data} ready={ready} now={now} />
     <nav aria-label={t("记录筛选")} className="flex flex-wrap gap-2">{[["all", "全部"], ["active", "未完成"], ["completed", "已完成"], ["practice", "练习"], ["exam", "考试"]].map(([value, label]) => <button key={value} aria-pressed={filter === value} onClick={() => setFilter(value)} className={`min-h-10 rounded-full px-4 text-sm font-semibold ${filter === value ? "bg-indigo-600 text-white" : "bg-white text-slate-600 border border-slate-200"}`}>{t(label)}</button>)}</nav>
     {!ready ? <LoadingSkeleton label="正在读取学习记录……" /> : attempts.length ? <div className="grid items-start gap-3 md:grid-cols-2">{columns.map((column, index) => (
       <div key={index} className="grid min-w-0 gap-3">

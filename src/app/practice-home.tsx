@@ -172,7 +172,7 @@ export default function PracticeHome() {
         </aside>}
         </div>
         <details className="hidden rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-500 lg:block">
-          <summary className="cursor-pointer font-semibold text-slate-700">{t("题库说明与记录帮助")}</summary>
+          <summary className="cursor-pointer font-semibold text-slate-700">{t("说明与帮助")}</summary>
           <div className="mt-3"><BankHelp compact /></div>
         </details>
         <footer className="hidden flex-wrap items-center justify-center gap-x-3 gap-y-2 py-3 text-xs text-slate-500 lg:flex">

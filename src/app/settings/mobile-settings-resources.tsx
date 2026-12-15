@@ -35,7 +35,7 @@ function ResourceDialog({ title, children }: { title: string; children: ReactNod
 
 export default function MobileSettingsResources() {
   return <section className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white p-2 lg:hidden">
-    <div><ResourceDialog title="题库说明与记录帮助"><BankHelp /></ResourceDialog></div>
+    <div><ResourceDialog title="说明与帮助"><BankHelp /></ResourceDialog></div>
     <div><ResourceDialog title="更多工具"><ToolLinks /></ResourceDialog></div>
   </section>;
 }
