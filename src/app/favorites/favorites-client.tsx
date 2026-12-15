@@ -7,6 +7,7 @@ import { useI18n } from "@/lib/i18n";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import FloatingSettings from "@/components/floating-settings";
+import DictionaryLookupSetting from "@/components/dictionary-lookup-setting";
 import PassagePenSetting from "@/components/passage-pen-setting";
 import PenProvider from "@/components/pen-provider";
 import BackupControls from "@/components/backup-controls";
@@ -142,7 +143,7 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
     <main aria-busy={loadingImported} className="favorites-page min-h-screen bg-slate-50 px-4 py-4 font-sans text-slate-900 sm:px-8 sm:py-6">
       <div className="favorites-shell" style={{ "--practice-font-size": `${fontSize}px` } as CSSProperties}>
         <header className="favorites-header">
-          <div><Link href="/" className="inline-flex min-h-11 items-center text-sm font-semibold text-indigo-600 hover:underline">{t("← 首页")}</Link><h1 className="text-2xl font-bold">{t("收藏与错题")}<span className="ml-2 text-sm font-normal text-slate-500">{entries.length} {t("题")}</span></h1></div>
+          <div><Link href="/" className="hidden min-h-11 items-center text-sm font-semibold text-indigo-600 hover:underline lg:inline-flex">{t("← 首页")}</Link><h1 className="text-2xl font-bold">{t("收藏与错题")}<span className="ml-2 text-sm font-normal text-slate-500">{entries.length} {t("题")}</span></h1></div>
           <div className="flex flex-wrap items-center gap-3"><BackupControls /></div>
         </header>
         {!ready || !history.ready || !now ? <LoadingSkeleton label="正在读取本地收藏……" /> : error ? <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm leading-7 text-rose-700">{t(error)}</p> : <>
@@ -171,6 +172,7 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
 
                 <div className="mt-3"><FontSizeSetting value={fontSize} onChange={setFontSize} /></div>
                 <PassagePenSetting />
+                <DictionaryLookupSetting />
                 {preferences.error && <p role="alert" className="mt-2 text-xs text-amber-800">{t(preferences.error)}</p>}
                 <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-200 pt-4"><FavoriteOrganizer catalog={[...catalogById.values()]} initialFolderId={view === "favorites" ? activeFolder : "all"} /><FolderManager /></div>
                 <p className="mt-4 text-xs leading-6 text-slate-500">{t("备份包含全部收藏夹、收藏题目、做题记录和个人设置，不受当前筛选影响。")}</p>

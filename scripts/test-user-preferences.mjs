@@ -67,6 +67,18 @@ test("the floating pen defaults on and older preferences can turn it off and bac
   assert.equal(restored.api.setUserPreferences("practice", { passagePenEnabled: true }), true);
   assert.equal(environment(restored.raw()).api.readUserPreferences().data.practice.passagePenEnabled, true);
 });
+test("dictionary lookup defaults on and saves the opt-out in practice preferences", () => {
+  const defaults = environment().api.defaultPreferences;
+  assert.equal(defaults.practice.dictionaryLookupEnabled, true);
+  const old = JSON.parse(JSON.stringify(defaults));
+  delete old.practice.dictionaryLookupEnabled;
+  assert.equal(validation.isUserPreferences(old), true);
+  const saved = environment(JSON.stringify(old));
+  assert.equal(saved.api.setUserPreferences("practice", { dictionaryLookupEnabled: false }), true);
+  assert.equal(environment(saved.raw()).api.readUserPreferences().data.practice.dictionaryLookupEnabled, false);
+  assert.equal(saved.api.setUserPreferences("practice", { dictionaryLookupEnabled: "false" }), false);
+});
+
 test("invalid preferences cannot be saved or accepted by the server backup validator", () => {
   const e = environment(); e.api.setUserPreferences("home", { level: "N4" });
   const before = e.raw();

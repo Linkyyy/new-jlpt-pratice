@@ -4,14 +4,16 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
 
-const source = readFileSync(new URL("../src/lib/japanese-dictionary.ts", import.meta.url), "utf8");
-const compiled = ts.transpileModule(source, {
+const compile = name => ts.transpileModule(readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
+const compiled = compile("japanese-dictionary");
+const inflections = {};
+runInNewContext(compile("japanese-inflections"), { exports: inflections });
 
 function dictionary(fetch) {
   const exports = {};
-  runInNewContext(compiled, { exports, URL, Intl, fetch });
+  runInNewContext(compiled, { exports, URL, Intl, fetch, require: () => inflections });
   return exports;
 }
 
@@ -32,14 +34,14 @@ test("Japanese word boundaries and dictionary links preserve the original text",
   assert.equal(api.selectedJapaneseWord("「猫」"), "猫");
   assert.equal(api.selectedJapaneseWord("一度の調査結果"), "一度の調査結果");
   assert.equal(api.selectedJapaneseWord("「！」"), null);
-  assert.equal(api.japaneseDictionaryUrl("ありがとう"), "https://woji-iota.vercel.app/results?q=%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86&lang=ja");
+  assert.equal(api.japaneseDictionaryUrl("ありがとう"), "https://wohi.applicat.cloud/results?q=%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86&lang=ja");
 });
 
 test("an exact hit uses one GET, keeps the matching headword and reuses the result", async () => {
   let requests = 0;
   const api = dictionary(async (url, options) => {
     requests++;
-    assert.equal(url.href, "https://woji-iota.vercel.app/api/ja?word=%E8%AA%BF%E6%9F%BB%E7%B5%90%E6%9E%9C");
+    assert.equal(url.href, "https://wohi.applicat.cloud/api/ja?word=%E8%AA%BF%E6%9F%BB%E7%B5%90%E6%9E%9C");
     assert.equal(options.method ?? "GET", "GET");
     assert.equal(options.credentials, "omit");
     return response(["調査結果"], () => [entry("調査", "ちょうさ", "调查"), entry("調査結果", "ちょうさけっか", "调查结果")]);
@@ -111,4 +113,62 @@ test("HTTP errors are retryable without caching a miss", async () => {
   assert.equal(requests, 1);
   const result = await api.lookupJapanese("し", signal, ["しさ"]);
   assert.equal(result.status, "ok");
+});
+
+test("conjugated verbs are tappable as whole words and recover their dictionary forms", async () => {
+  const splitCausative = [
+    { word: "食", start: 0, end: 1 },
+    { word: "べ", start: 1, end: 2 },
+    { word: "させる", start: 2, end: 5 },
+  ];
+  assert.deepEqual(Array.from(inflections.joinJapaneseVerbRanges("食べさせる", splitCausative), token => token.word), ["食べさせる"]);
+  const forms = [
+    ["書く", "書きます 書かない 書いて 書いた 書かなかった 書ける 書かれる 書かせる 書かせられる 書こう 書け 書くな 書けば 書いたら 書いたり 書きたい 書かなくて 書かないで 書かず 書かぬ"],
+    ["食べる", "食べます 食べない 食べて 食べた 食べなかった 食べられる 食べさせる 食べさせられる 食べよう 食べろ 食べるな 食べれば 食べたら 食べたり 食べたい 食べなくて 食べないで 食べず 食べぬ 食べよ"],
+    ["する", "します しない して した しなかった できる される させる させられる しよう しろ せよ するな すれば したら したり したい しなくて しないで せず せぬ"],
+    ["来る", "来ます 来ない 来て 来た 来なかった 来られる 来させる 来させられる 来よう 来い 来るな 来れば 来たら 来たり 来たい 来なくて 来ないで 来ず 来ぬ"],
+    ["来る", "きます こない きて きた こなかった こられる こさせる こさせられる こよう こい くるな くれば きたら きたり きたい こなくて こないで こず こぬ"],
+    ["読む", "読んで 読んだ 読めば"],
+    ["行く", "行って 行ったら"],
+  ];
+  const known = new Set(forms.map(([base]) => base));
+  const api = dictionary(async (url, options) => {
+    const words = options.body ? JSON.parse(options.body).words : [url.searchParams.get("word")];
+    return response(words, word => known.has(word) ? [entry(word)] : []);
+  });
+  const signal = new AbortController().signal;
+  for (const [base, list] of forms) for (const word of list.split(" ")) {
+    const text = `彼は${word}。`;
+    const tokens = Array.from(api.japaneseWordRanges(text), token => text.slice(token.start, token.end));
+    assert.deepEqual(tokens, ["彼", "は", word]);
+    const result = await api.lookupJapanese(word, signal);
+    assert.equal(result.query, base, word);
+    assert.equal(result.inflection, true, word);
+  }
+});
+
+test("exact spellings and readings take priority over inflections, including きた and できる", async () => {
+  const headwords = new Map([["きた", "北"], ["できる", "出来る"], ["しろ", "白"], ["かいた", "掻いた"]]);
+  const api = dictionary(async (url, options) => {
+    assert.equal(options.method ?? "GET", "GET");
+    const word = url.searchParams.get("word");
+    return response([word], () => [entry(headwords.get(word), word)]);
+  });
+  for (const [word, headword] of headwords) {
+    const result = await api.lookupJapanese(word, new AbortController().signal);
+    assert.equal(result.query, word);
+    assert.equal(result.entries[0].word, headword);
+  }
+});
+
+test("Wohi reading arrays preserve homophones and supply the displayed reading", async () => {
+  const api = dictionary(async (url, options) => {
+    assert.equal(url.origin, "https://wohi.applicat.cloud");
+    assert.equal(options.method ?? "GET", "GET");
+    return response(["きた"], () => [entry("来る", "くる"), { ...entry("北", ""), readings: ["きた", "キタ"], pos: "名词" }]);
+  });
+  const result = await api.lookupJapanese("きた", new AbortController().signal);
+  assert.equal(result.entries[0].word, "北");
+  assert.equal(result.entries[0].reading, "きた · キタ");
+  assert.equal(result.entries[0].pos, "名词");
 });

@@ -19,13 +19,6 @@ import { createRandomPeriod, isRandomPeriod, RANDOM_PERIOD, RANDOM_QUESTION_TARG
 import { setUserPreferences, useUserPreferences } from "@/lib/user-preferences";
 
 const selectClassName = "mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-slate-900 focus:border-indigo-500 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500";
-const toolLinks = [
-  { label: "题库词频统计", href: "https://new-jlpt-pratice.applicat.cloud/frequency" },
-  { label: "PasteBoard Plus", href: "https://pasteboard-plus.applicat.cloud/" },
-  { label: "手书", href: "https://tekaku-website.applicat.cloud/" },
-  { label: "Pastepin", href: "https://pastepin.applicat.cloud/" },
-];
-
 export default function PracticeHome() {
   const { t } = useI18n();
   const router = useRouter();
@@ -97,7 +90,7 @@ export default function PracticeHome() {
       <div className="mx-auto max-w-7xl space-y-5">
         <header className="flex flex-wrap items-center justify-between gap-3 pb-1">
           <p className="text-sm font-bold tracking-widest text-indigo-600">JLPT Practice</p>
-          <nav aria-label={t("个人学习")} className="flex items-center gap-2"><Link href="/history" aria-label={t("学习记录")} title={t("学习记录")} className={actionButtonClass}><ActionLabel icon="history">{t("学习记录")}</ActionLabel></Link><Link href="/favorites" aria-label={t("我的收藏")} title={t("我的收藏")} className={actionButtonClass}><ActionLabel icon="favorites">{t("我的收藏")}</ActionLabel></Link><DisplaySettings /></nav>
+          <nav aria-label={t("个人学习")} className="hidden items-center gap-2 lg:flex"><Link href="/history" aria-label={t("学习记录")} title={t("学习记录")} className={actionButtonClass}><ActionLabel icon="history">{t("学习记录")}</ActionLabel></Link><Link href="/favorites" aria-label={t("我的收藏")} title={t("我的收藏")} className={actionButtonClass}><ActionLabel icon="favorites">{t("我的收藏")}</ActionLabel></Link><DisplaySettings /></nav>
         </header>
         {error && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{t(error)}</p>}
         {preferences.error && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{t(preferences.error)}</p>}
@@ -171,16 +164,6 @@ export default function PracticeHome() {
           <section className={studyCard} aria-labelledby="recent-title"><div className="mb-4 flex items-center justify-between"><h2 id="recent-title" className="font-bold">{t("最近作答")}</h2><Link href="/history" className="text-xs font-semibold text-indigo-600">{t("全部记录 →")}</Link></div>{!ready ? <LoadingSkeleton label="正在读取学习记录……" /> : recent.length ? <div className="space-y-2">{recent.map(a => <AttemptCard key={a.id} attempt={a} />)}</div> : <div className="rounded-xl border border-dashed border-slate-200 px-4 py-8 text-center"><p className="text-sm text-slate-500">{t("从第一道题开始，积累你的学习足迹。")}</p><p className="mt-2 text-xs text-slate-400">{t("进度与每次交卷成绩自动保存")}</p></div>}</section>
         </aside>}
         </div>
-        <details className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-500"><summary className="cursor-pointer font-semibold text-slate-700">{t("题库说明与记录帮助")}</summary><div className="mt-3 space-y-2 text-xs leading-6"><p>{t("进度、历史成绩与做题足迹自动保存在当前浏览器，可在学习记录中登录账号备份到云端，在其他设备导入。学习天数按日本时间计算。")}</p><p>{t("题号右上角的小圆点表示曾练习；当前作答仍用颜色显示正误。整篇阅读与长文语法题统一提交后才留下足迹。")}</p><p>{t("用户题库已导入")}{importedBankSummary.files} {t("个文件、")}{importedBankSummary.available} {t("道可作答题；资源不完整的")}{importedBankSummary.unavailable} {t("道题暂不参与作答。原创题库不代表官方真题。题量、时长及成绩不等同于正式 JLPT 评分。")}</p></div></details>
-        <footer className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 py-3 text-xs text-slate-500">
-          <span>{t("更多工具")}</span>
-          <span aria-hidden="true">·</span>
-          {toolLinks.map(({ label, href }) => (
-            <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-1 font-semibold text-indigo-600 hover:underline">
-              {t(label)} <span aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </footer>
       </div>
     </main>
   );

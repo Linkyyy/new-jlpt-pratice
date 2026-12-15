@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useI18n } from "@/lib/i18n";
+import { useUserPreferences } from "@/lib/user-preferences";
 import { japaneseDictionaryUrl, japaneseWordRanges, lookupJapanese, selectedJapaneseWord, type DictionaryResult } from "@/lib/japanese-dictionary";
 
 const wordTapQuery = "(any-pointer: coarse), (max-width: 1023px)";
@@ -21,7 +22,8 @@ function wordTapsEnabled() {
 export function JapaneseDictionaryHint() {
   const { t } = useI18n();
   const tapWord = useContext(WordTapContext);
-  return <p className="mt-2 text-xs text-slate-500">{t(tapWord ? "点按日文词语查词" : "划选日文查词")}</p>;
+  const { dictionaryLookupEnabled = true } = useUserPreferences().data.practice;
+  return dictionaryLookupEnabled && <p className="mt-2 text-xs text-slate-500">{t(tapWord ? "点按题干或选项查词" : "划选日文查词")}</p>;
 }
 
 export function JapaneseWordText({ text, sourceNode, sourceOffset = 0 }: { text: string; sourceNode?: number; sourceOffset?: number }) {
@@ -81,6 +83,7 @@ function rectAtPoint(range: Range, x: number, y: number) {
 }
 
 export default function JapaneseDictionary({ children }: { children: ReactNode }) {
+  const { dictionaryLookupEnabled = true } = useUserPreferences().data.practice;
   const canTapWords = useSyncExternalStore(subscribeWordTaps, wordTapsEnabled, () => false);
   const [lookup, setLookup] = useState<Lookup | null>(null);
   const nextId = useRef(0);
@@ -102,6 +105,7 @@ export default function JapaneseDictionary({ children }: { children: ReactNode }
   }, [open]);
 
   useEffect(() => {
+    if (!dictionaryLookupEnabled) return;
     let selectionFrame = 0;
     let selectedFrom: HTMLElement | null = null;
 
@@ -136,12 +140,13 @@ export default function JapaneseDictionary({ children }: { children: ReactNode }
       window.cancelAnimationFrame(selectionFrame);
       document.removeEventListener("pointerdown", startSelection, true);
       document.removeEventListener("pointerup", finishSelection, true);
+      close();
     };
-  }, [close, open]);
+  }, [close, open, dictionaryLookupEnabled]);
 
-  return <WordTapContext.Provider value={canTapWords ? tapWord : null}>
+  return <WordTapContext.Provider value={dictionaryLookupEnabled && canTapWords ? tapWord : null}>
     {children}
-    {lookup && <DictionaryPopup key={lookup.id} lookup={lookup} close={close} />}
+    {dictionaryLookupEnabled && lookup && <DictionaryPopup key={lookup.id} lookup={lookup} close={close} />}
   </WordTapContext.Provider>;
 }
 
@@ -243,15 +248,16 @@ function DictionaryPopup({ lookup, close }: { lookup: Lookup; close: () => void 
     <section aria-live="polite" aria-busy={state.status === "loading"} className="py-2">
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-          {query !== lookup.word && <p className="text-xs text-slate-500">{t("相近词")}</p>}
+          {query !== lookup.word && <p className="text-xs text-slate-500">{t(result?.inflection ? "动词原形" : "相近词")}</p>}
           <h3 lang="ja" className="break-words font-bold">{headword}</h3>
         </div>
         <a href={japaneseDictionaryUrl(query)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 shrink-0 items-center gap-1 px-1 text-sm font-semibold text-indigo-600 hover:underline">{t("详情")} <span aria-hidden="true">↗</span></a>
       </div>
       {result?.status === "not_found" && <p className="mt-1 text-sm text-slate-600">{t("词库中未找到这个词。")}</p>}
       {result?.status === "ok" && <ul className="mt-1 space-y-2 text-sm">
-        {result.entries.map(({ reading, meanings }, entryIndex) => <li key={entryIndex}>
+        {result.entries.map(({ reading, pos, meanings }, entryIndex) => <li key={entryIndex}>
           {reading && reading !== headword && <p lang="ja" className="text-slate-500">{reading}</p>}
+          {pos && <p lang="zh-CN" className="text-xs text-slate-500">{pos}</p>}
           {meanings.length > 0 && <ul lang="zh-CN" className="mt-1 space-y-1 text-slate-700">{meanings.map(meaning => <li key={meaning}>{meaning}</li>)}</ul>}
         </li>)}
       </ul>}

@@ -113,6 +113,7 @@ export function isUserPreferences(value: unknown): value is UserPreferences {
     && (home.showStudySuggestions === undefined || typeof home.showStudySuggestions === "boolean")
     && (home.showRecentAttempts === undefined || typeof home.showRecentAttempts === "boolean")
     && ["swipeEnabled", "buttonsEnabled", "keyboardEnabled", "instantFeedback"].every(key => typeof practice[key] === "boolean")
+    && (practice.dictionaryLookupEnabled === undefined || typeof practice.dictionaryLookupEnabled === "boolean")
     && (practice.passagePenEnabled === undefined || typeof practice.passagePenEnabled === "boolean")
     && size(practice.fontSize) && size(practice.mobileFontSize) && [0.75, 1, 1.25, 1.5].includes(practice.playbackRate as number)
     && ["preview", "cards"].includes(String(favorites.mode)) && size(favorites.fontSize)
