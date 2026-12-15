@@ -12,26 +12,28 @@ export function StudyReportPreview({ data, ready, now, kind }: { data: StudyData
   const [period, setPeriod] = useState<"current" | "previous">("current");
   const reports = useMemo(() => getStudyReportPair(data, now, kind), [data, now, kind]);
   const weekly = kind === "week";
+  const moreLabel = t(weekly ? "更多周报" : "更多月报");
   const maximum = Math.max(1, ...reports.current.metrics.days.map(day => day.answered), ...reports.previous.metrics.days.map(day => day.answered));
   return <StudyReport kind={kind} ready={ready && now > 0} report={reports[period]} id={weekly ? "weekly-report" : "monthly-report"} maximum={maximum}
-    ongoing={period === "current"} actions={<div className="flex flex-wrap items-center gap-2">
+    actions={<div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
       <div role="group" aria-label={t(weekly ? "周报时间范围" : "月报时间范围")} className="flex gap-1 rounded-xl bg-slate-50 p-1">
         {([["current", weekly ? "本周" : "本月"], ["previous", weekly ? "上周" : "上月"]] as const).map(([value, label]) =>
           <button key={value} type="button" aria-pressed={period === value} onClick={() => setPeriod(value)}
-            className="min-h-10 rounded-lg px-3 text-xs font-semibold text-slate-600 hover:bg-slate-100 aria-pressed:bg-indigo-600 aria-pressed:text-white">{t(label)}</button>)}
+            className="min-h-10 rounded-lg px-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 aria-pressed:bg-indigo-600 aria-pressed:text-white sm:px-3">{t(label)}</button>)}
       </div>
-      <Link href={`/history/reports?period=${kind}`} aria-label={t(weekly ? "更多周报" : "更多月报")}
-        className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold text-indigo-600 hover:bg-indigo-50">{t("更多")} →</Link>
+      <Link href={`/history/reports?period=${kind}`} aria-label={moreLabel} title={moreLabel}
+        className="inline-grid size-11 shrink-0 place-items-center rounded-xl border border-slate-200 text-indigo-600 hover:border-indigo-200 hover:bg-indigo-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+      </Link>
     </div>} />;
 }
 
-export function StudyReport({ kind, ready, report, id, maximum, ongoing, actions }: {
+export function StudyReport({ kind, ready, report, id, maximum, actions }: {
   kind: StudyPeriod;
   ready: boolean;
   report: StudyPeriodReport;
   id?: string;
   maximum?: number;
-  ongoing: boolean;
   actions?: ReactNode;
 }) {
   const { t, locale } = useI18n();
@@ -39,7 +41,7 @@ export function StudyReport({ kind, ready, report, id, maximum, ongoing, actions
   const { start, end, metrics } = report;
   const weekly = kind === "week";
   const title = t(weekly ? "学习周报" : "学习月报");
-  const format = (time: number) => new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : locale, { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric" }).format(time);
+  const { format } = new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : locale, { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric" });
   const weekday = new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : locale, { timeZone: "Asia/Tokyo", weekday: "short" });
   const weak = metrics.categories.filter(item => item.answered >= 3 && item.accuracy < 80).sort((a, b) => a.accuracy - b.accuracy);
   const scale = maximum ?? Math.max(1, ...metrics.days.map(day => day.answered));
@@ -48,13 +50,11 @@ export function StudyReport({ kind, ready, report, id, maximum, ongoing, actions
   const monthOffset = (new Date(jstDay(start)).getUTCDay() + 6) % 7;
 
   return <section id={id} aria-label={title} className="scroll-mt-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div><h2 className="font-bold">{title}</h2><p className="mt-1 text-xs text-slate-500">
-        {ready ? `${format(start)} – ${format(end)} · ${t("日本时间")}` : "—"}
-        {ongoing && ready ? ` · ${t(weekly ? "本周进行中" : "本月进行中")}` : ""}
-      </p></div>
+    <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+      <h2 className="font-bold">{title}</h2>
       {actions}
-    </div>
+      <p className="basis-full text-xs tabular-nums text-slate-500">{ready ? `${format(start)} – ${format(end)}` : "—"}</p>
+    </header>
     <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">{[
       ["已提交作答", metrics.answered, "题"], ["作答正确率", metrics.accuracy, "%"], ["完成练习 / 考试", metrics.completed, "次"], ["学习天数", metrics.studyDays, "天"],
     ].map(([label, value, unit]) => <div key={label} className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">{t(label)}</p><p className="mt-2 text-xl font-bold tabular-nums text-slate-900">{ready ? value : "—"}<span className="ml-1 text-xs font-normal text-slate-500">{t(unit)}</span></p></div>)}</div>
