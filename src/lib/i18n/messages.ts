@@ -300,6 +300,7 @@ export const messages: readonly (readonly [string, string, string])[] = [
   ["听力练习已记录","聴解練習を記録しました","Listening practice recorded"],
   ["参考答案待补充，可回顾音频和原文；这些题目暂不判定正误或估分。","解答は準備中です。音声とスクリプトを復習できます。これらの問題は採点されません。","You can review the audio and transcript. Questions awaiting an answer key are not graded or scored."],
   ["题库词频统计","問題集の語句頻度","Question-bank frequencies"],
+  ["Wohi词典", "Wohi 辞書", "Wohi Dictionary"],
   ["正在加载词频统计……","頻度を読み込み中…","Loading frequency statistics…"],
   ["从题库正文看高频词与表达","問題文によく出る語句を調べる","Explore words and expressions in question text"],
   ["统计筛选","統計の絞り込み","Statistics filters"],

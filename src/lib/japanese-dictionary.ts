@@ -1,4 +1,4 @@
-import { japaneseVerbBases, joinJapaneseVerbRanges } from "./japanese-inflections";
+import { isJapaneseFunctionWord, japaneseVerbBases, joinJapaneseVerbRanges } from "./japanese-inflections";
 
 const dictionaryOrigin = "https://wohi.applicat.cloud";
 const batchSize = 25;
@@ -6,14 +6,18 @@ const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("ja"
 const lookupLetters = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Latin}]/u;
 
 export function japaneseWordRanges(text: string) {
-  return joinJapaneseVerbRanges(text, wordRanges(text));
+  return joinJapaneseVerbRanges(text, wordRanges(text)).filter(({ word }) => !isJapaneseFunctionWord(word));
 }
 
 function wordRanges(text: string) {
   if (!segmenter) {
     // Older browsers can still look up runs of Japanese characters or romaji.
-    return Array.from(text.matchAll(/[\p{Script=Han}々〆]+\p{Script=Hiragana}*|\p{Script=Hiragana}+|[\p{Script=Katakana}ー]+|\p{Script=Latin}+/gu),
-      ({ 0: word, index }) => ({ word, start: index, end: index + word.length }));
+    return Array.from(text.matchAll(/[\p{Script=Han}々〆]+\p{Script=Hiragana}*|\p{Script=Hiragana}+|[\p{Script=Katakana}ー]+|\p{Script=Latin}+/gu)).flatMap(({ 0: word, index }) => {
+      const end = index + word.length;
+      const particle = word.match(/^([\p{Script=Han}々〆]+)([はがをにへともやの])$/u);
+      if (!particle) return [{ word, start: index, end }];
+      return [{ word: particle[1], start: index, end: end - 1 }, { word: particle[2], start: end - 1, end }];
+    });
   }
   return Array.from(segmenter.segment(text))
     .filter(({ isWordLike, segment }) => isWordLike && lookupLetters.test(segment))
@@ -30,8 +34,7 @@ function relatedJapaneseWords(word: string, nearby: readonly string[]) {
   const kanaVariant = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(normalized)
     ? normalized.replace(/[ぁ-ゖァ-ヶ]/g, kana => String.fromCharCode(kana.charCodeAt(0) + (kana <= "ゖ" ? 0x60 : -0x60)))
     : normalized;
-  // Skip isolated kana particles when choosing a term within a longer selection.
-  const terms = wordRanges(normalized).filter(term => term.word.length > 1 || /\p{Script=Han}/u.test(term.word));
+  const terms = japaneseWordRanges(normalized);
   const compounds = terms.flatMap(({ start, end }, index) => {
     const next = terms[index + 1];
     return next?.start === end ? [normalized.slice(start, next.end)] : [];

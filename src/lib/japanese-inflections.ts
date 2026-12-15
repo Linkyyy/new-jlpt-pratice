@@ -1,6 +1,38 @@
 const verbText = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}々ー]+$/u;
 const ichidanStem = /[いきぎしじちぢにひびぴみりえけげせぜてでねへべぺめれ\p{Script=Han}]$/u;
 
+// Intl.Segmenter supplies boundaries but no part of speech. These whole-token
+// particles and connectives also stop the inflection matcher from absorbing them.
+const functionBoundaries = new Set([
+  "は", "が", "を", "へ", "と", "も", "の", "や", "よね", "ぞ", "ぜ",
+  "から", "まで", "より", "ので", "のに", "けど", "けれど", "けれども", "のですが", "ながら", "つつ",
+  "でも", "ても", "では", "には", "とは", "へは", "だって", "って", "とか", "やら", "だの",
+  "だけ", "しか", "ばかり", "さえ", "すら", "こそ", "ほど", "くらい", "ぐらい", "のみ", "など", "なんか", "なんて",
+  "について", "にとって", "によって", "において", "に対して", "に関して", "として", "にかけて", "にもかかわらず",
+  "そして", "しかし", "ですが", "だが", "だから", "ですから", "ですので", "そのため", "それで", "それから", "それでも",
+  "ところが", "ところで", "そこで", "すると", "したがって", "よって", "したがいまして", "つまり", "すなわち", "なぜなら",
+  "また", "または", "あるいは", "もしくは", "および", "ならびに", "それとも", "しかも", "ただし", "なお", "さて", "もし", "もしも",
+  "なので", "なのに", "だけど", "なら", "です", "でした", "でしたら", "だった",
+]);
+
+// Some particles can also be the last part of a conjugation, such as the で
+// in 読んで or the な in 書くな. Filter them after joining the complete verb.
+const standaloneFunctionWords = new Set(["に", "で", "か", "な", "ね", "よ", "さ", "し", "て", "た", "だ", "ば", "たら", "たり", "ず", "ぬ"]);
+
+// A separate って can mark a topic (猫って), or belong to a verb (言って).
+// Recognize the latter for common verb stems, including compounds such as 持ち帰って.
+const sokuonKanjiStems = new Set("行待知使言買飼帰作思会合取撮採乗載踊祈守売振降歌笑払洗習拾切貼張走立打勝持入減太残困怒座寄扱測計当渡送通違失疑願祝迷向追救誓負");
+const sokuonStemEndings = ["曲が", "上が", "下が", "始ま", "終わ", "変わ", "分か", "わか", "かえ", "もら", "うた", "がんば"];
+const shortSokuonStems = new Set(["あ", "い", "や", "な"]);
+
+function canJoinSokuon(word: string): boolean {
+  return sokuonKanjiStems.has(word.slice(-1)) || shortSokuonStems.has(word) || sokuonStemEndings.some(stem => word.endsWith(stem));
+}
+
+export function isJapaneseFunctionWord(word: string): boolean {
+  return functionBoundaries.has(word) || standaloneFunctionWords.has(word);
+}
+
 const suruForms = ["します", "しない", "して", "した", "しなかった", "される", "させる", "させられる", "しよう", "しろ", "せよ", "するな", "すれば", "したら", "したり", "したい", "しなくて", "しないで", "せず", "せぬ"];
 const kuruForms = [
   ["来ます", "きます"], ["来ない", "こない"], ["来て", "きて"], ["来た", "きた"], ["来なかった", "こなかった"],
@@ -88,15 +120,19 @@ export function joinJapaneseVerbRanges(text: string, tokens: readonly WordRange[
     const first = terms[index];
     let last = index;
     // An ending may span several Intl.Segmenter tokens, but stays within a single kana run.
-    if (!/^[はがをにへとでのもや]$/.test(first.word)) {
+    // The same kana can open an irregular verb, such as します or される.
+    const functionStart = isJapaneseFunctionWord(first.word);
+    if (!functionStart || first.word === "し" || first.word === "さ") {
       for (let next = index + 1; next < terms.length; next++) {
         const tail = terms[next];
         if (tail.start !== terms[next - 1].end || boundaries.has(tail.start) || !/^[\p{Script=Hiragana}]+$/u.test(tail.word)
-          || /^[はがをへとものや]$/.test(tail.word) || tail.end - first.end > 9) break;
+          || (functionBoundaries.has(tail.word) && tail.word !== "って") || tail.end - first.end > 9) break;
         const ending = text.slice(first.end, tail.end);
+        if (ending.startsWith("って") && !canJoinSokuon(first.word)) break;
+        if (ending === "だ" && !/\p{Script=Han}[いん]$/u.test(first.word)) break;
         const combined = text.slice(first.start, tail.end);
         if (last !== index && standaloneIrregular(text.slice(terms[last].end, tail.end))) break;
-        if (irregularForms.has(combined) || !standaloneIrregular(ending) && japaneseVerbBases(combined).length) last = next;
+        if (irregularForms.has(combined) || !functionStart && !standaloneIrregular(ending) && japaneseVerbBases(combined).length) last = next;
       }
     }
     const end = terms[last].end;

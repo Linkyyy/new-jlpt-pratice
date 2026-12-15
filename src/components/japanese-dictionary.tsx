@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useI18n } from "@/lib/i18n";
 import { useUserPreferences } from "@/lib/user-preferences";
@@ -28,11 +28,22 @@ export function JapaneseDictionaryHint() {
 
 export function JapaneseWordText({ text, sourceNode, sourceOffset = 0 }: { text: string; sourceNode?: number; sourceOffset?: number }) {
   const tapWord = useContext(WordTapContext);
+  const touchTarget = useRef<Element | null | undefined>(undefined);
   if (!tapWord) return text;
   const terms = japaneseWordRanges(text);
-  if (!terms.length) return text;
+  if (!terms.length && sourceNode === undefined) return text;
+
+  function startTap(event: ReactPointerEvent<HTMLElement>) {
+    // Touch hit adjustment can send a tap on plain text to the next clickable word.
+    touchTarget.current = event.pointerType === "touch"
+      ? document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-ja-word]") ?? null
+      : undefined;
+  }
 
   function click(event: ReactMouseEvent<HTMLElement>) {
+    const target = touchTarget.current;
+    touchTarget.current = undefined;
+    if (event.detail > 0 && target !== undefined && target !== event.currentTarget) return;
     const pointer = event.nativeEvent as PointerEvent;
     if (pointer.pointerType === "mouse" && window.getSelection()?.isCollapsed === false) return;
     if (tapWord?.(event.currentTarget, event.clientX, event.clientY)) event.preventDefault();
@@ -48,7 +59,7 @@ export function JapaneseWordText({ text, sourceNode, sourceOffset = 0 }: { text:
   function fragment(start: number, end: number, word = false) {
     return <span key={start} data-passage-node={sourceNode} data-passage-offset={sourceNode === undefined ? undefined : sourceOffset + start}
       data-ja-word={word ? "" : undefined} role={word ? "button" : undefined} tabIndex={word ? 0 : undefined}
-      onClick={word ? click : undefined} onKeyDown={word ? activate : undefined}>{text.slice(start, end)}</span>;
+      onPointerDown={word ? startTap : undefined} onClick={word ? click : undefined} onKeyDown={word ? activate : undefined}>{text.slice(start, end)}</span>;
   }
 
   const fragments: ReactNode[] = [];

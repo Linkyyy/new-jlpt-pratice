@@ -11,9 +11,9 @@ const compiled = compile("japanese-dictionary");
 const inflections = {};
 runInNewContext(compile("japanese-inflections"), { exports: inflections });
 
-function dictionary(fetch) {
+function dictionary(fetch, intl = Intl) {
   const exports = {};
-  runInNewContext(compiled, { exports, URL, Intl, fetch, require: () => inflections });
+  runInNewContext(compiled, { exports, URL, Intl: intl, fetch, require: () => inflections });
   return exports;
 }
 
@@ -30,11 +30,26 @@ test("Japanese word boundaries and dictionary links preserve the original text",
   const api = dictionary();
   const text = "猫が食べる。ありがとう！";
   const tokens = Array.from(api.japaneseWordRanges(text), token => text.slice(token.start, token.end));
-  assert.deepEqual(tokens, ["猫", "が", "食べる", "ありがとう"]);
+  assert.deepEqual(tokens, ["猫", "食べる", "ありがとう"]);
   assert.equal(api.selectedJapaneseWord("「猫」"), "猫");
   assert.equal(api.selectedJapaneseWord("一度の調査結果"), "一度の調査結果");
   assert.equal(api.selectedJapaneseWord("「！」"), null);
   assert.equal(api.japaneseDictionaryUrl("ありがとう"), "https://wohi.applicat.cloud/results?q=%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86&lang=ja");
+});
+
+test("particles and conjunctions stay between tappable words and do not absorb their neighbours", () => {
+  const api = dictionary();
+  const text = "花だけ見た。猫についての本を読んでから、犬って面白いと思った。しかし、猫には言っていない。みかんだ。";
+  const tokens = Array.from(api.japaneseWordRanges(text), token => text.slice(token.start, token.end));
+  assert.deepEqual(tokens, ["花", "見た", "猫", "本", "読んで", "犬", "面白い", "思った", "猫", "言っていない", "みかん"]);
+  assert.equal(api.japaneseWordRanges("そして、しかし。でも、なので。では、したがって。から、まで、だけ").length, 0);
+  assert.equal(api.selectedJapaneseWord("そして"), "そして");
+});
+
+test("the fallback keeps simple particles out of lookup without changing mixed-script verbs", () => {
+  const api = dictionary(undefined, {});
+  const text = "猫が魚を食べる。そして学校へ行く。";
+  assert.deepEqual(Array.from(api.japaneseWordRanges(text), token => text.slice(token.start, token.end)), ["猫", "魚", "食べる", "学校", "行く"]);
 });
 
 test("an exact hit uses one GET, keeps the matching headword and reuses the result", async () => {
@@ -140,7 +155,7 @@ test("conjugated verbs are tappable as whole words and recover their dictionary 
   for (const [base, list] of forms) for (const word of list.split(" ")) {
     const text = `彼は${word}。`;
     const tokens = Array.from(api.japaneseWordRanges(text), token => text.slice(token.start, token.end));
-    assert.deepEqual(tokens, ["彼", "は", word]);
+    assert.deepEqual(tokens, ["彼", word], word);
     const result = await api.lookupJapanese(word, signal);
     assert.equal(result.query, base, word);
     assert.equal(result.inflection, true, word);

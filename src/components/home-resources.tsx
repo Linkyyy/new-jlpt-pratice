@@ -5,6 +5,7 @@ import { useI18n } from "@/lib/i18n";
 
 const toolLinks = [
   { label: "题库词频统计", href: "https://new-jlpt-pratice.applicat.cloud/frequency" },
+  { label: "Wohi词典", href: "https://wohi.applicat.cloud/" },
   { label: "PasteBoard Plus", href: "https://pasteboard-plus.applicat.cloud/" },
   { label: "手书", href: "https://tekaku-website.applicat.cloud/" },
   { label: "Pastepin", href: "https://pastepin.applicat.cloud/" },
