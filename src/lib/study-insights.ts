@@ -37,6 +37,7 @@ export interface StudyPeriodMetrics {
   readonly completed: number;
   readonly studyDays: number;
   readonly categories: readonly CategoryInsight[];
+  readonly days: readonly { readonly date: number; readonly answered: number; readonly correct: number }[];
 }
 
 export interface StudyWeeklyReport {
@@ -169,9 +170,15 @@ function periodMetrics(data: StudyData, events: readonly AnswerEvent[], start: n
     return inPeriod(dayStart);
   }));
   const completed = data.attempts.filter(attempt => attempt.status === "completed" && inPeriod(fallbackAnswerTime(attempt)));
-  for (const event of selected) activityDays.add(jstDay(event.time));
+  const days = Array.from({ length: 7 }, (_, index) => ({ date: start + index * DAY, answered: 0, correct: 0 }));
+  for (const event of selected) {
+    activityDays.add(jstDay(event.time));
+    const day = days[Math.floor((event.time - start) / DAY)];
+    day.answered++;
+    day.correct += Number(event.correct);
+  }
   for (const attempt of completed) activityDays.add(jstDay(fallbackAnswerTime(attempt)));
-  return { practiceCount: new Set(selected.map(event => event.attemptId)).size, answered, correct, accuracy: percent(correct, answered), completed: completed.length, studyDays: activityDays.size, categories };
+  return { practiceCount: new Set(selected.map(event => event.attemptId)).size, answered, correct, accuracy: percent(correct, answered), completed: completed.length, studyDays: activityDays.size, categories, days };
 }
 
 export function getStudyWeeklyReport(data: StudyData, now: number): StudyWeeklyReport {

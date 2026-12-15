@@ -14,7 +14,7 @@ export default function FrequencyPdfOptionsDialog({options, onChange, onExport, 
   const {t} = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => { dialog.current?.showModal(); }, []);
-  return <dialog ref={dialog} onClose={onClose} aria-labelledby="pdf-export-title" className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-900/40 sm:p-6">
+  return <dialog ref={dialog} onClose={onClose} aria-labelledby="pdf-export-title" className="mobile-drawer fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-900/40 sm:p-6">
     <div className="flex items-center justify-between gap-3"><h2 id="pdf-export-title" className="text-lg font-bold">{t('PDF 导出设置')}</h2><button type="button" onClick={() => dialog.current?.close()} aria-label={t('关闭')} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200">✕</button></div>
     <form onSubmit={event => { event.preventDefault(); onExport(); }}>
       <label className="mt-5 block text-xs font-semibold text-slate-600">{t('排版格式')}<select aria-label={t('排版格式')} className={selectClass} value={options.layout} onChange={event => onChange({...options, layout: event.target.value as FrequencyPdfOptions['layout']})}><option value="detailed">{t('详细列表')}</option><option value="table">{t('紧凑表格')}</option></select></label>

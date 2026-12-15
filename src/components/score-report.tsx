@@ -2,6 +2,7 @@
 
 import { useI18n } from "@/lib/i18n";
 import type { PracticeScoreResult } from "@/lib/practice-scoring";
+import StudyTips from "./study-tips";
 
 function encouragement(result: PracticeScoreResult) {
   if (result.pendingAnswers) return { icon: "🎧", title: "听力练习已记录", text: "参考答案待补充，可回顾音频和原文；这些题目暂不判定正误或估分。" };
@@ -14,9 +15,10 @@ function encouragement(result: PracticeScoreResult) {
   return { icon: "🌱", title: "下一轮，从一道题开始", text: "先做会的题，再逐步攻克错题，每一次练习都有收获。" };
 }
 
-export default function ScoreReport({ result }: { result: PracticeScoreResult }) {
+export default function ScoreReport({ result, compactTips = false }: { result: PracticeScoreResult; compactTips?: boolean }) {
   const { t } = useI18n();
   const message = encouragement(result);
+  const scoringNote = t("本站将词汇、语法各按 30 分估算，阅读、听力各 60 分，按各题型答对比例计算，未作答不计分。JLPT 官方采用量尺评分，此处为练习估分，不代表官方成绩或合格判定。");
   return <section aria-label={t("成绩报告")} className="mt-6 space-y-4">
     <div className="rounded-2xl border border-indigo-200 bg-indigo-50 p-5 sm:p-7">
       <p className="text-xs font-semibold tracking-wide text-indigo-700">{t("练习估分")}{result.sections.length === 1 && ` · ${t(result.sections[0].label)}`}</p>
@@ -24,6 +26,8 @@ export default function ScoreReport({ result }: { result: PracticeScoreResult })
         {result.pendingAnswers ? <p className="text-2xl font-bold text-indigo-700">{t(result.gradedTotal > 0 ? "部分答案待核对" : "参考答案待补充")}</p> : <p aria-label={t("得分 {0}/{1}", { 0: result.score, 1: result.maxScore })} className="flex min-w-0 items-baseline gap-2 whitespace-nowrap font-bold tabular-nums tracking-tight text-indigo-700"><span className="text-5xl min-[380px]:text-6xl sm:text-7xl">{result.score}</span><span className="text-2xl font-semibold sm:text-3xl">/ {result.maxScore}</span></p>}
         <span aria-hidden="true" className="flex h-12 w-12 shrink-0 min-[380px]:h-16 min-[380px]:w-16 items-center justify-center rounded-2xl bg-white text-3xl min-[380px]:text-4xl sm:h-20 sm:w-20 sm:text-5xl">{message.icon}</span>
       </div>
+      {compactTips && !result.pendingAnswers && result.maxScore > 0 && <progress aria-label={t("练习估分")} value={result.score} max={result.maxScore}
+        className="mt-3 block h-2 w-full overflow-hidden rounded-full bg-white [&::-moz-progress-bar]:bg-indigo-600 [&::-webkit-progress-bar]:bg-white [&::-webkit-progress-value]:bg-indigo-600" />}
       <h2 className="mt-4 text-lg font-bold leading-7 text-slate-900">{t(message.title)}</h2>
       <p className="mt-1 text-sm leading-6 text-slate-600">{result.pendingAnswers && result.gradedTotal > 0 ? t("已核对 {0}/{1} 题，已核对部分答对 {2} 题；待核对题目暂不计分。", {0: result.gradedTotal, 1: result.total, 2: result.correct}) : t(message.text)}</p>
     </div>
@@ -35,6 +39,6 @@ export default function ScoreReport({ result }: { result: PracticeScoreResult })
       </div>)}
     </div>}
     {result.missingSections && <p className="rounded-xl bg-amber-50 p-3 text-xs leading-6 text-amber-900">{t("本卷缺少部分题型，未覆盖部分不补分；整卷仍按 180 分计，完成全部题型后再比较成绩。")}</p>}
-    <p className="text-xs leading-6 text-slate-500">{t("本站将词汇、语法各按 30 分估算，阅读、听力各 60 分，按各题型答对比例计算，未作答不计分。JLPT 官方采用量尺评分，此处为练习估分，不代表官方成绩或合格判定。")}</p>
+    {compactTips ? <StudyTips label={t("估分说明")}>{scoringNote}</StudyTips> : <p className="text-xs leading-6 text-slate-500">{scoringNote}</p>}
   </section>;
 }

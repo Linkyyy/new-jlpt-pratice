@@ -43,7 +43,7 @@ export default function PracticeConfirmDialog({
       }}
       aria-labelledby="confirmation-title"
       aria-describedby="confirmation-description"
-      className="fixed inset-0 m-auto max-h-[90vh] w-[calc(100%_-_2rem)] max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-900/50"
+      className="mobile-drawer fixed inset-0 m-auto max-h-[90vh] w-[calc(100%_-_2rem)] max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-900/50"
     >
       <h2 id="confirmation-title" className="text-xl font-bold">{t(submitting ? submitTitle : restarting ? `重新${sessionLabel}这份试卷？` : `离开当前${sessionLabel}？`)}</h2>
       <p id="confirmation-description" className="mt-3 text-sm leading-7 text-slate-600">

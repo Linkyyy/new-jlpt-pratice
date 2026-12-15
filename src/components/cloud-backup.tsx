@@ -100,7 +100,7 @@ export default function CloudBackup({ disabled, onAccountChange }: { disabled: b
       if (dialog.current?.open) return;
       if (password.current) password.current.value = "";
       if (confirmPassword.current) confirmPassword.current.value = "";
-    }} className="m-auto max-h-[calc(100dvh-32px)] w-[calc(100vw-32px)] max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-900/40 sm:p-6">
+    }} className="mobile-drawer m-auto max-h-[calc(100dvh-32px)] w-[calc(100vw-32px)] max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-900/40 sm:p-6">
       <div className="mb-5 flex items-center justify-between gap-3"><h2 id={`${id}-title`} className="text-xl font-bold">{t("云备份")}</h2><button type="button" disabled={Boolean(busy)} onClick={() => dialog.current?.close()} aria-label={t("关闭云备份")} className="settings-toggle disabled:opacity-40">✕</button></div>
       {busy && <p role="status" className="mb-4 flex items-center gap-2 text-sm text-indigo-600"><LoadingSpinner />{t(busy)}</p>}
       {!state ? <>{busy ? <LoadingSkeleton label="正在连接云备份……" /> : <button type="button" onClick={open} className={secondary}>{t("重新加载")}</button>}</> : !state.configured ? <p className="text-sm leading-7 text-slate-500">{t("云备份尚未配置，请联系站点管理员。")}</p> : !state.user ? <form onSubmit={authenticate}>

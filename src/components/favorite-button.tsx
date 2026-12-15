@@ -48,7 +48,7 @@ export default function FavoriteButton({ questionId }: { questionId: string }) {
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill={entry ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="m12 3 2.78 5.63L21 9.54l-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.93 1.06-6.2L3 9.54l6.22-.91L12 3Z" /></svg>
       </button>
       <p role="status" className="sr-only">{t(storageError ?? message)}</p>
-      <dialog ref={dialogRef} aria-labelledby={titleId} className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-900/50">
+      <dialog ref={dialogRef} aria-labelledby={titleId} className="mobile-drawer fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-900/50">
         <h2 id={titleId} className="text-xl font-bold">{t(entry ? "管理题目收藏" : "收藏题目")}</h2>
         <p className="mt-2 text-sm leading-6 text-slate-500">{t("一道题可以同时加入多个收藏夹。收藏保存在当前浏览器，不包含作答记录。")}</p>
         <form onSubmit={save} className="mt-5 space-y-4">

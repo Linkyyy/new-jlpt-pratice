@@ -21,7 +21,7 @@ function ResourceDialog({ title, children }: { title: string; children: ReactNod
       className="flex min-h-12 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm font-semibold text-indigo-600 hover:bg-indigo-50">
       {t(title)} <span aria-hidden="true">›</span>
     </button>
-    <dialog ref={dialog} id={id} className="panel-dialog" aria-labelledby={`${id}-title`}>
+    <dialog ref={dialog} id={id} className="mobile-drawer panel-dialog" aria-labelledby={`${id}-title`}>
       <div className="panel-inner">
         <header className="panel-heading">
           <h2 id={`${id}-title`} className="text-lg font-bold">{t(title)}</h2>

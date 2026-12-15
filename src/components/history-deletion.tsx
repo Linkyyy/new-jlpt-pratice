@@ -70,7 +70,7 @@ export default function HistoryDeletion({ ref, onClose }: { ref: Ref<HistoryDele
       const message = completedMessage.current;
       completedMessage.current = null;
       onClose(message);
-    }} className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-900/50">
+    }} className="mobile-drawer fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-900/50">
       <h2 id={`${id}-title`} className="text-xl font-bold">{t("清空全部做题记录？")}</h2>
       <p id={`${id}-description`} className="mt-3 text-sm leading-7 text-slate-600">{t("将删除全部练习、考试记录、成绩和学习足迹，此操作无法撤销。收藏题目和收藏夹会保留。")}</p>
       {busy && <p role="status" className="mt-4 flex items-center gap-2 text-sm text-slate-500"><LoadingSpinner />{t(busy === "check" ? "正在检查云备份……" : "正在删除记录……")}</p>}

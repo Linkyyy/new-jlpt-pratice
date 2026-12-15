@@ -64,7 +64,7 @@ function PassageTranslationReader({ questionId, segmentOriginal }: TranslationBu
 
   return <>
     <button type="button" aria-haspopup="dialog" aria-controls={id} className={`mt-2 ${control}`} onClick={open}>{t("逐段翻译")}</button>
-    <dialog ref={dialog} id={id} aria-labelledby={`${id}-title`} className="passage-translation-dialog">
+    <dialog ref={dialog} id={id} aria-labelledby={`${id}-title`} className="mobile-drawer mobile-drawer-framed passage-translation-dialog">
       <div className="passage-translation-frame">
         <header className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-2">
           <h2 id={`${id}-title`} className="text-base font-bold">{t(bySentence ? "逐句翻译" : "逐段翻译")}</h2>

@@ -67,11 +67,11 @@ export default function FavoriteOrganizer({ catalog, initialFolderId = "all" }: 
   }
   return <>
     <button type="button" onClick={openOrganizer} disabled={!ready || Boolean(storageError)} className={`${button} border border-slate-300 text-slate-700 hover:bg-slate-50`}>{t("批量整理收藏")}</button>
-    <dialog ref={dialog} aria-labelledby={`${id}-title`} onClose={event => { if (!event.currentTarget.open) setOpen(false); }} className="fixed inset-0 m-auto w-[calc(100vw-32px)] max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/40">
-      <div className="flex h-[min(720px,calc(100dvh-32px))] max-h-[calc(100dvh-32px)] flex-col">
-        <header className="flex shrink-0 items-center justify-between gap-3 px-4 pt-3"><h2 id={`${id}-title`} className="text-lg font-bold">{t("批量整理收藏")}</h2><button type="button" onClick={() => dialog.current?.close()} aria-label={t("关闭批量整理")} className={button}>✕</button></header>
+    <dialog ref={dialog} aria-labelledby={`${id}-title`} onClose={event => { if (!event.currentTarget.open) setOpen(false); }} className="mobile-drawer mobile-drawer-framed fixed inset-0 m-auto w-[calc(100vw-32px)] max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/40">
+      <div className="favorite-organizer-frame flex h-[min(720px,calc(100dvh-32px))] max-h-[calc(100dvh-32px)] flex-col">
+        <header className="flex shrink-0 items-center justify-between gap-3 px-4 pt-3"><h2 id={`${id}-title`} className="text-lg font-bold">{t("批量整理收藏")}</h2><button autoFocus type="button" onClick={() => dialog.current?.close()} aria-label={t("关闭批量整理")} className={button}>✕</button></header>
         <div className="grid shrink-0 grid-cols-2 gap-3 px-4 pt-2">
-          <label className="min-w-0 text-xs font-semibold text-slate-500">{t("搜索收藏题目")}<input autoFocus type="search" value={query} onChange={event => { setQuery(event.target.value); setSelected([]); }} placeholder={t("年份、题号或题干关键词")} className={field} /></label>
+          <label className="min-w-0 text-xs font-semibold text-slate-500">{t("搜索收藏题目")}<input type="search" value={query} onChange={event => { setQuery(event.target.value); setSelected([]); }} placeholder={t("年份、题号或题干关键词")} className={field} /></label>
           <label className="min-w-0 text-xs font-semibold text-slate-500">{t("收藏夹")}<select aria-label={t("整理范围")} value={activeScope} onChange={event => { setScope(event.target.value); setSelected([]); }} className={field}><option value="all">{t("全部收藏夹")}</option>{data.folders.map(folder => <option key={folder.id} value={folder.id}>{folder.id === DEFAULT_FOLDER_ID ? t("默认收藏夹") : folder.name}</option>)}</select></label>
         </div>
         <div className="flex min-h-11 shrink-0 items-center justify-between gap-2 px-4 text-xs"><label className="flex min-h-11 cursor-pointer items-center gap-2"><input type="checkbox" checked={entries.length > 0 && chosen.length === entries.length} disabled={!entries.length} onChange={event => setSelected(event.target.checked ? entries.map(entry => entry.questionId) : [])} className="h-4 w-4 accent-indigo-600" />{t("全选当前结果")}</label><p className="tabular-nums text-slate-500">{t("已选 {0} / {1} 题", { 0: chosen.length, 1: entries.length })}</p></div>
@@ -88,7 +88,7 @@ export default function FavoriteOrganizer({ catalog, initialFolderId = "all" }: 
         </footer>
       </div>
     </dialog>
-    <dialog ref={confirmation} aria-labelledby={`${id}-confirm-title`} className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100vw-32px)] max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-900/50">
+    <dialog ref={confirmation} aria-labelledby={`${id}-confirm-title`} className="mobile-drawer fixed inset-0 m-auto max-h-[90dvh] w-[calc(100vw-32px)] max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-900/50">
       <h2 id={`${id}-confirm-title`} className="text-lg font-bold">{t("取消所选收藏？")}</h2><p className="mt-3 text-sm leading-7 text-slate-600">{t("将取消 {0} 道题的全部收藏归属，做题记录和错题记录保留。", { 0: pending.length })}</p><div className="mt-5 grid grid-cols-2 gap-3"><button autoFocus type="button" onClick={() => confirmation.current?.close()} className={`${button} border border-slate-300`}>{t("取消")}</button><button type="button" onClick={() => { apply("unfavorite", pending); confirmation.current?.close(); }} className={`${button} bg-rose-50 text-rose-700 hover:bg-rose-100`}>{t("确认取消收藏")}</button></div>
     </dialog>
   </>;

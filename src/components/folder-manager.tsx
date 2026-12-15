@@ -59,13 +59,13 @@ export default function FolderManager() {
   return (
     <>
       <button type="button" onClick={() => { setError(null); setMessage(""); managerRef.current?.showModal(); }} disabled={!ready || storageError !== null} className={`${buttonClass} disabled:cursor-not-allowed disabled:opacity-50`}>{t("管理收藏夹")}</button>
-      <dialog ref={managerRef} aria-labelledby="folder-manager-title" className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-900/50 sm:p-6">
+      <dialog ref={managerRef} aria-labelledby="folder-manager-title" className="mobile-drawer fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-900/50 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="folder-manager-title" className="text-xl font-bold">{t("管理收藏夹")}</h2>
-          <button type="button" onClick={() => managerRef.current?.close()} className={buttonClass}>{t("关闭")}</button>
+          <button autoFocus type="button" onClick={() => managerRef.current?.close()} className={buttonClass}>{t("关闭")}</button>
         </div>
         <form onSubmit={create} className="mt-5 rounded-xl bg-indigo-50 p-4">
-          <label className="block text-sm font-semibold">{t("新收藏夹名称")}<input autoFocus value={name} onChange={(event) => setName(event.target.value)} maxLength={40} required placeholder={t("例如：阅读长句")} className="mt-2 min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base" />
+          <label className="block text-sm font-semibold">{t("新收藏夹名称")}<input value={name} onChange={(event) => setName(event.target.value)} maxLength={40} required placeholder={t("例如：阅读长句")} className="mt-2 min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base" />
           </label>
           <button type="submit" className="mt-3 min-h-11 rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700">{t("新建收藏夹")}</button>
         </form>
@@ -73,7 +73,7 @@ export default function FolderManager() {
         <p role="status" className="mt-3 text-sm leading-6 text-slate-500">{t(message)}</p>
         <div className="mt-4 space-y-3">{data.folders.map((folder) => <FolderRow key={`${folder.id}-${folder.id === "default" ? t("默认收藏夹") : folder.name}`} folder={folder} onRename={(name) => rename(folder.id, name)} onDelete={() => { setDeleteId(folder.id); deleteRef.current?.showModal(); }} />)}</div>
       </dialog>
-      <dialog ref={deleteRef} aria-labelledby="delete-folder-title" aria-describedby="delete-folder-description" className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-900/50">
+      <dialog ref={deleteRef} aria-labelledby="delete-folder-title" aria-describedby="delete-folder-description" className="mobile-drawer fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-900/50">
         <h2 id="delete-folder-title" className="text-xl font-bold">{t("删除收藏夹？")}</h2>
         <p id="delete-folder-description" className="mt-3 text-sm leading-7 break-words text-slate-600">“{deletingFolder?.name}{t("”中的")}{deletingCount} {t("道题会移除此收藏夹归属，题目会保留在其他收藏夹，仅无其他归属的题目移到默认收藏夹。")}</p>
         <form method="dialog" className="mt-6 flex flex-col gap-3 sm:flex-row">

@@ -14,10 +14,13 @@ export function attemptTitle(attempt: StudyAttempt, t: (text: string) => string 
   return `${t(attempt.level)} · ${period} · ${t(attempt.typeLabel)}`;
 }
 export function studyDate(time: number, locale: Locale = "zh") { return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : locale, { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(time); }
-export function AttemptCard({ attempt, children }: { attempt: StudyAttempt; children?: ReactNode }) {
+export function AttemptCard({ attempt, showProgress = false, children }: { attempt: StudyAttempt; showProgress?: boolean; children?: ReactNode }) {
   const { t, locale } = useI18n();
   const score = studyScore(attempt), completed = attempt.status === "completed";
   const chosen = Object.keys(attempt.answers).length;
+  const scored = completed && !score.pendingAnswers && score.maxScore > 0;
+  const progressValue = scored ? score.score : attempt.mode === "exam" && !completed ? chosen : score.answered;
+  const progressMax = scored ? score.maxScore : score.total;
   return <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
     <div className="flex items-center justify-between gap-4">
       <div className="min-w-0 flex-1">
@@ -29,6 +32,8 @@ export function AttemptCard({ attempt, children }: { attempt: StudyAttempt; chil
         <div className="flex items-center justify-end gap-2"><Link href={studyAttemptUrl(attempt)} className="inline-flex min-h-9 items-center text-sm font-semibold text-indigo-600 hover:underline">{t(completed ? "复习 →" : "继续 →")}</Link></div>
       </div>
     </div>
+    {showProgress && progressMax > 0 && <progress aria-label={t(scored ? "练习估分" : "作答进度")} value={progressValue} max={progressMax}
+      className="mt-3 block h-1.5 w-full overflow-hidden rounded-full bg-slate-200 [&::-moz-progress-bar]:bg-indigo-500 [&::-webkit-progress-bar]:bg-slate-200 [&::-webkit-progress-value]:bg-indigo-500" />}
     {children}
   </article>;
 }

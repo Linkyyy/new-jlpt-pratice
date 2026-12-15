@@ -50,7 +50,7 @@ export default function ResponsivePanel({ title, trigger, children, className = 
   return (
     <aside className={`responsive-panel ${className}`}>
       <button type="button" aria-haspopup="dialog" aria-controls={id} aria-expanded={expanded} onClick={event => openModal(event.currentTarget)} className="panel-trigger">{trigger ?? title} <span aria-hidden="true">☰</span></button>
-      <dialog ref={dialog} id={id} aria-labelledby={`${id}-title`} className="panel-dialog" onClose={event => {
+      <dialog ref={dialog} id={id} aria-labelledby={`${id}-title`} className="mobile-drawer panel-dialog" onClose={event => {
         const element = event.currentTarget;
         if (element.open) return;
         const active = document.activeElement;

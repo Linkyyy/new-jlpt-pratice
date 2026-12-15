@@ -9,6 +9,7 @@ import { useStudyHistory } from "@/lib/study-store";
 import { AttemptCard, StudyStats } from "@/components/study-dashboard";
 import BackupControls from "@/components/backup-controls";
 import StudyWeeklyReport from "@/components/study-weekly-report";
+import StudyTips from "@/components/study-tips";
 import { StudyAnswerSheetDisclosure } from "./study-answer-sheet";
 
 const twoColumnViewport = "(min-width: 48rem)";
@@ -38,16 +39,18 @@ export default function StudyHistory() {
     });
   }
 
-  return <main className="min-h-screen bg-slate-50 px-4 py-6 text-slate-900 sm:p-8"><div className="mx-auto max-w-5xl space-y-6">
-    <header className="flex flex-wrap items-center justify-between gap-4"><div><Link href="/" className="hidden text-sm font-semibold text-indigo-600 lg:inline">{t("← 首页")}</Link><h1 className="text-2xl font-bold lg:mt-3">{t("学习记录")}</h1></div><BackupControls /></header>
-    <p className="text-sm leading-6 text-slate-500">{t("登录云备份账号，可保存全部收藏与做题记录，并在其他设备导入。词汇与语法合计 60 分，阅读、听力各 60 分，整卷满分 180，均为练习估分。")}</p>
+  return <main className="min-h-screen bg-slate-50 px-4 py-5 text-slate-900 sm:p-8"><div className="mx-auto max-w-5xl space-y-4 sm:space-y-6">
+    <header className="space-y-2 sm:space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-4"><div><Link href="/" className="hidden text-sm font-semibold text-indigo-600 lg:inline">{t("← 首页")}</Link><h1 className="text-2xl font-bold lg:mt-3">{t("学习记录")}</h1></div><BackupControls /></div>
+      <StudyTips label={t("备份与估分说明")}>{t("登录云备份账号，可保存全部收藏与做题记录，并在其他设备导入。词汇与语法合计 60 分，阅读、听力各 60 分，整卷满分 180，均为练习估分。")}</StudyTips>
+    </header>
     {error && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{t(error)}</p>}
     <StudyStats data={data} ready={ready} />
     <StudyWeeklyReport data={data} ready={ready} />
     <nav aria-label={t("记录筛选")} className="flex flex-wrap gap-2">{[["all", "全部"], ["active", "未完成"], ["completed", "已完成"], ["practice", "练习"], ["exam", "考试"]].map(([value, label]) => <button key={value} aria-pressed={filter === value} onClick={() => setFilter(value)} className={`min-h-10 rounded-full px-4 text-sm font-semibold ${filter === value ? "bg-indigo-600 text-white" : "bg-white text-slate-600 border border-slate-200"}`}>{t(label)}</button>)}</nav>
     {!ready ? <LoadingSkeleton label="正在读取学习记录……" /> : attempts.length ? <div className="grid items-start gap-3 md:grid-cols-2">{columns.map((column, index) => (
       <div key={index} className="grid min-w-0 gap-3">
-        {column.map(attempt => <AttemptCard key={attempt.id} attempt={attempt}>
+        {column.map(attempt => <AttemptCard key={attempt.id} attempt={attempt} showProgress>
           <StudyAnswerSheetDisclosure attempt={attempt} open={openAnswerSheets.has(attempt.id)} onOpenChange={open => setAnswerSheetOpen(attempt.id, open)} />
         </AttemptCard>)}
       </div>

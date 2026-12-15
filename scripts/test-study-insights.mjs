@@ -120,12 +120,14 @@ test("weekly boundaries use Monday midnight in JST, not UTC or the browser timez
   assert.equal(report.weekEnd, now);
   assert.equal(report.current.practiceCount, 2);
   assert.equal(report.current.answered, 3);
+  assert.deepEqual(plain(report.current.days.map(({ answered, correct }) => [answered, correct])), [[1, 1], [0, 0], [0, 0], [0, 0], [2, 1], [0, 0], [0, 0]]);
   assert.equal(report.current.correct, 2);
   assert.equal(report.current.accuracy, 67);
   assert.equal(report.current.completed, 1);
   assert.equal(report.current.studyDays, 2);
   assert.equal(report.previous.practiceCount, 1);
   assert.equal(report.previous.answered, 1);
+  assert.deepEqual(plain(report.previous.days[6]), { date: monday - DAY, answered: 1, correct: 0 });
   assert.equal(report.previous.completed, 1);
   assert.equal(report.previous.studyDays, 1);
   assert.equal(report.timeBasis, "answer-or-attempt");

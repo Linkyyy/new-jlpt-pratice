@@ -12,7 +12,7 @@ export default function FloatingSettings({ title = "练习设置", children, ico
       <button type="button" popoverTarget={id} aria-haspopup="dialog" aria-controls={id} aria-label={title} title={title} className={triggerClassName ?? "settings-toggle"}>
         {trigger ?? icon ?? <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M4 7h16M4 17h16" /><circle cx="9" cy="7" r="3" fill="var(--surface)" /><circle cx="15" cy="17" r="3" fill="var(--surface)" /></svg>}
       </button>
-      <section id={id} popover="auto" role="dialog" aria-labelledby={`${id}-title`} className="floating-settings-window">
+      <section id={id} popover="auto" role="dialog" aria-labelledby={`${id}-title`} className="floating-settings-window mobile-drawer">
         <div className="floating-settings-heading">
           <h2 id={`${id}-title`} className="text-lg font-bold">{title}</h2>
           <button type="button" popoverTarget={id} popoverTargetAction="hide" aria-label={t("隐藏{0}", { 0: title })} className="settings-toggle">✕</button>
