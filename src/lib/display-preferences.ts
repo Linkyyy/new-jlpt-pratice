@@ -1,13 +1,13 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { DISPLAY_STORAGE_KEY, isTheme, type Theme } from "./display-config";
+import { DEFAULT_THEME, DISPLAY_STORAGE_KEY, isTheme, type Theme } from "./display-config";
 
 export { DISPLAY_STORAGE_KEY, type Theme } from "./display-config";
 
 export type Locale = "zh" | "ja" | "en";
 export interface DisplayPreferences { readonly locale: Locale; readonly theme: Theme }
-export const defaultDisplay: DisplayPreferences = { locale: "zh", theme: "system" };
+export const defaultDisplay: DisplayPreferences = { locale: "zh", theme: DEFAULT_THEME };
 const listeners = new Set<() => void>();
 let rawCache: string | null | undefined, snapshot = defaultDisplay;
 export function parseDisplayPreferences(raw: string | null): DisplayPreferences {

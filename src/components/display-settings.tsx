@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import Link from "next/link";
 import { themeOptions } from "@/lib/display-config";
 import { readDisplayPreferences, setDisplayPreferences, useDisplayPreferences } from "@/lib/display-preferences";
 import { useI18n } from "@/lib/i18n";
@@ -34,19 +33,7 @@ export default function DisplaySettings() {
   const { t } = useI18n();
   return <div className="display-settings"><FloatingSettings title={t("外观与语言")} icon={<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></svg>}>
     <DisplayPreferenceFields />
-    <div className="mt-4 border-t border-slate-200 pt-1"><SettingsDestinations /></div>
   </FloatingSettings></div>;
-}
-
-export function SettingsDestinations() {
-  const { t } = useI18n();
-  return <ul className="divide-y divide-slate-200">
-    {([ ["/settings/help", "题库说明与记录帮助"], ["/settings/tools", "更多工具"] ] as const).map(([href, label]) => (
-      <li key={href}><Link href={href} className="flex min-h-12 items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-indigo-600 hover:bg-indigo-50">
-        {t(label)} <span aria-hidden="true">›</span>
-      </Link></li>
-    ))}
-  </ul>;
 }
 
 export function DisplayPreferenceFields() {

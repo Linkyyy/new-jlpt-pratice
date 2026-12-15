@@ -1,6 +1,8 @@
 export const DISPLAY_STORAGE_KEY = "jlpt-practice.display.v1";
+export const DEFAULT_THEME = "monochrome";
 
 export const themeOptions = [
+  [DEFAULT_THEME, "黑白"],
   ["system", "跟随系统"],
   ["light", "日间"],
   ["dark", "夜间护眼"],

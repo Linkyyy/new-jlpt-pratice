@@ -31,12 +31,13 @@ function environment(blocked = false) {
 test("preferences validate supported locales/themes and do not alter learning data", () => {
   const e = environment(), p = e.load("display-preferences");
   assert.equal(p.parseDisplayPreferences("broken").locale, "zh");
-  assert.equal(p.parseDisplayPreferences('{"locale":"fr","theme":"unknown"}').theme, "system");
+  assert.equal(p.parseDisplayPreferences(null).theme, "monochrome");
+  assert.equal(p.parseDisplayPreferences('{"locale":"fr","theme":"unknown"}').theme, "monochrome");
   assert.equal(p.setDisplayPreferences({ locale: "ja", theme: "dark" }), true);
   assert.equal(p.setDisplayPreferences({ locale: "en" }), true);
   const saved = JSON.parse(e.values.get(p.DISPLAY_STORAGE_KEY));
   assert.deepEqual(saved, { locale: "en", theme: "dark" });
-  for (const theme of ["green", "warm"]) {
+  for (const theme of ["green", "warm", "monochrome"]) {
     assert.equal(p.setDisplayPreferences({ theme }), true);
     assert.equal(p.parseDisplayPreferences(e.values.get(p.DISPLAY_STORAGE_KEY)).theme, theme);
   }
@@ -79,11 +80,13 @@ test("pre-paint bootstrap respects saved themes, follows system, and tolerates b
   }
   assert.equal(boot('{"theme":"dark","locale":"en"}', false).dataset.theme, "dark");
   assert.equal(boot('{"theme":"light","locale":"ja"}', true).dataset.theme, "light");
-  for (const theme of ["green", "warm"]) {
+  for (const theme of ["green", "warm", "monochrome"]) {
     assert.equal(boot(JSON.stringify({ theme }), true).dataset.theme, theme);
   }
   assert.equal(boot('{"theme":"system"}', true).dataset.theme, "dark");
-  assert.equal(boot("broken", true).dataset.theme, "dark");
-  assert.equal(boot(null, false, true).dataset.theme, "light");
+  assert.equal(boot('{"theme":"system"}', false).dataset.theme, "light");
+  assert.equal(boot("broken", true).dataset.theme, "monochrome");
+  assert.equal(boot(null, true, true).dataset.theme, "monochrome");
+  assert.equal(boot(null, true).dataset.theme, "monochrome");
   assert.equal(boot('{"locale":"ja"}', false).lang, "ja");
 });

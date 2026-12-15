@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import PracticeStartButton from "@/components/practice-start-button";
 import LoadingSkeleton from "@/components/loading-skeleton";
+import { BankHelp, ToolLinks } from "@/components/home-resources";
 import DisplaySettings from "@/components/display-settings";
 import LearningNextCard from "@/components/learning-next-card";
 import ActionLabel, { actionButtonClass } from "@/components/action-label";
@@ -164,6 +165,14 @@ export default function PracticeHome() {
           <section className={studyCard} aria-labelledby="recent-title"><div className="mb-4 flex items-center justify-between"><h2 id="recent-title" className="font-bold">{t("最近作答")}</h2><Link href="/history" className="text-xs font-semibold text-indigo-600">{t("全部记录 →")}</Link></div>{!ready ? <LoadingSkeleton label="正在读取学习记录……" /> : recent.length ? <div className="space-y-2">{recent.map(a => <AttemptCard key={a.id} attempt={a} />)}</div> : <div className="rounded-xl border border-dashed border-slate-200 px-4 py-8 text-center"><p className="text-sm text-slate-500">{t("从第一道题开始，积累你的学习足迹。")}</p><p className="mt-2 text-xs text-slate-400">{t("进度与每次交卷成绩自动保存")}</p></div>}</section>
         </aside>}
         </div>
+        <details className="hidden rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-500 lg:block">
+          <summary className="cursor-pointer font-semibold text-slate-700">{t("题库说明与记录帮助")}</summary>
+          <div className="mt-3"><BankHelp compact /></div>
+        </details>
+        <footer className="hidden flex-wrap items-center justify-center gap-x-3 gap-y-2 py-3 text-xs text-slate-500 lg:flex">
+          <span>{t("更多工具")}</span><span aria-hidden="true">·</span>
+          <ToolLinks inline />
+        </footer>
       </div>
     </main>
   );

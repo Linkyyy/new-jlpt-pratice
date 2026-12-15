@@ -179,7 +179,7 @@ test("cloud backups round-trip remembered selections, practice/favorite settings
   source.preferences.setUserPreferences("favorites", { mode: "cards", sort: "paper", fontSize: 22 });
   source.preferences.setUserPreferences("frequency", { examplesExpanded: false, previewsExpanded: true });
   const destination = environment();
-  for (const theme of ["dark", "green", "warm"]) {
+  for (const theme of ["dark", "green", "warm", "monochrome"]) {
     source.display.setDisplayPreferences({ theme, locale: "ja" });
     const backup = JSON.parse(JSON.stringify(source.backup.createLearningBackup().data));
     assert.equal(destination.backup.importLearningBackup(backup).ok, true);
