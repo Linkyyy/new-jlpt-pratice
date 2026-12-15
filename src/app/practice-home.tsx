@@ -94,7 +94,7 @@ export default function PracticeHome() {
           <p className="text-sm font-bold tracking-widest text-indigo-600">JLPT Practice</p>
           <nav aria-label={t("个人学习")} className="flex items-center gap-2">
             <Link href="/history" className={actionButtonClass}><ActionLabel icon="history">{t("学习记录")}</ActionLabel></Link>
-            <Link href="/favorites" className={actionButtonClass}><ActionLabel icon="favorites">{t("我的收藏")}</ActionLabel></Link>
+            <Link href="/favorites" className={actionButtonClass}><ActionLabel icon="favorites">{t("收藏")}</ActionLabel></Link>
             <SettingsPopover />
             <CloudAccountButton />
           </nav>
@@ -176,7 +176,7 @@ export default function PracticeHome() {
           <div className="mt-3"><BankHelp compact /></div>
         </details>
         <footer className="hidden flex-wrap items-center justify-center gap-x-3 gap-y-2 py-3 text-xs text-slate-500 lg:flex">
-          <span>{t("更多工具")}</span><span aria-hidden="true">·</span>
+          <span>{t("更多的工具")}</span><span aria-hidden="true">·</span>
           <ToolLinks inline />
         </footer>
       </div>

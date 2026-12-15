@@ -225,10 +225,12 @@ export default function CloudAccountProvider({ children }: { children: ReactNode
         </div>}
         <p className="mt-3 text-xs leading-6 text-slate-500">{t("云备份包含收藏题、词条收藏与复习进度、学习记录和个人设置；每个账号保留一份最新备份。")}</p>
         {disabled && <p className="mt-3 text-xs leading-6 text-amber-800">{t("本地记录尚未就绪或无法读取，请检查存储权限后重试。")}</p>}
-        <button type="button" disabled={Boolean(busy)} onClick={logout} className="mt-2 min-h-11 text-sm font-semibold text-slate-600 hover:underline focus-visible:outline-2 focus-visible:outline-indigo-500 disabled:opacity-45">{t("退出账号")}</button>
       </>}
-      <button ref={historyButton} type="button" disabled={Boolean(busy) || !study.ready || Boolean(study.error)} onClick={() => historyDeletion.current?.open()}
-        className="mt-3 min-h-11 rounded-lg text-sm font-semibold text-rose-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:opacity-45">{t("清空做题记录")}</button>
+      <div className="mt-3 flex items-center justify-between gap-4">
+        {signedIn && <button type="button" disabled={Boolean(busy)} onClick={logout} className="min-h-11 text-start text-sm font-semibold text-slate-600 hover:underline focus-visible:outline-2 focus-visible:outline-indigo-500 disabled:opacity-45">{t("退出账号")}</button>}
+        <button ref={historyButton} type="button" disabled={Boolean(busy) || !study.ready || Boolean(study.error)} onClick={() => historyDeletion.current?.open()}
+          className="ms-auto min-h-11 rounded-lg text-end text-sm font-semibold text-rose-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:opacity-45">{t("清空做题记录")}</button>
+      </div>
     </dialog>
     <HistoryDeletion ref={historyDeletion} onClose={feedback => {
       void refresh(feedback).finally(() => historyButton.current?.focus({ preventScroll: true }));

@@ -83,8 +83,8 @@ body:has(dialog:modal) { overflow: hidden; }
 }
 .counted-tab-label, .counted-tab-count { flex: none; }
 .counted-tab-count { padding-inline: 3px; font-size: 12px; line-height: 14px; font-variant-numeric: tabular-nums; }
-.counted-tab[data-corner-count] { padding-block: 14px 4px; }
-.counted-tab[data-corner-count] .counted-tab-count {
+:has(> .counted-tab[data-corner-count]) > .counted-tab { padding-block: 14px 4px; }
+:has(> .counted-tab[data-corner-count]) > .counted-tab .counted-tab-count {
   position: absolute;
   inset-block-start: 2px;
   inset-inline-end: 4px;

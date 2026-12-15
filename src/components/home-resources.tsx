@@ -9,15 +9,33 @@ const toolLinks = [
   { label: "PasteBoard Plus", href: "https://pasteboard-plus.applicat.cloud/" },
   { label: "手书", href: "https://tekaku-website.applicat.cloud/" },
   { label: "Pastepin", href: "https://pastepin.applicat.cloud/" },
+  { label: "GitHub 主页", href: "https://github.com/Linkyyy" },
 ];
 
 export function BankHelp({ compact = false }: { compact?: boolean }) {
   const { t } = useI18n();
+  const heading = "font-semibold text-slate-900";
   return <div className={compact ? "space-y-2 text-xs leading-6" : "space-y-4 text-sm leading-7 text-slate-600"}>
-    <p>{t("进度、历史成绩与做题足迹自动保存在当前浏览器。登录后可备份到云端，并在其他设备导入。学习天数按日本时间计算。")}</p>
-    <p>{t("词汇与语法合计 60 分，阅读、听力各 60 分，整卷满分 180，均为练习估分。")}</p>
-    <p>{t("题号右上角的小圆点表示曾练习；当前作答仍用颜色显示正误。整篇阅读与长文语法题统一提交后才留下足迹。")}</p>
-    <p>{t("用户题库已导入")}{importedBankSummary.files} {t("个文件、")}{importedBankSummary.available} {t("道可作答题；资源不完整的")}{importedBankSummary.unavailable} {t("道题暂不参与作答。原创题库不代表官方真题。题量、时长及成绩不等同于正式 JLPT 评分。")}</p>
+    <section>
+      <h3 className={heading}>{t("记录与备份")}</h3>
+      <p>{t("进度、历史成绩与做题足迹自动保存在当前浏览器。登录后可备份到云端，并在其他设备导入。学习天数按日本时间计算。")}</p>
+    </section>
+    <section>
+      <h3 className={heading}>{t("成绩估算")}</h3>
+      <p>{t("词汇与语法合计 60 分，阅读、听力各 60 分，整卷满分 180，均为练习估分。")}</p>
+    </section>
+    <section>
+      <h3 className={heading}>{t("作答足迹")}</h3>
+      <p>{t("题号右上角的小圆点表示曾练习；当前作答仍用颜色显示正误。整篇阅读与长文语法题统一提交后才留下足迹。")}</p>
+    </section>
+    <section>
+      <h3 className={heading}>{t("题库来源")}</h3>
+      <p>{t("用户题库已导入")}{importedBankSummary.files} {t("个文件、")}{importedBankSummary.available} {t("道可作答题；资源不完整的")}{importedBankSummary.unavailable} {t("道题暂不参与作答。原创题库不代表官方真题。题量、时长及成绩不等同于正式 JLPT 评分。")}</p>
+    </section>
+    <section>
+      <h3 className={heading}>{t("联系方式")}</h3>
+      <p>{t("有问题请联系")} <a href="mailto:link68892@gmail.com" className="break-all font-semibold text-indigo-600 hover:underline">link68892@gmail.com</a></p>
+    </section>
   </div>;
 }
 

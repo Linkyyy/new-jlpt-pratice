@@ -31,8 +31,8 @@ function environment(blocked = false) {
 test("preferences validate supported locales/themes and do not alter learning data", () => {
   const e = environment(), p = e.load("display-preferences");
   assert.equal(p.parseDisplayPreferences("broken").locale, "zh");
-  assert.equal(p.parseDisplayPreferences(null).theme, "monochrome");
-  assert.equal(p.parseDisplayPreferences('{"locale":"fr","theme":"unknown"}').theme, "monochrome");
+  assert.equal(p.parseDisplayPreferences(null).theme, "system");
+  assert.equal(p.parseDisplayPreferences('{"locale":"fr","theme":"unknown"}').theme, "system");
   assert.equal(p.setDisplayPreferences({ locale: "ja", theme: "dark" }), true);
   assert.equal(p.setDisplayPreferences({ locale: "en" }), true);
   const saved = JSON.parse(e.values.get(p.DISPLAY_STORAGE_KEY));
@@ -85,8 +85,9 @@ test("pre-paint bootstrap respects saved themes, follows system, and tolerates b
   }
   assert.equal(boot('{"theme":"system"}', true).dataset.theme, "dark");
   assert.equal(boot('{"theme":"system"}', false).dataset.theme, "light");
-  assert.equal(boot("broken", true).dataset.theme, "monochrome");
-  assert.equal(boot(null, true, true).dataset.theme, "monochrome");
-  assert.equal(boot(null, true).dataset.theme, "monochrome");
+  assert.equal(boot("broken", true).dataset.theme, "dark");
+  assert.equal(boot(null, true, true).dataset.theme, "dark");
+  assert.equal(boot(null, true).dataset.theme, "dark");
+  assert.equal(boot(null, false).dataset.theme, "light");
   assert.equal(boot('{"locale":"ja"}', false).lang, "ja");
 });
