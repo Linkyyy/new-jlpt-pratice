@@ -25,7 +25,7 @@ export function DisplaySync() {
   }, [theme]);
   useEffect(() => {
     document.documentElement.lang = locale === "zh" ? "zh-CN" : locale;
-    const name = path === "/settings/help" ? "题库说明与记录帮助" : path === "/settings/tools" ? "更多工具" : path === "/settings" ? "设置" : path.startsWith("/favorites") ? "我的收藏" : path.startsWith("/history") ? "学习记录" : path.startsWith("/practice") ? "日语题库练习" : "";
+    const name = path === "/settings/help" ? "题库说明与记录帮助" : path === "/settings/tools" ? "更多工具" : path === "/settings" ? "设置" : path.startsWith("/favorites") ? "我的收藏" : path === "/history/reports" ? "学习报告查询" : path.startsWith("/history") ? "学习记录" : path.startsWith("/practice") ? "日语题库练习" : "";
     document.title = name ? `${t(name)} | JLPT Practice` : "JLPT Practice";
   }, [locale, path, t]);
   return null;

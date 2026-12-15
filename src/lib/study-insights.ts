@@ -40,6 +40,16 @@ export interface StudyPeriodMetrics {
   readonly days: readonly { readonly date: number; readonly answered: number; readonly correct: number }[];
 }
 
+export type StudyPeriod = "week" | "month";
+
+export interface StudyPeriodReport {
+  readonly start: number;
+  /** Inclusive cutoff, which can be earlier than the end of the calendar period. */
+  readonly end: number;
+  readonly nextStart: number;
+  readonly metrics: StudyPeriodMetrics;
+}
+
 export interface StudyWeeklyReport {
   /** JST Monday midnight, inclusive. */
   readonly weekStart: number;
@@ -67,8 +77,14 @@ function percent(correct: number, answered: number): number {
   return answered ? Math.round(correct / answered * 100) : 0;
 }
 
-function jstDay(time: number): string {
+export function jstDay(time: number): string {
   return new Date(time + JST_OFFSET).toISOString().slice(0, 10);
+}
+
+export function parseStudyDate(value: string | null): number | null {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const time = Date.parse(`${value}T00:00:00+09:00`);
+  return Number.isFinite(time) && jstDay(time) === value ? time : null;
 }
 
 function fallbackAnswerTime(attempt: StudyAttempt): number {
@@ -159,8 +175,8 @@ function weakCategories(categories: readonly CategoryInsight[], minimumAnswers: 
     .sort((a, b) => a.accuracy - b.accuracy || b.wrong - a.wrong || CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category));
 }
 
-function periodMetrics(data: StudyData, events: readonly AnswerEvent[], start: number, end: number, inclusiveEnd: boolean): StudyPeriodMetrics {
-  const inPeriod = (time: number) => time >= start && (inclusiveEnd ? time <= end : time < end);
+function periodMetrics(data: StudyData, events: readonly AnswerEvent[], start: number, end: number, dayCount: number): StudyPeriodMetrics {
+  const inPeriod = (time: number) => time >= start && time <= end;
   const selected = events.filter(event => inPeriod(event.time));
   const categories = categoryMetrics(selected);
   const answered = categories.reduce((sum, category) => sum + category.answered, 0);
@@ -170,7 +186,7 @@ function periodMetrics(data: StudyData, events: readonly AnswerEvent[], start: n
     return inPeriod(dayStart);
   }));
   const completed = data.attempts.filter(attempt => attempt.status === "completed" && inPeriod(fallbackAnswerTime(attempt)));
-  const days = Array.from({ length: 7 }, (_, index) => ({ date: start + index * DAY, answered: 0, correct: 0 }));
+  const days = Array.from({ length: dayCount }, (_, index) => ({ date: start + index * DAY, answered: 0, correct: 0 }));
   for (const event of selected) {
     activityDays.add(jstDay(event.time));
     const day = days[Math.floor((event.time - start) / DAY)];
@@ -181,15 +197,34 @@ function periodMetrics(data: StudyData, events: readonly AnswerEvent[], start: n
   return { practiceCount: new Set(selected.map(event => event.attemptId)).size, answered, correct, accuracy: percent(correct, answered), completed: completed.length, studyDays: activityDays.size, categories, days };
 }
 
-export function getStudyWeeklyReport(data: StudyData, now: number): StudyWeeklyReport {
-  const jst = new Date(now + JST_OFFSET);
-  const daysSinceMonday = (jst.getUTCDay() + 6) % 7;
-  const weekStart = Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate() - daysSinceMonday) - JST_OFFSET;
-  const previousWeekStart = weekStart - 7 * DAY;
+function calendarPeriod(kind: StudyPeriod, date: number) {
+  const jst = new Date(date + JST_OFFSET);
+  jst.setUTCHours(0, 0, 0, 0);
+  if (kind === "week") {
+    jst.setUTCDate(jst.getUTCDate() - (jst.getUTCDay() + 6) % 7);
+    const start = jst.getTime() - JST_OFFSET;
+    return { start, nextStart: start + 7 * DAY };
+  }
+  jst.setUTCDate(1);
+  const start = jst.getTime() - JST_OFFSET;
+  jst.setUTCMonth(jst.getUTCMonth() + 1);
+  return { start, nextStart: jst.getTime() - JST_OFFSET };
+}
+
+export function getStudyReportPair(data: StudyData, now: number, kind: StudyPeriod, date = now) {
   const events = answerEvents(data, now);
-  const current = periodMetrics(data, events, weekStart, now, true);
-  const previous = periodMetrics(data, events, previousWeekStart, weekStart, false);
-  return { weekStart, weekEnd: now, previousWeekStart, current, previous, weakCategories: weakCategories(current.categories, 3), timeBasis: "answer-or-attempt" };
+  function report(bounds: ReturnType<typeof calendarPeriod>): StudyPeriodReport {
+    const { start, nextStart } = bounds;
+    const end = Math.min(now, nextStart - 1);
+    return { start, end, nextStart, metrics: periodMetrics(data, events, start, end, (nextStart - start) / DAY) };
+  }
+  const current = report(calendarPeriod(kind, Math.min(date, now)));
+  return { current, previous: report(calendarPeriod(kind, current.start - 1)) };
+}
+
+export function getStudyWeeklyReport(data: StudyData, now: number): StudyWeeklyReport {
+  const { current, previous } = getStudyReportPair(data, now, "week");
+  return { weekStart: current.start, weekEnd: current.end, previousWeekStart: previous.start, current: current.metrics, previous: previous.metrics, weakCategories: weakCategories(current.metrics.categories, 3), timeBasis: "answer-or-attempt" };
 }
 
 export function getStudyRecommendations(data: StudyData, now: number): StudyRecommendations {

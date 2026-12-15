@@ -6,6 +6,7 @@ import { translatePeriod } from "@/lib/i18n/translate";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/display-preferences";
+import { jstDay } from "@/lib/study-insights";
 import { studyAttemptUrl, studyModeLabel, studyScore, studySummary, type StudyAttempt, type StudyData } from "@/lib/study-store";
 
 export const studyCard = "rounded-2xl border border-slate-200 bg-white p-5 sm:p-6";
@@ -37,12 +38,40 @@ export function AttemptCard({ attempt, showProgress = false, children }: { attem
     {children}
   </article>;
 }
-export function StudyStats({ data, ready }: { data: StudyData; ready: boolean }) {
-  const { t } = useI18n();
-  const summary = studySummary(data);
+export function StudyStats({ data, ready, now }: { data: StudyData; ready: boolean; now: number }) {
+  const { t, locale } = useI18n();
+  const number = new Intl.NumberFormat(locale === "zh" ? "zh-CN" : locale);
+  const summary = studySummary(data, now);
+  const exams = data.attempts.filter(attempt => attempt.status === "completed" && attempt.mode === "exam").length;
+  const activeDays = new Set(data.activityDays);
+  const activity = Array.from({ length: 7 }, (_, index) => jstDay(now - (6 - index) * 86_400_000));
+  const correctShare = summary.unique ? summary.mastered / summary.unique * 100 : 0;
+  const examShare = summary.completed ? exams / summary.completed * 100 : 0;
+  const bar = "flex h-2.5 w-full overflow-hidden rounded-full bg-slate-200";
+  const caption = "mt-2 text-xs leading-5 text-slate-500";
+  const stats = [
+    { label: "已练题目", value: summary.unique, unit: "题", graphic: <>
+      <div className={bar} aria-hidden="true"><span className="bg-indigo-600" style={{ width: `${correctShare}%` }} /></div>
+      <p className={caption}>{t("曾答对 {0} 题", { 0: summary.mastered })}</p>
+    </> },
+    { label: "完成练习 / 考试", value: summary.completed, unit: "次", graphic: <>
+      <div className={bar} aria-hidden="true">{summary.completed > 0 && <div className="flex w-full justify-end bg-indigo-200"><div className="h-full bg-indigo-600" style={{ width: `${examShare}%` }} /></div>}</div>
+      <p className={caption}>{t("练习 {0} · 考试 {1}", { 0: summary.completed - exams, 1: exams })}</p>
+    </> },
+    { label: "作答正确率", value: summary.accuracy, unit: "%", graphic: <div className="flex items-center gap-2">
+      <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full" style={{ background: `conic-gradient(var(--accent-solid) ${summary.accuracy}%, var(--line) 0)` }}><span className="size-5 rounded-full bg-white" /></span>
+      <span className="text-xs leading-5 text-slate-500">{t("答对 {0}/{1} 题", { 0: summary.correct, 1: summary.answered })}</span>
+    </div> },
+    { label: "连续学习", value: summary.streak, unit: "天", graphic: <>
+      <div aria-hidden="true" className="grid grid-cols-7 gap-1">{activity.map(date => <span key={date} title={date} className={`h-2.5 rounded ${activeDays.has(date) ? "bg-indigo-600" : "bg-slate-200"}`} />)}</div>
+      <p className={caption}>{t("近 7 天学习 {0} 天", { 0: activity.filter(date => activeDays.has(date)).length })}</p>
+    </> },
+  ];
   return <section aria-label={t("学习概况")} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-    {[
-      ["已练题目", summary.unique, "题"], ["完成练习 / 考试", summary.completed, "次"], ["作答正确率", summary.accuracy, "%"], ["连续学习", summary.streak, "天"],
-    ].map(([label, value, unit]) => <div key={label} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"><p className="text-xs text-slate-500 sm:text-sm">{t(label)}</p><p className="mt-2 text-2xl font-bold tabular-nums text-slate-900">{ready ? value : "—"}<span className="ml-1.5 text-xs font-normal text-slate-500">{t(unit)}</span></p></div>)}
+    {stats.map(({ label, value, unit, graphic }) => <div key={label} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3 sm:p-5">
+      <p className="text-xs text-slate-500 sm:text-sm">{t(label)}</p>
+      <p className="mt-2 text-2xl font-bold tabular-nums text-slate-900">{ready ? number.format(value) : "—"}<span className="ml-1.5 text-xs font-normal text-slate-500">{t(unit)}</span></p>
+      {ready && <div className="mt-3">{graphic}</div>}
+    </div>)}
   </section>;
 }

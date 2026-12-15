@@ -7,7 +7,8 @@ import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useStudyHistory } from "@/lib/study-store";
 import { AttemptCard, StudyStats } from "@/components/study-dashboard";
-import StudyWeeklyReport from "@/components/study-weekly-report";
+import { StudyReportPreview } from "@/components/study-report";
+import { useStudyClock } from "@/lib/use-study-clock";
 import { StudyAnswerSheetDisclosure } from "./study-answer-sheet";
 
 const twoColumnViewport = "(min-width: 48rem)";
@@ -21,6 +22,7 @@ function subscribeToViewport(listener: () => void) {
 export default function StudyHistory() {
   const { t } = useI18n();
   const { data, ready, error } = useStudyHistory();
+  const now = useStudyClock(data);
   const [filter, setFilter] = useState("all");
   const [openAnswerSheets, setOpenAnswerSheets] = useState<ReadonlySet<string>>(() => new Set());
   const twoColumns = useSyncExternalStore(subscribeToViewport, () => window.matchMedia(twoColumnViewport).matches, () => false);
@@ -43,8 +45,9 @@ export default function StudyHistory() {
       <h1 className="text-2xl font-bold lg:mt-3">{t("学习记录")}</h1>
     </header>
     {error && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{t(error)}</p>}
-    <StudyStats data={data} ready={ready} />
-    <StudyWeeklyReport data={data} ready={ready} />
+    <StudyStats data={data} ready={ready && now > 0} now={now} />
+    <StudyReportPreview data={data} ready={ready} now={now} kind="week" />
+    <StudyReportPreview data={data} ready={ready} now={now} kind="month" />
     <nav aria-label={t("记录筛选")} className="flex flex-wrap gap-2">{[["all", "全部"], ["active", "未完成"], ["completed", "已完成"], ["practice", "练习"], ["exam", "考试"]].map(([value, label]) => <button key={value} aria-pressed={filter === value} onClick={() => setFilter(value)} className={`min-h-10 rounded-full px-4 text-sm font-semibold ${filter === value ? "bg-indigo-600 text-white" : "bg-white text-slate-600 border border-slate-200"}`}>{t(label)}</button>)}</nav>
     {!ready ? <LoadingSkeleton label="正在读取学习记录……" /> : attempts.length ? <div className="grid items-start gap-3 md:grid-cols-2">{columns.map((column, index) => (
       <div key={index} className="grid min-w-0 gap-3">

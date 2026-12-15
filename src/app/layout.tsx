@@ -11,6 +11,7 @@ import { DisplaySync } from "@/components/display-settings";
 import {startupBootScript} from "@/lib/startup-check";
 import StartupStatus from "@/components/startup-status";
 import MobilePrimaryNav from "@/components/mobile-primary-nav";
+import CloudAccountProvider from "@/components/cloud-account";
 
 export const metadata: Metadata = {
   title: "JLPT Practice",
@@ -25,7 +26,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head><script dangerouslySetInnerHTML={{ __html: displayBootScript }} /><script dangerouslySetInnerHTML={{__html: startupBootScript}} /></head>
-      <body className="min-h-full flex flex-col"><Script src="/vendor/popover-polyfill-0.7.3.min.js" strategy="beforeInteractive" /><StartupStatus /><Suspense fallback={null}><DisplaySync /><MobilePrimaryNav /></Suspense><PopupPositioning /><JapaneseDictionary>{children}</JapaneseDictionary></body>
+      <body className="min-h-full flex flex-col">
+        <Script src="/vendor/popover-polyfill-0.7.3.min.js" strategy="beforeInteractive" />
+        <StartupStatus />
+        <CloudAccountProvider>
+          <Suspense fallback={null}><DisplaySync /><MobilePrimaryNav /></Suspense>
+          <PopupPositioning />
+          <JapaneseDictionary>{children}</JapaneseDictionary>
+        </CloudAccountProvider>
+      </body>
     </html>
   );
 }

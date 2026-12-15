@@ -145,6 +145,44 @@ test("Monday and month/year boundaries exclude last week endpoint from previous 
   assert.equal(report.previousWeekStart, time("2025-12-29T00:00:00+09:00"));
 });
 
+test("monthly reports use JST boundaries and show every day of a leap month", () => {
+  const start = time("2024-02-01T00:00:00+09:00");
+  const next = time("2024-03-01T00:00:00+09:00");
+  const cutoff = time("2024-03-15T12:00:00+09:00");
+  const practice = attempt("spans-months", next, { prior: "B", first: "A", legacy: "A" }, { createdAt: start - 1 });
+  practice.answers.prior.submittedAt = start - 1;
+  practice.answers.first.submittedAt = start;
+  const exam = attempt("last-day", next - 1, { q: "B" }, { completedAt: next - 1, mode: "exam", status: "completed" });
+  const empty = attempt("unsubmitted-exam", start, { q: "A" }, { mode: "exam" });
+  const history = data([practice, exam, empty], ["2024-02-10"]);
+  const { current, previous } = api.getStudyReportPair(history, cutoff, "month", next - 1);
+  assert.equal(current.start, start);
+  assert.equal(current.end, next - 1);
+  assert.equal(current.nextStart, next);
+  assert.equal(current.metrics.days.length, 29);
+  assert.equal(previous.metrics.days.length, 31);
+  assert.equal(previous.metrics.answered, 1);
+  assert.equal(current.metrics.answered, 2);
+  assert.equal(current.metrics.accuracy, 50);
+  assert.equal(current.metrics.completed, 1);
+  assert.equal(current.metrics.studyDays, 3);
+  assert.deepEqual(plain(current.metrics.days.at(-1)), { date: next - DAY, answered: 1, correct: 0 });
+  const ongoing = api.getStudyReportPair(history, cutoff, "month", cutoff + 40 * DAY).current;
+  assert.equal(ongoing.start, next);
+  assert.equal(ongoing.end, cutoff);
+  assert.equal(ongoing.metrics.answered, 1);
+});
+
+test("report dates round-trip in JST and past week queries use Monday", () => {
+  assert.equal(api.parseStudyDate("2026-02-29"), null);
+  assert.equal(api.parseStudyDate("2024-02-29"), time("2024-02-29T00:00:00+09:00"));
+  assert.equal(api.jstDay(time("2025-12-31T15:00:00Z")), "2026-01-01");
+  const date = api.parseStudyDate("2026-01-01");
+  const { current } = api.getStudyReportPair(data(), now, "week", date);
+  assert.equal(api.jstDay(current.start), "2025-12-29");
+  assert.equal(api.jstDay(current.end), "2026-01-04");
+});
+
 test("per-answer times keep multi-day sessions in their real weeks despite later session updates", () => {
   const monday = time("2026-10-12T00:00:00+09:00");
   const oldTime = monday - 1000;

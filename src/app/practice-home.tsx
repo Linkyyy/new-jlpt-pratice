@@ -7,6 +7,7 @@ import { BankHelp, ToolLinks } from "@/components/home-resources";
 import DisplaySettings from "@/components/display-settings";
 import LearningNextCard from "@/components/learning-next-card";
 import ActionLabel, { actionButtonClass } from "@/components/action-label";
+import { CloudAccountButton } from "@/components/cloud-account";
 import { useI18n } from "@/lib/i18n";
 
 import { useMemo, useTransition, type FormEvent, type MouseEvent } from "react";
@@ -96,6 +97,7 @@ export default function PracticeHome() {
             <Link href="/favorites" className={actionButtonClass}><ActionLabel icon="favorites">{t("我的收藏")}</ActionLabel></Link>
             <Link href="/settings" className={actionButtonClass}><ActionLabel icon="settings">{t("设置")}</ActionLabel></Link>
             <DisplaySettings />
+            <CloudAccountButton />
           </nav>
         </header>
         {error && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{t(error)}</p>}
