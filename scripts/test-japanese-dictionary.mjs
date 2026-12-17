@@ -222,7 +222,11 @@ test("mobile lookup loads a paper once and applies levels even when a sentence i
   const api = {};
   const assets = [];
   const sentence = "学生と先生が合意した";
-  const index = { [ranges.sentenceKey(sentence)]: [[0, 2, 5], [3, 5, 5], [6, 10, 1, "合意する"]] };
+  const mixed = "合意・儲かる・理解・美しい・先生・未分類";
+  const index = {
+    [ranges.sentenceKey(sentence)]: [[0, 2, 5], [3, 5, 5], [6, 10, 1, "合意する"]],
+    [ranges.sentenceKey(mixed)]: [[0, 2, 1], [3, 6, 2], [7, 9, 3], [10, 13, 4], [14, 16, 5], [17, 20, 0]],
+  };
   runInNewContext(compile("japanese-tokenizer/browser"), {
     exports: api,
     fetch: async path => {
@@ -246,4 +250,18 @@ test("mobile lookup loads a paper once and applies levels even when a sentence i
   assert.deepEqual(Array.from(n5(sentence), token => token.word), ["学生", "先生", "合意した"]);
   assert.equal(n1("先生と学生。"), null);
   assert.equal(n1("先生と学生。", await api.loadFallbackGrades()).length, 0);
+  assert.deepEqual(Array.from(n1("先生と学生。", undefined, "N5"), t => t.word), ["先生", "学生"]);
+
+  const sourceN5 = api.paperForQuestion("N5-2025-词汇-1", "N5");
+  const original = await api.loadSegmenter(sourceN5, "N5");
+  const all = mixed.split("・");
+  const words = (segment, level) => Array.from(segment(mixed, undefined, level), t => t.word);
+  for (const filter of ["N5", "N3", "N4", "N2", "N1"]) {
+    const expected = [...all.slice(0, Number(filter[1])), "未分類"];
+    assert.deepEqual(words(n1, filter), expected);
+    assert.deepEqual(words(original, filter), expected);
+  }
+  assert.deepEqual(words(n1), ["合意", "未分類"]);
+  assert.deepEqual(words(original), all);
+  assert.deepEqual(assets, ["/ja-tokens/202607-N1.json", "/ja-tokens/2025-N5.json"]);
 });

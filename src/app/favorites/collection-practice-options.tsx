@@ -26,8 +26,8 @@ export default function CollectionPracticeOptions({ view, folder, category, leve
   const target = selectedLimit === "all" ? count : Math.min(count, Number(selectedLimit));
 
   return <FloatingSettings title={t(title)}
-    triggerClassName="flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-indigo-200 bg-indigo-50 px-3 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-indigo-600"
-    trigger={<><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="m9 5 11 7-11 7Z" /></svg>{t("练习")}</>}>
+    triggerClassName="relative flex min-h-9 shrink-0 items-center gap-1 after:absolute after:inset-x-0 after:-inset-y-1 whitespace-nowrap rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-indigo-600"
+    trigger={<><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="m9 5 11 7-11 7Z" /></svg>{t("练习")}</>}>
     <Form action="/favorites/practice" prefetch={false} className="space-y-4">
       <input type="hidden" name="view" value={view} />
       <input type="hidden" name="folder" value={folder} />

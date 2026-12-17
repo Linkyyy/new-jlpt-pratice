@@ -5,11 +5,13 @@ import vm from "node:vm";
 import test from "node:test";
 import ts from "typescript";
 
-const source = fs.readFileSync(new URL("../src/lib/favorites-store.ts", import.meta.url), "utf8");
-const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
-const validation = {};
-vm.runInNewContext(ts.transpileModule(fs.readFileSync(new URL("../src/lib/backup-validation.ts", import.meta.url), "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText, { exports: validation, Date });
 const nodeRequire = createRequire(import.meta.url);
+const compile = name => ts.transpileModule(fs.readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
+const terms = {};
+vm.runInNewContext(compile("term-study-data"), { exports: terms });
+const validation = {};
+vm.runInNewContext(compile("backup-validation"), { exports: validation, Date, require: name => name === "./term-study-data" ? terms : nodeRequire(name) });
+const compiled = compile("favorites-store");
 const require = specifier => specifier === "./backup-validation" ? validation : nodeRequire(specifier);
 const key = "jlpt-practice.favorites.v1";
 const date = "2026-01-01T00:00:00.000Z";

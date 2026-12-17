@@ -79,6 +79,25 @@ test("dictionary lookup defaults on and saves the opt-out in practice preference
   assert.equal(saved.api.setUserPreferences("practice", { dictionaryLookupEnabled: "false" }), false);
 });
 
+test("lookup level follows each question by default and persists independently of the lookup switch", () => {
+  const old = structuredClone(environment().api.defaultPreferences);
+  assert.equal(old.practice.dictionaryLookupLevel, "question");
+  delete old.practice.dictionaryLookupLevel;
+  assert.equal(validation.isUserPreferences(old), true);
+  const saved = environment(JSON.stringify(old));
+  for (const level of ["N1", "N2", "N3", "N4", "N5", "question"]) {
+    assert.equal(saved.api.setUserPreferences("practice", { dictionaryLookupLevel: level }), true);
+    saved.api.setUserPreferences("practice", { dictionaryLookupEnabled: false });
+    saved.api.setUserPreferences("practice", { dictionaryLookupEnabled: true });
+    assert.equal(environment(saved.raw()).api.readUserPreferences().data.practice.dictionaryLookupLevel, level);
+  }
+  for (const invalid of ["N6", "n5", "", ["N1"], null]) {
+    assert.equal(saved.api.setUserPreferences("practice", { dictionaryLookupLevel: invalid }), false);
+    old.practice.dictionaryLookupLevel = invalid;
+    assert.equal(validation.isUserPreferences(old), false);
+  }
+});
+
 test("listening defaults to inline and both layouts persist without invalidating older preferences", () => {
   const defaults = environment().api.defaultPreferences;
   assert.equal(defaults.practice.listeningLayout, "inline");

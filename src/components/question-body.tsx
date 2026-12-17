@@ -18,11 +18,13 @@ interface QuestionBodyProps {
   audioGroupId?: string;
   hideAudio?: boolean;
   lookup?: boolean;
+  preview?: boolean;
+  reviewing?: boolean;
   inlineTranslation?: { questionId: string; enabled: boolean; bySentence: boolean };
   children?: ReactNode;
 }
 
-export default function QuestionBody({ question, part = "all", audioGroupId, hideAudio, inlineTranslation, lookup, children }: QuestionBodyProps) {
+export default function QuestionBody({ question, part = "all", audioGroupId, hideAudio, inlineTranslation, lookup, preview = false, reviewing = lookup, children }: QuestionBodyProps) {
   const { t } = useI18n();
   const passageText = question.passage;
   const comparableText = (text: string) => (question.richText ? richContentText(text) : text).replace(/\s/gu, "");
@@ -46,19 +48,20 @@ export default function QuestionBody({ question, part = "all", audioGroupId, hid
   </>;
   const materials = part !== "question" && <>
     {instruction}
-    {passageKey ? <PassagePen key={passageKey} contentKey={passageKey}>{passage}</PassagePen> : passage}
+    {passageKey && !preview ? <PassagePen key={passageKey} contentKey={passageKey}>{passage}</PassagePen> : passage}
     {!hideAudio && question.media?.audio && <ListeningPlayer reference={question.media.audio} questionId={audioGroupId ?? question.id} />}
+  </>;
+  const content = <>
+    {!shared && materials}
+    <RichContent text={prompt} html={question.richText && !referencesPassage} lang={referencesPassage ? undefined : "ja"} lookup={lookup && !referencesPassage} inkPart={referencesPassage ? "passage-reference" : "prompt"} className="question-prompt question-text mt-4 sm:mt-7 whitespace-pre-line" />
+    {question.media?.questionImages?.map(src => <QuestionImage key={src} reference={src} />)}
+    {children}
   </>;
   const body = part === "passage" ? materials : <>
     {shared && materials}
-    <PassagePen key={question.id} contentKey={question.id} scope="question">
-      {!shared && materials}
-      <RichContent text={prompt} html={question.richText && !referencesPassage} lang={referencesPassage ? undefined : "ja"} lookup={lookup && !referencesPassage} inkPart={referencesPassage ? "passage-reference" : "prompt"} className="question-prompt question-text mt-4 sm:mt-7 whitespace-pre-line" />
-      {question.media?.questionImages?.map(src => <QuestionImage key={src} reference={src} />)}
-      {children}
-    </PassagePen>
+    {preview ? content : <PassagePen key={question.id} contentKey={question.id} scope="question">{content}</PassagePen>}
   </>;
   return <JapaneseLookupScope question={question} enabled={lookup}>{part === "all" && question.category === "听力"
-    ? <ListeningWorkspace question={question} reviewing={Boolean(lookup)}>{body}</ListeningWorkspace>
+    ? <ListeningWorkspace question={question} reviewing={Boolean(reviewing)}>{body}</ListeningWorkspace>
     : body}</JapaneseLookupScope>;
 }

@@ -8,7 +8,7 @@ import { useInlineListening } from "@/components/listening-player";
 import PassageTranslationButton from "@/components/passage-translation";
 import RichContent from "@/components/rich-content";
 
-export default function QuestionExplanation({ question, showTranslation = true }: { question: PracticeQuestion; showTranslation?: boolean }) {
+export default function QuestionExplanation({ question, showTranslation = true, lookup = true }: { question: PracticeQuestion; showTranslation?: boolean; lookup?: boolean }) {
   const { t } = useI18n();
   const hasTranscript = useInlineListening() === "ready";
   const { orderedSentence, explanation, richText } = question;
@@ -18,16 +18,16 @@ export default function QuestionExplanation({ question, showTranslation = true }
     {sentence && <dl className="mt-3 space-y-2 rounded-lg border border-slate-200 bg-white p-3 sm:p-4">
       <div>
         <dt className="text-xs font-semibold text-slate-500">{t("完整句子")}</dt>
-        <dd><RichContent text={sentence} lang="ja" lookup="selection" inkPart={orderedSentence ? "ordered-sentence" : "completed-sentence"} className="question-text mt-1 whitespace-pre-line" /></dd>
+        <dd><RichContent text={sentence} lang="ja" lookup={lookup && "selection"} inkPart={orderedSentence ? "ordered-sentence" : "completed-sentence"} className="question-text mt-1 whitespace-pre-line" /></dd>
       </div>
       {orderedSentence && <div>
         <dt className="text-xs font-semibold text-slate-500">{t("中文参考译文")}</dt>
         <dd><RichContent text={orderedSentence.translation} lang="zh-CN" inkPart="ordered-sentence-translation" className="question-text mt-1 whitespace-pre-line text-slate-700" /></dd>
       </div>}
     </dl>}
-    {!hasTranscript && <JapaneseDictionaryHint />}
+    {lookup && !hasTranscript && <JapaneseDictionaryHint />}
     {showTranslation && <PassageTranslationButton questionId={question.id} segmentOriginal={question.category === "阅读"} />}
     {explanation.map((paragraph, index) => hasTranscript && paragraph.startsWith("<p>听力原文</p>") ? null
-      : <RichContent key={index} text={paragraph} html={richText} lookup="selection" inkPart={`explanation-${index}`} className="question-text mt-2 text-slate-700" />)}
+      : <RichContent key={index} text={paragraph} html={richText} lookup={lookup && "selection"} inkPart={`explanation-${index}`} className="question-text mt-2 text-slate-700" />)}
   </>;
 }

@@ -7,10 +7,11 @@ import { useUserPreferences } from "@/lib/user-preferences";
 import { japaneseDictionaryUrl, lookupJapanese, selectedJapaneseWord, type DictionaryResult } from "@/lib/japanese-dictionary";
 import { loadFallbackGrades, loadSegmenter, paperForQuestion, type FallbackGrades, type LookupWord, type Segment } from "@/lib/japanese-tokenizer/browser";
 import type { TextContext } from "@/lib/japanese-tokenizer/text.mjs";
-import type { PracticeQuestion } from "@/data/practice-question";
+import type { JLPTLevel, PracticeQuestion } from "@/data/practice-question";
 
 const wordTapQuery = "(any-pointer: coarse), (max-width: 1023px)";
 const WordTapContext = createContext<((token: HTMLElement, x: number, y: number) => boolean) | null>(null);
+const LookupLevelContext = createContext<JLPTLevel | undefined>(undefined);
 const SegmentContext = createContext<Segment | null>(null);
 
 export function JapaneseLookupScope({ question, enabled, children }: {
@@ -50,17 +51,20 @@ function wordTapsEnabled() {
 export function JapaneseDictionaryHint() {
   const { t } = useI18n();
   const tapWord = useContext(WordTapContext);
+  const level = useContext(LookupLevelContext);
   const { dictionaryLookupEnabled = true } = useUserPreferences().data.practice;
-  return dictionaryLookupEnabled && <p className="mt-2 text-xs text-slate-500">{t(tapWord ? "已按题目等级筛选，点按虚线标注的词查询" : "划选日文查词")}</p>;
+  const hint = level ? "点按虚线标注的词查询" : "已按题目等级筛选，点按虚线标注的词查询";
+  return dictionaryLookupEnabled && <p className="mt-2 text-xs text-slate-500">{t(tapWord ? hint : "划选日文查词")}</p>;
 }
 
 export function JapaneseWordText({ text, context, sourceNode, sourceOffset = 0 }: {
   text: string; context?: TextContext; sourceNode?: number; sourceOffset?: number;
 }) {
   const tapWord = useContext(WordTapContext);
+  const level = useContext(LookupLevelContext);
   const segment = useContext(SegmentContext);
   const [grades, setGrades] = useState<FallbackGrades>();
-  const terms = segment?.(context?.text ?? text, grades);
+  const terms = segment?.(context?.text ?? text, grades, level);
   const needsGrades = terms === null;
   useEffect(() => {
     if (!needsGrades) return;
@@ -133,7 +137,7 @@ interface Lookup {
 
 function lookupRegion(node: EventTarget | null) {
   const element = node instanceof Element ? node : node instanceof Node ? node.parentElement : null;
-  if (!element || element.closest("[data-drawing], [data-passage-insert], button, a, input, select, textarea, rt")) return null;
+  if (!element || element.closest("[data-ja-lookup-disabled], [data-drawing], [data-passage-insert], button, a, input, select, textarea, rt")) return null;
   return element.closest<HTMLElement>("[data-ja-lookup]");
 }
 
@@ -142,7 +146,7 @@ function rectAtPoint(range: Range, x: number, y: number) {
 }
 
 export default function JapaneseDictionary({ children }: { children: ReactNode }) {
-  const { dictionaryLookupEnabled = true } = useUserPreferences().data.practice;
+  const { dictionaryLookupEnabled = true, dictionaryLookupLevel } = useUserPreferences().data.practice;
   const canTapWords = useSyncExternalStore(subscribeWordTaps, wordTapsEnabled, () => false);
   const [lookup, setLookup] = useState<Lookup | null>(null);
   const nextId = useRef(0);
@@ -199,7 +203,9 @@ export default function JapaneseDictionary({ children }: { children: ReactNode }
   }, [close, open, dictionaryLookupEnabled]);
 
   return <WordTapContext.Provider value={dictionaryLookupEnabled && canTapWords ? tapWord : null}>
-    {children}
+    <LookupLevelContext.Provider value={dictionaryLookupLevel === "question" ? undefined : dictionaryLookupLevel}>
+      {children}
+    </LookupLevelContext.Provider>
     {dictionaryLookupEnabled && lookup && <DictionaryPopup key={lookup.id} lookup={lookup} close={close} />}
   </WordTapContext.Provider>;
 }

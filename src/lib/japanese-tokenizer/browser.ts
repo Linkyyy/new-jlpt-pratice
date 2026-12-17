@@ -11,7 +11,7 @@ export interface LookupWord {
   lemma?: string;
 }
 export type FallbackGrades = ReadonlyMap<string, WordLevel | null>;
-export type Segment = (text: string, grades?: FallbackGrades) => LookupWord[] | null;
+export type Segment = (text: string, grades?: FallbackGrades, level?: WordLevel) => LookupWord[] | null;
 
 // Mixed-level collections and random practice must use the original question,
 // including the original year, even if the session's label is "混合".
@@ -56,11 +56,13 @@ export function loadFallbackGrades() {
     .catch(error => { reference = undefined; throw error; });
 }
 
-export async function loadSegmenter(paper: string, level: WordLevel): Promise<Segment> {
+export async function loadSegmenter(paper: string, questionLevel: WordLevel): Promise<Segment> {
   const index = await loadIndex(paper).catch(() => null);
   const cache = new Map<string, LookupWord[]>();
-  return (text, grades) => {
-    const known = cache.get(text);
+  return (text, grades, level = questionLevel) => {
+    // The preference filters the current paper in place, even in mixed-level decks.
+    const key = level + text;
+    const known = cache.get(key);
     if (known) return known;
     const result: LookupWord[] = [];
     for (const { sentence, offset } of sentences(text)) {
@@ -72,15 +74,15 @@ export async function loadSegmenter(paper: string, level: WordLevel): Promise<Se
         }
       } else {
         // This can also happen for a single changed sentence in a valid file.
-        // Wait for the optional reference table before exposing any easy words.
-        if (!grades) return null;
+        // The all-words setting needs no reference table.
+        if (!grades && level !== "N5") return null;
         for (const { start, end, word } of japaneseWordRanges(sentence)) {
-          if (visibleAt(grades.get(word) ?? null, level)) result.push({ start: offset + start, end: offset + end, word });
+          if (visibleAt(grades?.get(word) ?? null, level)) result.push({ start: offset + start, end: offset + end, word });
         }
       }
     }
     if (cache.size > 80) cache.clear();
-    cache.set(text, result);
+    cache.set(key, result);
     return result;
   };
 }

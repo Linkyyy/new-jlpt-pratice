@@ -26,6 +26,7 @@ export interface UserPreferences {
     readonly instantFeedback: boolean;
     readonly passagePenEnabled?: boolean;
     readonly dictionaryLookupEnabled?: boolean;
+    readonly dictionaryLookupLevel?: "question" | JLPTLevel;
     readonly listeningLayout?: "inline" | "dialog";
     readonly fontSize: number;
     readonly mobileFontSize: number;
@@ -39,7 +40,7 @@ export const PREFERENCES_STORAGE_KEY = "jlpt-practice.preferences.v1";
 export const defaultPreferences: UserPreferences = {
   version: 1,
   home: { source: "imported", level: "N1", year: "201412", type: "all", mode: "practice" },
-  practice: { swipeEnabled: true, buttonsEnabled: true, keyboardEnabled: true, instantFeedback: false, passagePenEnabled: true, dictionaryLookupEnabled: true, listeningLayout: "inline", fontSize: 18, mobileFontSize: 16, playbackRate: 1 },
+  practice: { swipeEnabled: true, buttonsEnabled: true, keyboardEnabled: true, instantFeedback: false, passagePenEnabled: true, dictionaryLookupEnabled: true, dictionaryLookupLevel: "question", listeningLayout: "inline", fontSize: 18, mobileFontSize: 16, playbackRate: 1 },
   favorites: { mode: "preview", fontSize: 16, sort: "recent", mistakesSort: "wrong", dueSort: "due" },
   frequency: defaultFrequencyDisplay,
 };

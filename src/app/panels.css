@@ -248,11 +248,10 @@ body:has(dialog:modal) { overflow: hidden; }
   .mobile-drawer [type="search"], .mobile-drawer [type="text"], .mobile-drawer input:not([type]),
   .mobile-drawer [type="password"], .mobile-drawer select, .mobile-drawer textarea { font-size: max(16px, 1em); }
   .mobile-drawer::backdrop { background: color-mix(in srgb, var(--overlay) 45%, transparent); }
-  .mobile-drawer .favorite-organizer-frame, .mobile-drawer .passage-translation-frame {
+  .mobile-drawer .passage-translation-frame {
     max-height: calc(var(--drawer-height) - 2px);
     padding-bottom: env(safe-area-inset-bottom);
   }
-  .mobile-drawer .favorite-organizer-frame > footer { max-height: 48dvh; overflow: auto; overscroll-behavior: contain; }
 }
 
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {

@@ -175,7 +175,7 @@ test("clearing history preserves favorites and rejected single deletions preserv
 test("cloud backups round-trip remembered selections, practice/favorite settings and theme/language", () => {
   const source = environment({ [favoriteKey]: favorites }); completed(source);
   source.preferences.setUserPreferences("home", { level: "N3", year: "random", type: "grammar", mode: "exam", showStudySuggestions: false, showRecentAttempts: false });
-  source.preferences.setUserPreferences("practice", { swipeEnabled: false, buttonsEnabled: false, keyboardEnabled: false, instantFeedback: true, fontSize: 24, mobileFontSize: 20, playbackRate: 1.5, listeningLayout: "dialog" });
+  source.preferences.setUserPreferences("practice", { swipeEnabled: false, buttonsEnabled: false, keyboardEnabled: false, instantFeedback: true, fontSize: 24, mobileFontSize: 20, playbackRate: 1.5, listeningLayout: "dialog", dictionaryLookupLevel: "N4" });
   source.preferences.setUserPreferences("favorites", { mode: "cards", sort: "paper", fontSize: 22 });
   source.preferences.setUserPreferences("frequency", { examplesExpanded: false, previewsExpanded: true });
   const destination = environment();
@@ -189,6 +189,7 @@ test("cloud backups round-trip remembered selections, practice/favorite settings
   }
   assert.equal(destination.preferences.readUserPreferences().data.practice.fontSize, 24);
   assert.equal(destination.preferences.readUserPreferences().data.practice.listeningLayout, "dialog");
+  assert.equal(destination.preferences.readUserPreferences().data.practice.dictionaryLookupLevel, "N4");
   assert.equal(destination.preferences.readUserPreferences().data.home.showStudySuggestions, false);
   assert.equal(destination.preferences.readUserPreferences().data.home.showRecentAttempts, false);
   assert.equal(destination.preferences.readUserPreferences().data.frequency.examplesExpanded, false);
@@ -205,6 +206,10 @@ test("old cloud backups preserve current settings and invalid new settings rejec
   const beforePreferences = destination.raw.get("jlpt-practice.preferences.v1"), beforeDisplay = destination.raw.get("jlpt-practice.display.v1");
   assert.equal(destination.backup.importLearningBackup(legacy).ok, true);
   assert.equal(destination.raw.get("jlpt-practice.preferences.v1"), beforePreferences); assert.equal(destination.raw.get("jlpt-practice.display.v1"), beforeDisplay);
+  const beforeLookupLevel = JSON.parse(JSON.stringify(source.backup.createLearningBackup().data));
+  delete beforeLookupLevel.preferences.practice.dictionaryLookupLevel;
+  assert.equal(destination.backup.importLearningBackup(beforeLookupLevel).ok, true);
+  assert.equal(destination.preferences.readUserPreferences().error, null);
   for (const field of ["preferences", "display"]) {
     const incoming = JSON.parse(JSON.stringify(source.backup.createLearningBackup().data)); incoming[field] = { invalid: true };
     const before = [...destination.raw];

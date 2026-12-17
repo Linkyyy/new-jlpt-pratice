@@ -36,3 +36,91 @@
   .favorites-list, .favorites-detail-pane { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
   .favorites-detail-pane { position: relative; padding: 3px 4px 3px 0; scroll-padding-top: 3px; }
 }
+
+/* One sheet, with a stationary header and a scroll area for the current view. */
+.collection-sheet {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 12px 48px color-mix(in srgb, var(--overlay) 20%, transparent);
+}
+.collection-sheet::backdrop { background: color-mix(in srgb, var(--overlay) 40%, transparent); }
+.collection-sheet[data-panel="settings"] { width: min(380px, calc(100vw - 32px)); }
+.collection-sheet[data-panel="organize"] { width: min(660px, calc(100vw - 32px)); }
+.collection-sheet-frame {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 34px);
+  min-width: 0;
+}
+.collection-sheet[data-panel="organize"] .collection-sheet-frame { height: 760px; container: organizer / size; }
+.collection-sheet-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.collection-sheet-header h2:first-child { padding-left: 10px; }
+.collection-sheet-header .collection-icon-action svg { width: 21px; height: 21px; }
+.collection-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-block: 14px 16px; }
+.collection-tools button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  border: 1px solid var(--accent-line);
+  border-radius: 12px;
+  padding: 6px;
+  background: var(--accent-surface);
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.collection-tools svg { width: 18px; height: 18px; flex: none; }
+.collection-tools button:is(:hover,:focus-visible) { background: var(--accent-soft); }
+.organizer-actions {
+  flex: none;
+  max-height: min(48dvh, calc(var(--visible-height, 100dvh) * .48));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px 16px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+/* Let filters scroll with the results when a keyboard or landscape view leaves little space. */
+@container organizer (height < 380px) {
+  .organizer-browser { display: block; overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (min-width: 1024px) {
+  .collection-sheet[data-panel="settings"] { inset: auto 24px 24px auto; margin: 0; }
+}
+@media (max-width: 1023px) {
+  .collection-sheet.mobile-drawer {
+    --sheet-limit: min(94dvh, calc(var(--visible-height, 100dvh) - env(safe-area-inset-top) - 8px));
+    inset: auto 0 var(--keyboard-gap, 0px);
+    width: 100%;
+    max-width: 640px;
+    max-height: var(--sheet-limit);
+    margin: 0 auto;
+    border-radius: 20px 20px 0 0;
+  }
+  .collection-sheet-frame { max-height: calc(var(--sheet-limit) - 2px); padding-bottom: env(safe-area-inset-bottom); }
+  .collection-sheet[data-panel="organize"] .collection-sheet-frame { height: var(--sheet-limit); }
+  .collection-toolbar, .collection-toolbar-actions { gap: 4px; }
+}
+@media (max-width: 360px) {
+  .collection-tools button { font-size: 13px; gap: 4px; }
+  .collection-tools svg { width: 16px; height: 16px; }
+}
