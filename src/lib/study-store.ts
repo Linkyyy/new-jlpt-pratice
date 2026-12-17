@@ -48,12 +48,13 @@ export interface StudyAttempt {
   readonly timedOut: boolean;
   readonly fontSize: number;
   readonly mobileFontSize?: number;
+  readonly mobilePassageFontSize?: number;
 }
 export interface StudyData { readonly version: 1; readonly attempts: readonly StudyAttempt[]; readonly activityDays: readonly string[] }
 interface StudySnapshot { readonly data: StudyData; readonly ready: boolean; readonly error: string | null }
 export type StudyResult = { ok: true } | { ok: false; error: string };
 export type StudyPatch = Pick<StudyAttempt,
-  "status" | "questionIndex" | "examStage" | "deadline" | "examDurationSeconds" | "examStartedAt" | "elapsedSeconds" | "timedOut" | "fontSize" | "mobileFontSize"
+  "status" | "questionIndex" | "examStage" | "deadline" | "examDurationSeconds" | "examStartedAt" | "elapsedSeconds" | "timedOut" | "fontSize" | "mobileFontSize" | "mobilePassageFontSize"
 > & { answers: StudyAttempt["answers"] };
 
 const empty: StudyData = { version: 1, attempts: [], activityDays: [] };
@@ -112,6 +113,7 @@ export function createStudyAttempt(paper: PracticePaper, mode: PracticeMode, exa
     ...(mode === "exam" ? { examTiming } : {}),
     createdAt: now, updatedAt: now, completedAt: null, status: mode === "exam" ? "ready" : "active",
     questionIndex: 0, answers: {}, deadline: null, elapsedSeconds: 0, timedOut: false, fontSize: preferences.fontSize, mobileFontSize: preferences.mobileFontSize,
+    mobilePassageFontSize: preferences.mobilePassageFontSize,
     questions: paper.questions.map(q => ({ id: q.id, level: q.level, category: q.category, correctOptionId: q.correctOptionId, optionIds: q.options.map(o => o.id), sourceQuestionNumber: q.sourceQuestionNumber })),
   };
   const result = commit(data => ({ ...data, attempts: [...data.attempts, attempt] }));

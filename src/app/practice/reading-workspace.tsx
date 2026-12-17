@@ -3,6 +3,7 @@
 import { useI18n } from "@/lib/i18n";
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import type { PracticeQuestion } from "@/data/practice-question";
 import QuestionBody from "@/components/question-body";
 import ListeningPlayer, { ListeningWorkspace, useInlineListening } from "@/components/listening-player";
@@ -14,6 +15,7 @@ import type { QuestionStatus } from "./question-overview";
 const statusLabels: Record<QuestionStatus, string> = { empty: "未作答", draft: "待提交", correct: "回答正确", incorrect: "回答错误", answered: "已作答" };
 interface ReadingWorkspaceProps {
   mobile: boolean;
+  articleTools: HTMLDivElement | null;
   question: PracticeQuestion;
   questions: readonly PracticeQuestion[];
   questionIndex: number;
@@ -53,9 +55,12 @@ function Subquestions({ group, listening, questionIndex, getStatus, onNavigate }
 
 function InstructionToggle({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   const { t } = useI18n();
-  return <button type="button" className="instruction-toggle" onClick={onToggle} aria-expanded={open}>
-    {t("题型说明")}
-    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+  return <button type="button" className="instruction-toggle" onClick={onToggle} aria-expanded={open} aria-label={t("题型说明")} title={t("题型说明")}>
+    <svg className="instruction-info" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+      <circle cx="10" cy="10" r="8" /><path d="M10 9v5M10 6v.3" />
+    </svg>
+    <span>{t("题型说明")}</span>
+    <svg className="instruction-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
       <path d="m4 6 4 4 4-4" />
     </svg>
   </button>;
@@ -110,7 +115,7 @@ function passageEnding(article: HTMLElement): Element | Range {
   return last;
 }
 
-function ReadingSheet({ question, questions, questionIndex, reviewing = false, onNavigate, getStatus, translateInline, children, mobile }: ReadingWorkspaceProps) {
+function ReadingSheet({ question, questions, questionIndex, reviewing = false, onNavigate, getStatus, translateInline, children, mobile, articleTools }: ReadingWorkspaceProps) {
   const { t } = useI18n();
   const [instructions, setInstructions] = useState(false);
   const [expanded, setExpanded] = useState(reviewing);
@@ -135,6 +140,13 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
   const [bySentence, setBySentence] = useState(translation?.level === "N1");
   const inlineTranslation = translation && { questionId: translationId, enabled: translateInline, bySentence: hasPassageText && bySentence };
   const articleTitle = listening ? "听力材料" : question.category === "语法" ? "语法文章" : "阅读文章";
+  const controls = <>
+    {mobile && question.instruction && <InstructionToggle open={instructions} onToggle={() => {
+      if (!instructions) articleRef.current?.scrollIntoView({ block: "start" });
+      setInstructions(!instructions);
+    }} />}
+    {translateInline && translation && hasPassageText && <PassageTranslationMode bySentence={bySentence} onChange={setBySentence} />}
+  </>;
 
   useLayoutEffect(() => {
     const sheet = sheetRef.current;
@@ -324,11 +336,10 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
   return (
     <div className={`reading-workspace${listening ? "" : " reading-workspace-written"}`}>
       <article ref={articleRef} tabIndex={listening ? undefined : 0} aria-label={t(articleTitle)} className="reading-article rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
-        <div className="article-heading flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        {mobile && articleTools ? createPortal(controls, articleTools) : <div className="article-heading flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <h2 className="text-lg font-bold">{t(articleTitle)}</h2>
-          {mobile && question.instruction && <InstructionToggle open={instructions} onToggle={() => setInstructions(!instructions)} />}
-          {translateInline && translation && hasPassageText && <PassageTranslationMode bySentence={bySentence} onChange={setBySentence} />}
-        </div>
+          {controls}
+        </div>}
         <p className="mt-2 hidden text-xs leading-6 text-slate-500 lg:block">{t(listening ? "本段共" : "本篇共")}{group.length} {t("题 · 拖动底部题目栏调整高度，点击可展开或收起。")}</p>
         <QuestionBody question={question} part="passage" hideInstruction={mobile && !instructions} hideAudio={Boolean(pinnedAudio)} audioGroupId={listening ? articleGroupKey(question) : undefined} inlineTranslation={inlineTranslation} lookup={translateInline} />
       </article>

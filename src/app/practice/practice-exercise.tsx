@@ -6,7 +6,7 @@ import { translatePeriod } from "@/lib/i18n/translate";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
 import type { QuestionStatus } from "./question-overview";
 import SessionAnswerCard from "./session-answer-card";
-import Link from "next/link";
+import SessionTopline from "./session-topline";
 import PenProvider from "@/components/pen-provider";
 import { useRouter } from "next/navigation";
 import type { OptionId, PracticeQuestion } from "@/data/practice-question";
@@ -47,7 +47,7 @@ const primaryButton = "min-h-12 rounded-xl bg-indigo-600 px-6 py-3 font-semibold
 const secondaryButton = "min-h-12 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40";
 
 export default function PracticeExercise({ paper, attempt, initialSaveError, onRestart, initialQuestionIndex = 0, initialReview = false }: PracticeExerciseProps) {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const router = useRouter();
   const [questionIndex, setQuestionIndex] = useState(initialQuestionIndex);
   const [answers, setAnswers] = useState<Partial<Record<string, AnswerState>>>(attempt.answers);
@@ -55,7 +55,6 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
   const [showResults, setShowResults] = useState(attempt.status === "completed" && !initialReview);
   const preferences = useUserPreferences();
   const { instantFeedback, swipeEnabled, buttonsEnabled, keyboardEnabled } = preferences.data.practice;
-  const { mobile, fontSize, setFontSize, savedFontSizes } = useQuestionFontSize(attempt);
   const [confirmationAction, setConfirmationAction] = useState<ConfirmationAction | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -67,6 +66,9 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
   const sourcePeriod = followQuestionOrder ? questionPeriod(question) : undefined;
   const returnHref = paper.source === "favorites" ? collectionReturnHref(paper.id) : "/";
   const article = usesArticleDrawer(question, paper.questions);
+  const written = article && question.category !== "听力";
+  const { mobile, fontSize, setFontSize, savedFontSizes } = useQuestionFontSize(attempt, written);
+  const [articleTools, setArticleTools] = useState<HTMLDivElement | null>(null);
   const group = articleGroup(paper.questions, question);
   const groupAnswered = group.filter(({ item }) => answers[item.id] !== undefined).length;
   const groupComplete = groupAnswered === group.length;
@@ -227,13 +229,8 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
         <PenProvider questionId={question.id}>
         <header className="session-header mb-8">
           {saveError && <p role="alert" className="session-save-error mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{t(saveError)} {t("当前作答尚未保存，请勿关闭页面。")}</p>}
-          <div className="session-topline mb-3 flex flex-wrap items-center justify-between gap-3 text-sm">
-            <Link href={returnHref} onClick={handleHomeClick} className="font-semibold text-indigo-600 hover:underline">{t(paper.source === "favorites" ? "← 返回收藏题库" : "← 首页 / 选择练习")}</Link>
-            <span className="ml-auto flex min-w-0 items-center text-slate-500">
-              <span className="truncate">JLPT Practice · {translatePeriod(paper.periodLabel ?? `${paper.year} 原创版`, paper.source, t)}</span>
-              <span className="session-level shrink-0">{locale === "en" && "\u00a0"}{question.level}</span>
-            </span>
-          </div>
+          <SessionTopline paper={paper} level={question.level} returnHref={returnHref} onHomeClick={handleHomeClick}
+            articleToolsRef={mobile && written && !showResults ? setArticleTools : undefined} />
           <p className="hidden lg:block mb-4 text-sm text-slate-500">{t(paper.sourceLabel ?? "原创模拟题库")} · {t(finished ? "复习模式" : "练习模式")} · {t(paper.typeLabel)} · {t(finished ? "原答案与解析" : article ? "本篇小题统一提交" : instantFeedback ? "点击选项即判定并锁定答案" : "手动提交后显示解析并锁定答案")}</p>
           {Boolean(paper.excludedCount) && <p className="hidden lg:block mb-4 rounded-lg bg-amber-50 p-3 text-xs leading-6 text-amber-900">{t("该场次当前有")}{paper.excludedCount} {t("题缺少配套资源或数据不完整，未计入本次可作答题目；详见题库导入报告。")}</p>}
 
@@ -247,7 +244,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
           <SessionResults paper={paper} answers={selectedAnswers} headingRef={headingRef} onReview={goToQuestion} onRestart={() => requestConfirmation("restart")} />
         ) : (
           <>
-        <ReadingWorkspace mobile={mobile} question={question} questions={paper.questions} questionIndex={questionIndex} reviewing={finished} onNavigate={goToQuestion} getStatus={questionStatus} translateInline={finished || group.every(({ item }) => answers[item.id]?.submitted)}>
+        <ReadingWorkspace mobile={mobile} articleTools={articleTools} question={question} questions={paper.questions} questionIndex={questionIndex} reviewing={finished} onNavigate={goToQuestion} getStatus={questionStatus} translateInline={finished || group.every(({ item }) => answers[item.id]?.submitted)}>
         <section {...swipe} aria-labelledby="question-title" className="question-card relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
           <header className="flex items-start justify-between gap-2">
             <div className="min-w-0">

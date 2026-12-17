@@ -29,6 +29,7 @@ export interface UserPreferences {
     readonly dictionaryLookupLevel?: "question" | JLPTLevel;
     readonly fontSize: number;
     readonly mobileFontSize: number;
+    readonly mobilePassageFontSize?: number;
     readonly playbackRate: number;
   };
   readonly favorites: { readonly mode: "preview" | "cards"; readonly fontSize: number; readonly sort: FavoriteSort; readonly mistakesSort: FavoriteSort; readonly dueSort: FavoriteSort };

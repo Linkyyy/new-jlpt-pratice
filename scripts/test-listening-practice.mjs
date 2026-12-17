@@ -13,6 +13,7 @@ import {convertListeningPractice,importListeningPractice} from './import-listeni
 
 const require=createRequire(import.meta.url);
 const layout=React.createContext(undefined);
+const testLocale=React.createContext('zh');
 const modules=new Map();
 function loadTs(filename){
   if(modules.has(filename))return modules.get(filename);
@@ -22,7 +23,11 @@ function loadTs(filename){
     if(!name.startsWith('@/')&&!name.startsWith('.'))return require(name);
     const id=name.startsWith('@/')?name.replace('@/','src/'):path.posix.join(path.posix.dirname(filename),name);
     switch(id){
-      case 'src/lib/i18n':return {useI18n:()=>({locale:'zh',t:(text,params={})=>text.replace(/\{(\w+)\}/g,(match,key)=>String(params[key]??match))})};
+      case 'src/lib/i18n':return {useI18n(){
+        const locale=React.useContext(testLocale);
+        const {translate}=loadTs('src/lib/i18n/translate.ts');
+        return {locale,t:(text,params)=>translate(text,locale,params)};
+      }};
       case 'src/lib/user-preferences':return {useUserPreferences:()=>({data:{practice:{playbackRate:1,listeningLayout:React.useContext(layout)}}})};
       case 'src/lib/audio-url.mjs':return {getAudioUrl:reference=>reference};
       case 'src/components/rich-content':return {default:({text})=>React.createElement('p',null,text)};
@@ -80,11 +85,11 @@ test('the transcript highlights one row and keeps keyboard playback, lookup and 
   assert.equal(html.split('<ol ')[1].match(/<button /g)?.length,track.cues.length);
 });
 
-test('Q marks exam narration, monologues have no speaker label and only dialogue is numbered',async()=>{
+test('all 29 recordings use Q for narration, roles for monologues and numbering only for dialogue',async()=>{
   const {listeningSource,loadListeningTrack}=loadTs('src/data/listening-subtitles.ts');
   const {questions}=require('../src/data/imported-bank/questions/202607-N1-4.json');
   const narrators=new Set(['男报题员','女旁白','女提问员','男选项报号员','女选项报号员','女选项朗读者']);
-  const solo=new Set(['2.mp3','8.mp3','13.mp3','14.mp3','15.mp3','16.mp3']);
+  const roles={'男导游':'导游','男专家':'专家','男播音员':'播音员','女营养师':'营养师','女大学教师':'教师','男教师':'教师'};
   const numbered={'女店长1':'女1','女店长2':'女2'};
   const totals={narration:0,monologue:0,dialogue:0};
   const seen=new Set();
@@ -94,23 +99,22 @@ test('Q marks exam narration, monologues have no speaker label and only dialogue
     seen.add(source.file);
     const {cues}=await loadListeningTrack(source);
     for(const cue of cues){
-      const expected=narrators.has(cue.speaker)?'Q'
-        :solo.has(source.file)||cue.speaker==='男教师'?null
-        :numbered[cue.speaker]??cue.speaker[0];
+      const expected=narrators.has(cue.speaker)?'Q':roles[cue.speaker]??numbered[cue.speaker]??cue.speaker[0];
       assert.equal(cue.speakerLabel,expected,question.id+' '+cue.speaker);
-      totals[expected==='Q'?'narration':expected===null?'monologue':'dialogue']++;
+      totals[expected==='Q'?'narration':roles[cue.speaker]?'monologue':'dialogue']++;
     }
   }
+  assert.equal(seen.size,29);
   assert.deepEqual(totals,{narration:158,monologue:42,dialogue:230});
 });
 
-test('unlabelled speech leaves no empty badge and a multi-line reply keeps its speaker',async()=>{
+test('a lecture before a dialogue keeps the teacher role and a multi-line reply keeps its speaker',async()=>{
   const {default:Transcript}=loadTs('src/components/listening-transcript.tsx');
   const {loadListeningTrack}=loadTs('src/data/listening-subtitles.ts');
   for(const [file,expected] of [
-    ['2.mp3',['Q','Q','Q',null,null,null,null,null,'Q']],
+    ['2.mp3',['Q','Q','Q',...Array(5).fill('导游'),'Q']],
     ['26.mp3',['Q','男','Q','女','Q','女','女','Q','女']],
-    ['29.mp3',['Q',...Array(11).fill(null),'女','男','男','女','男','男','男','男','女','女','女','女','男','女','女','女','Q','Q','Q','Q']],
+    ['29.mp3',['Q',...Array(11).fill('教师'),'女','男','男','女','男','男','男','男','女','女','女','女','男','女','女','女','Q','Q','Q','Q']],
   ]){
     const track=await loadListeningTrack({file});
     const html=renderToStaticMarkup(React.createElement(Transcript,{track,current:3,playing:true,continuous:true}));
@@ -118,6 +122,30 @@ test('unlabelled speech leaves no empty badge and a multi-line reply keeps its s
     assert.deepEqual(rows.map(row=>row.match(/class="listening-speaker"[^>]*>([^<]*)</)?.[1]??null),expected);
     assert.deepEqual(rows.map(row=>row.match(/data-speaker="([^"]*)"/)?.[1]??null),expected);
     assert.equal(html.match(/aria-current="true"/g)?.length,1);
+  }
+});
+
+test('every cue displays a localized speaker badge while preserving its styling key',async()=>{
+  const {default:Transcript}=loadTs('src/components/listening-transcript.tsx');
+  const {loadListeningTrack}=loadTs('src/data/listening-subtitles.ts');
+  const {questions}=require('../src/data/listening-subtitles/202607n1.json');
+  const labels={
+    ja:{'教师':'先生','导游':'ガイド','专家':'専門家','播音员':'アナ','营养师':'栄養士'},
+    en:{'教师':'Teacher','导游':'Guide','专家':'Expert','播音员':'Announcer','营养师':'Dietitian','男':'M','女':'F','女1':'F1','女2':'F2'},
+  };
+  for(const recording of questions){
+    const track=await loadListeningTrack({file:recording.audio_file});
+    for(const locale of ['zh','ja','en']){
+      const html=renderToStaticMarkup(React.createElement(testLocale.Provider,{value:locale},
+        React.createElement(Transcript,{track,current:0,playing:false,continuous:true})));
+      const rows=html.split('<li ').slice(1);
+      assert.equal(rows.length,track.cues.length);
+      for(const [index,row] of rows.entries()){
+        const key=track.cues[index].speakerLabel;
+        assert.equal(row.match(/data-speaker="([^"]+)"/)?.[1],key);
+        assert.equal(row.match(/class="listening-speaker"[^>]*>([^<]+)</)?.[1],labels[locale]?.[key]??key);
+      }
+    }
   }
 });
 

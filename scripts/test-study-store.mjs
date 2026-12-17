@@ -94,10 +94,12 @@ test("history answer-sheet links address a question within the saved attempt", (
 
 test("new attempts use remembered font sizes while saved attempts keep their own sizes", () => {
   const s = store(), first = s.api.createStudyAttempt(paper, "practice").attempt;
-  s.preferences.setUserPreferences("practice", { fontSize: 24, mobileFontSize: 20 });
+  s.preferences.setUserPreferences("practice", { fontSize: 24, mobileFontSize: 20, mobilePassageFontSize: 16 });
   const second = s.api.createStudyAttempt(paper, "practice").attempt;
   assert.equal(first.fontSize, 18); assert.equal(first.mobileFontSize, 16);
   assert.equal(second.fontSize, 24); assert.equal(second.mobileFontSize, 20);
+  assert.equal(first.mobilePassageFontSize, undefined);
+  assert.equal(second.mobilePassageFontSize, 16);
   assert.equal(s.read().attempts[0].fontSize, 18);
 });
 
@@ -370,11 +372,13 @@ test("legacy records remain valid and mobile font preferences are saved independ
   const legacy = s.read(); delete legacy.attempts[0].mobileFontSize;
   const restored = store(legacy);
   assert.equal(restored.api.isStudyData(legacy), true);
-  assert.equal(restored.api.updateStudyAttempt(a.id, { ...state(a), fontSize: 24, mobileFontSize: 20 }).ok, true);
+  assert.equal(restored.api.updateStudyAttempt(a.id, { ...state(a), fontSize: 24, mobileFontSize: 20, mobilePassageFontSize: 17 }).ok, true);
   const saved = restored.read().attempts[0];
   assert.equal(saved.fontSize, 24); assert.equal(saved.mobileFontSize, 20);
+  assert.equal(saved.mobilePassageFontSize, 17);
   const raw = restored.raw();
   assert.equal(restored.api.updateStudyAttempt(a.id, { ...state(saved), mobileFontSize: 5 }).ok, false);
+  assert.equal(restored.api.updateStudyAttempt(a.id, { ...state(saved), mobilePassageFontSize: 29 }).ok, false);
   assert.equal(restored.raw(), raw);
 });
 

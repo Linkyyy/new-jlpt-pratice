@@ -3,7 +3,7 @@
 import { useI18n } from "@/lib/i18n";
 import { translatePeriod } from "@/lib/i18n/translate";
 
-import Link from "next/link";
+import SessionTopline from "./session-topline";
 import type { QuestionStatus } from "./question-overview";
 import SessionAnswerCard from "./session-answer-card";
 import PenProvider from "@/components/pen-provider";
@@ -37,8 +37,7 @@ const primaryButton = "min-h-12 rounded-xl bg-indigo-600 px-5 py-3 font-semibold
 const secondaryButton = "min-h-12 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40";
 
 export default function ExamSession({ paper, attempt, initialSaveError, initialQuestionIndex = 0, initialReview = false, onRestart }: { paper: PracticePaper; attempt: StudyAttempt; initialSaveError: string | null; initialQuestionIndex?: number; initialReview?: boolean; onRestart: () => void }) {
-  const { t, locale } = useI18n();
-  const { mobile, fontSize, setFontSize, savedFontSizes } = useQuestionFontSize(attempt);
+  const { t } = useI18n();
   const router = useRouter();
   const listeningStart = paper.questions.findIndex(question => question.category === "听力");
   const [status, setStatus] = useState(attempt.status);
@@ -89,6 +88,9 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
   const question = paper.questions[questionIndex];
   const sourcePeriod = random ? questionPeriod(question) : undefined;
   const article = usesArticleDrawer(question, paper.questions);
+  const written = article && question.category !== "听力";
+  const { mobile, fontSize, setFontSize, savedFontSizes } = useQuestionFontSize(attempt, written);
+  const [articleTools, setArticleTools] = useState<HTMLDivElement | null>(null);
   const selectedOptionId = answers[question.id] ?? null;
   const finished = phase === "finished";
   const firstIndex = !finished && examStage === "listening" ? listeningStart : 0;
@@ -233,13 +235,8 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
         <PenProvider questionId={question.id}>
         <header className="session-header mb-6">
           {saveError && <p role="alert" className="session-save-error mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{t(saveError)} {t("当前作答尚未保存，请勿关闭页面。")}</p>}
-          <div className="session-topline mb-3 flex flex-wrap items-center justify-between gap-3 text-sm">
-            <Link href="/" onClick={handleHomeClick} className="font-semibold text-indigo-600 hover:underline">{t("← 首页 / 选择练习")}</Link>
-            <span className="ml-auto flex min-w-0 items-center text-slate-500">
-              <span className="truncate">JLPT Practice · {translatePeriod(paper.periodLabel ?? `${paper.year} 原创版`, paper.source, t)}</span>
-              <span className="session-level shrink-0">{locale === "en" && "\u00a0"}{question.level}</span>
-            </span>
-          </div>
+          <SessionTopline paper={paper} level={question.level} onHomeClick={handleHomeClick}
+            articleToolsRef={mobile && written && !showResults && (phase === "running" || finished) ? setArticleTools : undefined} />
           <p className="mb-4 text-sm text-slate-500">{t(paper.sourceLabel ?? "原创模拟题库")} · {t(finished ? "复习模式" : "考试模式")} · {t(paper.typeLabel)}</p>
           {Boolean(paper.excludedCount) && <p className="hidden lg:block mb-4 rounded-lg bg-amber-50 p-3 text-xs leading-6 text-amber-900">{paper.excludedCount} {t("题因配套资源缺失或数据不完整未计入当前试卷，本次只评估可作答题目。")}</p>}
 
@@ -291,7 +288,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
           <div className="session-content exam-results"><SessionResults paper={paper} answers={answers} headingRef={headingRef} onReview={goToQuestion} onRestart={() => requestConfirmation("restart")} exam={{ elapsedSeconds, timedOut }} /></div>
         ) : (
             <div className="session-content">
-        <ReadingWorkspace mobile={mobile} question={question} questions={paper.questions} questionIndex={questionIndex} reviewing={finished} onNavigate={goToQuestion} getStatus={questionStatus} translateInline={finished}>
+        <ReadingWorkspace mobile={mobile} articleTools={articleTools} question={question} questions={paper.questions} questionIndex={questionIndex} reviewing={finished} onNavigate={goToQuestion} getStatus={questionStatus} translateInline={finished}>
             <section {...swipe} aria-labelledby="question-title" className="question-card relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
               <header className="flex items-start justify-between gap-2">
                 <div className="min-w-0">

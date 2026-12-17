@@ -39,6 +39,17 @@ test("practice and favorite settings persist independently without overwriting s
   assert.equal(data.practice.fontSize, 24); assert.equal(data.practice.mobileFontSize, 20); assert.equal(data.practice.playbackRate, 1.25);
   assert.equal(data.favorites.mode, "cards"); assert.equal(data.favorites.sort, "paper"); assert.equal(data.favorites.dueSort, "due");
 });
+test("mobile passage size is optional and independent of ordinary question text", () => {
+  const e = environment();
+  assert.equal(e.api.readUserPreferences().data.practice.mobilePassageFontSize, undefined);
+  assert.equal(e.api.setUserPreferences("practice", { mobilePassageFontSize: 15 }), true);
+  const restored = environment(e.raw()).api.readUserPreferences().data.practice;
+  assert.equal(restored.mobilePassageFontSize, 15);
+  assert.equal(restored.mobileFontSize, 16);
+  for (const invalid of [13, 29, 17.5, "18", null]) {
+    assert.equal(e.api.setUserPreferences("practice", { mobilePassageFontSize: invalid }), false);
+  }
+});
 test("home section switches are optional for older preferences and persist independently", () => {
   const e = environment();
   assert.equal(validation.isUserPreferences(e.api.readUserPreferences().data), true);

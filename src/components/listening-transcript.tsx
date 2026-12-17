@@ -17,9 +17,13 @@ interface TranscriptProps {
 const CueText = memo(function CueText({ cue, currentAsk }: { cue: ListeningCue; currentAsk: boolean }) {
   const { t, locale } = useI18n();
   const english = locale === "en";
+  const voice = cue.speakerLabel.match(/^([男女])(\d*)$/u);
+  const label = voice ? t(voice[1]) + voice[2] : t(cue.speakerLabel);
+  const title = cue.speakerLabel === "Q" ? t("题目播报")
+    : locale === "zh" ? cue.speaker
+    : voice ? t(voice[1] === "男" ? "男声" : "女声") : label;
   return <>
-    {cue.speakerLabel && <span className="listening-speaker"
-      title={cue.speakerLabel === "Q" ? t("题目播报") : cue.speaker}>{cue.speakerLabel}</span>}
+    <span className="listening-speaker" title={title}>{label}</span>
     <span className="question-text min-w-0 flex-1 break-words">
       <span lang="ja" data-ja-lookup=""><JapaneseWordText text={cue.text} /></span>
       {currentAsk && <span className="ml-2 rounded bg-indigo-100 px-1.5 py-0.5 text-xs font-semibold text-indigo-800">{t("本题提问")}</span>}
@@ -74,7 +78,7 @@ export default function ListeningTranscript({ track, current, playing, continuou
       {cues.map((cue, index) => {
         const selected = index === current;
         return <li key={cue.start} ref={selected ? active : undefined} aria-current={selected ? "true" : undefined}
-          data-speaker={cue.speakerLabel ?? undefined} data-playing={selected && playing ? "" : undefined}
+          data-speaker={cue.speakerLabel} data-playing={selected && playing ? "" : undefined}
           tabIndex={0} aria-keyshortcuts="Enter Space"
           onKeyDown={event => {
             if (event.target !== event.currentTarget || (event.key !== "Enter" && event.key !== " ")) return;

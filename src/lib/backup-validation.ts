@@ -37,6 +37,7 @@ const optionIds = ["A", "B", "C", "D"];
 const levels = ["N1", "N2", "N3", "N4", "N5"];
 const categories = ["词汇", "语法", "阅读", "听力"];
 const types = ["all", "vocabulary", "grammar", "reading", "listening"];
+const isFontSize = (n: unknown) => Number.isInteger(n) && Number(n) >= 14 && Number(n) <= 28;
 const record = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const text = (v: unknown): v is string => typeof v === "string" && v.length > 0 && v.length <= 300;
 const timestamp = (v: unknown): v is number => typeof v === "number" && Number.isSafeInteger(v) && v > 0 && v <= 8640000000000000;
@@ -56,8 +57,9 @@ function isAttempt(v: unknown): v is StudyAttempt {
     || !record(v.answers) || !Number.isSafeInteger(v.questionIndex) || Number(v.questionIndex) < 0 || Number(v.questionIndex) >= v.questions.length
     || !(v.deadline === null || timestamp(v.deadline)) || !Number.isSafeInteger(v.elapsedSeconds) || Number(v.elapsedSeconds) < 0
     || v.examDurationSeconds !== undefined && (v.mode !== "exam" || !Number.isSafeInteger(v.examDurationSeconds) || Number(v.examDurationSeconds) <= 0)
-    || typeof v.timedOut !== "boolean" || !Number.isInteger(v.fontSize) || Number(v.fontSize) < 14 || Number(v.fontSize) > 28
-    || v.mobileFontSize !== undefined && (!Number.isInteger(v.mobileFontSize) || Number(v.mobileFontSize) < 14 || Number(v.mobileFontSize) > 28)) return false;
+    || typeof v.timedOut !== "boolean" || !isFontSize(v.fontSize)
+    || v.mobileFontSize !== undefined && !isFontSize(v.mobileFontSize)
+    || v.mobilePassageFontSize !== undefined && !isFontSize(v.mobilePassageFontSize)) return false;
   const questions = new Map((v.questions as StudyQuestion[]).map(q => [q.id, q]));
   if (!Object.entries(v.answers).every(([id, a]) => record(a) && typeof a.submitted === "boolean" && questions.get(id)?.optionIds.includes(a.selectedOptionId as OptionId)
     && (a.submittedAt === undefined || a.submitted && timestamp(a.submittedAt) && a.submittedAt >= Number(v.createdAt) && a.submittedAt <= Number(v.updatedAt)))) return false;
@@ -105,7 +107,6 @@ export function isDisplayPreferences(value: unknown): value is DisplayPreference
 export function isUserPreferences(value: unknown): value is UserPreferences {
   if (!isRecord(value) || value.version !== 1 || !isRecord(value.home) || !isRecord(value.practice) || !isRecord(value.favorites)) return false;
   const { home, practice, favorites } = value;
-  const size = (n: unknown) => Number.isInteger(n) && Number(n) >= 14 && Number(n) <= 28;
   return ["original", "imported"].includes(String(home.source)) && levels.includes(String(home.level))
     && typeof home.year === "string" && /^(?:|\d{4}|\d{6}|random)$/.test(home.year) && types.includes(String(home.type))
     && (home.year !== "random" || home.type !== "all") && ["practice", "exam"].includes(String(home.mode))
@@ -118,8 +119,9 @@ export function isUserPreferences(value: unknown): value is UserPreferences {
       || typeof practice.dictionaryLookupLevel === "string" && levels.includes(practice.dictionaryLookupLevel))
     && (practice.listeningLayout === undefined || practice.listeningLayout === "inline" || practice.listeningLayout === "dialog")
     && (practice.passagePenEnabled === undefined || typeof practice.passagePenEnabled === "boolean")
-    && size(practice.fontSize) && size(practice.mobileFontSize) && [0.75, 1, 1.25, 1.5].includes(practice.playbackRate as number)
-    && ["preview", "cards"].includes(String(favorites.mode)) && size(favorites.fontSize)
+    && (practice.mobilePassageFontSize === undefined || isFontSize(practice.mobilePassageFontSize))
+    && isFontSize(practice.fontSize) && isFontSize(practice.mobileFontSize) && [0.75, 1, 1.25, 1.5].includes(practice.playbackRate as number)
+    && ["preview", "cards"].includes(String(favorites.mode)) && isFontSize(favorites.fontSize)
     && ["sort", "mistakesSort", "dueSort"].every(key => ["recent", "wrong", "due", "paper"].includes(String(favorites[key])))
     && (value.frequency === undefined || isRecord(value.frequency) && typeof value.frequency.examplesExpanded === "boolean" && typeof value.frequency.previewsExpanded === "boolean");
 }

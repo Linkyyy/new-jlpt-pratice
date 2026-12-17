@@ -7,8 +7,8 @@ export interface ListeningCue {
   readonly zh: string;
   readonly en: string;
   readonly speaker: string;
-  /** Q for exam narration, a short label for dialogue, null for monologues. */
-  readonly speakerLabel: string | null;
+  /** Q for exam narration, a voice for dialogue, or a role for a solo speaker. */
+  readonly speakerLabel: string;
   readonly ask?: number;
 }
 
@@ -35,6 +35,12 @@ export function listeningSource(question: PracticeQuestion): ListeningSource | n
   const number = question.sourceQuestionNumber;
   const ask = number === 95 ? 1 : number === 96 ? 2 : undefined;
   return { reference, file, ask };
+}
+
+function speakerRole(speaker: string): string {
+  // Speaker metadata may include a voice prefix and a name in parentheses.
+  const role = speaker.replace(/^[男女]/u, "").replace(/（.*$/u, "").trim();
+  return role === "大学教师" ? "教师" : role || "讲者";
 }
 
 export async function loadListeningTrack(source: ListeningSource): Promise<ListeningTrack> {
@@ -65,7 +71,7 @@ export async function loadListeningTrack(source: ListeningSource): Promise<Liste
     zh: row.text_zh,
     en: row.text_en,
     speaker: row.speaker,
-    speakerLabel: inCharacter(row) ? labels.get(row.speaker) ?? null : "Q",
+    speakerLabel: inCharacter(row) ? labels.get(row.speaker) ?? speakerRole(row.speaker) : "Q",
     ask: row.ask_no,
   }));
   if (!cues.length) throw new Error("Missing listening subtitles");

@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import type { StudyAttempt } from "@/lib/study-store";
-import { setUserPreferences } from "@/lib/user-preferences";
+import { defaultPreferences, setUserPreferences } from "@/lib/user-preferences";
 
 const query = "(max-width: 1023px)";
 function subscribe(listener: () => void) {
@@ -11,14 +11,29 @@ function subscribe(listener: () => void) {
   return () => media.removeEventListener("change", listener);
 }
 
-export function useQuestionFontSize(attempt: StudyAttempt) {
+export function useQuestionFontSize(attempt: StudyAttempt, written: boolean) {
   const mobile = useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
   const [desktopSize, setDesktopSize] = useState(attempt.fontSize);
-  const [mobileSize, setMobileSize] = useState(attempt.mobileFontSize ?? 16);
+  const defaultSize = defaultPreferences.practice.mobileFontSize;
+  const [mobileSize, setMobileSize] = useState(attempt.mobileFontSize ?? defaultSize);
+  const [passageSize, setPassageSize] = useState(attempt.mobilePassageFontSize);
+  // Old attempts only have one mobile size. Respect an existing non-default choice.
+  const readingSize = passageSize ?? (mobileSize === defaultSize ? 15 : mobileSize);
   return {
     mobile,
-    fontSize: mobile ? mobileSize : desktopSize,
-    setFontSize: (value: number) => { if (mobile) setMobileSize(value); else setDesktopSize(value); setUserPreferences("practice", mobile ? { mobileFontSize: value } : { fontSize: value }); },
-    savedFontSizes: { fontSize: desktopSize, mobileFontSize: mobileSize },
+    fontSize: !mobile ? desktopSize : written ? readingSize : mobileSize,
+    setFontSize: (value: number) => {
+      if (!mobile) {
+        setDesktopSize(value);
+        setUserPreferences("practice", { fontSize: value });
+      } else if (written) {
+        setPassageSize(value);
+        setUserPreferences("practice", { mobilePassageFontSize: value });
+      } else {
+        setMobileSize(value);
+        setUserPreferences("practice", { mobileFontSize: value });
+      }
+    },
+    savedFontSizes: { fontSize: desktopSize, mobileFontSize: mobileSize, mobilePassageFontSize: passageSize },
   };
 }
