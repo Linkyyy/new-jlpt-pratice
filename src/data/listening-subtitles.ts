@@ -7,7 +7,8 @@ export interface ListeningCue {
   readonly zh: string;
   readonly en: string;
   readonly speaker: string;
-  readonly speakerLabel: string;
+  /** Q for exam narration, a short label for dialogue, null for monologues. */
+  readonly speakerLabel: string | null;
   readonly ask?: number;
 }
 
@@ -41,12 +42,20 @@ export async function loadListeningTrack(source: ListeningSource): Promise<Liste
   const recording = exam.questions.find(row => row.audio_file === source.file);
   if (!recording) throw new Error("Missing listening recording");
   const rows = exam.subtitles.filter(row => row.audio_file === source.file);
-  // Only number participants in the dialogue, never the narrator or exam prompts.
+  // In 即時応答 the prompt and candidate replies are spoken in character.
+  // In the other sections, the options are read out by the exam narrator.
+  const inCharacter = (row: typeof rows[number]) => row.type === "speech"
+    || (row.section_no === 4 && (row.type === "prompt" || row.type === "option"));
+  // A recording may begin with a separate lecture before the dialogue.
+  const monologues = new Set(recording.monologue_speakers);
+  const participants = new Map(rows
+    .filter(row => inCharacter(row) && !monologues.has(row.speaker))
+    .map(row => [row.speaker, row.voice]));
   const labels = new Map<string, string>();
-  for (const voice of ["男", "女"]) {
-    const speakers = new Set(rows.filter(row => row.type === "speech" && row.voice === voice).map(row => row.speaker));
-    if (speakers.size > 1) {
-      [...speakers].forEach((speaker, i) => labels.set(speaker, `${voice}${i + 1}`));
+  if (participants.size > 1) {
+    for (const voice of ["男", "女"]) {
+      const speakers = [...participants].filter(([, gender]) => gender === voice);
+      speakers.forEach(([speaker], i) => labels.set(speaker, speakers.length > 1 ? `${voice}${i + 1}` : voice));
     }
   }
   const cues = rows.map(row => ({
@@ -56,7 +65,7 @@ export async function loadListeningTrack(source: ListeningSource): Promise<Liste
     zh: row.text_zh,
     en: row.text_en,
     speaker: row.speaker,
-    speakerLabel: labels.get(row.speaker) ?? row.voice,
+    speakerLabel: inCharacter(row) ? labels.get(row.speaker) ?? null : "Q",
     ask: row.ask_no,
   }));
   if (!cues.length) throw new Error("Missing listening subtitles");

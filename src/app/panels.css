@@ -677,12 +677,22 @@ body:has(dialog:modal) { overflow: hidden; }
 .listening-transcript li[data-playing] { box-shadow: inset 3px 0 var(--accent-solid); }
 .listening-speaker {
   flex: none;
-  min-width: 1.65em;
+  min-width: 1.9em;
+  text-align: center;
+  line-height: 1.65;
+  border-radius: 5px;
   color: var(--muted);
   font-size: 12px;
   font-weight: 600;
 }
-.listening-transcript li[aria-current] .listening-speaker { color: inherit; }
+/* Limit speaker colors to the label so the full-row highlight always means playback. */
+.listening-transcript [data-speaker^="男"] { --speaker-tint: #457eb3; }
+.listening-transcript [data-speaker^="女"] { --speaker-tint: #b0647e; }
+.listening-transcript [data-speaker$="2"] { --speaker-tint: #388778; }
+.listening-transcript [data-speaker]:not([data-speaker="Q"]) .listening-speaker {
+  color: color-mix(in srgb, var(--speaker-tint) 45%, var(--ink));
+  background: color-mix(in srgb, var(--speaker-tint) 14%, var(--surface));
+}
 .listening-transcript .passage-inline-translate {
   position: absolute;
   top: 7px;

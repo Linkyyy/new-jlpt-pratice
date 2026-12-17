@@ -1158,6 +1158,7 @@ export const messages: readonly (readonly [string, string, string])[] = [
   ["单句播放", "一文ずつ", "Single"],
   ["连续播放", "連続再生", "Continuous"],
   ["本题提问", "この設問", "Current question"],
+  ["题目播报", "問題の読み上げ", "Question narration"],
   ["本题听力音频", "この問題の音声", "Question audio"],
   ["暂停听力", "音声を一時停止", "Pause audio"],
   ["播放听力", "音声を再生", "Play audio"],

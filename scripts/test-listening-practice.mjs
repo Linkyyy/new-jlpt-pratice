@@ -81,15 +81,45 @@ test('the transcript highlights one row and keeps keyboard playback, lookup and 
   assert.equal(html.split('<ol ')[1].match(/<button /g)?.length,track.cues.length);
 });
 
-test('speaker numbering follows dialogue order and ignores announcements and narrated options',async()=>{
+test('Q marks exam narration, monologues have no speaker label and only dialogue is numbered',async()=>{
   const {listeningSource,loadListeningTrack}=loadTs('src/data/listening-subtitles.ts');
   const {questions}=require('../src/data/imported-bank/questions/202607-N1-4.json');
-  const numbered={'女店长1':'女1','女店长2':'女2','男教师':'男1','男学生':'男2'};
+  const narrators=new Set(['男报题员','女旁白','女提问员','男选项报号员','女选项报号员','女选项朗读者']);
+  const solo=new Set(['2.mp3','8.mp3','13.mp3','14.mp3','15.mp3','16.mp3']);
+  const numbered={'女店长1':'女1','女店长2':'女2'};
+  const totals={narration:0,monologue:0,dialogue:0};
+  const seen=new Set();
   for(const question of questions){
-    const {cues}=await loadListeningTrack(listeningSource(question));
+    const source=listeningSource(question);
+    if(seen.has(source.file))continue;
+    seen.add(source.file);
+    const {cues}=await loadListeningTrack(source);
     for(const cue of cues){
-      const expected=question.sourceQuestionNumber>=94?numbered[cue.speaker]??cue.speaker[0]:cue.speaker[0];
+      const expected=narrators.has(cue.speaker)?'Q'
+        :solo.has(source.file)||cue.speaker==='男教师'?null
+        :numbered[cue.speaker]??cue.speaker[0];
       assert.equal(cue.speakerLabel,expected,question.id+' '+cue.speaker);
+      totals[expected==='Q'?'narration':expected===null?'monologue':'dialogue']++;
+    }
+  }
+  assert.deepEqual(totals,{narration:158,monologue:42,dialogue:230});
+});
+
+test('unlabelled speech leaves no empty badge and a multi-line reply keeps its speaker in both layouts',async()=>{
+  const {default:Transcript}=loadTs('src/components/listening-transcript.tsx');
+  const {loadListeningTrack}=loadTs('src/data/listening-subtitles.ts');
+  for(const [file,expected] of [
+    ['2.mp3',['Q','Q','Q',null,null,null,null,null,'Q']],
+    ['26.mp3',['Q','男','Q','女','Q','女','女','Q','女']],
+    ['29.mp3',['Q',...Array(11).fill(null),'女','男','男','女','男','男','男','男','女','女','女','女','男','女','女','女','Q','Q','Q','Q']],
+  ]){
+    const track=await loadListeningTrack({file});
+    for(const children of [undefined,React.createElement('audio')]){
+      const html=renderToStaticMarkup(React.createElement(Transcript,{track,current:3,playing:true,continuous:true},children));
+      const rows=html.split('<li ').slice(1);
+      assert.deepEqual(rows.map(row=>row.match(/class="listening-speaker"[^>]*>([^<]*)</)?.[1]??null),expected);
+      assert.deepEqual(rows.map(row=>row.match(/data-speaker="([^"]*)"/)?.[1]??null),expected);
+      assert.equal(html.match(/aria-current="true"/g)?.length,1);
     }
   }
 });
