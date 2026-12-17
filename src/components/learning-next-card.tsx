@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useI18n } from "@/lib/i18n";
 import { useStudyClock } from "@/lib/use-study-clock";
-import { getStudyRecommendations, jstDay } from "@/lib/study-insights";
+import { getStudyRecommendations } from "@/lib/study-insights";
 import { latestStudyAttempt, studyAttemptUrl, studyModeLabel, studyScore, type StudyData } from "@/lib/study-store";
 import ExternalLinkIcon from "./external-link-icon";
 import { useJlptCards } from "./jlpt-cards";
@@ -22,6 +22,7 @@ const icons = {
   results: "M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4",
   exam: "M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15h3m3 0h2",
   tip: "M4 7l2 2 4-5m3 3h7M4 16l2 2 4-5m3 3h7",
+  registration: "M12 5H4v15h15v-8M10 11l8-8 3 3-8 8-4 1z",
 };
 
 type LearningCard = {
@@ -39,7 +40,7 @@ const reportHref = "/history#weekly-report";
 export default function LearningNextCard({ data, ready }: { data: StudyData; ready: boolean }) {
   const { t } = useI18n();
   const now = useStudyClock(data);
-  const news = useJlptCards(now ? jstDay(now) : null);
+  const news = useJlptCards(now);
   const latest = latestStudyAttempt(data);
   const answered = latest ? latest.mode === "exam" ? Object.keys(latest.answers).length : studyScore(latest).answered : 0;
   const advice = useMemo(() => getStudyRecommendations(data, now), [data, now]);
@@ -72,7 +73,8 @@ function LearningCards({ cards }: { cards: LearningCard[] }) {
   const { t } = useI18n();
   const reducedMotion = useSyncExternalStore(subscribeMotion, () => window.matchMedia(motionQuery).matches, () => false);
   const track = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
+  const [position, setPosition] = useState(0);
+  const active = Math.min(position, cards.length - 1);
   const [paused, setPaused] = useState(false);
   const multiple = cards.length > 1;
   const rotating = multiple && !reducedMotion && !paused;
@@ -90,7 +92,7 @@ function LearningCards({ cards }: { cards: LearningCard[] }) {
         if (!width) return;
         const next = (Math.round(element.scrollLeft / width) + 1) % cards.length;
         element.scrollTo({ left: next * width, behavior: next ? "smooth" : "instant" });
-      }, 3000);
+      }, 5000);
     };
     const hover = (event: PointerEvent) => {
       if (event.pointerType === "mouse") window.clearInterval(timer);
@@ -126,9 +128,10 @@ function LearningCards({ cards }: { cards: LearningCard[] }) {
       onWheel={event => { if (event.deltaX) setPaused(true); }}
       onScroll={event => {
         const { scrollLeft, clientWidth } = event.currentTarget;
-        if (clientWidth) setActive(Math.max(0, Math.min(cards.length - 1, Math.round(scrollLeft / clientWidth))));
+        if (clientWidth) setPosition(Math.max(0, Math.min(cards.length - 1, Math.round(scrollLeft / clientWidth))));
       }}>
-      {cards.map((card, index) => <div key={card.kind} inert={index !== active} aria-hidden={index !== active} role="group" aria-label={card.label}
+      {/* Keep the snap position when a registration card arrives before the exam card. */}
+      {cards.map((card, index) => <div key={`${index}-${card.href}`} inert={index !== active} aria-hidden={index !== active} role="group" aria-label={card.label}
         className="flex w-full shrink-0 snap-start items-center justify-between gap-3 px-4 pt-3 pb-2.5 lg:gap-6 lg:px-6 lg:py-4">
         <div className="min-w-0 flex-1 wrap-anywhere">
           <p className="flex items-center gap-1.5 text-xs font-semibold text-indigo-800 lg:text-sm">
@@ -155,7 +158,7 @@ function LearningCards({ cards }: { cards: LearningCard[] }) {
         <svg aria-hidden="true" className="max-[360px]:hidden" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 3 5 5-5 5" /></svg>
       </Link>
       {multiple && <div className="-mr-2 flex items-center">
-        {cards.map((card, index) => <button key={card.kind} type="button" aria-label={t("显示「{0}」卡片", { 0: card.label })}
+        {cards.map((card, index) => <button key={card.href} type="button" aria-label={t("显示「{0}」卡片", { 0: card.label })}
           aria-current={active === index ? "true" : undefined} onClick={() => show(index)} onFocus={() => setPaused(true)}
           title={card.label} className="grid h-11 w-7 max-[360px]:w-6 sm:w-8 place-items-center rounded-lg focus-visible:outline-2 focus-visible:outline-indigo-500">
           <span className={`h-1.5 rounded-full motion-safe:transition-all ${active === index ? "w-5 bg-indigo-600" : "w-1.5 bg-slate-500"}`} />

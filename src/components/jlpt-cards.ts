@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n";
-import { jlptCalendar, type JlptNotices } from "@/lib/jlpt-calendar";
+import { activeRegistrations, jlptCalendar, type JlptNotices } from "@/lib/jlpt-calendar";
+import { jstDay } from "@/lib/study-insights";
 
-export function useJlptCards(today: string | null) {
+export function useJlptCards(now: number) {
   const { t, locale } = useI18n();
+  const today = now ? jstDay(now) : null;
   const [notices, setNotices] = useState<JlptNotices>();
   useEffect(() => {
     if (!today) return;
@@ -20,7 +22,7 @@ export function useJlptCards(today: string | null) {
   }, [today]);
 
   if (!today) return [];
-  const { next, previous, resultDate, resultMonth, showEstimate } = jlptCalendar(today, notices);
+  const { next, previous, resultDate, resultMonth, showEstimate, showTip } = jlptCalendar(today, notices);
   const site = locale === "en" ? "https://www.jlpt.jp/e/" : "https://www.jlpt.jp/";
   const month = (key: string) => t(`${key.slice(0, 4)}年${Number(key.slice(5))}月`);
   const results = {
@@ -49,17 +51,23 @@ export function useJlptCards(today: string | null) {
       detail: t("按准考证要求备好证件、铅笔和橡皮。"),
       href: site + "application/overseas_index.html",
       action: t("考试指南"),
-    } : next.days <= 45 ? {
+    } : {
       title: t("按正式考试时间模拟"),
       detail: t("确认各科时长，整卷练习时试试限时模式。"),
       href: site + "guideline/testsections.html",
       action: t("各科时长"),
-    } : {
-      title: t("先确认当地考期"),
-      detail: t("部分城市每年只在 7 月或 12 月举行一次考试。"),
-      href: site + "application/overseas_list.html",
-      action: t("查看考点"),
     }),
   } as const;
-  return showEstimate && next.days > 7 ? [results, exam, tip] : [exam, tip, results];
+  const registration = activeRegistrations(now, next.key, notices).map(({ region, end }) => ({
+    kind: "registration" as const,
+    label: t(region === "JP" ? "报名提醒 · 日本" : "报名提醒 · 中国大陆"),
+    title: t("{0} JLPT 报名中", { 0: month(next.key) }),
+    detail: t(region === "JP" ? "截至 {0}（日本时间）" : "截至 {0}（北京时间）", {
+      0: end.slice(5).replace("-", "/").replace("T", " "),
+    }),
+    href: region === "JP" ? "https://info.jees-jlpt.jp/" : "https://jlpt.neea.cn/",
+    action: t("报名官网"),
+  }));
+  const cards = showTip ? [exam, tip, results] : showEstimate ? [results, exam] : [exam, results];
+  return [...registration, ...cards];
 }
