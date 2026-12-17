@@ -1,5 +1,7 @@
 "use client";
 
+import ExternalLinkIcon from "@/components/external-link-icon";
+
 import { importedBankSummary } from "@/data/bank-catalog";
 import { useI18n } from "@/lib/i18n";
 
@@ -46,7 +48,7 @@ export function ToolLinks({ inline = false }: { inline?: boolean }) {
       <li key={href}><a href={href} target="_blank" rel="noopener noreferrer" className={inline
         ? "inline-flex min-h-9 items-center gap-1 font-semibold text-indigo-600 hover:underline"
         : "flex min-h-12 items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-indigo-600 hover:bg-indigo-50"}>
-        {t(label)} <span aria-hidden="true">↗</span>
+        {t(label)} <ExternalLinkIcon />
       </a></li>
     ))}
   </ul>;

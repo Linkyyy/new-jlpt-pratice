@@ -22,6 +22,13 @@ body:has(dialog:modal) { overflow: hidden; }
     color: var(--on-solid);
     box-shadow: 0 4px 16px color-mix(in srgb, var(--overlay) 18%, transparent);
   }
+  /* Narrow the actual tap target too, so it cannot intercept controls behind it. */
+  .mobile-primary-nav:not(:has(.mobile-nav-menu:is(:popover-open, .\:popover-open))) .mobile-nav-trigger[data-docked]:not(:focus-visible) {
+    right: env(safe-area-inset-right, 0px);
+    width: 24px;
+    border-radius: 12px 0 0 12px;
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--overlay) 12%, transparent);
+  }
   .mobile-nav-menu {
     position: fixed;
     inset: auto var(--mobile-nav-right) var(--mobile-nav-clearance) auto;
@@ -51,7 +58,7 @@ body:has(dialog:modal) { overflow: hidden; }
   body:has(> .mobile-primary-nav) .favorites-browser > .passage-pen-tools { bottom: var(--mobile-nav-clearance); }
 }
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-  .mobile-nav-trigger { transition: transform 140ms ease-out; }
+  .mobile-nav-trigger { transition: transform 140ms ease-out, width 160ms ease-out, right 160ms ease-out, border-radius 160ms ease-out; }
   .mobile-nav-trigger:active { transform: scale(.92); }
   .mobile-nav-trigger path { transition: transform 180ms ease-out, opacity 120ms ease-out; }
   .mobile-nav-menu:is(:popover-open, .\:popover-open) {
@@ -162,7 +169,7 @@ body:has(dialog:modal) { overflow: hidden; }
 .reading-sheet[data-resizing] { user-select: none; }
 .reading-sheet-handle { flex-shrink: 0; user-select: none; display: flex; width: 100%; min-height: 76px; flex-direction: column; align-items: center; gap: 12px; padding: 12px 20px 16px; font-size: 14px; font-weight: 600; cursor: ns-resize; touch-action: none; }
 .reading-sheet-handle:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: -4px; border-radius: 20px; }
-.reading-grip { height: 4px; width: 36px; border-radius: 4px; background: var(--color-slate-300); }
+.reading-grip { height: 4px; width: 48px; border-radius: 4px; background: var(--color-slate-300); }
 .reading-sheet-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 20px; }
 .reading-sheet-content[hidden] { display: none; }
 .reading-sheet .question-card { padding: 20px 4px 4px; border: 0; border-radius: 0; box-shadow: none; }
@@ -418,13 +425,15 @@ body:has(dialog:modal) { overflow: hidden; }
 }
 .reading-workspace-written > .reading-article:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: -2px; }
 .reading-workspace-written .reading-sheet-expanded { height: auto; }
-.reading-sheet-toolbar { position: relative; display: flex; flex: none; align-items: center; gap: 8px; padding: 8px 10px 0; }
-.reading-sheet-toolbar .reading-sheet-handle { width: auto; min-height: 38px; justify-content: center; margin-inline-start: auto; padding: 0 4px; white-space: nowrap; }
-.reading-sheet-toolbar .reading-grip { position: absolute; inset: 0 0 auto; display: grid; place-items: center; width: auto; height: 8px; background: none; }
-.reading-sheet-toolbar .reading-grip::after { content: ""; width: 32px; height: 3px; border-radius: 4px; background: var(--color-slate-300); }
+/* Reserve vertical gestures for resizing, and let a crowded row of numbers pan sideways. */
+.reading-sheet-toolbar, .reading-subquestions { touch-action: pan-x pinch-zoom; user-select: none; cursor: ns-resize; }
+.reading-sheet-toolbar { position: relative; display: flex; flex: none; align-items: center; padding: 14px 10px 0; }
+.reading-sheet-toolbar .reading-sheet-handle { flex: 1 0 auto; width: auto; min-height: 44px; align-items: flex-end; justify-content: center; padding: 0 4px; white-space: nowrap; }
+.reading-sheet-toolbar .reading-grip { position: absolute; inset: 0 0 auto; display: grid; place-items: center; width: auto; height: 18px; background: none; }
+.reading-sheet-toolbar .reading-grip::after { content: ""; width: 48px; height: 4px; border-radius: 4px; background: var(--color-slate-300); }
 .reading-sheet-toolbar .reading-subquestions {
   position: static;
-  flex: 1;
+  flex: 0 1 auto;
   min-width: 0;
   flex-wrap: nowrap;
   padding: 5px;
@@ -433,7 +442,7 @@ body:has(dialog:modal) { overflow: hidden; }
   scroll-padding-inline: 5px;
 }
 .reading-sheet-toolbar .reading-subquestions::-webkit-scrollbar { display: none; }
-.reading-sheet-toolbar .question-number { flex: none; min-width: 30px; height: 28px; }
+.reading-sheet-toolbar .question-number { flex: none; min-width: 34px; height: 34px; }
 .reading-sheet-toolbar .question-number:focus-visible { outline-offset: 2px; }
 .reading-workspace-written .reading-sheet-content { padding: 0 10px 6px; scroll-padding-block: 4px; }
 .reading-workspace-written .reading-sheet-content .question-card { padding: 6px 2px 0; }

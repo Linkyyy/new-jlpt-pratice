@@ -23,11 +23,42 @@ export default function MobilePrimaryNav() {
   const activeTab = tabs.find(({ href }) => path === href || (href === "/settings" || href === "/history") && path.startsWith(`${href}/`));
 
   useEffect(() => {
+    const button = trigger.current;
+    if (!button) return;
     const desktop = window.matchMedia("(min-width: 1024px)");
-    function closeOnDesktop() { if (desktop.matches) menu.current?.hidePopover?.(); }
-    desktop.addEventListener("change", closeOnDesktop);
-    return () => desktop.removeEventListener("change", closeOnDesktop);
-  }, []);
+    let anchor = window.scrollY;
+    const onScroll = () => {
+      // Ignore elastic overscroll and small reversals while coasting to a stop.
+      const root = document.documentElement;
+      const y = Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
+      const docked = button.hasAttribute("data-docked");
+      if (docked) {
+        anchor = Math.max(anchor, y);
+        if (y > 8 && anchor - y < 12) return;
+      } else {
+        anchor = Math.min(anchor, y);
+        if (y - anchor < 12) return;
+      }
+      anchor = y;
+      button.toggleAttribute("data-docked", !docked);
+    };
+    const onViewportChange = () => {
+      anchor = window.scrollY;
+      button.removeAttribute("data-docked");
+      if (desktop.matches) {
+        window.removeEventListener("scroll", onScroll);
+        menu.current?.hidePopover?.();
+      } else {
+        window.addEventListener("scroll", onScroll, { passive: true });
+      }
+    };
+    onViewportChange();
+    desktop.addEventListener("change", onViewportChange);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      desktop.removeEventListener("change", onViewportChange);
+    };
+  }, [path]);
 
   if (!activeTab) return null;
 

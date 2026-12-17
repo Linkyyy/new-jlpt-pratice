@@ -71,8 +71,8 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
   const heightRef = useRef<number | null>(null);
   const sizeMode = useRef<"min" | "max" | "custom">(reviewing ? "max" : "min");
   const articleRef = useRef<HTMLElement>(null);
-  const drag = useRef<{ x: number; y: number; height: number; pointerId: number } | null>(null);
-  const dragged = useRef(false);
+  const drag = useRef<{ x: number; y: number; height: number; pointerId: number; resizing: boolean } | null>(null);
+  const suppressClick = useRef(false);
   const group = articleGroup(questions, question);
   const listening = question.category === "听力";
   const inline = useInlineListening() !== "off";
@@ -180,31 +180,48 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
     };
   }, [resizeSheet]);
 
-  function startDrag(event: PointerEvent<HTMLButtonElement>) {
-    if (!event.isPrimary || event.button !== 0 || !sheetRef.current) return;
-    drag.current = { x: event.clientX, y: event.clientY, height: sheetRef.current.getBoundingClientRect().height, pointerId: event.pointerId };
-    dragged.current = false;
-    event.currentTarget.setPointerCapture(event.pointerId);
+  function startDrag(event: PointerEvent<HTMLElement>) {
+    if (!event.isPrimary || event.button !== 0) return;
+    suppressClick.current = false;
+    const target = event.target;
+    if (!(target instanceof Element) || !target.closest(".reading-sheet-toolbar, .reading-sheet-handle, .reading-subquestions")) return;
+    drag.current = { x: event.clientX, y: event.clientY, height: event.currentTarget.getBoundingClientRect().height, pointerId: event.pointerId, resizing: false };
+    // Keep the original tap target until we know this is a vertical drag.
+    if (event.pointerType === "mouse") target.setPointerCapture(event.pointerId);
   }
 
-  function moveDrag(event: PointerEvent<HTMLButtonElement>) {
+  function moveDrag(event: PointerEvent<HTMLElement>) {
     const start = drag.current;
     if (!start || start.pointerId !== event.pointerId) return;
     const dy = event.clientY - start.y;
-    if (!dragged.current && (Math.abs(dy) < 4 || Math.abs(dy) < Math.abs(event.clientX - start.x))) return;
-    dragged.current = true;
-    sheetRef.current?.setAttribute("data-resizing", "true");
+    if (!start.resizing) {
+      if (Math.abs(dy) < 6 || Math.abs(dy) < Math.abs(event.clientX - start.x)) return;
+      // The sheet remains mounted even if dragging down hides the question buttons.
+      event.currentTarget.setPointerCapture(event.pointerId);
+      event.currentTarget.setAttribute("data-resizing", "true");
+      start.resizing = true;
+    }
     event.preventDefault();
     resizeSheet(start.height - dy, false);
   }
 
-  function endDrag(event: PointerEvent<HTMLButtonElement>) {
+  function endDrag(event: PointerEvent<HTMLElement>) {
     const start = drag.current;
     if (!start || start.pointerId !== event.pointerId) return;
     drag.current = null;
-    sheetRef.current?.removeAttribute("data-resizing");
-    if (dragged.current && heightRef.current !== null) resizeSheet(heightRef.current);
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+    event.currentTarget.removeAttribute("data-resizing");
+    if (start.resizing) {
+      suppressClick.current = true;
+      if (heightRef.current !== null) resizeSheet(heightRef.current);
+    } else if (event.type === "pointerup" && event.pointerType === "touch" && event.target instanceof Element) {
+      // Browsers may drop the first click after a fast drag. Activate a stationary
+      // tap on release and ignore any subsequent native click from the same touch.
+      const button = event.target.closest("button");
+      if (button && Math.hypot(event.clientX - start.x, event.clientY - start.y) < 8) {
+        suppressClick.current = true;
+        button.click();
+      }
+    }
   }
 
   function toggle() {
@@ -238,8 +255,7 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
   const action = <span className="text-xs text-indigo-600">{t(expanded ? "收起题目 ↓" : "展开题目 ↑")}</span>;
   const handle = (
     <button ref={handleRef} type="button" className="reading-sheet-handle" title={t("上下拖动调整高度；点击展开或收起；方向键微调高度")} aria-expanded={expanded} aria-controls={id}
-      onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag} onKeyDown={resizeWithKeyboard}
-      onClick={(event) => { if (dragged.current && event.detail > 0) { dragged.current = false; return; } toggle(); }}>
+      onKeyDown={resizeWithKeyboard} onClick={toggle}>
       <span aria-hidden="true" className="reading-grip" />
       {listening ? <span className="flex w-full items-center justify-between gap-3">
         <span>{t("第 {0} 题 · 本段 {1} 题", { 0: questionIndex + 1, 1: group.length })}</span>
@@ -269,7 +285,17 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
         <p className="mt-2 text-xs leading-6 text-slate-500">{t(listening ? "本段共" : "本篇共")}{group.length} {t("题 · 拖动底部题目栏调整高度，点击可展开或收起。")}</p>
         <QuestionBody question={question} part="passage" hideAudio={Boolean(pinnedAudio)} audioGroupId={listening ? articleGroupKey(question) : undefined} inlineTranslation={inlineTranslation} lookup={translateInline} />
       </article>
-      <section ref={sheetRef} style={height === null ? undefined : { height }} aria-label={t(listening ? "听力题目抽屉" : question.category === "语法" ? "语法题目抽屉" : "阅读题目抽屉")} className={`reading-sheet ${expanded ? "reading-sheet-expanded" : ""}${height === null && !listening ? " reading-sheet-auto" : ""}`}>
+      <section ref={sheetRef}
+        onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}
+        onLostPointerCapture={event => { if (event.target === event.currentTarget) endDrag(event); }}
+        onClickCapture={event => {
+          if (suppressClick.current && event.detail > 0) {
+            suppressClick.current = false;
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }}
+        style={height === null ? undefined : { height }} aria-label={t(listening ? "听力题目抽屉" : question.category === "语法" ? "语法题目抽屉" : "阅读题目抽屉")} className={`reading-sheet ${expanded ? "reading-sheet-expanded" : ""}${height === null && !listening ? " reading-sheet-auto" : ""}`}>
         {listening ? handle : <div ref={toolbarRef} className="reading-sheet-toolbar">{expanded && subquestions}{handle}</div>}
         <div ref={questionsRef} id={id} hidden={!expanded} className="reading-sheet-content">
           {pinnedAudio ? <div className="listening-sheet-head">

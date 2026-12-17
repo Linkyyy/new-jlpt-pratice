@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import ExternalLinkIcon from "@/components/external-link-icon";
 import { useI18n } from "@/lib/i18n";
 import { useUserPreferences } from "@/lib/user-preferences";
 import { japaneseDictionaryUrl, lookupJapanese, selectedJapaneseWord, type DictionaryResult } from "@/lib/japanese-dictionary";
@@ -304,27 +305,18 @@ function DictionaryPopup({ lookup, close }: { lookup: Lookup; close: () => void 
   const headword = result?.entries[0]?.word ?? query;
   const primaryReading = result?.entries[0]?.reading;
 
-  return createPortal(<aside ref={popup} role="dialog" aria-label={t("日语查词")} className="dictionary-lookup">
-    <header className="mb-2 flex items-center justify-between gap-2">
-      <h2 className="text-sm font-semibold">{t("日语查词")}</h2>
-      <button type="button" onClick={close} aria-label={t("关闭")} className="settings-toggle">×</button>
-    </header>
-    {state.status === "loading" && <p role="status" className="mb-2 text-sm text-slate-600">{t("正在查词…")}</p>}
-    {state.status === "failed" && <div className="mb-2 flex items-center justify-between gap-2 text-sm">
-      <p role="status" className="text-slate-600">{t("查词失败，请重试。")}</p>
-      <button type="button" onClick={() => { setState({ status: "loading" }); setRetry(attempt => attempt + 1); }} className="min-h-11 shrink-0 px-2 font-semibold text-indigo-600">{t("重试")}</button>
-    </div>}
-    <section aria-live="polite" aria-busy={state.status === "loading"} className="py-2">
-      <div className="flex items-center justify-between gap-2">
-        <div className="min-w-0">
-          {query !== lookup.word && <p className="text-xs text-slate-500">{t(result?.inflection ? "词典原形" : "相近词")}</p>}
-          <h3 lang="ja" className="flex flex-wrap items-baseline gap-x-2 break-words font-bold">
-            <span>{headword}</span>
-            {primaryReading && primaryReading !== headword && <span className="text-sm font-normal text-slate-500">{primaryReading}</span>}
-          </h3>
-        </div>
-        <a href={japaneseDictionaryUrl(query)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 shrink-0 items-center gap-1 px-1 text-sm font-semibold text-indigo-600 hover:underline">{t("详情")} <span aria-hidden="true">↗</span></a>
-      </div>
+  return createPortal(<aside ref={popup} role="dialog" aria-label={t("日语查词")} className="dictionary-lookup flex items-start gap-2">
+    <section aria-live="polite" aria-busy={state.status === "loading"} className="min-w-0 flex-1 wrap-anywhere py-2">
+      {query !== lookup.word && <p className="text-xs text-slate-500">{t(result?.inflection ? "词典原形" : "相近词")}</p>}
+      <h2 lang="ja" className="flex flex-wrap items-baseline gap-x-2 font-bold">
+        <span>{headword}</span>
+        {primaryReading && primaryReading !== headword && <span className="text-sm font-normal text-slate-500">{primaryReading}</span>}
+      </h2>
+      {state.status === "loading" && <p role="status" className="mt-1 text-sm text-slate-600">{t("正在查词…")}</p>}
+      {state.status === "failed" && <div className="mt-1 flex items-center justify-between gap-2 text-sm">
+        <p role="status" className="text-slate-600">{t("查词失败，请重试。")}</p>
+        <button type="button" onClick={() => { setState({ status: "loading" }); setRetry(attempt => attempt + 1); }} className="min-h-11 shrink-0 px-2 font-semibold text-indigo-600">{t("重试")}</button>
+      </div>}
       {result?.status === "not_found" && <p className="mt-1 text-sm text-slate-600">{t("词库中未找到这个词。")}</p>}
       {result?.status === "ok" && <ul className="mt-1 space-y-2 text-sm">
         {result.entries.map(({ reading, pos, meanings }, entryIndex) => <li key={entryIndex}>
@@ -338,5 +330,11 @@ function DictionaryPopup({ lookup, close }: { lookup: Lookup; close: () => void 
         </li>)}
       </ul>}
     </section>
+    <div className="-mr-2 flex shrink-0 flex-col items-end gap-2 pt-2">
+      <button type="button" onClick={close} aria-label={t("关闭")} className="grid size-11 place-items-center rounded-full border-0 bg-transparent text-slate-500 hover:bg-slate-100">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+      <a href={japaneseDictionaryUrl(query)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 px-1 text-sm font-semibold text-indigo-600 hover:underline">{t("详情")} <ExternalLinkIcon /></a>
+    </div>
   </aside>, lookup.region.closest("dialog[open]") ?? document.body);
 }

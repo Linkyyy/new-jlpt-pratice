@@ -16,6 +16,17 @@ function showInline(element: HTMLDialogElement) {
   window.scrollTo(previousScroll);
 }
 
+function revealCurrentQuestion(dialog: HTMLDialogElement) {
+  const current = dialog.querySelector('nav[data-question-overview] button[aria-current="step"]');
+  if (!current || dialog.scrollHeight <= dialog.clientHeight) return;
+
+  // Center below the sticky header without moving the page or changing keyboard focus.
+  const panel = dialog.getBoundingClientRect();
+  const visibleTop = dialog.querySelector(".panel-heading")?.getBoundingClientRect().bottom ?? panel.top;
+  const question = current.getBoundingClientRect();
+  dialog.scrollTop += (question.top + question.bottom - visibleTop - panel.bottom) / 2;
+}
+
 /** Share the sidebar controls with the modal version of the panel. */
 export default function ResponsivePanel({ title, trigger, children, className = "", headerAction, overviewLabel }: { title: string; trigger?: string; children: ReactNode; className?: string; headerAction?: ReactNode; overviewLabel?: string }) {
   const { t } = useI18n();
@@ -44,6 +55,7 @@ export default function ResponsivePanel({ title, trigger, children, className = 
     modalTrigger.current = triggerButton;
     if (element.open) element.close();
     element.showModal();
+    revealCurrentQuestion(element);
     setExpanded(true);
   }
 

@@ -1,5 +1,7 @@
 "use client";
 
+import ExternalLinkIcon from "@/components/external-link-icon";
+
 import { useI18n } from "@/lib/i18n";
 
 import { useState } from "react";
@@ -26,7 +28,7 @@ export default function AudioTestPlayer() {
       <h2 className="mt-5 font-semibold">{t(sample.title)}</h2>
       <p className="mt-1 text-sm text-slate-500">{t(sample.description)}</p>
       <ListeningPlayer reference={sample.reference} questionId={sample.id} />
-      {url && <a href={url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-indigo-600 hover:underline">{t("直接打开本段音频 ↗")}</a>}
+      {url && <a href={url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-indigo-600 hover:underline">{t("直接打开本段音频")} <ExternalLinkIcon /></a>}
     </div>
   );
 }
