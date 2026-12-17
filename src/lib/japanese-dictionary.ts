@@ -1,29 +1,9 @@
-import { isJapaneseFunctionWord, japaneseVerbBases, joinJapaneseVerbRanges } from "./japanese-inflections";
+import { japaneseVerbBases, japaneseWordRanges, lookupLetters } from "./japanese-tokenizer/inflections";
+
+export { japaneseWordRanges };
 
 const dictionaryOrigin = "https://wohi.applicat.cloud";
 const batchSize = 25;
-const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("ja", { granularity: "word" }) : null;
-const lookupLetters = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Latin}]/u;
-
-export function japaneseWordRanges(text: string) {
-  return joinJapaneseVerbRanges(text, wordRanges(text)).filter(({ word }) => !isJapaneseFunctionWord(word));
-}
-
-function wordRanges(text: string) {
-  if (!segmenter) {
-    // Older browsers can still look up runs of Japanese characters or romaji.
-    return Array.from(text.matchAll(/[\p{Script=Han}々〆]+\p{Script=Hiragana}*|\p{Script=Hiragana}+|[\p{Script=Katakana}ー]+|\p{Script=Latin}+/gu)).flatMap(({ 0: word, index }) => {
-      const end = index + word.length;
-      const particle = word.match(/^([\p{Script=Han}々〆]+)([はがをにへともやの])$/u);
-      if (!particle) return [{ word, start: index, end }];
-      return [{ word: particle[1], start: index, end: end - 1 }, { word: particle[2], start: end - 1, end }];
-    });
-  }
-  return Array.from(segmenter.segment(text))
-    .filter(({ isWordLike, segment }) => isWordLike && lookupLetters.test(segment))
-    .map(({ segment, index }) => ({ word: segment, start: index, end: index + segment.length }));
-}
-
 export function selectedJapaneseWord(text: string): string | null {
   const selection = text.trim().replace(/^[\s\p{P}]+|[\s\p{P}]+$/gu, "");
   return lookupLetters.test(selection) ? selection : null;
@@ -117,9 +97,21 @@ async function cachedLookups(words: readonly string[], signal: AbortSignal): Pro
   return words.map(word => results.get(word)!);
 }
 
-export async function lookupJapanese(word: string, signal: AbortSignal, nearby: readonly string[] = []): Promise<DictionaryResult> {
+export async function lookupJapanese(word: string, signal: AbortSignal, nearby: readonly string[] = [], lemma?: string): Promise<DictionaryResult> {
   const [exact] = await cachedLookups([word], signal);
   if (exact.status === "ok") return exact;
+
+  // The sentence's lexical form takes priority over spelling-based guesses.
+  // A する verb can be filed under the corresponding noun in Wohi.
+  const base = lemma ?? word;
+  const keys = base === word ? [] : [base];
+  if (base.endsWith("する") && base.length > 2) keys.push(base.slice(0, -2));
+  if (keys.length) {
+    const matches = await cachedLookups(keys, signal);
+    const hit = matches.find(({ status, entries, query }) => status === "ok"
+      && entries.some(entry => entry.word === query || entry.readings.includes(query)));
+    if (hit) return { ...hit, inflection: true };
+  }
 
   const bases = japaneseVerbBases(word.normalize("NFKC"));
   for (let index = 0; index < bases.length; index += batchSize) {

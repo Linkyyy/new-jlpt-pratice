@@ -4,10 +4,38 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { createPortal } from "react-dom";
 import { useI18n } from "@/lib/i18n";
 import { useUserPreferences } from "@/lib/user-preferences";
-import { japaneseDictionaryUrl, japaneseWordRanges, lookupJapanese, selectedJapaneseWord, type DictionaryResult } from "@/lib/japanese-dictionary";
+import { japaneseDictionaryUrl, lookupJapanese, selectedJapaneseWord, type DictionaryResult } from "@/lib/japanese-dictionary";
+import { loadFallbackGrades, loadSegmenter, paperForQuestion, type FallbackGrades, type LookupWord, type Segment } from "@/lib/japanese-tokenizer/browser";
+import type { TextContext } from "@/lib/japanese-tokenizer/text.mjs";
+import type { PracticeQuestion } from "@/data/practice-question";
 
 const wordTapQuery = "(any-pointer: coarse), (max-width: 1023px)";
 const WordTapContext = createContext<((token: HTMLElement, x: number, y: number) => boolean) | null>(null);
+const SegmentContext = createContext<Segment | null>(null);
+
+export function JapaneseLookupScope({ question, enabled, children }: {
+  question: PracticeQuestion;
+  enabled?: boolean;
+  children: ReactNode;
+}) {
+  const tapWord = useContext(WordTapContext);
+  const level = question.level;
+  const paper = enabled && tapWord ? paperForQuestion(question.id, level) : undefined;
+  const [loaded, setLoaded] = useState<{ paper: string; segment: Segment } | null>(null);
+
+  useEffect(() => {
+    if (!paper || loaded?.paper === paper) return;
+    let current = true;
+    loadSegmenter(paper, level).then(segment => {
+      if (current) setLoaded({ paper, segment });
+    }).catch(() => { /* The original text remains selectable offline. */ });
+    return () => { current = false; };
+  }, [level, paper, loaded]);
+
+  return <SegmentContext.Provider value={loaded && loaded.paper === paper ? loaded.segment : null}>
+    {children}
+  </SegmentContext.Provider>;
+}
 
 function subscribeWordTaps(listener: () => void) {
   const media = window.matchMedia(wordTapQuery);
@@ -23,15 +51,27 @@ export function JapaneseDictionaryHint() {
   const { t } = useI18n();
   const tapWord = useContext(WordTapContext);
   const { dictionaryLookupEnabled = true } = useUserPreferences().data.practice;
-  return dictionaryLookupEnabled && <p className="mt-2 text-xs text-slate-500">{t(tapWord ? "点按题干、选项或阅读原文查词" : "划选日文查词")}</p>;
+  return dictionaryLookupEnabled && <p className="mt-2 text-xs text-slate-500">{t(tapWord ? "已按题目等级筛选，点按虚线标注的词查询" : "划选日文查词")}</p>;
 }
 
-export function JapaneseWordText({ text, sourceNode, sourceOffset = 0 }: { text: string; sourceNode?: number; sourceOffset?: number }) {
+export function JapaneseWordText({ text, context, sourceNode, sourceOffset = 0 }: {
+  text: string; context?: TextContext; sourceNode?: number; sourceOffset?: number;
+}) {
   const tapWord = useContext(WordTapContext);
+  const segment = useContext(SegmentContext);
+  const [grades, setGrades] = useState<FallbackGrades>();
+  const terms = segment?.(context?.text ?? text, grades);
+  const needsGrades = terms === null;
+  useEffect(() => {
+    if (!needsGrades) return;
+    let current = true;
+    loadFallbackGrades().then(data => { if (current) setGrades(data); }).catch(() => {});
+    return () => { current = false; };
+  }, [needsGrades]);
   const touchTarget = useRef<Element | null | undefined>(undefined);
   if (!tapWord) return text;
-  const terms = japaneseWordRanges(text);
-  if (!terms.length && sourceNode === undefined) return text;
+  const blockStart = context ? context.start + sourceOffset : 0;
+  if (!terms?.length && sourceNode === undefined) return text;
 
   function startTap(event: ReactPointerEvent<HTMLElement>) {
     // Touch hit adjustment can send a tap on plain text to the next clickable word.
@@ -56,17 +96,25 @@ export function JapaneseWordText({ text, sourceNode, sourceOffset = 0 }: { text:
       event.stopPropagation();
     }
   }
-  function fragment(start: number, end: number, word = false) {
+  function fragment(start: number, end: number, word?: LookupWord) {
     return <span key={start} data-passage-node={sourceNode} data-passage-offset={sourceNode === undefined ? undefined : sourceOffset + start}
-      data-ja-word={word ? "" : undefined} role={word ? "button" : undefined} tabIndex={word ? 0 : undefined}
+      data-ja-word={word?.word} data-ja-lemma={word?.lemma} role={word ? "button" : undefined}
+      aria-label={word && word.word.length !== end - start ? word.word : undefined}
+      tabIndex={word && word.start >= blockStart ? 0 : undefined}
       onPointerDown={word ? startTap : undefined} onClick={word ? click : undefined} onKeyDown={word ? activate : undefined}>{text.slice(start, end)}</span>;
   }
 
   const fragments: ReactNode[] = [];
   let offset = 0;
-  for (const { start, end } of terms) {
+  for (const term of terms ?? []) {
+    if (term.end <= blockStart) continue;
+    if (term.start >= blockStart + text.length) break;
+    // A single inflected word can cross an underline, ruby or translation
+    // boundary. Both pieces query the whole word and retain their ink offsets.
+    const start = Math.max(0, term.start - blockStart);
+    const end = Math.min(text.length, term.end - blockStart);
     if (offset < start) fragments.push(fragment(offset, start));
-    fragments.push(fragment(start, end, true));
+    fragments.push(fragment(start, end, term));
     offset = end;
   }
   if (offset < text.length) fragments.push(fragment(offset, text.length));
@@ -80,7 +128,7 @@ interface Lookup {
   x: number;
   y: number;
   word: string;
-  nearby?: string[];
+  lemma?: string;
 }
 
 function lookupRegion(node: EventTarget | null) {
@@ -102,16 +150,11 @@ export default function JapaneseDictionary({ children }: { children: ReactNode }
   const open = useCallback((request: Omit<Lookup, "id">) => setLookup({ ...request, id: ++nextId.current }), []);
   const tapWord = useCallback((token: HTMLElement, x: number, y: number) => {
     const region = lookupRegion(token);
-    const word = token.textContent;
+    const word = token.dataset.jaWord;
     if (!region || !word) return false;
     const range = document.createRange();
     range.selectNodeContents(token);
-    const nearby = [];
-    const previous = token.previousSibling;
-    const next = token.nextSibling;
-    if (previous instanceof HTMLElement && previous.hasAttribute("data-ja-word")) nearby.push(previous.textContent + word);
-    if (next instanceof HTMLElement && next.hasAttribute("data-ja-word")) nearby.push(word + next.textContent);
-    open({ region, range, x, y, word, nearby });
+    open({ region, range, x, y, word, lemma: token.dataset.jaLemma });
     return true;
   }, [open]);
 
@@ -175,11 +218,19 @@ function DictionaryPopup({ lookup, close }: { lookup: Lookup; close: () => void 
       request.abort();
       setState({ status: "failed" });
     }, 12000);
-    lookupJapanese(lookup.word, request.signal, lookup.nearby).then(result => {
-      if (!request.signal.aborted) setState({ status: "ready", result });
-    }).catch(() => {
-      if (!request.signal.aborted) setState({ status: "failed" });
-    }).finally(() => window.clearTimeout(timeout));
+    // An effect can be cancelled immediately when a card remounts. Don't
+    // start a duplicate network lookup for a popup that has already closed.
+    queueMicrotask(async () => {
+      if (request.signal.aborted) return;
+      try {
+        const result = await lookupJapanese(lookup.word, request.signal, [], lookup.lemma);
+        if (!request.signal.aborted) setState({ status: "ready", result });
+      } catch {
+        if (!request.signal.aborted) setState({ status: "failed" });
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    });
     return () => { window.clearTimeout(timeout); request.abort(); };
   }, [lookup, retry]);
 
@@ -260,7 +311,7 @@ function DictionaryPopup({ lookup, close }: { lookup: Lookup; close: () => void 
     <section aria-live="polite" aria-busy={state.status === "loading"} className="py-2">
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-          {query !== lookup.word && <p className="text-xs text-slate-500">{t(result?.inflection ? "动词原形" : "相近词")}</p>}
+          {query !== lookup.word && <p className="text-xs text-slate-500">{t(result?.inflection ? "词典原形" : "相近词")}</p>}
           <h3 lang="ja" className="flex flex-wrap items-baseline gap-x-2 break-words font-bold">
             <span>{headword}</span>
             {primaryReading && primaryReading !== headword && <span className="text-sm font-normal text-slate-500">{primaryReading}</span>}

@@ -10,6 +10,7 @@ import RichContent, { richContentText } from "./rich-content";
 import ListeningPlayer, { ListeningWorkspace } from "./listening-player";
 import PassagePen from "./passage-pen";
 import InlinePassageTranslation from "./inline-passage-translation";
+import { JapaneseLookupScope } from "./japanese-dictionary";
 
 interface QuestionBodyProps {
   question: PracticeQuestion;
@@ -48,9 +49,7 @@ export default function QuestionBody({ question, part = "all", audioGroupId, hid
     {passageKey ? <PassagePen key={passageKey} contentKey={passageKey}>{passage}</PassagePen> : passage}
     {!hideAudio && question.media?.audio && <ListeningPlayer reference={question.media.audio} questionId={audioGroupId ?? question.id} />}
   </>;
-  if (part === "passage") return materials;
-
-  const body = <>
+  const body = part === "passage" ? materials : <>
     {shared && materials}
     <PassagePen key={question.id} contentKey={question.id} scope="question">
       {!shared && materials}
@@ -59,7 +58,7 @@ export default function QuestionBody({ question, part = "all", audioGroupId, hid
       {children}
     </PassagePen>
   </>;
-  return part === "all" && question.category === "听力"
+  return <JapaneseLookupScope question={question} enabled={lookup}>{part === "all" && question.category === "听力"
     ? <ListeningWorkspace question={question} reviewing={Boolean(lookup)}>{body}</ListeningWorkspace>
-    : body;
+    : body}</JapaneseLookupScope>;
 }

@@ -3,17 +3,24 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
+import * as ranges from "../src/lib/japanese-tokenizer/ranges.mjs";
 
 const compile = name => ts.transpileModule(readFileSync(new URL(`../src/lib/${name}.ts`, import.meta.url), "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 const compiled = compile("japanese-dictionary");
-const inflections = {};
-runInNewContext(compile("japanese-inflections"), { exports: inflections });
+const fallback = compile("japanese-tokenizer/inflections");
+function loadInflections(intl) {
+  const exports = {};
+  runInNewContext(fallback, { exports, Intl: intl });
+  return exports;
+}
+const inflections = loadInflections(Intl);
 
 function dictionary(fetch, intl = Intl) {
   const exports = {};
-  runInNewContext(compiled, { exports, URL, Intl: intl, fetch, require: () => inflections });
+  const tokenizer = intl === Intl ? inflections : loadInflections(intl);
+  runInNewContext(compiled, { exports, URL, Intl: intl, fetch, require: () => tokenizer });
   return exports;
 }
 
@@ -186,4 +193,57 @@ test("Wohi reading arrays preserve homophones and supply the displayed reading",
   assert.equal(result.entries[0].word, "北");
   assert.equal(result.entries[0].reading, "きた · キタ");
   assert.equal(result.entries[0].pos, "名词");
+});
+
+test("a known lemma is preferred on a miss, while exact homophones still win", async () => {
+  const calls = [];
+  const api = dictionary(async (url, options) => {
+    const words = options.body ? JSON.parse(options.body).words : [url.searchParams.get("word")];
+    calls.push(words);
+    return response(words, word => {
+      if (word === "きた") return [entry("北", "きた", "北方")];
+      if (word === "美しい") return [{ ...entry(word, "うつくしい", "美丽"), pos: "形容词" }];
+      if (word === "勉強") return [entry(word, "べんきょう", "学习")];
+      return [];
+    });
+  });
+  const signal = new AbortController().signal;
+  const homophone = await api.lookupJapanese("きた", signal, [], "来る");
+  assert.equal(homophone.entries[0].word, "北");
+  const adjective = await api.lookupJapanese("美しくなかった", signal, [], "美しい");
+  assert.equal(adjective.query, "美しい");
+  assert.equal(adjective.inflection, true);
+  const verb = await api.lookupJapanese("勉強する", signal);
+  assert.equal(verb.query, "勉強");
+  assert.deepEqual(calls, [["きた"], ["美しくなかった"], ["美しい"], ["勉強する"], ["勉強"]]);
+});
+
+test("mobile lookup loads a paper once and applies levels even when a sentence is missing", async () => {
+  const api = {};
+  const assets = [];
+  const sentence = "学生と先生が合意した";
+  const index = { [ranges.sentenceKey(sentence)]: [[0, 2, 5], [3, 5, 5], [6, 10, 1, "合意する"]] };
+  runInNewContext(compile("japanese-tokenizer/browser"), {
+    exports: api,
+    fetch: async path => {
+      assets.push(path);
+      return { ok: true, json: async () => ({ version: 1, index }) };
+    },
+    require: id => {
+      if (id === "./inflections") return inflections;
+      if (id === "./ranges.mjs") return ranges;
+      if (id.endsWith("entries.json")) return { default: [["学生", "がくせい", "N5"], ["先生", "せんせい", "N5"]] };
+      throw new Error(id);
+    },
+  });
+  const paper = api.paperForQuestion("imported:202607:N1:4:264797267171105:67", "N1");
+  assert.equal(paper, "202607-N1");
+  assert.equal(api.paperForQuestion("N5-2025-词汇-1", "N5"), "2025-N5");
+  const [n1, n5] = await Promise.all([api.loadSegmenter(paper, "N1"), api.loadSegmenter(paper, "N5")]);
+  assert.deepEqual(assets, ["/ja-tokens/202607-N1.json"]);
+  const [token] = n1("  " + sentence + "。");
+  assert.deepEqual({ ...token }, { start: 8, end: 12, word: "合意した", lemma: "合意する" });
+  assert.deepEqual(Array.from(n5(sentence), token => token.word), ["学生", "先生", "合意した"]);
+  assert.equal(n1("先生と学生。"), null);
+  assert.equal(n1("先生と学生。", await api.loadFallbackGrades()).length, 0);
 });

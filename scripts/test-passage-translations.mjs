@@ -6,6 +6,7 @@ import { runInNewContext } from "node:vm";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
+import * as lookupText from "../src/lib/japanese-tokenizer/text.mjs";
 
 const data = new URL("../src/data/", import.meta.url);
 const read = (file) => JSON.parse(readFileSync(new URL(file, data), "utf8"));
@@ -28,7 +29,7 @@ const richSource = readFileSync(new URL("../src/components/rich-content.tsx", im
 const require = createRequire(import.meta.url);
 runInNewContext(ts.transpileModule(richSource, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
-}).outputText, { exports: richContent, require: name => name === "./japanese-dictionary" ? { JapaneseWordText: ({ text }) => text } : require(name) });
+}).outputText, { exports: richContent, require: name => name === "@/lib/japanese-tokenizer/text.mjs" ? lookupText : name === "./japanese-dictionary" ? { JapaneseWordText: ({ text }) => text } : require(name) });
 
 function loadDataModule(file, dependencies) {
   const exports = {};

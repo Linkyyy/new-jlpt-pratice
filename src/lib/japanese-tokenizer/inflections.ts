@@ -141,3 +141,26 @@ export function joinJapaneseVerbRanges(text: string, tokens: readonly WordRange[
   }
   return ranges;
 }
+
+// Local fallback for text added after compilation, and manually selected phrases.
+const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("ja", { granularity: "word" }) : null;
+export const lookupLetters = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Latin}]/u;
+
+export function japaneseWordRanges(text: string) {
+  return joinJapaneseVerbRanges(text, wordRanges(text)).filter(({ word }) => !isJapaneseFunctionWord(word));
+}
+
+function wordRanges(text: string) {
+  if (!segmenter) {
+    // Older browsers can still look up runs of Japanese characters or romaji.
+    return Array.from(text.matchAll(/[\p{Script=Han}々〆]+\p{Script=Hiragana}*|\p{Script=Hiragana}+|[\p{Script=Katakana}ー]+|\p{Script=Latin}+/gu)).flatMap(({ 0: word, index }) => {
+      const end = index + word.length;
+      const particle = word.match(/^([\p{Script=Han}々〆]+)([はがをにへともやの])$/u);
+      if (!particle) return [{ word, start: index, end }];
+      return [{ word: particle[1], start: index, end: end - 1 }, { word: particle[2], start: end - 1, end }];
+    });
+  }
+  return Array.from(segmenter.segment(text))
+    .filter(({ isWordLike, segment }) => isWordLike && lookupLetters.test(segment))
+    .map(({ segment, index }) => ({ word: segment, start: index, end: index + segment.length }));
+}

@@ -278,7 +278,6 @@ body:has(dialog:modal) { overflow: hidden; }
   box-shadow: 0 8px 32px color-mix(in srgb, var(--overlay) 20%, transparent);
 }
 [data-ja-word] {
-  margin-inline-end: .12em;
   cursor: pointer;
   text-decoration: underline dotted var(--accent-focus);
   text-underline-offset: .16em;

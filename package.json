@@ -3,8 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "build:tokenizer": "node src/lib/japanese-tokenizer/build.mjs",
+    "test:tokenizer": "node --test scripts/test-japanese-tokenizer.mjs scripts/test-tokenizer-levels.mjs scripts/test-japanese-dictionary.mjs",
+    "predev": "npm run build:tokenizer",
     "dev": "next dev",
-    "prebuild": "node scripts/check-audio-assets.mjs && node scripts/build-bank-frequency.mjs",
+    "prebuild": "node scripts/check-audio-assets.mjs && node scripts/build-bank-frequency.mjs && npm run build:tokenizer",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
