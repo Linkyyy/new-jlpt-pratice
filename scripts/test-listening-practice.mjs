@@ -155,10 +155,43 @@ test('feedback and score UI show pending answer keys without red wrong-answer st
   const scoring=loadTs('src/lib/practice-scoring.ts'),report=loadTs('src/components/score-report.tsx');
   const result=scoring.calculatePracticeScore({level:'N1',questions:[question]},{[question.id]:'B'});
   const summary=renderToStaticMarkup(React.createElement(report.default,{result}));
-  assert.match(summary,/参考答案待补充/);assert.doesNotMatch(summary,/得分 0\/60/);
+  assert.match(summary,/未计分/);assert.doesNotMatch(summary,/得分 0\/60|待补充|待核对/);
 });
 
-test('reviewed production keys grade choices and display partial versus complete listening results',async()=>{
+test('July 2026 listening reviews display every current answer even with null keys in a prior attempt',()=>{
+  const {restorePracticePaper}=loadTs('src/lib/restore-practice-paper.ts');
+  const {default:QuestionAnswer}=loadTs('src/app/practice/question-answer.tsx');
+  for(const level of ['N1','N2']){
+    const {questions}=require(`../src/data/imported-bank/questions/202607-${level}-4.json`);
+    const paper={id:`imported-${level}-202607-listening`,source:'imported',level,year:'202607',questions};
+    const saved={paperId:paper.id,source:paper.source,level,year:paper.year,type:'listening',mode:'practice',status:'completed',
+      questions:questions.map(q=>({id:q.id,category:q.category,level,optionIds:q.options.map(o=>o.id),correctOptionId:null})),
+      answers:Object.fromEntries(questions.map(q=>[q.id,{selectedOptionId:'B',submitted:true}]))};
+    const reviewed=restorePracticePaper(paper,saved,'practice');
+    assert.equal(reviewed.questions.length,30);
+    for(const [i,question] of reviewed.questions.entries()){
+      const html=renderToStaticMarkup(React.createElement(QuestionAnswer,{question,selectedOptionId:'B',locked:true,revealAnswer:true,onSelect(){}}));
+      const label=question.options.find(option=>option.id===questions[i].correctOptionId).label;
+      assert.ok(html.includes('正确答案：'+label),question.id);
+      assert.doesNotMatch(html,/待补充|待核对|回答错误|回答正确/);
+      if(level==='N1' && question.sourceQuestionNumber===67)assert.match(html,/你的选择：2 · 正确答案：3/);
+    }
+  }
+});
+
+test('an answer added later is visible only at review and does not regrade a saved choice',()=>{
+  const question={...convertListeningPractice(fixture()).questions[0],reviewOptionId:'A'};
+  const component=loadTs('src/app/practice/question-answer.tsx');
+  const render=revealAnswer=>renderToStaticMarkup(React.createElement(component.default,{question,selectedOptionId:'B',locked:revealAnswer,revealAnswer,onSelect(){}}));
+  assert.doesNotMatch(render(false),/正确答案|待补充|bg-emerald-50/);
+  const review=render(true);
+  assert.match(review,/未计分/);assert.match(review,/正确答案：1/);
+  assert.doesNotMatch(review,/待补充|回答错误|回答正确|bg-rose-50/);
+  const scoring=loadTs('src/lib/practice-scoring.ts');
+  assert.equal(scoring.calculatePracticeScore({level:'N1',questions:[question]},{[question.id]:'B'}).gradedTotal,0);
+});
+
+test('reviewed production keys grade choices and display complete listening results',async()=>{
   const registry=JSON.parse(await fs.readFile(new URL('../src/data/listening-answer-review/entries.json',import.meta.url),'utf8'));
   const component=loadTs('src/app/practice/question-answer.tsx');
   const scoring=loadTs('src/lib/practice-scoring.ts'),report=loadTs('src/components/score-report.tsx');
@@ -170,13 +203,12 @@ test('reviewed production keys grade choices and display partial versus complete
       assert.match(html,selectedOptionId===question.correctOptionId?/回答正确/:/回答错误/);
       assert.match(html,/推导参考答案（非官方）/);
     }
-    const known=bank.questions.filter(q=>q.correctOptionId!==null),answers=Object.fromEntries(known.map(q=>[q.id,q.correctOptionId]));
+    const answers=Object.fromEntries(bank.questions.map(q=>[q.id,q.correctOptionId]));
     const result=scoring.calculatePracticeScore(bank,answers);
-    assert.equal(result.correct,known.length);assert.equal(result.gradedTotal,known.length);
-    assert.equal(result.pendingAnswers,bank.questions.length-known.length);assert.equal(result.maxScore,60);
+    assert.equal(result.correct,bank.questions.length);assert.equal(result.gradedTotal,bank.questions.length);
+    assert.equal(result.pendingAnswers,0);assert.equal(result.maxScore,60);
     const html=renderToStaticMarkup(React.createElement(report.default,{result}));
-    if(result.pendingAnswers){assert.match(html,/部分答案待核对/);assert.doesNotMatch(html,/得分 60\/60/);}
-    else{assert.equal(result.score,60);assert.match(html,/得分 60\/60/);}
+    assert.equal(result.score,60);assert.match(html,/得分 60\/60/);
   }
 });
 

@@ -89,7 +89,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
   const lastQuestion = questionIndex === totalQuestions - 1;
   const hasProgress = Object.keys(answers).length > 0 && !finished;
   const previousAnswer = useRef({ id: question.id, submitted });
-  const saveError = useStudyPersistence(attempt, question.id, { answers, status: finished ? "completed" : "active", deadline: null, elapsedSeconds: 0, timedOut: false, ...savedFontSizes }, initialSaveError);
+  const saveError = useStudyPersistence(attempt, paper, question.id, { answers, status: finished ? "completed" : "active", deadline: null, elapsedSeconds: 0, timedOut: false, ...savedFontSizes }, initialSaveError);
 
   useEffect(() => {
     const previous = previousView.current;

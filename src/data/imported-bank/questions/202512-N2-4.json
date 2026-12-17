@@ -75,8 +75,9 @@
           "text": "&#9315;"
         }
       ],
-      "correctOptionId": null,
+      "correctOptionId": "B",
       "explanation": [
+        "<p><strong>推导参考答案（非官方）</strong>：2</p><p>店长要求优先帮厨房，把午餐套餐的沙拉分盛到小盘里，对应图②。引导顾客和收盘子由店长负责，发菜单要等厨房忙完。</p><p>原文依据：キッチンの手伝いを優先してくれる；サラダを小さいお皿に盛って欲しい；キッチンが落ち着いたら</p>",
         "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,950\" data-endtime=\"00:00:16,700\">カフェで男の店員と女の店長が話しています。男の店員はこれからまず、何をしなければなりませんか?</p><p class=\"moji-content\" data-starttime=\"00:00:20,300\" data-endtime=\"00:00:24,775\">男:店長、ランチのお客様、まだたくさんお並びですね。</p><p class=\"moji-content\" data-starttime=\"00:00:25,175\" data-endtime=\"00:00:29,225\">女:昨日ネットに店の紹介記事が出たおかげかもね。</p><p class=\"moji-content\" data-starttime=\"00:00:29,475\" data-endtime=\"00:00:36,600\">男:そうですね。スムーズにご案内できるように、空いた席のお皿はできるだけ早く下げるようにします。</p><p class=\"moji-content\" data-starttime=\"00:00:36,875\" data-endtime=\"00:00:44,750\">女:そうだね。えっと、今調理が追いついていないから、キッチンの手伝いを優先してくれる。</p><p class=\"moji-content\" data-starttime=\"00:00:45,300\" data-endtime=\"00:00:49,725\">女:ランチセットに出すサラダを小さいお皿に盛って欲しいんだ。</p><p class=\"moji-content\" data-starttime=\"00:00:50,175\" data-endtime=\"00:00:55,800\">女:空いた席のお皿を下げるのは私がお客様の案内をしながらするから。</p><p class=\"moji-content\" data-starttime=\"00:00:56,275\" data-endtime=\"00:00:57,325\">男:分かりました。</p><p class=\"moji-content\" data-starttime=\"00:00:57,875\" data-endtime=\"00:01:03,625\">女:キッチンが落ち着いたら、店の外でお待ちのお客様にメニューをお渡ししてくれる?</p><p class=\"moji-content\" data-starttime=\"00:01:03,875\" data-endtime=\"00:01:04,925\">男:はい。</p><p class=\"moji-content\" data-starttime=\"00:01:12,225\" data-endtime=\"00:01:17,650\">質問:男の店員はこれからまず、何をしなければなりませんか?</p>"
       ],
       "sourceQuestionNumber": 73,
@@ -1209,7 +1210,9 @@
         "images": [
           "pic/220251273.jpg"
         ],
-        "answerStatus": "pending"
+        "answerStatus": "inferred-reviewed",
+        "answerReviewFile": "src/data/listening-answer-review/entries.json",
+        "answerSourceHash": "7a036f79beb37272c39a23838e3c1bd4c2777f91abccea1a9ebcd657f9b90094"
       },
       {
         "id": "imported:202512:N2:4:205003751630794:74",

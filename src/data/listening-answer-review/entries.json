@@ -3,11 +3,11 @@
   "format": "jlpt-listening-answer-review",
   "answerSource": "transcript-inference",
   "official": false,
-  "recordedAt": "2026-11-05T01:03:11.460Z",
+  "recordedAt": "2026-12-17T05:48:43.661Z",
   "summary": {
-    "confirmed": 231,
-    "needs-image": 4,
-    "needs-audio": 1
+    "confirmed": 236,
+    "needs-image": 0,
+    "needs-audio": 0
   },
   "entries": [
     {
@@ -53,16 +53,18 @@
       "questionNumber": 76,
       "sourceFile": "N3_2024年12月_7XFYvz5zc2.json",
       "sourceHash": "a276efae9710834846e064aab2ea5e937b8b411221c03a5f6e8475bd399cbc2b",
-      "status": "needs-image",
-      "firstPassOptionId": null,
-      "secondPassOptionId": null,
-      "correctOptionId": null,
-      "rationale": "需运送节目单并摆椅子，但无法读取图片中ア・イ・ウ・エ各自对应任务，不能确定选项。",
+      "status": "confirmed",
+      "firstPassOptionId": "A",
+      "secondPassOptionId": "A",
+      "correctOptionId": "A",
+      "rationale": "女生要先把印好的节目单带到体育馆，放在入口的接待桌上（イ），再帮忙摆椅子（ア）。乐器已经搬完，找老师商量是男生的任务。题目问的是任务组合，所以选「アイ」。",
       "evidence": [
-        "プログラム印刷し終わったから持ってって"
+        "プログラム印刷し終わったから持ってって",
+        "受付用のテーブルがあるからその上に置いといて",
+        "その後、一緒に椅子、並べてくれる？"
       ],
-      "reviewMethod": "transcript-reasoning-and-second-reading",
-      "reviewedOn": "2026-11-05",
+      "reviewMethod": "transcript-and-printed-figure",
+      "reviewedOn": "2026-12-17",
       "images": [
         "pic/320241276.jpg"
       ],
@@ -903,22 +905,19 @@
       "questionNumber": 88,
       "sourceFile": "N1_2025年7月_ww93VxW5ss.json",
       "sourceHash": "16109062233dbb2d0d7671d65879b5f0a126ac921e5f4b6a21ec1c4f48597c7e",
-      "status": "needs-audio",
-      "firstPassOptionId": "A",
-      "secondPassOptionId": null,
-      "correctOptionId": null,
-      "rationale": "现有转录对工期延误的表述不能可靠排除A和C两种回应，需要核对音频后再定答案。",
+      "status": "confirmed",
+      "firstPassOptionId": "C",
+      "secondPassOptionId": "C",
+      "correctOptionId": "C",
+      "rationale": "按本题的「スケジュールの遅れに」，报告人已提到工期延误，否定的是恶劣天气对延误的影响。第3项确认进度有些落后，最贴合原句。另有版本使用「スケジュールになんら」，表示进度完全未受天气影响，那个版本才对应第2项。",
       "evidence": [
-        "スケジュールの遅れに天候不良の影響はありません"
+        "スケジュールの遅れに天候不良の影響はありません",
+        "スケジュールにちょっと遅れが出てるんですね"
       ],
-      "reviewMethod": "transcript-reasoning-and-second-reading",
-      "reviewedOn": "2026-11-05",
+      "reviewMethod": "transcript-and-matching-answer-key",
+      "reviewedOn": "2026-12-17",
       "images": [],
-      "audio": "audio/202507n1/22.mp3",
-      "candidates": [
-        "A",
-        "C"
-      ]
+      "audio": "audio/202507n1/22.mp3"
     },
     {
       "id": "imported:202507:N1:4:96999219998543:89",
@@ -1629,16 +1628,18 @@
       "questionNumber": 68,
       "sourceFile": "N1_2025年12月_lUZ711l1bB.json",
       "sourceHash": "6c351741a924208f86f8b70a712fdb35e31254b83ce8476e89a503dac4c0ee5d",
-      "status": "needs-image",
-      "firstPassOptionId": null,
-      "secondPassOptionId": null,
-      "correctOptionId": null,
-      "rationale": "需预约6月7、9、21、23、28、30日；四个选项仅数字，缺日历图无法对应选项。",
+      "status": "confirmed",
+      "firstPassOptionId": "C",
+      "secondPassOptionId": "C",
+      "correctOptionId": "C",
+      "rationale": "联席会议从6月9日起隔周三举行，先订9日和23日。因出差可能提前，再预订下一周的30日。每个会议周的周一还要开部门会，包括备用周，所以加订7日、21日和28日。只有第3张日历圈出这六天。",
       "evidence": [
-        "合同会議の週の月曜日も予約"
+        "隔週でお願いします。初回は 6 月 9 日です",
+        "念のため、翌週も抑えておいて",
+        "合同会議の週の月曜日も予約を入れてくれますか？23 日の次の週もね"
       ],
-      "reviewMethod": "transcript-reasoning-and-second-reading",
-      "reviewedOn": "2026-11-05",
+      "reviewMethod": "transcript-and-printed-figure",
+      "reviewedOn": "2026-12-17",
       "images": [
         "pic/120251268.jpg"
       ],
@@ -2173,16 +2174,18 @@
       "questionNumber": 73,
       "sourceFile": "N2_2025年12月_5evjFFhcZu.json",
       "sourceHash": "7a036f79beb37272c39a23838e3c1bd4c2777f91abccea1a9ebcd657f9b90094",
-      "status": "needs-image",
-      "firstPassOptionId": null,
-      "secondPassOptionId": null,
-      "correctOptionId": null,
-      "rationale": "已明确应先把沙拉分装小盘，但①②③④在配图中的任务对应关系未知。",
+      "status": "confirmed",
+      "firstPassOptionId": "B",
+      "secondPassOptionId": "B",
+      "correctOptionId": "B",
+      "rationale": "店长要求优先帮厨房，把午餐套餐的沙拉分盛到小盘里，对应图②。引导顾客和收盘子由店长负责，发菜单要等厨房忙完。",
       "evidence": [
-        "サラダを小さいお皿に盛って欲しい"
+        "キッチンの手伝いを優先してくれる",
+        "サラダを小さいお皿に盛って欲しい",
+        "キッチンが落ち着いたら"
       ],
-      "reviewMethod": "transcript-reasoning-and-second-reading",
-      "reviewedOn": "2026-11-05",
+      "reviewMethod": "transcript-and-printed-figure",
+      "reviewedOn": "2026-12-17",
       "images": [
         "pic/220251273.jpg"
       ],
@@ -2735,16 +2738,18 @@
       "questionNumber": 76,
       "sourceFile": "N3_2025年12月_JIcIGb0sPS.json",
       "sourceHash": "84d06e419e6b5dd8b1e29a0f52bda5a7f313037df2df93021a754b94b9d7c1ab",
-      "status": "needs-image",
-      "firstPassOptionId": null,
-      "secondPassOptionId": null,
-      "correctOptionId": null,
-      "rationale": "顺序为ひかり書店→みなとホテル→あおぞらきかい，但图中ア・イ・ウ对应地点未知。",
+      "status": "confirmed",
+      "firstPassOptionId": "C",
+      "secondPassOptionId": "C",
+      "correctOptionId": "C",
+      "rationale": "为了避开中午的拥堵，原本打算先去みなとホテル。女方随后提醒，ひかり書店要求一早送达。最终顺序是ひかり書店（イ）→みなとホテル（ウ）→あおぞらきかい（ア），对应第3项。",
       "evidence": [
+        "あおぞらきかい、ひかり書店、みなとホテル",
+        "ひかり書店から朝一番に届けてほしい",
         "みなとホテルの前にそっちですね"
       ],
-      "reviewMethod": "transcript-reasoning-and-second-reading",
-      "reviewedOn": "2026-11-05",
+      "reviewMethod": "transcript-and-printed-figure",
+      "reviewedOn": "2026-12-17",
       "images": [
         "pic/320251276.jpg"
       ],

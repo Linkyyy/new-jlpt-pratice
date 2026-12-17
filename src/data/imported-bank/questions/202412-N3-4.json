@@ -116,8 +116,9 @@
           "text": "イウエ"
         }
       ],
-      "correctOptionId": null,
+      "correctOptionId": "A",
       "explanation": [
+        "<p><strong>推导参考答案（非官方）</strong>：1</p><p>女生要先把印好的节目单带到体育馆，放在入口的接待桌上（イ），再帮忙摆椅子（ア）。乐器已经搬完，找老师商量是男生的任务。题目问的是任务组合，所以选「アイ」。</p><p>原文依据：プログラム印刷し終わったから持ってって；受付用のテーブルがあるからその上に置いといて；その後、一緒に椅子、並べてくれる？</p>",
         "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,575\" data-endtime=\"00:00:17,375\">大学の音楽クラブの部屋で女の学生と男の学生が話しています。女の学生はこの後、何をしなければなりませんか。</p><p class=\"moji-content\" data-starttime=\"00:00:18,775\" data-endtime=\"00:00:27,175\">女: 遅くなってごめん。明日のコンサートの準備、もう始まってるよね？みんなもう会場のほうに行ってる？</p><p class=\"moji-content\" data-starttime=\"00:00:27,450\" data-endtime=\"00:00:45,625\">男: あ、伊藤さん。みんな体育館に椅子を並べに行ったよ。伊藤さんも行ってくれる?今、ちょうどプログラム印刷し終わったから持ってって。体育館の入口に受付用のテーブルがあるからその上に置いといて。</p><p class=\"moji-content\" data-starttime=\"00:00:45,725\" data-endtime=\"00:00:46,600\">女:わかった。</p><p class=\"moji-content\" data-starttime=\"00:00:46,925\" data-endtime=\"00:00:49,800\">男:その後、一緒に椅子、並べてくれる？</p><p class=\"moji-content\" data-starttime=\"00:00:50,125\" data-endtime=\"00:00:56,625\">女: OK。楽器を運ぶのはその後?大きいのだけ今日のうちに運ぶんだよね？</p><p class=\"moji-content\" data-starttime=\"00:00:56,975\" data-endtime=\"00:01:08,250\">男:ああ、さっき体育館に行く人たちに最初に運んでもらった。僕は先生に明日のこと相談しに行ってから体育館に向かうね。</p><p class=\"moji-content\" data-starttime=\"00:01:08,800\" data-endtime=\"00:01:09,675\">女:わかった。</p><p class=\"moji-content\" data-starttime=\"00:01:15,350\" data-endtime=\"00:01:20,275\">女の学生はこの後、何をしなければなりませんか。</p>"
       ],
       "sourceQuestionNumber": 76,
@@ -1137,7 +1138,9 @@
         "images": [
           "pic/320241276.jpg"
         ],
-        "answerStatus": "pending"
+        "answerStatus": "inferred-reviewed",
+        "answerReviewFile": "src/data/listening-answer-review/entries.json",
+        "answerSourceHash": "a276efae9710834846e064aab2ea5e937b8b411221c03a5f6e8475bd399cbc2b"
       },
       {
         "id": "imported:202412:N3:4:136509385810843:77",

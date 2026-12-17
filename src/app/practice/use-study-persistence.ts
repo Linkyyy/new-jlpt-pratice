@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { PracticePaper } from "@/data/practice-papers";
 import { updateStudyAttempt, type StudyAttempt, type StudyPatch } from "@/lib/study-store";
 
-export function useStudyPersistence(attempt: StudyAttempt, questionId: string, state: Omit<StudyPatch, "questionIndex">, initialError: string | null = null) {
+export function useStudyPersistence(attempt: StudyAttempt, paper: PracticePaper, questionId: string, state: Omit<StudyPatch, "questionIndex">, initialError: string | null = null) {
   const previous = useRef<StudyPatch>(attempt);
   const [error, setError] = useState(initialError);
   const { answers, status, examStage, deadline, examDurationSeconds, examStartedAt, elapsedSeconds, timedOut, fontSize, mobileFontSize } = state;
@@ -16,10 +17,10 @@ export function useStudyPersistence(attempt: StudyAttempt, questionId: string, s
     if (!Object.keys(changes).length && status === old.status && questionIndex === old.questionIndex && examStage === old.examStage && deadline === old.deadline
       && examDurationSeconds === old.examDurationSeconds && examStartedAt === old.examStartedAt && elapsedSeconds === old.elapsedSeconds && timedOut === old.timedOut
       && fontSize === old.fontSize && mobileFontSize === old.mobileFontSize) return;
-    const result = updateStudyAttempt(attempt.id, { ...next, answers: changes });
+    const result = updateStudyAttempt(attempt.id, { ...next, answers: changes }, paper);
     if (result.ok) { previous.current = next; setError(null); }
     else setError(result.error);
-  }, [attempt.id, answers, status, questionIndex, examStage, deadline, examDurationSeconds, examStartedAt, elapsedSeconds, timedOut, fontSize, mobileFontSize]);
+  }, [attempt.id, paper, answers, status, questionIndex, examStage, deadline, examDurationSeconds, examStartedAt, elapsedSeconds, timedOut, fontSize, mobileFontSize]);
   useEffect(() => { save(); }, [save]);
   useEffect(() => {
     window.addEventListener("pagehide", save);

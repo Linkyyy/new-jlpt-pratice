@@ -74,8 +74,11 @@ export async function importListeningPractice({sourceDirectory=path.join(root,'s
       const key=prior.get(question.id)?.correctOptionId;
       if(question.correctOptionId===null&&key!=null){
         const priorMeta=priorMetadata.get(question.id),meta=bank.sourceMetadata.questions.find(row=>row.id===question.id);
-        // Inferences belong to the exact reviewed transcript and choice order.
-        if(priorMeta?.answerStatus==='inferred-reviewed'&&priorMeta.answerSourceHash!==listeningAnswerSourceHash(sourceQuestions.get(question.id)))continue;
+        // A numbered choice can refer to a diagram or to a spoken response.
+        if(priorMeta?.answerStatus==='inferred-reviewed'&&(
+          priorMeta.answerSourceHash!==listeningAnswerSourceHash(sourceQuestions.get(question.id))
+          ||priorMeta.audio!==meta.audio||JSON.stringify(priorMeta.images)!==JSON.stringify(meta.images)
+        ))continue;
         assert(question.options.some(option=>option.id===key));question.correctOptionId=key;
         meta.answerStatus=priorMeta?.answerStatus==='inferred-reviewed'?'inferred-reviewed':'source';
         if(priorMeta?.answerStatus==='inferred-reviewed'){

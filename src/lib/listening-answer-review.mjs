@@ -13,6 +13,8 @@ export function withReviewedListeningAnswer(question,source,review){
   if(!review || review.status!=='confirmed')return question;
   assert.equal(question.category,'听力');assert.equal(question.id,source.id);assert.equal(review.id,source.id);
   assert.equal(review.sourceHash,listeningAnswerSourceHash(source),'Listening source changed; review must be repeated');
+  if(review.images)assert.deepEqual(question.media?.images,review.images,'Reviewed listening image mapping changed');
+  if(review.audio)assert.equal(question.media?.audio,review.audio,'Reviewed listening recording changed');
   assert(review.correctOptionId && review.firstPassOptionId===review.correctOptionId && review.secondPassOptionId===review.correctOptionId,'Answer did not pass both readings');
   assert(question.options.some(option=>option.id===review.correctOptionId),'Reviewed answer is not an available option');
   assert(typeof review.rationale==='string'&&review.rationale.length>0,'Missing reasoning');

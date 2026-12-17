@@ -117,7 +117,21 @@ export function createStudyAttempt(paper: PracticePaper, mode: PracticeMode, exa
   const result = commit(data => ({ ...data, attempts: [...data.attempts, attempt] }));
   return { attempt, error: result.ok ? null : result.error };
 }
-export function updateStudyAttempt(id: string, patch: StudyPatch): StudyResult {
+// Save new listening keys alongside the next progress update. Restored random
+// papers can be reordered, so join by question ID and verify the option order.
+function withNewListeningKeys(attempt: StudyAttempt, paper?: PracticePaper) {
+  if (!paper || paper.id !== attempt.paperId || !attempt.questions.some(q => q.correctOptionId === null)) return attempt.questions;
+  const current = new Map(paper.questions.map(q => [q.id, q]));
+  return attempt.questions.map(saved => {
+    if (saved.category !== "听力" || saved.correctOptionId !== null || attempt.answers[saved.id]?.submitted) return saved;
+    const question = current.get(saved.id);
+    if (!question?.correctOptionId || question.category !== saved.category || question.level !== saved.level
+      || question.options.map(option => option.id).join() !== saved.optionIds.join()) return saved;
+    return { ...saved, correctOptionId: question.correctOptionId };
+  });
+}
+
+export function updateStudyAttempt(id: string, patch: StudyPatch, paper?: PracticePaper): StudyResult {
   const snapshot = readStudySnapshot();
   const current = snapshot.data.attempts.find(a => a.id === id);
   if (snapshot.error) return { ok: false, error: snapshot.error };
@@ -147,7 +161,7 @@ export function updateStudyAttempt(id: string, patch: StudyPatch): StudyResult {
         ...(answer.submitted ? { submittedAt: answers[key]?.submittedAt ?? now } : {}),
       };
     }
-    const next: StudyAttempt = { ...latest, ...patch, answers, updatedAt: now, completedAt: patch.status === "completed" ? now : null };
+    const next: StudyAttempt = { ...latest, ...patch, questions: withNewListeningKeys(latest, paper), answers, updatedAt: now, completedAt: patch.status === "completed" ? now : null };
     const meaningful = Object.keys(patch.answers).length > 0 || patch.status === "completed";
     return { ...data, attempts: data.attempts.map(a => a.id === id ? next : a), activityDays: meaningful ? [...new Set([...data.activityDays, studyDay()])].sort() : data.activityDays };
   });

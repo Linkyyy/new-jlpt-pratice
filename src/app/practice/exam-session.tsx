@@ -101,7 +101,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
   const submitAction = examStage === "written" ? "submit-written" : "submit";
   const submitLabel = examStage === "written" ? "提交笔试" : "交卷";
   const savedAnswers = useMemo(() => Object.fromEntries(Object.entries(answers).filter(([, id]) => id).map(([id, selectedOptionId]) => [id, { selectedOptionId: selectedOptionId!, submitted: finished }])), [answers, finished]);
-  const saveError = useStudyPersistence(attempt, question.id, {
+  const saveError = useStudyPersistence(attempt, paper, question.id, {
     answers: savedAnswers,
     status,
     examStage: status === "ready" ? undefined : examStage,

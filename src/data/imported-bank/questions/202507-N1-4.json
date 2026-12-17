@@ -865,8 +865,9 @@
           "text": "3"
         }
       ],
-      "correctOptionId": null,
+      "correctOptionId": "C",
       "explanation": [
+        "<p><strong>推导参考答案（非官方）</strong>：3</p><p>按本题的「スケジュールの遅れに」，报告人已提到工期延误，否定的是恶劣天气对延误的影响。第3项确认进度有些落后，最贴合原句。另有版本使用「スケジュールになんら」，表示进度完全未受天气影响，那个版本才对应第2项。</p><p>原文依据：スケジュールの遅れに天候不良の影響はありません；スケジュールにちょっと遅れが出てるんですね</p>",
         "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,450\" data-endtime=\"00:00:10,775\">工事の報告ですが。スケジュールの遅れに天候不良の影響はありません。</p><p class=\"moji-content\" data-starttime=\"00:00:12,225\" data-endtime=\"00:00:17,050\">1.困りましたね。すぐに対策を考えないとね。</p><p class=\"moji-content\" data-starttime=\"00:00:18,675\" data-endtime=\"00:00:23,800\">2.全く問題ないんですね。それは安心しました。</p><p class=\"moji-content\" data-starttime=\"00:00:25,400\" data-endtime=\"00:00:29,825\">3.スケジュールにちょっと遅れが出てるんですね。</p>"
       ],
       "sourceQuestionNumber": 88,
@@ -1445,7 +1446,9 @@
         "audio": "audio/202507n1/22.mp3",
         "audioMapping": "parent-order-convention",
         "images": [],
-        "answerStatus": "pending"
+        "answerStatus": "inferred-reviewed",
+        "answerReviewFile": "src/data/listening-answer-review/entries.json",
+        "answerSourceHash": "16109062233dbb2d0d7671d65879b5f0a126ac921e5f4b6a21ec1c4f48597c7e"
       },
       {
         "id": "imported:202507:N1:4:96999219998543:89",

@@ -25,16 +25,30 @@ function imageFixtures() {
   return { ...base, paper, previousPaper: base.paper, imageQuestions };
 }
 
-test("adding listening reference keys preserves the null-key grading snapshots of existing attempts",()=>{
+test("adding listening reference keys preserves grading for completed attempts including unanswered exam questions",()=>{
   const {paper,attempt,snapshot}=fixtures();
-  const saved={...attempt,questions:snapshot(paper.questions).map(q=>q.category==='听力'?{...q,correctOptionId:null}:q)};
+  const saved={...attempt,status:'completed',completedAt:2,deadline:null,questions:snapshot(paper.questions).map(q=>q.category==='听力'?{...q,correctOptionId:null}:q)};
   const bytes=JSON.stringify(saved),original=JSON.stringify(paper);
   const restored=restorePracticePaper(paper,saved,'exam');
   assert(restored);assert.equal(restored.questions.length,paper.questions.length);
-  assert.ok(restored.questions.filter(q=>q.category==='听力').every(q=>q.correctOptionId===null));
+  assert.ok(restored.questions.filter(q=>q.category==='听力').every(q=>q.correctOptionId===null && q.reviewOptionId==='A'));
   assert.equal(JSON.stringify(saved),bytes);assert.equal(JSON.stringify(paper),original);
   const changed=saved.questions.map((q,index)=>index===70?{...q,correctOptionId:'B'}:q);
   assert.equal(restorePracticePaper(paper,{...saved,questions:changed},'exam'),null);
+});
+
+test("only previously submitted answers remain ungraded when an old listening attempt resumes", () => {
+  const {paper,attempt,snapshot}=fixtures();
+  const saved={...attempt,mode:"practice",deadline:null,questions:snapshot(paper.questions).map(q=>q.category==="听力"?{...q,correctOptionId:null}:q),
+    answers:{q70:{selectedOptionId:"B",submitted:true},q71:{selectedOptionId:"B",submitted:false}}};
+  const resumed=restorePracticePaper(paper,saved,"practice");
+  assert.equal(resumed.questions[69].correctOptionId,null);
+  assert.equal(resumed.questions[69].reviewOptionId,"A");
+  assert.ok(resumed.questions.slice(70).every(q=>q.correctOptionId==="A" && q.reviewOptionId===undefined));
+  const exam=restorePracticePaper(paper,{...attempt,questions:saved.questions},"exam");
+  assert.ok(exam.questions.every(q=>q.correctOptionId==="A"));
+  const reordered=saved.questions.map((q,i)=>i===72?{...q,optionIds:["B","A"]}:q);
+  assert.equal(restorePracticePaper(paper,{...saved,questions:reordered},"practice"),null);
 });
 
 test("an exact snapshot returns the original paper reference", () => {

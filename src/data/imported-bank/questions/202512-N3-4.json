@@ -116,8 +116,9 @@
           "text": "イ → ア → ウ"
         }
       ],
-      "correctOptionId": null,
+      "correctOptionId": "C",
       "explanation": [
+        "<p><strong>推导参考答案（非官方）</strong>：3</p><p>为了避开中午的拥堵，原本打算先去みなとホテル。女方随后提醒，ひかり書店要求一早送达。最终顺序是ひかり書店（イ）→みなとホテル（ウ）→あおぞらきかい（ア），对应第3项。</p><p>原文依据：あおぞらきかい、ひかり書店、みなとホテル；ひかり書店から朝一番に届けてほしい；みなとホテルの前にそっちですね</p>",
         "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:08,752\" data-endtime=\"00:00:21,744\">印刷会社で女の人と男の人が商品の配達について話しています。男の人はどの順番で配達に行きますか。</p><p class=\"moji-content\" data-starttime=\"00:00:23,408\" data-endtime=\"00:00:27,738\">女：おはようございます。今日の午前の配達は3軒ですね。</p><p class=\"moji-content\" data-starttime=\"00:00:27,992\" data-endtime=\"00:00:33,648\">男：はい、初めて行くところばかりなんですが、どの順番で回ったらいいでしょうか？</p><p class=\"moji-content\" data-starttime=\"00:00:34,288\" data-endtime=\"00:00:50,864\">女：会社に近いところから行くなら、あおぞらきかい、ひかり書店、みなとホテルの順番がいいですが、うーん、みなとホテルの辺りは昼頃になると混んでくるから逆の順番で回った方がいいですね。</p><p class=\"moji-content\" data-starttime=\"00:00:51,248\" data-endtime=\"00:00:54,197\">男：じゃ、みなとホテルが1番ですね。</p><p class=\"moji-content\" data-starttime=\"00:00:54,197\" data-endtime=\"00:01:02,128\">女：あっ、昨日、ひかり書店から朝一番に届けてほしいって連絡がありませんでしたか？</p><p class=\"moji-content\" data-starttime=\"00:01:02,128\" data-endtime=\"00:01:06,736\">男：あ、すみません。みなとホテルの前にそっちですね。</p><p class=\"moji-content\" data-starttime=\"00:01:06,992\" data-endtime=\"00:01:10,768\">女：お願いします。じゃ、運転気を付けてくださいね。</p><p class=\"moji-content\" data-starttime=\"00:01:16,487\" data-endtime=\"00:01:21,072\">男の人はどの順番で配達に行きますか。</p>"
       ],
       "sourceQuestionNumber": 76,
@@ -1137,7 +1138,9 @@
         "images": [
           "pic/320251276.jpg"
         ],
-        "answerStatus": "pending"
+        "answerStatus": "inferred-reviewed",
+        "answerReviewFile": "src/data/listening-answer-review/entries.json",
+        "answerSourceHash": "84d06e419e6b5dd8b1e29a0f52bda5a7f313037df2df93021a754b94b9d7c1ab"
       },
       {
         "id": "imported:202512:N3:4:278442718494175:77",

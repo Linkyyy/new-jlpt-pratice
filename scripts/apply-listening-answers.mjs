@@ -43,7 +43,8 @@ export async function applyListeningAnswers({bankDirectory=path.join(root,'src/d
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const report=await applyListeningAnswers();
-  await fs.writeFile(path.join(root,'docs/listening-answer-review-2026-11-05.json'),JSON.stringify({version:1,answerSource:'transcript-inference',official:false,
-    reviewedAt:new Date().toISOString(),...report},null,2)+'\n');
+  const reviewedAt=new Date().toISOString();
+  await fs.writeFile(path.join(root,`docs/listening-answer-review-${reviewedAt.slice(0,10)}.json`),JSON.stringify({version:1,answerSource:'transcript-inference',official:false,
+    reviewedAt,...report},null,2)+'\n');
   console.log(JSON.stringify({filledNow:report.filledNow,confirmed:report.confirmed,pending:report.pending.length,papers:report.papers},null,2));
 }

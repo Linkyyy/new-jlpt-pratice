@@ -39,6 +39,28 @@ function controlledClock(initial = Date.parse("2026-10-16T00:00:00Z")) {
   return { Clock, tick: milliseconds => { now += milliseconds; return now; } };
 }
 
+test("resuming an ungraded listening paper saves new keys by ID without regrading locked answers", () => {
+  const items = ["one", "two", "three"].map(id => ({ ...paper.questions[0], id, category: "听力", correctOptionId: null }));
+  const old = { ...paper, id: "imported-N2-202607-listening", source: "imported", year: "202607", typeLabel: "听力", questions: items };
+  const updated = { ...old, questions: items.map((q, i) => ({ ...q, correctOptionId: i === 2 ? "B" : "A" })).reverse() };
+  const s = store(), attempt = s.api.createStudyAttempt(old, "practice").attempt;
+  const submitted = { selectedOptionId: "B", submitted: true };
+  assert.ok(s.api.updateStudyAttempt(attempt.id, { ...state(attempt), answers: {
+    one: submitted, two: { selectedOptionId: "A", submitted: false },
+  } }).ok);
+  const first = s.read().attempts[0].answers.one;
+  assert.ok(s.api.updateStudyAttempt(attempt.id, { ...state(attempt), status: "completed", answers: {
+    two: { selectedOptionId: "A", submitted: true }, three: submitted,
+  } }, updated).ok);
+  const restored = store(s.read()), saved = restored.read().attempts[0];
+  assert.deepEqual(saved.questions.map(q => q.correctOptionId), [null, "A", "B"]);
+  assert.deepEqual(saved.answers.one, first);
+  assert.equal(restored.api.studyScore(saved).correct, 2);
+  assert.equal(restored.api.studyScore(saved).pendingAnswers, 1);
+  assert.ok(restored.api.updateStudyAttempt(saved.id, state(saved), updated).ok);
+  assert.equal(restored.writes(), 0);
+});
+
 test("random practice URLs preserve the saved seed and restarting creates independent records", () => {
   const year = `random-${"a".repeat(32)}`, randomPaper = { ...paper, id: `N2-${year}-vocabulary`, year, periodLabel: "随机练习" };
   const s = store(), first = s.api.createStudyAttempt(randomPaper, "practice").attempt;

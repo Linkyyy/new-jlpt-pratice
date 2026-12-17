@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "answerSource": "transcript-inference",
+  "official": false,
+  "reviewedAt": "2026-12-17T05:49:03.198Z",
+  "filledNow": 5,
+  "confirmed": 236,
+  "pending": [],
+  "papers": [
+    {
+      "period": "202412",
+      "level": "N3",
+      "confirmed": 28,
+      "pending": 0
+    },
+    {
+      "period": "202507",
+      "level": "N1",
+      "confirmed": 30,
+      "pending": 0
+    },
+    {
+      "period": "202507",
+      "level": "N2",
+      "confirmed": 30,
+      "pending": 0
+    },
+    {
+      "period": "202512",
+      "level": "N1",
+      "confirmed": 30,
+      "pending": 0
+    },
+    {
+      "period": "202512",
+      "level": "N2",
+      "confirmed": 30,
+      "pending": 0
+    },
+    {
+      "period": "202512",
+      "level": "N3",
+      "confirmed": 28,
+      "pending": 0
+    },
+    {
+      "period": "202607",
+      "level": "N1",
+      "confirmed": 30,
+      "pending": 0
+    },
+    {
+      "period": "202607",
+      "level": "N2",
+      "confirmed": 30,
+      "pending": 0
+    }
+  ]
+}

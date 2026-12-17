@@ -3,10 +3,11 @@ import type { PracticePaper } from "@/data/practice-papers";
 import type { PracticeQuestion } from "@/data/practice-question";
 import type { StudyAttempt, StudyQuestion } from "./study-store";
 
-function matchesQuestions(saved: readonly StudyQuestion[], questions: readonly PracticeQuestion[]): boolean {
+function matchesQuestions(saved: readonly StudyQuestion[], questions: readonly PracticeQuestion[], allowNewListeningKeys = false): boolean {
   return saved.length === questions.length && saved.every((question, index) => {
     const next = questions[index];
-    return question.id === next.id && question.category === next.category && question.level === next.level && question.correctOptionId === next.correctOptionId
+    return question.id === next.id && question.category === next.category && question.level === next.level
+      && (question.correctOptionId === next.correctOptionId || allowNewListeningKeys && question.category === "听力" && question.correctOptionId === null)
       && question.optionIds.join() === next.options.map(option => option.id).join();
   });
 }
@@ -18,13 +19,17 @@ export function restorePracticePaper(paper: PracticePaper, attempt: StudyAttempt
     || paper.source !== "favorites" && !paper.id.endsWith(`-${attempt.type}`)) return null;
   if (matchesQuestions(attempt.questions, paper.questions)) return paper;
 
-  // Older listening attempts intentionally stored a null answer key. Preserve
-  // that grading snapshot after reference keys are added, while keeping review usable.
-  if (attempt.questions.length === paper.questions.length) {
-    const snapshotQuestions = paper.questions.map((question, index) => attempt.questions[index]?.correctOptionId === null && question.category === "听力"
-      ? { ...question, correctOptionId: null }
-      : question);
-    if (matchesQuestions(attempt.questions, snapshotQuestions)) return { ...paper, questions: snapshotQuestions };
+  // A missing key in an old attempt only freezes grading for answers already
+  // submitted. Drafts and unanswered questions use the current key on submission.
+  if (matchesQuestions(attempt.questions, paper.questions, true)) {
+    const questions = paper.questions.map((question, index) => {
+      const locked = attempt.status === "completed" || attempt.answers[question.id]?.submitted;
+      if (locked && attempt.questions[index].correctOptionId === null && question.correctOptionId !== null) {
+        return { ...question, reviewOptionId: question.correctOptionId, correctOptionId: null };
+      }
+      return question;
+    });
+    return { ...paper, questions };
   }
 
   if (paper.source === "favorites" || attempt.source === "favorites" || attempt.questions.length === 0) return null;

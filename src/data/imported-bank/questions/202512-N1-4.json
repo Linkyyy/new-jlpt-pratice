@@ -75,8 +75,9 @@
           "text": "4"
         }
       ],
-      "correctOptionId": null,
+      "correctOptionId": "C",
       "explanation": [
+        "<p><strong>推导参考答案（非官方）</strong>：3</p><p>联席会议从6月9日起隔周三举行，先订9日和23日。因出差可能提前，再预订下一周的30日。每个会议周的周一还要开部门会，包括备用周，所以加订7日、21日和28日。只有第3张日历圈出这六天。</p><p>原文依据：隔週でお願いします。初回は 6 月 9 日です；念のため、翌週も抑えておいて；合同会議の週の月曜日も予約を入れてくれますか？23 日の次の週もね</p>",
         "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:06,022\" data-endtime=\"00:00:11,833\">会社で、本社の営業部長とアシスタントの男の人が話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:12,397\" data-endtime=\"00:00:16,280\">男の人はどの日を予約しますか？</p><p class=\"moji-content\" data-starttime=\"00:00:17,436\" data-endtime=\"00:00:36,499\">女：吉田さん、6 月から水曜日に各支店の支店長と私たち本社営業部と合同で定例の営業会議を開きます。それで、6 月分の会議室の予約、お願いできますか？時間はまだ決まっていないから、ひとまず終日で。</p><p class=\"moji-content\" data-starttime=\"00:00:36,499\" data-endtime=\"00:00:42,244\">男：はい。定例ということは、毎週水曜日を抑えればよろしいでしょうか？</p><p class=\"moji-content\" data-starttime=\"00:00:42,244\" data-endtime=\"00:00:48,162\">女：あーすみません。隔週でお願いします。初回は 6 月 9 日です。</p><p class=\"moji-content\" data-starttime=\"00:00:48,162\" data-endtime=\"00:01:00,814\">男：6 月 9 日から 1 週間おきですね。あの、23 日ですが、先日部長、副部長の 24 日の海外出張が早まる可能性があると伺ったかと…</p><p class=\"moji-content\" data-starttime=\"00:01:00,814\" data-endtime=\"00:01:09,409\">女：あーそうでしたね。じゃあ、念のため、翌週も抑えておいて。出張の予定が確定したらお知らせします。</p><p class=\"moji-content\" data-starttime=\"00:01:09,409\" data-endtime=\"00:01:10,025\">男：はい。</p><p class=\"moji-content\" data-starttime=\"00:01:10,025\" data-endtime=\"00:01:24,701\">女：それから、合同会議の前に、私たち営業部内の打ち合わせも必要になるので、えっと、合同会議の週の月曜日も予約を入れてくれますか？23 日の次の週もね。</p><p class=\"moji-content\" data-starttime=\"00:01:24,701\" data-endtime=\"00:01:25,710\">男：承知しました。</p><p class=\"moji-content\" data-starttime=\"00:01:31,195\" data-endtime=\"00:01:34,945\">男の人はどの日を予約しますか？</p>"
       ],
       "sourceQuestionNumber": 68,
@@ -1209,7 +1210,9 @@
         "images": [
           "pic/120251268.jpg"
         ],
-        "answerStatus": "pending"
+        "answerStatus": "inferred-reviewed",
+        "answerReviewFile": "src/data/listening-answer-review/entries.json",
+        "answerSourceHash": "6c351741a924208f86f8b70a712fdb35e31254b83ce8476e89a503dac4c0ee5d"
       },
       {
         "id": "imported:202512:N1:4:69337192726774:69",

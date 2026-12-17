@@ -19,6 +19,8 @@ export interface PracticeQuestion {
   readonly prompt: string;
   readonly options: readonly PracticeOption[];
   readonly correctOptionId: OptionId | null;
+  /** Answer added after an ungraded attempt. Only reveal during review. */
+  readonly reviewOptionId?: OptionId;
   readonly explanation: readonly string[];
   readonly orderedSentence?: { readonly original: string; readonly translation: string };
   readonly instruction?: string;
