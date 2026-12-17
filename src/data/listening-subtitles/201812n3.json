@@ -290,7 +290,7 @@
 {"audio_file":"14.mp3","start_ms":62890,"end_ms":67040,"speaker":"女提问员","voice":"女","type":"question","text":"男の人が、会議について言いたいことは何ですか？","text_zh":"现在，一个男人会说什么？","text_en":"What do you think a man would say about a meeting?"},
 {"audio_file":"14.mp3","start_ms":69050,"end_ms":69380,"speaker":"男选项报号员","voice":"男","type":"option_number","text":"一。","text_zh":"选项1。","text_en":"Option 1."},
 {"audio_file":"14.mp3","start_ms":69380,"end_ms":69440,"speaker":"女选项报号员","voice":"女","type":"option_number","text":"1","text_zh":"选项1。","text_en":"Option 1."},
-{"audio_file":"14.mp3","start_ms":70410,"end_ms":71860,"speaker":"女选项朗读者","voice":"女","type":"option","text":".遅れて出席する2.","text_zh":"现在我们要来。","text_en":"I'm late for the party."},
+{"audio_file":"14.mp3","start_ms":70410,"end_ms":71860,"speaker":"女选项朗读者","voice":"女","type":"option","text":"遅れて出席する","text_zh":"会晚点参加会议","text_en":"Attend the meeting late"},
 {"audio_file":"14.mp3","start_ms":76170,"end_ms":77360,"speaker":"女选项朗读者","voice":"女","type":"option","text":"出席できない","text_zh":"我不能来。","text_en":"I can't be there."},
 {"audio_file":"14.mp3","start_ms":80450,"end_ms":80820,"speaker":"男选项报号员","voice":"男","type":"option_number","text":"3","text_zh":"选项3。","text_en":"Option 3."},
 {"audio_file":"14.mp3","start_ms":81790,"end_ms":83380,"speaker":"女选项朗读者","voice":"女","type":"option","text":".時間を変えてほしい","text_zh":"我希望你能改变时间。","text_en":"I want you to change the time."},

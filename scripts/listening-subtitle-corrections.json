@@ -37,16 +37,391 @@
     "202607n2/29.mp3": ["女电视播音员"]
   },
   "cueRepairs": {
+    "201007n1/18.mp3": {
+      "57930": ["女提问员", "question", "学長が言いたいのは、どのようなことですか。", "校长想表达的是什么？", "What does the university president want to convey?"],
+      "64390": ["女选项朗读者", "option", "社会人としての責任感を持ってほしい", "希望大家有社会责任感", "He wants them to be responsible members of society."],
+      "70170": ["女选项朗读者", "option", "社会のルールを守る人になってほしい", "希望大家遵守社会规则", "He wants them to follow the rules of society."],
+      "77150": ["女选项朗读者", "option", "意志を曲げない強い人になってほしい", "希望大家意志坚定，不轻易动摇", "He wants them to stand firm in their convictions."],
+      "84050": ["女选项朗读者", "option", "思いやりの心を持ってほしい", "希望大家懂得体谅别人", "He wants them to be considerate of others."]
+    },
+    "201007n2/14.mp3": {
+      "54270": ["女选项朗读者", "option", "仕事を続ける工夫", "坚持工作的办法", "Ways to keep working"]
+    },
+    "201007n2/15.mp3": {
+      "68710": ["女选项朗读者", "option", "小学生との交流会の内容", "与小学生交流会的内容", "Activities at the event with elementary school students"]
+    },
+    "201007n2/29.mp3": {
+      "102050": ["女选项朗读者", "option", "懐かしい子供の歌", "怀旧儿歌", "Nostalgic children’s songs"]
+    },
+    "201012n1/16.mp3": {
+      "57170": ["女选项朗读者", "option", "商品の数の確認", "核对商品数量", "Checking the number of items"],
+      "62090": ["女选项朗读者", "option", "価格の交渉", "商议价格", "Negotiating the price"],
+      "66670": ["男选项朗读者", "option", "配達日の変更", "更改送货日期", "Changing the delivery date"]
+    },
+    "201012n1/33.mp3": {
+      "98410": ["女选项朗读者", "option", "一番の人", "第1个人", "The person numbered 1", 99340],
+      "102530": ["女选项朗读者", "option", "二番の人", "第2个人", "The person numbered 2", 103400],
+      "106810": ["女选项朗读者", "option", "三番の人", "第3个人", "The person numbered 3", 107800],
+      "111150": ["女选项朗读者", "option", "四番の人", "第4个人", "The person numbered 4", 112120]
+    },
+    "201012n1/34.mp3": {
+      "103530": ["女选项朗读者", "option", "黒い服", "黑色衣服", "Black clothing"],
+      "107550": ["女选项朗读者", "option", "ピンクの服", "粉色衣服", "Pink clothing"]
+    },
+    "201012n2/24.mp3": {
+      "6090": ["男说话人", "prompt", "ああ、しまった。", "啊，糟了。", "Oh, no!"],
+      "7710": ["男说话人", "prompt", "うちに財布忘れてきちゃった。", "我把钱包忘在家里了。", "I left my wallet at home."],
+      "12930": ["女回应者", "option", "鍵閉めなくちゃダメじゃない。", "不锁门怎么行呢？", "You have to lock the door, you know."],
+      "16850": ["男选项报号员", "option_number", "2。", "选项2。", "Option 2."],
+      "18110": ["女回应者", "option", "大丈夫？", "你没事吧？", "Are you okay?"],
+      "19370": ["女回应者", "option", "貸そうか？", "要我借你点钱吗？", "Shall I lend you some money?"],
+      "23510": ["女回应者", "option", "え？", "咦？", "What?"],
+      "24110": ["女回应者", "option", "警察に届けなきゃ。", "得去报警才行。", "You need to report it to the police."]
+    },
+    "201012n2/26.mp3": {
+      "6150": ["男说话人", "prompt", "その計画は予算を考えるとやめざるを得ないな。", "考虑到预算，那个计划只能放弃了。", "Given our budget, we have no choice but to drop that plan."],
+      "12910": ["男选项报号员", "option_number", "1。", "选项1。", "Option 1."],
+      "14290": ["女回应者", "option", "十分な予算ですからね。", "毕竟预算很充足嘛。", "After all, we have plenty of money in the budget."],
+      "18150": ["男选项报号员", "option_number", "2。", "选项2。", "Option 2."],
+      "19390": ["女回应者", "option", "じゃあ、実行しましょう。", "那就实施吧。", "Then let's go ahead with it."],
+      "23210": ["男选项报号员", "option_number", "3。", "选项3。", "Option 3."],
+      "24530": ["女回应者", "option", "ええ、仕方ないですね。", "是啊，也没办法了。", "Yes, there's nothing we can do about it."]
+    },
+    "201012n2/30.mp3": {
+      "105970": ["女选项朗读者", "option", "1番の携帯電話", "1号手机", "Mobile phone number 1"],
+      "111770": ["女选项朗读者", "option", "2番の携帯電話", "2号手机", "Mobile phone number 2"],
+      "117830": ["女选项朗读者", "option", "3番の携帯電話", "3号手机", "Mobile phone number 3"],
+      "123650": ["女选项朗读者", "option", "4番の携帯電話", "4号手机", "Mobile phone number 4"]
+    },
+    "201107n1/14.mp3": {
+      "75390": ["女选项朗读者", "option", "伝統芸能の魅力", "传统表演艺术的魅力", "The appeal of traditional performing arts"],
+      "81190": ["女选项朗读者", "option", "伝統芸能の継承", "传统表演艺术的传承", "Passing on traditional performing arts"]
+    },
+    "201107n1/15.mp3": {
+      "58290": ["女选项朗读者", "option", "今後の経済政策", "今后的经济政策", "Future economic policy"],
+      "64070": ["男选项朗读者", "option", "資源価格の変動", "资源价格的波动", "Fluctuations in resource prices"]
+    },
+    "201107n1/17.mp3": {
+      "76680": ["男选项朗读者", "option", "シイタケの育て方", "香菇的栽培方法", "How to grow shiitake mushrooms"]
+    },
+    "201107n1/18.mp3": {
+      "94650": ["女选项朗读者", "option", "生活に役立つ科学技術", "有助于日常生活的科学技术", "Science and technology for everyday life"]
+    },
+    "201107n1/21.mp3": {
+      "5550": ["男说话人", "prompt", "明日の映画なんだけど、", "说到明天看电影的事，", "About the movie tomorrow,"],
+      "7450": ["男说话人", "prompt", "レポートやら実習やらで、それどころじゃなくなっちゃったんだ。", "我又要写报告又要实习，实在顾不上了。", "I'm so busy with reports and practical training that I can't spare the time."],
+      "12930": ["男选项报号员", "option_number", "1。", "选项1。", "Option 1."],
+      "14290": ["女回应者", "option", "きっと面白いよね。", "一定很有意思吧。", "I'm sure it'll be fun."],
+      "17590": ["男选项报号员", "option_number", "2。", "选项2。", "Option 2."],
+      "19610": ["女回应者", "option", "えー、行けないの？", "啊，你去不了吗？", "Oh, you can't go?"],
+      "20950": ["女回应者", "option", "残念。", "真遗憾。", "That's a shame."],
+      "23570": ["男选项报号员", "option_number", "3。", "选项3。", "Option 3."],
+      "24930": ["女回应者", "option", "忙しいのに、よく行ったね。", "你这么忙，居然还去了。", "I'm impressed you managed to go despite being so busy."]
+    },
+    "201107n1/34.mp3": {
+      "91150": ["男选项报号员", "option_number", "2。", "选项2。", "Option 2."],
+      "92530": ["女选项朗读者", "option", "配達ルート", "配送路线", "The delivery route"]
+    },
+    "201107n2/12.mp3": {
+      "66310": ["女选项朗读者", "option", "みかんを売るため", "为了卖橘子", "To sell mandarin oranges"]
+    },
     "201107n2/17.mp3": {
       "6050": ["女说话人", "prompt", "ねえ、映画が始まるまで、どっかで時間潰さない？", "电影开始前，找个地方打发时间吧？", "Shall we go somewhere to kill time before the movie starts?"],
       "11970": ["男选项报号员", "option_number", "1。", "选项1。", "Option 1."],
       "13390": ["男回应者", "option", "ずいぶん忙しそうじゃない？", "你看起来挺忙的嘛。", "You look pretty busy, don't you?"],
-      "16910": ["男回应者", "option", "2。駅前の店にならあると思うけどな。", "2。我想车站前的店里应该有。", "2. I think the shop in front of the station should have it."],
+      "16910": ["男回应者", "option", "駅前の店にならあると思うけどな。", "我想车站前的店里应该有。", "I think the shop in front of the station should have it."],
       "22510": ["男选项报号员", "option_number", "3。", "选项3。", "Option 3."],
       "23830": ["男回应者", "option", "じゃ、コーヒーでも飲みに行こうか？", "那去喝杯咖啡吧？", "Then shall we go for a coffee?"]
     },
+    "201107n2/28.mp3": {
+      "95690": ["女选项朗读者", "option", "一番の電子辞書", "1号电子词典", "The electronic dictionary numbered 1", 97200],
+      "101490": ["女选项朗读者", "option", "二番の電子辞書", "2号电子词典", "The electronic dictionary numbered 2", 102860],
+      "107390": ["女选项朗读者", "option", "三番の電子辞書", "3号电子词典", "The electronic dictionary numbered 3", 108880],
+      "113350": ["女选项朗读者", "option", "四番の電子辞書", "4号电子词典", "The electronic dictionary numbered 4", 114820]
+    },
+    "201107n2/29.mp3": {
+      "110190": ["女选项朗读者", "option", "子供が一緒に遊べるので、すぐに犬を飼う。", "因为孩子能和狗一起玩，所以马上养狗。", "Get a dog right away so the child can play with it.", 113700]
+    },
+    "201112n1/16.mp3": {
+      "78570": ["女选项朗读者", "option", "子どものおやつの必要性", "孩子吃点心的必要性", "Why children need snacks"],
+      "84930": ["女选项朗读者", "option", "正しい歯磨きの仕方", "正确的刷牙方法", "How to brush your teeth properly"]
+    },
+    "201112n1/17.mp3": {
+      "74630": ["女选项朗读者", "option", "人口増加が招く問題", "人口增长带来的问题", "Problems caused by population growth"],
+      "87110": ["女选项朗读者", "option", "少子化と雇用問題の関係", "少子化与就业问题的关系", "The link between falling birth rates and employment problems"]
+    },
+    "201112n1/33.mp3": {
+      "136550": ["女选项朗读者", "option", "学生パック", "学生套餐", "Student package"],
+      "141990": ["女选项朗读者", "option", "トラック便", "卡车运输", "Delivery by truck"],
+      "147290": ["女选项朗读者", "option", "鉄道便", "铁路运输", "Delivery by rail"],
+      "152610": ["女选项朗读者", "option", "エコノミー便", "经济运输", "Economy delivery"]
+    },
+    "201112n2/12.mp3": {
+      "69490": ["女选项朗读者", "option", "地図の書き方", "画地图的方法", "How to draw a map"]
+    },
+    "201112n2/16.mp3": {
+      "75470": ["女选项朗读者", "option", "本を読むことの重要性", "阅读的重要性", "The importance of reading"]
+    },
+    "201112n3/21.mp3": {
+      "5510": ["女说话人", "prompt", "この間頼んだ書類、できてる？", "上次拜托你的文件做好了吗？", "Have you finished the documents I asked you for the other day?"],
+      "9610": ["男选项报号员", "option_number", "1。", "选项1。", "Option 1."],
+      "10910": ["女回应者", "option", "もうできたんですか？", "您已经做好了吗？", "You've finished them already?"],
+      "14150": ["男选项报号员", "option_number", "2。", "选项2。", "Option 2."],
+      "15530": ["女回应者", "option", "すみません。", "对不起。", "I'm sorry."],
+      "16610": ["女回应者", "option", "今やっています。", "我正在做。", "I'm working on them now."],
+      "19650": ["男选项报号员", "option_number", "3。", "选项3。", "Option 3."],
+      "21130": ["女回应者", "option", "そこに置いといてください。", "请放在那里。", "Please leave them there."]
+    },
+    "201207n1/14.mp3": {
+      "75050": ["女选项朗读者", "option", "掃除機の価格", "吸尘器的价格", "The price of the vacuum cleaner"]
+    },
+    "201207n1/18.mp3": {
+      "78430": ["女选项朗读者", "option", "バスケットボールの練習", "篮球训练", "Basketball practice"]
+    },
+    "201207n1/34.mp3": {
+      "118510": ["女选项朗读者", "option", "ドアが二つの中古車", "两门二手车", "A used two-door car"]
+    },
+    "201207n2/28.mp3": {
+      "93130": ["女选项朗读者", "option", "文学", "文学", "Literature"],
+      "98050": ["女选项朗读者", "option", "音楽", "音乐", "Music"],
+      "103250": ["女选项朗读者", "option", "教育", "教育", "Education"]
+    },
+    "201207n3/13.mp3": {
+      "76270": ["女选项朗读者", "option", "留守の間に、泥棒に入られたから", "因为不在家时家里进了小偷", "Because a burglar broke in while no one was home.", 79640]
+    },
+    "201212n1/16.mp3": {
+      "69950": ["女选项朗读者", "option", "声の出し方と職業の関係", "发声方式与职业的关系", "The link between voice use and occupation"]
+    },
+    "201212n1/18.mp3": {
+      "109230": ["女选项朗读者", "option", "状況を客観的に分析すること", "客观分析形势", "Analyzing the situation objectively"]
+    },
+    "201212n1/33.mp3": {
+      "130510": ["女选项朗读者", "option", "一番の花", "1号花", "The flower numbered 1", 131500],
+      "135710": ["女选项朗读者", "option", "二番の花", "2号花", "The flower numbered 2", 136600],
+      "141030": ["女选项朗读者", "option", "三番の花", "3号花", "The flower numbered 3", 141980],
+      "146330": ["女选项朗读者", "option", "四番の花", "4号花", "The flower numbered 4", 147280]
+    },
+    "201212n2/13.mp3": {
+      "74050": ["女选项朗读者", "option", "出世魚の成長の仕方", "随生长阶段而改名的鱼是如何生长的", "Growth stages of fish known by different names as they mature"]
+    },
+    "201212n2/14.mp3": {
+      "66630": ["女选项朗读者", "option", "科学技術の進歩", "科学技术的进步", "Advances in science and technology"],
+      "72470": ["女选项朗读者", "option", "科学的なものの考え方", "科学的思维方式", "Scientific thinking"]
+    },
+    "201212n2/15.mp3": {
+      "64450": ["女选项朗读者", "option", "会社の売り上げ目標", "公司的销售目标", "The company's sales target"],
+      "70510": ["女选项朗读者", "option", "新製品の特徴", "新产品的特点", "Features of the new product"]
+    },
+    "201212n3/14.mp3": {
+      "77630": ["女选项朗读者", "option", "会議に出席する人", "参会人员", "Who will attend the meeting"]
+    },
+    "201307n1/18.mp3": {
+      "92870": ["女选项朗读者", "option", "斬新なアイデアを褒めるため。", "为了表扬她的新颖想法。", "To praise her innovative idea."],
+      "107410": ["女选项朗读者", "option", "プロジェクトについて意見を聞くため。", "为了听取她对项目的意见。", "To ask for her opinion on the project.", 110200]
+    },
+    "201307n1/33.mp3": {
+      "122250": ["女选项朗读者", "option", "一番のテレビ", "1号电视机", "The television numbered 1", 123480],
+      "127690": ["女选项朗读者", "option", "二番のテレビ", "2号电视机", "The television numbered 2", 128860],
+      "133350": ["女选项朗读者", "option", "三番のテレビ", "3号电视机", "The television numbered 3", 134540],
+      "138990": ["女选项朗读者", "option", "四番のテレビ", "4号电视机", "The television numbered 4", 140220]
+    },
+    "201307n3/13.mp3": {
+      "81290": ["男选项报号员", "option_number", "3。", "选项3。", "Option 3."],
+      "87810": ["男选项报号员", "option_number", "4。", "选项4。", "Option 4."]
+    },
+    "201312n2/14.mp3": {
+      "64250": ["女选项朗读者", "option", "最新の研究成果", "最新的研究成果", "The latest research findings"]
+    },
+    "201312n2/29.mp3": {
+      "128140": ["女选项朗读者", "option", "モデル1", "型号1", "Model 1"]
+    },
+    "201312n2/30.mp3": {
+      "108390": ["女选项朗读者", "option", "和食の店", "日料店", "A Japanese restaurant"]
+    },
+    "201407n1/15.mp3": {
+      "69830": ["女选项朗读者", "option", "舞台の衣装", "舞台服装", "Stage costumes"],
+      "75410": ["女选项朗读者", "option", "俳優の性格", "演员的性格", "The actor’s personality"]
+    },
+    "201407n1/19.mp3": {
+      "70930": ["女选项朗读者", "option", "大型スーパーの進出", "大型超市的进驻", "The arrival of a large supermarket"]
+    },
+    "201407n1/34.mp3": {
+      "145150": ["女选项朗读者", "option", "祭り保存会", "祭典保护会", "The festival preservation society"]
+    },
+    "201407n1/35.mp3": {
+      "92170": ["女提问员", "question", "講演会はどうすることにしましたか。", "演讲会决定怎么办？", "What have they decided to do about the lecture?"],
+      "98390": ["女选项朗读者", "option", "講演会の日を変更する", "更改演讲会日期", "Reschedule the lecture."],
+      "104790": ["女选项朗读者", "option", "山田先生に講演を録画してもらう", "请山田老师录制演讲", "Ask Professor Yamada to record the lecture."],
+      "112550": ["女选项朗读者", "option", "山田先生に講演者を紹介してもらう", "请山田老师推荐演讲者", "Ask Professor Yamada to recommend a speaker."],
+      "120530": ["女选项朗读者", "option", "関連分野の人に講演を依頼する", "请相关领域的人来演讲", "Invite someone from a related field to give a lecture.", 123520]
+    },
+    "201407n2/13.mp3": {
+      "81710": ["女选项朗读者", "option", "山田城に馬の像がある理由", "山田城里有马雕像的原因", "Why there is a horse statue at Yamada Castle"],
+      "88910": ["女选项朗读者", "option", "山田正宗の一生", "山田正宗的生平", "The life of Yamada Masamune"]
+    },
+    "201407n2/29.mp3": {
+      "125750": ["女选项朗读者", "option", "佐藤先生の授業", "佐藤老师的课", "Professor Sato’s class"]
+    },
+    "201407n3/13.mp3": {
+      "55550": ["男选项报号员", "option_number", "2。", "选项2。", "Option 2."],
+      "56950": ["女选项朗读者", "option", "明日の天気", "明天的天气", "Tomorrow’s weather"]
+    },
+    "201412n1/17.mp3": {
+      "65070": ["女提问员", "question", "今日の授業でこのあと主に何について勉強しますか。", "接下来的课主要学习什么？", "What will they mainly study next in class?"],
+      "71730": ["男选项报号员", "option_number", "1。", "选项1。", "Option 1."],
+      "73290": ["女选项朗读者", "option", "この小説に描かれている時代の背景", "这部小说描写的时代背景", "The historical setting of the novel"],
+      "86810": ["女选项朗读者", "option", "働く女性の服装の歴史", "职业女性着装的历史", "The history of clothing worn by working women"]
+    },
+    "201412n2/30.mp3": {
+      "127890": ["女选项朗读者", "option", "お墓の掃除を手伝うサービス", "协助清扫墓地的服务", "A service that helps clean graves"]
+    },
+    "201412n3/13.mp3": {
+      "65110": ["男选项朗读者", "option", "営業日が変わること", "营业日期的变更", "A change in the days the store is open"]
+    },
+    "201412n3/15.mp3": {
+      "78130": ["女选项朗读者", "option", "日本料理用の包丁を作る理由", "制作日式料理用菜刀的原因", "Why he makes knives for Japanese cooking"],
+      "84850": ["女选项朗读者", "option", "いいナイフを作るためにしていること", "为制作好刀所做的努力", "What he does to make good knives"]
+    },
+    "201507n1/14.mp3": {
+      "72170": ["女选项朗读者", "option", "猫の愛情表現の方法", "猫表达爱意的方式", "How cats show affection"]
+    },
+    "201507n1/15.mp3": {
+      "76290": ["女选项朗读者", "option", "商品開発の裏話", "产品开发的幕后故事", "The story behind the product’s development"]
+    },
+    "201507n1/16.mp3": {
+      "72730": ["男选项朗读者", "option", "優勝した時の感動", "夺冠时的激动心情", "The thrill of winning the championship"]
+    },
+    "201507n2/12.mp3": {
+      "70170": ["女选项朗读者", "option", "田舎暮らしの楽しみ方", "如何享受乡村生活", "How to enjoy life in the countryside"]
+    },
+    "201507n2/30.mp3": {
+      "94930": ["女提问员", "question", "父親への退職祝いに何をすることにしましたか。", "他们决定怎么为父亲庆祝退休？", "What have they decided to do to celebrate their father’s retirement?"],
+      "101090": ["男选项报号员", "option_number", "1。", "选项1。", "Option 1."],
+      "102530": ["女选项朗读者", "option", "家族で国内旅行をする。", "全家一起在国内旅行。", "Take a family trip within the country."],
+      "107690": ["女选项朗读者", "option", "家族で海外旅行をする。", "全家一起出国旅行。", "Take a family trip abroad."],
+      "114110": ["男选项报号员", "option_number", "3。", "选项3。", "Option 3."],
+      "115350": ["女选项朗读者", "option", "カメラをプレゼントする。", "送一台相机。", "Give him a camera."],
+      "121250": ["女选项朗读者", "option", "写真館で記念写真を撮る。", "去照相馆拍纪念照。", "Have a commemorative photo taken at a studio."]
+    },
+    "201512n1/19.mp3": {
+      "70210": ["女选项朗读者", "option", "着物の染みを取る伝統的な方法", "去除和服污渍的传统方法", "A traditional way to remove stains from a kimono"]
+    },
+    "201512n1/34.mp3": {
+      "135530": ["女选项朗读者", "option", "小道", "小道", "Komichi"]
+    },
+    "201512n3/13.mp3": {
+      "75470": ["女选项朗读者", "option", "山に登る時の注意点", "登山时的注意事项", "Things to keep in mind when climbing a mountain"]
+    },
+    "201512n3/14.mp3": {
+      "79810": ["女选项朗读者", "option", "一緒に映画を作りたい", "想一起拍电影", "She wants to make a movie together"]
+    },
+    "201512n3/15.mp3": {
+      "70610": ["女选项朗读者", "option", "古い図書館を別の場所に移す計画", "将老图书馆迁往别处的计划", "A plan to relocate the old library"]
+    },
+    "201607n1/14.mp3": {
+      "80250": ["女选项朗读者", "option", "気を使ってばかりで居心地がよくない", "总要顾虑别人，住得不自在", "He feels uncomfortable because he constantly has to be considerate of others."],
+      "86010": ["男选项报号员", "option_number", "2。", "选项2。", "Option 2."],
+      "87390": ["女选项朗读者", "option", "気を使うこともあるが悪くはない", "有时需要顾及别人，但还不错", "He sometimes has to be considerate of others, but it is not bad."]
+    },
+    "201612n1/16.mp3": {
+      "81650": ["女选项朗读者", "option", "昔の人々の暮らしを展示する目的。", "展示古人生活的目的。", "The purpose of displaying how people lived in the past."]
+    },
+    "201612n1/34.mp3": {
+      "145230": ["女选项朗读者", "option", "さわやか堂", "爽快堂", "Sawayakado"]
+    },
+    "201612n2/13.mp3": {
+      "79990": ["女选项朗读者", "option", "シャンプーの販売実績", "洗发水的销售业绩", "Shampoo sales figures"]
+    },
+    "201612n2/14.mp3": {
+      "64350": ["女选项朗读者", "option", "子育てにおける絵本の役割", "绘本在育儿中的作用", "The role of picture books in raising children"],
+      "71230": ["女选项朗读者", "option", "子供が絵本を好きな理由", "孩子喜欢绘本的原因", "Why children like picture books"]
+    },
+    "201612n3/13.mp3": {
+      "82430": ["女选项朗读者", "option", "左利き用の道具の特徴", "左撇子专用工具的特点", "Features of tools for left-handed people"]
+    },
+    "201707n1/16.mp3": {
+      "72610": ["女提问员", "question", "部長はどのような意見ですか。", "部长持什么意见？", "What is the department head’s opinion?"],
+      "83870": ["男选项报号员", "option_number", "2。", "选项2。", "Option 2."],
+      "85190": ["女选项朗读者", "option", "ポスターも商品のラベルも変更しない", "海报和商品标签都不改", "Change neither the poster nor the product label."],
+      "90950": ["男选项报号员", "option_number", "3。", "选项3。", "Option 3."],
+      "92390": ["女选项朗读者", "option", "ポスターは変更するが、商品のラベルは変更しない", "修改海报，不改商品标签", "Change the poster but keep the product label."]
+    },
+    "201707n1/33.mp3": {
+      "124250": ["女选项朗读者", "option", "弁当を販売する", "出售便当", "Sell boxed lunches"]
+    },
+    "201707n2/29.mp3": {
+      "138070": ["女选项朗读者", "option", "ボウリング", "保龄球", "Bowling"]
+    },
+    "201707n3/15.mp3": {
+      "76590": ["女选项朗读者", "option", "祭りを始めた理由", "开始举办祭典的原因", "Why the festival was started"]
+    },
+    "201712n1/13.mp3": {
+      "24690": ["女说话人", "speech", "古い建築物には独特な味がありますし、放置されていた空き家が再生することで、防犯上の不安も解消されます。", "老建筑有独特的韵味，闲置的空屋得到再利用，也能消除治安方面的隐患。", "Old buildings have a charm of their own, and restoring vacant homes also eases concerns about crime."],
+      "57630": ["女提问员", "question", "市の職員は、何について話していますか。", "市政府职员在谈论什么？", "What is the city official talking about?"],
+      "64270": ["女选项朗读者", "option", "古い民家を改築しないで保存する意義", "不改建而保留老民宅的意义", "The importance of preserving old houses without remodeling them"],
+      "71490": ["女选项朗读者", "option", "古い民家の住みやすさ", "老民宅的居住舒适度", "How comfortable old houses are to live in"],
+      "77490": ["女选项朗读者", "option", "古い民家を再利用するメリット", "再利用老民宅的好处", "The benefits of reusing old houses"],
+      "82790": ["女选项朗读者", "option", "古い民家を再生することの難しさ", "修复老民宅的难度", "The difficulty of restoring old houses"]
+    },
+    "201712n1/32.mp3": {
+      "166350": ["女选项朗读者", "option", "桜デパート", "樱百货商店", "Sakura Department Store"],
+      "171730": ["女选项朗读者", "option", "国際文化センター", "国际文化中心", "International Cultural Center"]
+    },
+    "201712n2/14.mp3": {
+      "72790": ["女选项朗读者", "option", "子供が不安を感じる原因", "孩子感到不安的原因", "Why children feel anxious"]
+    },
+    "201712n2/16.mp3": {
+      "61050": ["女提问员", "question", "市長はごみ処理場の建設についてどう言っていますか。", "市长对建设垃圾处理厂怎么说？", "What does the mayor say about building the waste treatment plant?"],
+      "67370": ["男选项报号员", "option_number", "1。", "选项1。", "Option 1."],
+      "68870": ["女选项朗读者", "option", "これまでの計画通りに建設する", "按原计划建设", "Build it as originally planned."]
+    },
+    "201712n3/13.mp3": {
+      "66530": ["女选项朗读者", "option", "この動物園が人気のある理由", "这家动物园受欢迎的原因", "Why this zoo is popular"]
+    },
+    "201807n1/14.mp3": {
+      "72110": ["女选项朗读者", "option", "災害時に備えた地域の取り組み", "社区的防灾措施", "Local disaster preparedness efforts"]
+    },
     "201807n1/7.mp3": {
       "55530": ["女说话人", "speech", "まあね。", "也是。", "That's true."]
+    },
+    "201807n2/27.mp3": {
+      "123070": ["女选项朗读者", "option", "緑ホテル", "绿酒店", "Midori Hotel"]
+    },
+    "201807n3/15.mp3": {
+      "61950": ["女选项朗读者", "option", "自転車旅行に便利な旅館", "方便骑行者入住的旅馆", "An inn catering to cyclists"]
+    },
+    "201812n1/14.mp3": {
+      "87890": ["男选项报号员", "option_number", "2。", "选项2。", "Option 2."],
+      "89370": ["女选项朗读者", "option", "問題点はないが、導入しなくてもいい", "没有问题，但没必要引进", "There are no problems, but there is no need to introduce it."],
+      "95150": ["男选项报号员", "option_number", "3。", "选项3。", "Option 3."],
+      "96570": ["女选项朗读者", "option", "問題点を改善してから導入したほうがいい", "最好先解决问题，再引进", "It should be introduced after the problems have been resolved."],
+      "102830": ["男选项报号员", "option_number", "4。", "选项4。", "Option 4."],
+      "104250": ["女选项朗读者", "option", "問題点があり、導入自体をやめたほうがいい", "存在问题，最好放弃引进", "There are problems, so the plan to introduce it should be dropped."]
+    },
+    "201812n2/27.mp3": {
+      "122070": ["女选项朗读者", "option", "東公園", "东公园", "East Park"],
+      "127350": ["女选项朗读者", "option", "西公園", "西公园", "West Park"]
+    },
+    "201812n2/28.mp3": {
+      "136030": ["女选项朗读者", "option", "公共施設を見物客に開放する", "向观众开放公共设施", "Open public facilities to spectators."],
+      "158050": ["女选项朗读者", "option", "花火のプログラムを一部と二部に分ける", "把烟花表演分为两场", "Divide the fireworks display into two parts.", 161140]
+    },
+    "201812n3/14.mp3": {
+      "70410": ["女选项朗读者", "option", "遅れて出席する", "会晚点参加会议", "Attend the meeting late"]
+    },
+    "201907n1/18.mp3": {
+      "65550": ["女选项朗读者", "option", "新製品の販売開始", "新产品开售", "The launch of a new product"]
+    },
+    "201907n2/11.mp3": {
+      "62290": ["女选项朗读者", "option", "この仕事の魅力", "这份工作的魅力", "The appeal of this job"],
+      "66890": ["男选项报号员", "option_number", "2。", "选项2。", "Option 2."],
+      "68210": ["女选项朗读者", "option", "この仕事の大変さ", "这份工作的辛苦之处", "The challenges of this job"]
+    },
+    "201907n2/14.mp3": {
+      "96890": ["男选项报号员", "option_number", "4。", "选项4。", "Option 4."]
+    },
+    "201907n3/14.mp3": {
+      "68110": ["女选项朗读者", "option", "森の生き物", "森林里的生物", "Living things in the forest"]
     },
     "201907n3/23.mp3": {
       "5310": ["男说话人", "prompt", "加藤さん", "加藤，", "Kato,"],
@@ -62,9 +437,85 @@
       "93250": ["男说话人", "speech", "なるほど、早速やってみます。", "原来如此，我马上试试。", "I see. I'll try that right away."],
       "101730": ["女提问员", "question_repeat", "男の人はこの後何をしますか。", "男士接下来要做什么？", "What will the man do next?"]
     },
+    "201912n2/13.mp3": {
+      "60770": ["女选项朗读者", "option", "動物園の設備の改善", "改善动物园的设施", "Improvements to zoo facilities"]
+    },
+    "201912n2/28.mp3": {
+      "117330": ["女选项朗读者", "option", "予定通りの日時で行われる。", "按原定时间举行。", "It will take place as scheduled."],
+      "122880": ["女选项朗读者", "option", "今日時間を変えて行われる。", "改在今天的其他时间举行。", "It will take place at a different time today.", 125940],
+      "129050": ["女选项朗读者", "option", "明日の同じ時間に延期される。", "推迟到明天同一时间。", "It will be postponed until the same time tomorrow.", 132640]
+    },
+    "202012n1/18.mp3": {
+      "53380": null,
+      "59450": ["女提问员", "question", "院長は何について話していますか。", "院长在谈论什么？", "What is the hospital director talking about?"]
+    },
+    "202012n1/32.mp3": {
+      "33510": null
+    },
+    "202012n2/13.mp3": {
+      "67190": ["女提问员", "question", "女の人は何について話していますか。", "女士在谈论什么？", "What is the woman talking about?"],
+      "72310": ["女选项朗读者", "option", "山に登ることの魅力", "爬山的魅力", "The appeal of mountain climbing"],
+      "78650": ["女选项朗读者", "option", "転職を成功させる方法", "成功跳槽的方法", "How to change jobs successfully"],
+      "86470": ["女选项朗读者", "option", "写真家になったきっかけ", "成为摄影师的契机", "What led her to become a photographer"],
+      "92710": ["女选项朗读者", "option", "珍しい花の写真を撮る苦労", "拍摄稀有花卉的辛苦", "The difficulties of photographing rare flowers"]
+    },
+    "202012n3/15.mp3": {
+      "77070": ["女选项朗读者", "option", "けがをしないための工夫", "预防受伤的方法", "Ways to prevent injuries"],
+      "83390": ["女选项朗读者", "option", "体にいい食事のとり方", "健康的饮食方式", "How to eat healthily"]
+    },
+    "202107n1/33.mp3": {
+      "159910": ["女选项朗读者", "option", "リラックスできる体操", "放松身心的体操", "Exercises to help you relax"]
+    },
+    "202107n2/15.mp3": {
+      "80200": ["女选项朗读者", "option", "蟻が植物の種を運ぶ理由", "蚂蚁搬运植物种子的原因", "Why ants carry plant seeds", 84120]
+    },
+    "202107n2/16.mp3": {
+      "65990": ["女提问员", "question", "議員が言いたいことは何ですか。", "议员想表达什么？", "What point is the council member making?"],
+      "70390": ["男选项报号员", "option_number", "1。", "选项1。", "Option 1."],
+      "71730": ["女选项朗读者", "option", "競技場を建て替えるべきだ。", "应该重建体育场。", "The stadium should be rebuilt."],
+      "76570": ["男选项报号员", "option_number", "2。", "选项2。", "Option 2."],
+      "77930": ["女选项朗读者", "option", "選手の宿泊施設を作るべきだ。", "应该为运动员建住宿设施。", "Accommodation should be built for the athletes."],
+      "83290": ["男选项报号员", "option_number", "3。", "选项3。", "Option 3."],
+      "84810": ["女选项朗读者", "option", "古い道路や橋を整備すべきだ。", "应该整修老旧的道路和桥梁。", "Old roads and bridges should be improved."]
+    },
+    "202107n3/15.mp3": {
+      "65710": ["女选项朗读者", "option", "チョコレートの原料", "巧克力的原料", "Ingredients used to make chocolate"]
+    },
+    "202112n1/17.mp3": {
+      "65350": ["女选项朗读者", "option", "犬の行動", "狗的行为", "Dog behavior"]
+    },
+    "202112n3/14.mp3": {
+      "72970": ["女选项朗读者", "option", "できるだけ運動をしたほうがいい", "最好尽量多运动", "It is best to exercise as much as possible.", 75260]
+    },
+    "202207n1/16.mp3": {
+      "101250": ["女选项朗读者", "option", "採用選考の過程で重視していること", "招聘时看重的因素", "What matters when selecting candidates"],
+      "108150": ["女选项朗读者", "option", "入社前に勉強してほしいこと", "希望新人入职前学习的内容", "What new hires should study before joining"],
+      "115130": ["女选项朗读者", "option", "最近の就職希望者の傾向", "近期求职者的特点", "Recent trends among job seekers"]
+    },
+    "202207n1/17.mp3": {
+      "70750": ["女选项朗读者", "option", "売買における禁止事項", "买卖中的禁止事项", "Prohibited buying and selling practices"]
+    },
+    "202212n1/28.mp3": {
+      "115710": ["女选项朗读者", "option", "市の広報誌で募集する回数を増やす", "增加在市政宣传刊物上招募的次数", "Advertise more often in the city newsletter."],
+      "121590": ["女选项朗读者", "option", "教え方のマニュアルを作る", "制作教学手册", "Create a teaching manual."]
+    },
+    "202307n2/15.mp3": {
+      "53770": ["女提问员", "question", "校長の言いたいことは何ですか。", "校长想说什么？", "What does the principal want to say?"],
+      "58110": ["男选项报号员", "option_number", "1。", "选项1。", "Option 1."],
+      "59570": ["女选项朗读者", "option", "社会と教育の変化", "社会和教育的变化", "Changes in society and education"],
+      "64230": ["女选项朗读者", "option", "新しい校舎のイメージ", "新校舍的构想", "The vision for the new school building"],
+      "71670": ["女选项朗读者", "option", "卒業生の活躍", "毕业生的成就", "The achievements of the graduates"],
+      "76230": ["女选项朗读者", "option", "新校舎のための寄付の依頼", "请求为新校舍捐款", "An appeal for donations for the new school building"]
+    },
     "202307n2/29.mp3": {
       "140950": null,
       "142210": ["女提问员", "question", "女の学生はどの映画を選びましたか。", "女学生选了哪部电影？", "Which movie did the female student choose?"]
+    },
+    "202312n2/13.mp3": {
+      "89450": ["女选项朗读者", "option", "移住についての注意点", "移居时的注意事项", "What to consider when relocating"]
+    },
+    "202312n2/28.mp3": {
+      "133110": ["女选项朗读者", "option", "人形劇", "木偶戏", "A puppet show"]
     },
     "202407n2/12.mp3": {
       "2310": ["女旁白", "context", "ラジオで歯医者が話しています。", "牙医正在电台讲话。", "A dentist is speaking on the radio."],
@@ -72,8 +523,125 @@
       "6930": ["女说话人", "speech", "歯は毎日の生活と関わっています。", "牙齿与日常生活息息相关。", "Teeth play a part in our everyday lives."],
       "10730": ["女说话人", "speech", "歯が健康でものがよく噛めれば、消化を助け、全身に栄養を届けることができます。", "牙齿健康、能充分咀嚼食物，就能帮助消化，为全身输送营养。", "Healthy teeth let us chew well, aiding digestion and delivering nutrients throughout the body."],
       "34560": null,
-      "40550": ["女提问员", "question", "歯医者は何について話していますか。", "牙医在谈论什么？", "What is the dentist talking about?", 43480],
-      "45260": ["女选项朗读者", "option", "1. 歯の構造　2. 歯の役割　3. 歯の正しいケアの仕方　4. 歯の病気の原因", "1. 牙齿的结构　2. 牙齿的作用　3. 正确护理牙齿的方法　4. 牙病的原因", "1. Tooth structure　2. The role of teeth　3. Proper dental care　4. Causes of dental disease", 65400]
+      "40550": ["女提问员", "question", "歯医者は何について話していますか。", "牙医在谈论什么？", "What is the dentist talking about?", 43480]
+    },
+    "202407n3/13.mp3": {
+      "30050": ["女说话人", "speech", "姪っ子さん、いくつ？", "你侄女多大了？", "How old is your niece?"],
+      "31920": ["男说话人", "speech", "四歳になったところ。", "刚满四岁。", "She just turned four.", 34060],
+      "35130": ["男说话人", "speech", "それで「ありがとう」って受け取ったら、姪が", "我说着“谢谢”接过来，侄女就说，", "When I took it and said thank you, my niece said,"],
+      "40470": ["男说话人", "speech", "「ありがとうって言ってくれて、ありがとう」って言ったんだよ。", "“谢谢你对我说谢谢。”", "“Thank you for saying thank you.”"],
+      "45770": ["男说话人", "speech", "笑顔で。", "她还笑着呢。", "With a smile."],
+      "47350": ["男说话人", "speech", "もう涙が出そうになったよ。", "我眼泪都快出来了。", "I almost cried."],
+      "52410": ["男说话人", "speech", "その言葉がね、心に残ってるんだ。", "那句话一直留在我心里。", "Those words have stayed with me.", 56060],
+      "57570": ["女说话人", "speech", "気づかされるよね、大切なことに。", "这让人意识到什么才重要啊。", "It reminds you of what really matters."],
+      "61050": ["男说话人", "speech", "そうなんだよ。", "就是啊。", "Exactly."],
+      "62710": ["男说话人", "speech", "まだ四歳なのに。", "明明才四岁呢。", "And she is only four."],
+      "70150": ["女提问员", "question", "男の人が言いたいことは何ですか。", "男士想表达什么？", "What does the man want to say?"],
+      "76350": ["女选项朗读者", "option", "姪がプレゼントを喜んでくれた", "侄女很喜欢礼物", "His niece was delighted with the present."],
+      "83030": ["女选项朗读者", "option", "姪の笑顔がかわいかった", "侄女的笑容很可爱", "His niece had a lovely smile."],
+      "89490": ["女选项朗读者", "option", "姪と遊んで楽しかった", "和侄女玩得很开心", "He enjoyed playing with his niece."],
+      "96050": ["女选项朗读者", "option", "姪の言葉に感動した", "侄女的话让他感动", "He was moved by his niece’s words."]
+    },
+    "202407n3/14.mp3": {
+      "70690": ["女选项朗读者", "option", "家で仕事をすることの良い点と悪い点", "在家工作的优缺点", "The advantages and disadvantages of working from home", 75580],
+      "78550": ["男选项报号员", "option_number", "4。", "选项4。", "Option 4."],
+      "79950": ["女选项朗读者", "option", "ストレスを感じる人の特徴", "感到压力的人的特点", "Characteristics of people who feel stressed"]
+    },
+    "202407n3/15.mp3": {
+      "88170": ["男选项报号员", "option_number", "3。", "选项3。", "Option 3."],
+      "89670": ["女选项朗读者", "option", "今日の練習の内容", "今天的练习内容", "The content of today’s practice"]
+    },
+    "202407n3/28.mp3": {
+      "6310": ["女说话人", "prompt", "この洗濯機、買って20年でしょ？", "这台洗衣机买了有二十年了吧？", "It's been twenty years since we bought this washing machine, hasn't it?"],
+      "10370": ["女说话人", "prompt", "いつ壊れてもおかしくないよね。", "随时坏掉都不奇怪吧。", "It could break down any day now, couldn't it?"],
+      "16290": ["男回应者", "option", "いつ壊れたの？", "什么时候坏的？", "When did it break down?"],
+      "20790": ["男回应者", "option", "よく壊れないで動いてるよね。", "它还能好好地运转，真不容易啊。", "It's amazing that it's still running without breaking down."],
+      "26230": ["男回应者", "option", "とうとう壊れちゃったんだね。", "终于还是坏了啊。", "So it finally broke down."],
+      "36830": ["女旁白", "context", "これで、聴解試験を終わります。", "听力考试到此结束。", "This concludes the listening test."]
+    },
+    "202412n1/16.mp3": {
+      "59330": ["女选项朗读者", "option", "発酵食品に含まれる成分", "发酵食品所含的成分", "Substances found in fermented foods"]
+    },
+    "202412n2/13.mp3": {
+      "72090": ["女选项朗读者", "option", "ハチミツに含まれる栄養", "蜂蜜中的营养成分", "Nutrients in honey"]
+    },
+    "202507n1/21.mp3": {
+      "14130": ["男回应者", "option", "どうしたんだろうね。", "不知道发生了什么事。", "I wonder what happened."],
+      "18330": ["男回应者", "option", "しばらくは体育館にいたんだね。", "他在体育馆待了一会儿啊。", "So he stayed in the gym for a while."],
+      "24010": ["男回应者", "option", "体育館に入って来なかったの？", "他没进体育馆吗？", "Didn't he come into the gym?"]
+    },
+    "202507n1/28.mp3": {
+      "122790": ["女选项朗读者", "option", "一番コース", "1号路线", "The course numbered 1", 123800],
+      "129510": ["女选项朗读者", "option", "二番コース", "2号路线", "The course numbered 2", 130460],
+      "135910": ["女选项朗读者", "option", "三番コース", "3号路线", "The course numbered 3", 136880],
+      "142870": ["女选项朗读者", "option", "四番コース", "4号路线", "The course numbered 4", 143800]
+    }
+  },
+  "timedReplacements": {
+    "201107n1/34.mp3": {
+      "from": 96510,
+      "through": 105380,
+      "cues": [
+        [96510, 99873, "女选项朗读者", "option", "荷物を積み込む時間", "装货时间", "The time for loading packages"],
+        [102550, 105380, "女选项朗读者", "option", "朝の出勤時間", "早上的上班时间", "The morning start time"]
+      ]
+    },
+    "201207n1/34.mp3": {
+      "from": 123470,
+      "through": 126700,
+      "cues": [
+        [123470, 126700, "女选项朗读者", "option", "ドアが二つの新車", "两门新车", "A new two-door car"],
+        [129710, 133080, "女选项朗读者", "option", "ドアが四つの中古車", "四门二手车", "A used four-door car"],
+        [136230, 139450, "女选项朗读者", "option", "ドアが四つの新車", "四门新车", "A new four-door car"]
+      ]
+    },
+    "201307n3/14.mp3": {
+      "from": 68530,
+      "through": 68840,
+      "cues": [
+        [68530, 72430, "女选项朗读者", "option", "面接の練習の仕方", "练习面试的方法", "How to practice for the interview"]
+      ]
+    },
+    "201812n2/13.mp3": {
+      "from": 75890,
+      "through": 76180,
+      "cues": [
+        [75890, 79495, "女选项朗读者", "option", "高齢者への多様なサービス", "为老年人提供的多种服务", "A variety of services for older people"]
+      ]
+    },
+    "202012n2/28.mp3": {
+      "from": 87410,
+      "through": 96780,
+      "cues": [
+        [87410, 90260, "女选项朗读者", "option", "店員二人だけ", "只有两名店员", "Only the two employees"],
+        [92965, 97030, "女选项朗读者", "option", "店長と男の店員一人", "店长和一名男店员", "The manager and one male employee"],
+        [99735, 103360, "女选项朗读者", "option", "店長と店員二人", "店长和两名店员", "The manager and both employees"]
+      ]
+    },
+    "202107n2/16.mp3": {
+      "from": 91730,
+      "through": 94420,
+      "cues": [
+        [90230, 94685, "女选项朗读者", "option", "別の自治体で大会を行うべきだ。", "应该由其他地方政府举办比赛。", "The event should be held in a different municipality."]
+      ]
+    },
+    "202407n2/12.mp3": {
+      "from": 45260,
+      "through": 65400,
+      "cues": [
+        [45260, 48100, "女选项朗读者", "option", "歯の構造", "牙齿的结构", "Tooth structure"],
+        [50805, 53370, "女选项朗读者", "option", "歯の役割", "牙齿的作用", "The role of teeth"],
+        [56075, 59730, "女选项朗读者", "option", "歯の正しいケアの仕方", "正确护理牙齿的方法", "Proper dental care"],
+        [62445, 65640, "女选项朗读者", "option", "歯の病気の原因", "牙病的原因", "Causes of dental disease"]
+      ]
+    },
+    "202507n1/21.mp3": {
+      "from": 5730,
+      "through": 13780,
+      "cues": [
+        [5625, 9500, "女说话人", "prompt", "さっき先輩が体育館に入ってくるなり出てっちゃったよ。", "刚才学长一进体育馆就出去了。", "My senior walked straight back out of the gym just now, as soon as he came in."],
+        [11525, 13780, "男回应者", "option", "すぐに？", "这么快？", "Right away?"]
+      ]
     }
   }
 }

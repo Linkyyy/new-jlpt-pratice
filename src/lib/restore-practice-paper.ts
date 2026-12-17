@@ -19,10 +19,19 @@ export function restorePracticePaper(paper: PracticePaper, attempt: StudyAttempt
     || paper.source !== "favorites" && !paper.id.endsWith(`-${attempt.type}`)) return null;
   if (matchesQuestions(attempt.questions, paper.questions)) return paper;
 
+  // These two three-choice sections used to include a fourth placeholder.
+  // Preserve the exact option list of existing attempts, including a possible D answer.
+  const originalQuestions = paper.questions.map((question, index) => {
+    if (question.category !== "听力" || question.options.length !== 3
+      || attempt.questions[index]?.optionIds.join() !== "A,B,C,D"
+      || !/^audio\/(?:201107n2\/(?:1[7-9]|2[0-7])|202407n3\/1[6-9])\.mp3$/.test(question.media?.audio ?? "")) return question;
+    return { ...question, options: [...question.options, { id: "D" as const, label: "4", text: "4" }] };
+  });
+
   // A missing key in an old attempt only freezes grading for answers already
   // submitted. Drafts and unanswered questions use the current key on submission.
-  if (matchesQuestions(attempt.questions, paper.questions, true)) {
-    const questions = paper.questions.map((question, index) => {
+  if (matchesQuestions(attempt.questions, originalQuestions, true)) {
+    const questions = originalQuestions.map((question, index) => {
       const locked = attempt.status === "completed" || attempt.answers[question.id]?.submitted;
       if (locked && attempt.questions[index].correctOptionId === null && question.correctOptionId !== null) {
         return { ...question, reviewOptionId: question.correctOptionId, correctOptionId: null };

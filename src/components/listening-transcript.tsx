@@ -24,6 +24,7 @@ const CueText = memo(function CueText({ cue, currentAsk }: { cue: ListeningCue; 
     : voice ? t(voice[1] === "男" ? "男声" : "女声") : label;
   return <>
     <span className="listening-speaker" title={title}>{label}</span>
+    {cue.optionNumber && <span className="listening-option-number">{cue.optionNumber}</span>}
     <span className="question-text min-w-0 flex-1 break-words">
       <span lang="ja" data-ja-lookup=""><JapaneseWordText text={cue.text} /></span>
       {currentAsk && <span className="ml-2 rounded bg-indigo-100 px-1.5 py-0.5 text-xs font-semibold text-indigo-800">{t("本题提问")}</span>}

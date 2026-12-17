@@ -375,7 +375,7 @@
 {"audio_file":"18.mp3","start_ms":51960,"end_ms":52020,"speaker":"未知说话人","voice":"未知","type":"speech","text":"ア","text_zh":"现在，我知道。","text_en":"I'm not."},
 {"audio_file":"18.mp3","start_ms":58110,"end_ms":62120,"speaker":"女提问员","voice":"女","type":"question","text":"ナウンサーは、東電気の何について話していますか？","text_zh":"现在，你在说什么？","text_en":"What are you talking about, the East Electric?"},
 {"audio_file":"18.mp3","start_ms":64130,"end_ms":64480,"speaker":"男选项报号员","voice":"男","type":"option_number","text":"1","text_zh":"选项1。","text_en":"Option 1."},
-{"audio_file":"18.mp3","start_ms":65550,"end_ms":67640,"speaker":"女选项朗读者","voice":"女","type":"option","text":".新製品の販売開始2.","text_zh":"开始销售新产品。","text_en":"Starting sales of new products."},
+{"audio_file":"18.mp3","start_ms":65550,"end_ms":67640,"speaker":"女选项朗读者","voice":"女","type":"option","text":"新製品の販売開始","text_zh":"新产品开售","text_en":"The launch of a new product"},
 {"audio_file":"18.mp3","start_ms":71950,"end_ms":74500,"speaker":"女选项朗读者","voice":"女","type":"option","text":"業務提携している会社との合併","text_zh":"公司与公司的合并","text_en":"Mergers with business partners"},
 {"audio_file":"18.mp3","start_ms":77670,"end_ms":78040,"speaker":"男选项报号员","voice":"男","type":"option_number","text":"3","text_zh":"选项3。","text_en":"Option 3."},
 {"audio_file":"18.mp3","start_ms":79090,"end_ms":81200,"speaker":"女选项朗读者","voice":"女","type":"option","text":".パソコン事業の方針転換","text_zh":"现在，我们需要一个新的技术。","text_en":"The computer business policy shift."},

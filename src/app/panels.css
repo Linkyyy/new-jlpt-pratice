@@ -687,6 +687,12 @@ body:has(dialog:modal) { overflow: hidden; }
   color: var(--accent-text);
 }
 .listening-transcript li[data-playing] { box-shadow: inset 3px 0 var(--accent-solid); }
+.listening-option-number {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.listening-transcript li[aria-current] .listening-option-number { color: inherit; }
 .listening-speaker {
   flex: none;
   min-width: 2.4em;

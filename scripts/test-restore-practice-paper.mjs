@@ -58,6 +58,25 @@ test("an exact snapshot returns the original paper reference", () => {
   assert.equal(restorePracticePaper(favorites, { ...attempt, paperId: favorites.id, source: "favorites", questions: snapshot(favorites.questions) }, "exam"), favorites);
 });
 
+test("existing four-choice attempts survive corrections to the two three-choice listening sections", () => {
+  const {paper,attempt,snapshot}=fixtures();
+  for(const [period,level,first,last] of [["201107","N2",92,102],["202407","N3",89,92]]){
+    const bank=JSON.parse(fs.readFileSync(new URL(`../src/data/imported-bank/questions/${period}-${level}-4.json`,import.meta.url)));
+    const questions=bank.questions.filter(q=>q.sourceQuestionNumber>=first&&q.sourceQuestionNumber<=last);
+    assert.equal(questions.length,last-first+1);
+    assert.ok(questions.every(q=>q.options.length===3&&q.correctOptionId!=="D"));
+    const current={...paper,id:`imported-${level}-${period}-listening`,year:period,level,questions};
+    const saved={...attempt,paperId:current.id,type:"listening",level,year:period,
+      questions:snapshot(questions).map(q=>({...q,optionIds:["A","B","C","D"]})),
+      answers:{[questions[0].id]:{selectedOptionId:"D",submitted:true}}};
+    const restored=restorePracticePaper(current,saved,"exam");
+    assert.ok(restored.questions.every(q=>q.options[3]?.id==="D"));
+    assert.ok(questions.every(q=>q.options.length===3));
+    const other={...current,questions:questions.map(q=>({...q,media:{audio:"audio/202607n1/20.mp3"}}))};
+    assert.equal(restorePracticePaper(other,saved,"exam"),null);
+  }
+});
+
 test("exact snapshots reject scoring metadata changes even when answer keys match", () => {
   const { paper, attempt, snapshot } = fixtures();
   const exact = { ...attempt, questions: snapshot(paper.questions) };

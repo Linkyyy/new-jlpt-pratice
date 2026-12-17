@@ -488,7 +488,7 @@
 {"audio_file":"30.mp3","start_ms":111070,"end_ms":115320,"speaker":"男说话人","voice":"男","type":"speech","text":"今回はすぐ取り掛かれて、需要の広がりが期待できるものにしよう。","text_zh":"现在我们要做一个可以预期的需求扩张的东西。","text_en":"So let's get this thing started right away, and we can expect the demand to expand."},
 {"audio_file":"30.mp3","start_ms":121310,"end_ms":124520,"speaker":"女提问员","voice":"女","type":"question","text":"今回、どのサービスをすることになりましたか？","text_zh":"现在我们要做什么服务？","text_en":"What kind of service are you going to do this time?"},
 {"audio_file":"30.mp3","start_ms":126530,"end_ms":126840,"speaker":"男选项报号员","voice":"男","type":"option_number","text":"1","text_zh":"选项1。","text_en":"Option 1."},
-{"audio_file":"30.mp3","start_ms":127890,"end_ms":130020,"speaker":"女选项朗读者","voice":"女","type":"option","text":".お墓の掃除を手伝うサービス2.","text_zh":"服务2. 帮助我们清理坟墓。","text_en":"Service Two, helping clean the grave."},
+{"audio_file":"30.mp3","start_ms":127890,"end_ms":130020,"speaker":"女选项朗读者","voice":"女","type":"option","text":"お墓の掃除を手伝うサービス","text_zh":"协助清扫墓地的服务","text_en":"A service that helps clean graves"},
 {"audio_file":"30.mp3","start_ms":134270,"end_ms":135940,"speaker":"女选项朗读者","voice":"女","type":"option","text":"買い物を手伝うサービス","text_zh":"为了帮助我们购物","text_en":"I'm here to help you shop."},
 {"audio_file":"30.mp3","start_ms":138950,"end_ms":139300,"speaker":"男选项报号员","voice":"男","type":"option_number","text":"3","text_zh":"选项3。","text_en":"Option 3."},
 {"audio_file":"30.mp3","start_ms":140350,"end_ms":142300,"speaker":"女选项朗读者","voice":"女","type":"option","text":".高齢者を介護するサービス","text_zh":"医疗保健服务","text_en":"Services for the elderly."},

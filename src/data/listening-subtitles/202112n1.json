@@ -323,7 +323,7 @@
 {"audio_file":"17.mp3","start_ms":58430,"end_ms":58820,"speaker":"男选项报号员","voice":"男","type":"option_number","text":"1","text_zh":"选项1。","text_en":"Option 1."},
 {"audio_file":"17.mp3","start_ms":59830,"end_ms":61120,"speaker":"女选项朗读者","voice":"女","type":"option","text":".犬と猫の歌","text_zh":"狗和猫的歌曲。","text_en":"A song of dogs and cats."},
 {"audio_file":"17.mp3","start_ms":64090,"end_ms":64380,"speaker":"男选项报号员","voice":"男","type":"option_number","text":"2","text_zh":"选项2。","text_en":"Option 2."},
-{"audio_file":"17.mp3","start_ms":65350,"end_ms":66480,"speaker":"女选项朗读者","voice":"女","type":"option","text":".犬の行動3.","text_zh":"狗的行为3.","text_en":"- What's the matter?"},
+{"audio_file":"17.mp3","start_ms":65350,"end_ms":66480,"speaker":"女选项朗读者","voice":"女","type":"option","text":"犬の行動","text_zh":"狗的行为","text_en":"Dog behavior"},
 {"audio_file":"17.mp3","start_ms":70850,"end_ms":72440,"speaker":"女选项朗读者","voice":"女","type":"option","text":"犬と人の関係","text_zh":"狗与人之间的关系","text_en":"The relationship between dogs and people."},
 {"audio_file":"17.mp3","start_ms":75450,"end_ms":75760,"speaker":"男选项报号员","voice":"男","type":"option_number","text":"4","text_zh":"选项4。","text_en":"Option 4."},
 {"audio_file":"17.mp3","start_ms":76790,"end_ms":78460,"speaker":"女选项朗读者","voice":"女","type":"option","text":".犬と天気の関係","text_zh":"狗和天气的关系。","text_en":"Dogs and the weather."},

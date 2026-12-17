@@ -35,6 +35,7 @@ function loadTs(filename){
       case 'src/components/passage-translation':return {default:()=>null};
       case 'src/data/passage-translation':return {};
     }
+    if(id.endsWith('.mjs'))return require(`../${id}`);
     if(id.endsWith('.json'))return {default:require(`../${id}`)};
     return loadTs(id+(id.startsWith('src/components/')?'.tsx':'.ts'));
   }
@@ -71,7 +72,7 @@ test('every supported bank recording has ordered trilingual cues, including shuf
   const {groups}=require('../src/data/imported-bank/index.json');
   const catalog=require('../src/data/listening-subtitle-index.json');
   const missing=[],seen=new Set(),papers=new Set();
-  let count=0,shared=0,totalCues=0;
+  let count=0,shared=0,totalCues=0,playable=0,options=0;
   for(const {file} of groups.filter(group=>group.type==='listening')){
     const {questions}=require('../src/data/imported-bank/questions/'+file);
     if(!questions.length)continue;
@@ -102,24 +103,107 @@ test('every supported bank recording has ordered trilingual cues, including shuf
       if(seen.has(source.reference))continue;
       seen.add(source.reference);
       const rows=exam.subtitles.filter(r=>r.audio_file===source.file);
-      assert.ok(rows.length&&rows.length===track.cues.length,source.reference);
+      const three=track.section===4||(track.section===5&&exam.level==='N3');
+      const expectedCount=ask||track.section<3?0:three?3:4;
+      if(expectedCount)assert.equal(q.options.length,expectedCount,q.id);
+      const numbered=track.cues.filter(c=>c.optionNumber!==undefined);
+      assert.deepEqual(Array.from(numbered,c=>c.optionNumber),[1,2,3,4].slice(0,expectedCount),source.reference);
+      options+=numbered.length;
+      playable+=track.cues.length;
+      const bodies=expectedCount?rows.filter(r=>r.type!=='option_number'):rows;
+      assert.equal(track.cues.length,bodies.length,source.reference);
       totalCues+=rows.length;
+      let next=0;
       for(const [i,cue] of track.cues.entries()){
         assert.ok((track.cues[i-1]?.end??0)<=cue.start&&cue.start<cue.end&&cue.end<=track.duration,q.id);
-        assert.equal(cue.start,rows[i].start_ms/1000);
-        assert.equal(cue.end,rows[i].end_ms/1000);
+        assert.equal(cue.start,rows[next].start_ms/1000,q.id);
+        if(rows[next]!==bodies[i])assert.ok(cue.optionNumber,q.id);
+        next=rows.indexOf(bodies[i],next)+1;
+        assert.equal(cue.end,bodies[i].end_ms/1000,q.id);
+        assert.equal(cue.speaker,bodies[i].speaker,q.id);
+        assert.equal(cue.zh,bodies[i].text_zh,q.id);
+        assert.equal(cue.en,bodies[i].text_en,q.id);
+        if(cue.optionNumber){
+          assert.equal(bodies[i].type,'option',q.id);
+          assert.doesNotMatch(cue.text,/^[.。]|^[1-4一二三四][.。]?$|^[1-4][.。]/u,q.id);
+          assert.equal(cueIndexAt(track.cues,bodies[i].start_ms/1000),i,q.id);
+        }
         assert.equal(cueIndexAt(track.cues,cue.start),i);
         assert.equal(sentenceSeek(track.cues,cue.start).index,i);
         assert.ok(cue.text.trim()&&cue.zh.trim()&&cue.en.trim()&&cue.speakerLabel.trim(),q.id);
       }
+      assert.equal(next,rows.length,q.id);
     }
   }
   assert.deepEqual(missing.sort(),[
-    'imported:201207:N2:4:2800:87','imported:201512:N3:4:8079:95',
     'imported:201807:N1:4:4758:104','imported:201807:N1:4:4759:105','imported:201912:N2:4:993:82',
   ]);
   assert.deepEqual(Object.keys(catalog).sort(),[...papers].sort());
-  assert.deepEqual([papers.size,count,seen.size,shared,totalCues],[92,2865,2802,63,43684]);
+  assert.deepEqual([papers.size,count,seen.size,shared,totalCues,playable,options],[92,2867,2804,63,43675,38300,5526]);
+});
+
+test('spoken answer numbers share a single playable, translatable row with the body, even when the last marker is missing',async()=>{
+  const {default:Transcript}=loadTs('src/components/listening-transcript.tsx');
+  const {loadListeningTrack,cueIndexAt,sentenceSeek}=loadTs('src/data/listening-subtitles.ts');
+  const track=await loadListeningTrack({reference:'audio/201712n1/13.mp3',file:'13.mp3'});
+  assert.deepEqual(Array.from(track.cues.slice(-4),c=>[c.optionNumber,c.start,c.end,c.text]),[
+    [1,62.89,67.2,'古い民家を改築しないで保存する意義'],
+    [2,70.17,73.12,'古い民家の住みやすさ'],
+    [3,76.09,79.84,'古い民家を再利用するメリット'],
+    [4,82.79,86.96,'古い民家を再生することの難しさ'],
+  ]);
+  for(const t of [62.89,63.22,64.27,67.19]){
+    assert.equal(cueIndexAt(track.cues,t),8);
+    assert.equal(sentenceSeek(track.cues,t).index,8);
+  }
+  const html=renderToStaticMarkup(React.createElement(Transcript,{track,current:11,playing:true,continuous:true}));
+  const rows=html.split('<li ').slice(1);
+  assert.equal(rows.length,12);
+  for(const [i,row] of rows.slice(-4).entries()){
+    assert.ok(row.includes(`class="listening-option-number">${i+1}</span>`));
+    assert.ok(row.includes(`data-ja-lookup="">${track.cues[i+8].text}</span>`));
+    assert.equal(row.match(/aria-label="显示本句译文"/g)?.length,1);
+  }
+});
+
+test('answer numbers preserve numbers inside the original text and do not renumber follow-up sentences',async()=>{
+  const {loadListeningTrack}=loadTs('src/data/listening-subtitles.ts');
+  const track=(paper,file)=>loadListeningTrack({reference:'audio/'+paper+'/'+file,file});
+  const model=await track('201312n2','29.mp3');
+  assert.deepEqual(Array.from(model.cues.slice(-4),c=>c.text),['モデル1','モデル2','モデル3','モデル4']);
+  const response=await track('202607n1','26.mp3');
+  assert.deepEqual(Array.from(response.cues.slice(-4),c=>c.optionNumber),[1,2,undefined,3]);
+  const dentist=await track('202407n2','12.mp3');
+  assert.equal(dentist.incomplete,false);
+  assert.deepEqual(Array.from(dentist.cues.slice(-4),c=>c.start),[45.26,50.805,56.075,62.445]);
+});
+
+test('revised tracks restore the festival and pen questions without reusing another transcript',async()=>{
+  const {listeningSource,loadListeningTrack}=loadTs('src/data/listening-subtitles.ts');
+  async function track(paper,number,file){
+    const {questions}=require(`../src/data/imported-bank/questions/${paper}-4.json`);
+    const source=listeningSource(questions.find(q=>q.sourceQuestionNumber===number));
+    assert.equal(source.file,file);
+    return loadListeningTrack(source);
+  }
+  const festival=await track('201207-N2',87,'12.mp3');
+  const pen=await track('201512-N3',95,'21.mp3');
+  const dinner=await track('201512-N3',98,'24.mp3');
+  assert.deepEqual([festival,pen,dinner].map(t=>[t.number,t.duration,t.cues.length,t.draft]),
+    [[1,84,11,false],[2,23,5,false],[5,26.201,5,false]]);
+  assert.equal(festival.cues[2].speakerLabel,'播音员');
+  const third=festival.cues.find(cue=>cue.optionNumber===3);
+  assert.equal(third.text,'夏祭りの延期');
+  assert.equal(third.start,74.67);
+  assert.match(pen.cues[1].text,/ペンか何かない/);
+  assert.equal(pen.cues[1].start,5.85);
+  assert.equal(pen.cues.find(cue=>cue.optionNumber===1).text,'鉛筆ならあるけど。');
+  assert.match(dinner.cues[1].text,/食事に誘って/);
+  assert.equal(dinner.cues[1].start,6.02);
+  const vacuum=await track('201207-N1',84,'14.mp3');
+  assert.equal(vacuum.draft,true);
+  assert.ok(vacuum.cues.some(cue=>cue.text.includes('掃除機')));
+  assert.equal((await track('201512-N3',94,'20.mp3')).draft,true);
 });
 
 test('recording identity prevents mismatched subjects, years, tracks and mislabeled speakers',async()=>{
@@ -139,7 +223,7 @@ test('recording identity prevents mismatched subjects, years, tracks and mislabe
   assert.equal(shared.ask,2);
   const track=await loadListeningTrack(listeningSource(question('201907-N3',97)));
   assert.ok(track.draft);
-  assert.deepEqual(Array.from(track.cues,c=>c.speakerLabel),['Q','男','男','男','Q','女','Q','女','Q','女']);
+  assert.deepEqual(Array.from(track.cues,c=>c.speakerLabel),['Q','男','男','男','女','女','女']);
   assert.equal(track.cues[1].en,'Kato,');
   const intro=await loadListeningTrack(listeningSource(require('../src/data/imported-bank/questions/202607-N2-4.json').questions.at(-1)));
   assert.equal(intro.cues.find(c=>c.speaker==='女电视播音员').speakerLabel,'播音员');
@@ -183,7 +267,7 @@ test('all 29 recordings use Q for narration, roles for monologues and numbering 
     }
   }
   assert.equal(seen.size,29);
-  assert.deepEqual(totals,{narration:158,monologue:42,dialogue:230});
+  assert.deepEqual(totals,{narration:101,monologue:42,dialogue:230});
 });
 
 test('a lecture before a dialogue keeps the teacher role and a multi-line reply keeps its speaker',async()=>{
@@ -191,7 +275,7 @@ test('a lecture before a dialogue keeps the teacher role and a multi-line reply 
   const {loadListeningTrack}=loadTs('src/data/listening-subtitles.ts');
   for(const [file,expected] of [
     ['2.mp3',['Q','Q','Q',...Array(5).fill('导游'),'Q']],
-    ['26.mp3',['Q','男','Q','女','Q','女','女','Q','女']],
+    ['26.mp3',['Q','男','女','女','女','女']],
     ['29.mp3',['Q',...Array(11).fill('教师'),'女','男','男','女','男','男','男','男','女','女','女','女','男','女','女','女','Q','Q','Q','Q']],
   ]){
     const track=await loadListeningTrack({reference:'audio/202607n1/'+file,file});
@@ -227,7 +311,7 @@ test('every cue displays a localized speaker badge while preserving its styling 
   }
 });
 
-test('all 30 questions use the correct recording, timing, speaker and both translations across 430 non-overlapping cues',async()=>{
+test('all 30 questions retain source timing, speaker and translations when 430 rows form 373 playable sentences',async()=>{
   const {listeningSource,loadListeningTrack,cueIndexAt}=loadTs('src/data/listening-subtitles.ts');
   const {questions}=require('../src/data/imported-bank/questions/202607-N1-4.json');
   const exam=require('../src/data/listening-subtitles/202607n1.json');
@@ -237,12 +321,14 @@ test('all 30 questions use the correct recording, timing, speaker and both trans
     const source=listeningSource(question);
     assert.equal(source.reference,question.media.audio);
     const track=await loadListeningTrack(source);
-    const original=exam.subtitles.filter(row=>'audio/202607n1/'+row.audio_file===question.media.audio);
+    const raw=exam.subtitles.filter(row=>'audio/202607n1/'+row.audio_file===question.media.audio);
+    const original=raw.filter(row=>row.type!=='option_number');
     assert.ok(track.cues.length>0);
     assert.equal(track.cues.length,original.length);
     for(const [index,cue] of track.cues.entries()){
       assert.ok(cue.start>=(track.cues[index-1]?.end ?? 0) && cue.start<cue.end && cue.end<=track.duration);
-      assert.equal(cue.start,original[index].start_ms/1000);
+      const before=raw[raw.indexOf(original[index])-1];
+      assert.equal(cue.start,(before?.type==='option_number'?before:original[index]).start_ms/1000);
       assert.equal(cue.end,original[index].end_ms/1000);
       assert.equal(cue.text,original[index].text);
       assert.equal(cue.speaker,original[index].speaker);
@@ -260,7 +346,8 @@ test('all 30 questions use the correct recording, timing, speaker and both trans
     tracks.set(source.file,track);
   }
   assert.equal(tracks.size,29);
-  assert.equal([...tracks.values()].flatMap(track=>track.cues).length,430);
+  assert.equal(exam.subtitles.length,430);
+  assert.equal([...tracks.values()].flatMap(track=>track.cues).length,373);
   const first=tracks.get('1.mp3').cues;
   assert.equal(cueIndexAt(first,0),0);
   assert.equal(cueIndexAt(first,24.969),6);

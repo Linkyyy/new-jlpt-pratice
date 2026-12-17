@@ -1,17 +1,20 @@
 import type { PracticeQuestion } from "./practice-question";
 import recordingIndex from "./listening-subtitle-index.json";
+import { listeningLines } from "./listening-options.mjs";
 
 // Only this small file-to-question map is needed before an answer is revealed.
 const papers: Record<string, Record<string, number[]>> = recordingIndex;
 
 interface SubtitlePaper {
   exam_id: string;
+  level: string;
   status?: string;
   questions: {
     audio_file: string;
     section_no: number;
     subquestion_no: number;
     duration_ms: number;
+    review?: "revised";
     monologue_speakers?: string[];
     incomplete?: boolean;
   }[];
@@ -39,6 +42,7 @@ export interface ListeningCue {
   /** Q for exam narration, a voice for dialogue, or a role for a solo speaker. */
   readonly speakerLabel: string;
   readonly ask?: number;
+  readonly optionNumber?: number;
 }
 
 export interface ListeningTrack {
@@ -82,7 +86,7 @@ function speakerRole(speaker: string): string {
   // Speaker metadata may include a voice prefix and a name in parentheses.
   const role = speaker.replace(/^[男女]/u, "").replace(/（.*$/u, "").trim();
   if (/(教师|老师)$/.test(role)) return "教师";
-  if (/(播音员|播报员|主持人)$/.test(role)) return "播音员";
+  if (/(播音员|播报员|广播员|主持人)$/.test(role)) return "播音员";
   if (role.endsWith("专家")) return "专家";
   return ["导游", "营养师", "店员"].includes(role) ? role : "讲者";
 }
@@ -112,7 +116,7 @@ export async function loadListeningTrack(source: ListeningSource): Promise<Liste
       speakers.forEach(([speaker], i) => labels.set(speaker, speakers.length > 1 ? `${voice}${i + 1}` : voice));
     }
   }
-  const cues = rows.map(row => ({
+  const cues = listeningLines(rows, recording.section_no, exam.level).map(row => ({
     start: row.start_ms / 1000,
     end: row.end_ms / 1000,
     text: row.text,
@@ -121,11 +125,12 @@ export async function loadListeningTrack(source: ListeningSource): Promise<Liste
     speaker: row.speaker,
     speakerLabel: inCharacter(row) ? labels.get(row.speaker) ?? speakerRole(row.speaker) : "Q",
     ask: row.ask_no,
+    optionNumber: row.optionNumber,
   }));
   if (!cues.length) throw new Error("Missing listening subtitles");
   return { cues, section: recording.section_no, number: recording.subquestion_no,
     duration: recording.duration_ms / 1000, ask: source.ask,
-    draft: exam.status === "machine_draft", incomplete: Boolean(recording.incomplete) };
+    draft: exam.status === "machine_draft" && recording.review !== "revised", incomplete: Boolean(recording.incomplete) };
 }
 
 /** Keep the last line selected through pauses in the recording. */

@@ -1,4 +1,4 @@
-"""Import only the per-exam JSON files from the owner's JLPT subtitle ZIP."""
+"""Import a JLPT subtitle ZIP with optional per-exam JSON revisions."""
 import argparse
 import json
 import re
@@ -24,7 +24,7 @@ def compact(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
-def normalize(key, rows, shared):
+def normalize(key, rows, shared, duration):
     # Key corrections by original local milliseconds, never the archive's global subtitle ID.
     fixes = FIXES["cueRepairs"].get(key, {})
     starts = {row["start_ms"] for row in rows}
@@ -62,6 +62,23 @@ def normalize(key, rows, shared):
     if shared:
         expected = {2} if boundaries and boundaries[0] is None else {1, 2}
         check({c["ask_no"] for c in result if "ask_no" in c} == expected, f"Missing ask in {key}")
+    # A few drafts omit whole answers. Replace only a known original interval,
+    # with independently aligned timestamps relative to that MP3.
+    block = FIXES["timedReplacements"].get(key)
+    if block:
+        first = next((i for i, c in enumerate(result) if c["start_ms"] == block["from"]), None)
+        last = next((i for i, c in enumerate(result) if c["end_ms"] == block["through"]), None)
+        check(not shared and first is not None and last is not None and first <= last,
+              f"Recheck replacement interval for {key}")
+        result[first:last + 1] = [
+            dict(audio_file=rows[0]["audio_file"], start_ms=start, end_ms=end, speaker=speaker,
+                 voice=speaker[0], type=kind, text=ja, text_zh=zh, text_en=en)
+            for start, end, speaker, kind, ja, zh, en in block["cues"]
+        ]
+    previous_end = 0
+    for cue in result:
+        check(previous_end <= cue["start_ms"] < cue["end_ms"] <= duration, f"Invalid corrected times in {key}")
+        previous_end = cue["end_ms"]
     return result
 
 
@@ -86,10 +103,23 @@ def import_paper(exam, questions):
               f"Invalid subtitle {paper}/{file} at {row['start_ms']}")
         parts[file].append(row)
     check(set(parts) == set(tracks), f"Missing cues in {paper}")
+    # An older ZIP may contain a duplicate MP3 where a later, reviewed track belongs.
+    saved = OUTPUT / f"{paper}.json"
+    reviewed = {}
+    if saved.exists() and exam["status"] == "machine_draft":
+        previous = json.loads(saved.read_text(encoding="utf-8"))
+        reviewed = {t["audio_file"]: t for t in previous["questions"] if t.get("review") == "revised"}
     index, recordings, cues = {}, [], []
     for file, numbers in by_file.items():
         key = f"{paper}/{file}"
         check(re.fullmatch(r"[1-9]\d*\.mp3", file) and 1 <= len(numbers) <= 2, key)
+        if file in reviewed and tracks.get(file, {}).get("review") != "revised":
+            info = reviewed[file]
+            check(numbers == [info["original_question_no"]], f"Recheck original question for {key}")
+            recordings.append(info)
+            cues.extend(row for row in previous["subtitles"] if row["audio_file"] == file)
+            index[file[:-4]] = numbers
+            continue
         if file not in tracks:
             print("Missing recording:", key, numbers)
             continue
@@ -101,13 +131,18 @@ def import_paper(exam, questions):
             continue
         index[file[:-4]] = sorted(numbers)
         info = {k: track[k] for k in ("audio_file", "section_no", "subquestion_no", "duration_ms")}
-        if key in ("201807n1/7.mp3", "202307n2/29.mp3", "202407n2/12.mp3"):
+        if track.get("original_question_no") is not None:
+            check(numbers == [track["original_question_no"]], f"Wrong original question for {key}")
+            if track.get("review") == "revised":
+                info.update(review="revised", original_question_no=numbers[0])
+        normalized = normalize(key, parts[file], len(numbers) > 1, info["duration_ms"])
+        if key in ("201807n1/7.mp3", "202307n2/29.mp3"):
             info["incomplete"] = True
         solo = FIXES["monologues"].get(key, track.get("monologue_speakers"))
         if solo:
             info["monologue_speakers"] = solo
         recordings.append(info)
-        cues.extend(normalize(key, parts[file], len(numbers) > 1))
+        cues.extend(normalized)
     check(index, f"No matched recordings for {paper}")
     # Keep the previously edited N1 exam (including the corrected second manager).
     if paper == "202607n1":
@@ -127,7 +162,11 @@ def import_paper(exam, questions):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
+    parser.add_argument("--paper", type=Path, action="append", default=[],
+                        help="Replace a ZIP entry with a revised exam JSON of the same name. Repeatable.")
     args = parser.parse_args()
+    updates = {path.name: path for path in args.paper}
+    check(len(updates) == len(args.paper), "Duplicate paper update")
     banks = {}
     for path in sorted((DATA / "imported-bank/questions").glob("*-4.json")):
         bank = json.loads(path.read_text(encoding="utf-8"))
@@ -141,12 +180,15 @@ def main():
                 continue
             paper = name[:-5]
             check(paper in banks and paper not in index and item.file_size < 5_000_000, name)
-            exam = json.loads(archive.read(item).decode("utf-8-sig"))
+            update = updates.pop(name, None)
+            content = update.read_bytes() if update else archive.read(item)
+            exam = json.loads(content.decode("utf-8-sig"))
             check(exam["exam_id"] == paper and exam["level"].lower() == paper[6:], name)
             index[paper], content, total = import_paper(exam, banks[paper])
             count += total
             if content:
                 outputs[OUTPUT / name] = content
+    check(not updates, f"Unknown paper updates: {list(updates)}")
     check(banks.keys() == index.keys(), f"Missing papers: {banks.keys() - index.keys()}")
     outputs[DATA / "listening-subtitle-index.json"] = "{\n" + ",\n".join(
         f'  "{paper}": {compact(index[paper])}' for paper in sorted(index)) + "\n}\n"

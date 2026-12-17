@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { lookupBlocks } from './text.mjs';
+import { listeningLines } from '../../data/listening-options.mjs';
 
 const data = new URL('../../data/', import.meta.url);
 const read = async file => JSON.parse(await readFile(new URL(file, data), 'utf8'));
@@ -69,9 +70,12 @@ export async function collectPapers() {
 
   for (const file of (await readdir(new URL('listening-subtitles/', data))).sort()) {
     if (!/^\d{6}n[1-5]\.json$/u.test(file)) continue;
-    const { session, level, subtitles } = await read(`listening-subtitles/${file}`);
+    const { session, level, subtitles, questions } = await read(`listening-subtitles/${file}`);
     const { texts } = paper(`${session.replace('-', '')}-${level}`);
-    for (const cue of subtitles) texts.add(cue.text);
+    const recordings = Object.groupBy(subtitles, cue => cue.audio_file);
+    for (const { audio_file, section_no } of questions) {
+      for (const cue of listeningLines(recordings[audio_file], section_no, level)) texts.add(cue.text);
+    }
   }
   return papers;
 }

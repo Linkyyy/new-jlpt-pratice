@@ -570,7 +570,7 @@
 {"audio_file":"33.mp3","start_ms":139030,"end_ms":146340,"speaker":"女说话人1","voice":"女","type":"speech","text":"ただやっぱり単に緊張をほぐすとか盛り上がるっていうものより研修内容につながるものにしましょう","text_zh":"但我们应该让它更像是一种让人放松或激动的东西，而不是一种让人感到激动的内容。","text_en":"But let's not just try to ease the tension or make it more exciting, let's try to make it more relevant to the training."},
 {"audio_file":"33.mp3","start_ms":152330,"end_ms":156600,"speaker":"女提问员","voice":"女","type":"question","text":"研修会の冒頭でどんな活動をすることにしましたか","text_zh":"首先，我们要做什么？","text_en":"What kind of activities did you decide to do at the beginning of the training?"},
 {"audio_file":"33.mp3","start_ms":158570,"end_ms":158900,"speaker":"男选项报号员","voice":"男","type":"option_number","text":"1","text_zh":"选项1。","text_en":"Option 1."},
-{"audio_file":"33.mp3","start_ms":159910,"end_ms":161780,"speaker":"女选项朗读者","voice":"女","type":"option","text":".リラックスできる体操2.","text_zh":"现在，我们可以放松。","text_en":"- Relax and relax."},
+{"audio_file":"33.mp3","start_ms":159910,"end_ms":161780,"speaker":"女选项朗读者","voice":"女","type":"option","text":"リラックスできる体操","text_zh":"放松身心的体操","text_en":"Exercises to help you relax"},
 {"audio_file":"33.mp3","start_ms":166050,"end_ms":167640,"speaker":"女选项朗读者","voice":"女","type":"option","text":"チーム対抗のクイズ","text_zh":"现在，我们在做什么？","text_en":"Team competition quizzes."},
 {"audio_file":"33.mp3","start_ms":170610,"end_ms":170980,"speaker":"男选项报号员","voice":"男","type":"option_number","text":"3","text_zh":"选项3。","text_en":"Option 3."},
 {"audio_file":"33.mp3","start_ms":172090,"end_ms":175000,"speaker":"女选项朗读者","voice":"女","type":"option","text":".参加者同士の共通点を探す活動","text_zh":"为了让我们能够找到共同点。","text_en":"The first is to find out what the participants have in common."},
