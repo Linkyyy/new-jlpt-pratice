@@ -1,4 +1,4 @@
-import { memo, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { memo, useEffect, useId, useRef, useState } from "react";
 import type { ListeningCue, ListeningTrack } from "@/data/listening-subtitles";
 import { useI18n } from "@/lib/i18n";
 import { TranslationToggle } from "./inline-passage-translation";
@@ -11,7 +11,6 @@ interface TranscriptProps {
   continuous: boolean;
   onModeChange: (continuous: boolean) => void;
   onSelect: (index: number) => void;
-  children?: ReactNode;
 }
 
 // Avoid repeating Japanese segmentation on every update of the progress bar.
@@ -29,33 +28,31 @@ const CueText = memo(function CueText({ cue, currentAsk }: { cue: ListeningCue; 
   </>;
 });
 
-export default function ListeningTranscript({ track, current, playing, continuous, onModeChange, onSelect, children }: TranscriptProps) {
+export default function ListeningTranscript({ track, current, playing, continuous, onModeChange, onSelect }: TranscriptProps) {
   const { t, locale } = useI18n();
   const listId = useId();
   const [expanded, setExpanded] = useState(true);
   const active = useRef<HTMLLIElement>(null);
   const previous = useRef<number | null>(null);
   const { cues } = track;
-  const dialog = Boolean(children);
 
   useEffect(() => {
     if (!expanded) {
       previous.current = null;
       return;
     }
-    const follow = previous.current === null ? playing || dialog : previous.current !== current;
+    const follow = previous.current === null ? playing : previous.current !== current;
     previous.current = current;
     if (!follow || window.getSelection()?.isCollapsed === false || document.querySelector(".dictionary-lookup")) return;
     active.current?.scrollIntoView({ block: "nearest" });
-  }, [current, expanded, playing, dialog]);
+  }, [current, expanded, playing]);
 
   const title = t(locale === "en" ? "精听" : "逐句精听");
   return <>
     <div className="listening-modes">
-      {dialog ? <span className="listening-dialog-heading" aria-hidden="true">{title}</span>
-        : <button type="button" className="listening-heading" aria-expanded={expanded} aria-controls={listId} onClick={() => setExpanded(!expanded)}>
-            {title}
-          </button>}
+      <button type="button" className="listening-heading" aria-expanded={expanded} aria-controls={listId} onClick={() => setExpanded(!expanded)}>
+        {title}
+      </button>
       <output className="tabular-nums">{current + 1} / {cues.length}</output>
       <div role="group" aria-label={t("播放方式")} className="listening-actions">
         {[false, true].map(mode => <button key={String(mode)} type="button" aria-pressed={continuous === mode} onClick={() => onModeChange(mode)}>
@@ -84,6 +81,5 @@ export default function ListeningTranscript({ track, current, playing, continuou
         </li>;
       })}
     </ol>
-    {dialog && <footer className="shrink-0 px-3 py-3 sm:px-5 sm:py-4">{children}</footer>}
   </>;
 }

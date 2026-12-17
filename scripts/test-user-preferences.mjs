@@ -98,23 +98,23 @@ test("lookup level follows each question by default and persists independently o
   }
 });
 
-test("listening defaults to inline and both layouts persist without invalidating older preferences", () => {
+test("retired listening layouts are ignored without losing playback settings or rewriting storage on read", () => {
   const defaults = environment().api.defaultPreferences;
-  assert.equal(defaults.practice.listeningLayout, "inline");
-  const old = JSON.parse(JSON.stringify(defaults));
-  delete old.practice.listeningLayout;
-  old.practice.playbackRate = 1.25;
-  assert.equal(validation.isUserPreferences(old), true);
-  const saved = environment(JSON.stringify(old));
-  assert.equal(saved.api.setUserPreferences("practice", { listeningLayout: "dialog" }), true);
-  const restored = environment(saved.raw());
-  assert.equal(restored.api.readUserPreferences().data.practice.listeningLayout, "dialog");
-  assert.equal(restored.api.readUserPreferences().data.practice.playbackRate, 1.25);
-  assert.equal(restored.api.setUserPreferences("practice", { listeningLayout: "inline" }), true);
-  assert.equal(environment(restored.raw()).api.readUserPreferences().data.practice.listeningLayout, "inline");
-  assert.equal(restored.api.setUserPreferences("practice", { listeningLayout: "floating" }), false);
-  old.practice.listeningLayout = "floating";
-  assert.equal(validation.isUserPreferences(old), false);
+  assert.equal("listeningLayout" in defaults.practice, false);
+  for (const listeningLayout of ["inline", "dialog"]) {
+    const legacy = structuredClone(defaults);
+    Object.assign(legacy.practice, { listeningLayout, playbackRate: 1.25 });
+    assert.equal(validation.isUserPreferences(legacy), true);
+    const saved = environment(JSON.stringify(legacy));
+    const { data, error } = saved.api.readUserPreferences();
+    assert.equal(error, null);
+    assert.equal("listeningLayout" in data.practice, false);
+    assert.equal(data.practice.playbackRate, 1.25);
+    assert.equal(saved.writes(), 0);
+    assert.equal(saved.api.setUserPreferences("practice", { dictionaryLookupLevel: "N3" }), true);
+    assert.equal("listeningLayout" in JSON.parse(saved.raw()).practice, false);
+  }
+  assert.equal(validation.isUserPreferences({ ...defaults, practice: { ...defaults.practice, listeningLayout: "floating" } }), false);
 });
 
 test("invalid preferences cannot be saved or accepted by the server backup validator", () => {

@@ -27,7 +27,6 @@ export interface UserPreferences {
     readonly passagePenEnabled?: boolean;
     readonly dictionaryLookupEnabled?: boolean;
     readonly dictionaryLookupLevel?: "question" | JLPTLevel;
-    readonly listeningLayout?: "inline" | "dialog";
     readonly fontSize: number;
     readonly mobileFontSize: number;
     readonly playbackRate: number;
@@ -40,7 +39,7 @@ export const PREFERENCES_STORAGE_KEY = "jlpt-practice.preferences.v1";
 export const defaultPreferences: UserPreferences = {
   version: 1,
   home: { source: "imported", level: "N1", year: "201412", type: "all", mode: "practice" },
-  practice: { swipeEnabled: true, buttonsEnabled: true, keyboardEnabled: true, instantFeedback: false, passagePenEnabled: true, dictionaryLookupEnabled: true, dictionaryLookupLevel: "question", listeningLayout: "inline", fontSize: 18, mobileFontSize: 16, playbackRate: 1 },
+  practice: { swipeEnabled: true, buttonsEnabled: true, keyboardEnabled: true, instantFeedback: false, passagePenEnabled: true, dictionaryLookupEnabled: true, dictionaryLookupLevel: "question", fontSize: 18, mobileFontSize: 16, playbackRate: 1 },
   favorites: { mode: "preview", fontSize: 16, sort: "recent", mistakesSort: "wrong", dueSort: "due" },
   frequency: defaultFrequencyDisplay,
 };
@@ -56,7 +55,13 @@ export function readUserPreferences(): Snapshot {
     if (snapshot.ready && raw === cachedRaw) return snapshot;
     cachedRaw = raw;
     const data: unknown = raw === null ? defaultPreferences : JSON.parse(raw);
-    snapshot = isUserPreferences(data) ? { data, ready: true, error: null } : { data: snapshot.data, ready: true, error: invalid };
+    if (isUserPreferences(data)) {
+      // Discard the retired dialog preference in memory, without rewriting storage on read.
+      if (raw !== null && "listeningLayout" in data.practice) delete data.practice.listeningLayout;
+      snapshot = { data, ready: true, error: null };
+    } else {
+      snapshot = { data: snapshot.data, ready: true, error: invalid };
+    }
   } catch { if (!snapshot.ready || snapshot.error !== invalid) snapshot = { data: snapshot.data, ready: true, error: invalid }; }
   return snapshot;
 }

@@ -38,7 +38,7 @@ function loadTs(filename){
   return exports;
 }
 
-test('July 2026 N1 uses a single player with inline review by default and an optional dialog',()=>{
+test('July 2026 N1 always uses a single inline review player, even with a legacy dialog preference',()=>{
   const {default:QuestionAnswer}=loadTs('src/app/practice/question-answer.tsx');
   const {default:ListeningPlayer,ListeningWorkspace}=loadTs('src/components/listening-player.tsx');
   const render=(question,revealAnswer,value)=>renderToStaticMarkup(React.createElement(layout.Provider,{value},
@@ -50,16 +50,15 @@ test('July 2026 N1 uses a single player with inline review by default and an opt
     const {questions}=require(`../src/data/imported-bank/questions/${paper}-4.json`);
     for(const question of [questions[0],...questions.slice(-2)]){
       assert.doesNotMatch(render(question,false),/逐句精听|listening-bar-pinned/);
-      const html=render(question,true);
-      assert.equal(html.match(/<audio /g)?.length,1);
-      assert.equal(html.match(/type="range"/g)?.length,1);
-      if(paper==='202607-N1'){
-        assert.match(html,/listening-bar-pinned.*<\/fieldset>.*listening-inline.*<\/section><section aria-labelledby="result-title".*题库解析/s);
-        assert.doesNotMatch(html,/<dialog/);
-        const dialog=render(question,true,'dialog');
-        assert.match(dialog,/aria-haspopup="dialog".*逐句精听/s);
-        assert.doesNotMatch(dialog,/listening-inline|listening-bar-pinned/);
-      }else assert.doesNotMatch(html,/逐句精听|listening-bar-pinned/);
+      for(const value of [undefined,'dialog']){
+        const html=render(question,true,value);
+        assert.equal(html.match(/<audio /g)?.length,1);
+        assert.equal(html.match(/type="range"/g)?.length,1);
+        assert.doesNotMatch(html,/<dialog|aria-haspopup="dialog"/);
+        if(paper==='202607-N1'){
+          assert.match(html,/listening-bar-pinned.*<\/fieldset>.*listening-inline.*<\/section><section aria-labelledby="result-title".*题库解析/s);
+        }else assert.doesNotMatch(html,/逐句精听|listening-bar-pinned/);
+      }
     }
   }
 });
@@ -105,7 +104,7 @@ test('Q marks exam narration, monologues have no speaker label and only dialogue
   assert.deepEqual(totals,{narration:158,monologue:42,dialogue:230});
 });
 
-test('unlabelled speech leaves no empty badge and a multi-line reply keeps its speaker in both layouts',async()=>{
+test('unlabelled speech leaves no empty badge and a multi-line reply keeps its speaker',async()=>{
   const {default:Transcript}=loadTs('src/components/listening-transcript.tsx');
   const {loadListeningTrack}=loadTs('src/data/listening-subtitles.ts');
   for(const [file,expected] of [
@@ -114,13 +113,11 @@ test('unlabelled speech leaves no empty badge and a multi-line reply keeps its s
     ['29.mp3',['Q',...Array(11).fill(null),'女','男','男','女','男','男','男','男','女','女','女','女','男','女','女','女','Q','Q','Q','Q']],
   ]){
     const track=await loadListeningTrack({file});
-    for(const children of [undefined,React.createElement('audio')]){
-      const html=renderToStaticMarkup(React.createElement(Transcript,{track,current:3,playing:true,continuous:true},children));
-      const rows=html.split('<li ').slice(1);
-      assert.deepEqual(rows.map(row=>row.match(/class="listening-speaker"[^>]*>([^<]*)</)?.[1]??null),expected);
-      assert.deepEqual(rows.map(row=>row.match(/data-speaker="([^"]*)"/)?.[1]??null),expected);
-      assert.equal(html.match(/aria-current="true"/g)?.length,1);
-    }
+    const html=renderToStaticMarkup(React.createElement(Transcript,{track,current:3,playing:true,continuous:true}));
+    const rows=html.split('<li ').slice(1);
+    assert.deepEqual(rows.map(row=>row.match(/class="listening-speaker"[^>]*>([^<]*)</)?.[1]??null),expected);
+    assert.deepEqual(rows.map(row=>row.match(/data-speaker="([^"]*)"/)?.[1]??null),expected);
+    assert.equal(html.match(/aria-current="true"/g)?.length,1);
   }
 });
 

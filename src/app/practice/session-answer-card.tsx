@@ -2,11 +2,9 @@
 
 import FloatingSettings from "@/components/floating-settings";
 import DictionaryLookupSetting from "@/components/dictionary-lookup-setting";
-import ListeningLayoutSetting from "@/components/listening-layout-setting";
 import PassagePenSetting from "@/components/passage-pen-setting";
 import ResponsivePanel from "@/components/responsive-panel";
 import SettingSwitch from "@/components/setting-switch";
-import { listeningSource } from "@/data/listening-subtitles";
 import type { PracticeMode } from "@/data/practice-modes";
 import type { PracticePaper } from "@/data/practice-papers";
 import type { PracticeQuestion } from "@/data/practice-question";
@@ -35,7 +33,6 @@ export default function SessionAnswerCard({ paper, mode, reviewing, trigger, que
   const preferences = useUserPreferences();
   const { instantFeedback, swipeEnabled, buttonsEnabled, keyboardEnabled } = preferences.data.practice;
   const practicing = mode === "practice" && !reviewing;
-  const question = paper.questions[questionIndex];
   const settingsTitle = t(reviewing ? "复习设置" : mode === "exam" ? "考试设置" : "练习设置");
   const excludedCount = paper.excludedCount ?? 0;
   const excludedMessage = mode === "exam" ? "{0} 题因资源缺失未计入本次考试。" : " {0} 题因资源缺失未计入本次练习。";
@@ -50,7 +47,6 @@ export default function SessionAnswerCard({ paper, mode, reviewing, trigger, que
           <FontSizeSetting value={fontSize} onChange={onFontSizeChange} />
           <PassagePenSetting />
           <DictionaryLookupSetting />
-          {question && listeningSource(question) && <ListeningLayoutSetting />}
         </div>
         {practicing && <p className="mt-3 text-xs leading-6 text-slate-500">{t("文章题完成全部小题后统一提交，即时判定仅用于独立题。已提交答案保持锁定。")}</p>}
       </fieldset>

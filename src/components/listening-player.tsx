@@ -14,15 +14,7 @@ function formatTime(value: number) {
   return `${Math.floor(value / 60)}:${String(Math.floor(value % 60)).padStart(2, "0")}`;
 }
 
-interface ListeningReview {
-  inline: boolean;
-  dialogOpen: boolean;
-  setDialogOpen: (open: boolean) => void;
-  track?: ListeningTrack;
-  transcript: ReactNode;
-}
-
-const ReviewContext = createContext<ListeningReview | null>(null);
+const TranscriptContext = createContext<ReactNode>(null);
 const ControlsContext = createContext<ReactNode>(undefined);
 // Keep the question and explanation independent of playback clock updates.
 const InlineStatusContext = createContext<"off" | "pending" | "ready">("off");
@@ -31,12 +23,12 @@ export function useInlineListening() {
   return useContext(InlineStatusContext);
 }
 
-export function useListeningReview() {
-  return useContext(ReviewContext);
+export function useListeningTranscript() {
+  return useContext(TranscriptContext);
 }
 
-// Own the audio above both the question and the answer. Changing the review
-// layout or switching between questions on the same recording keeps its clock.
+// Keep the audio clock when revealing an answer or switching between
+// questions that share a recording.
 export function ListeningWorkspace({ question, reviewing, children }: {
   question: PracticeQuestion;
   reviewing: boolean;
@@ -69,21 +61,17 @@ function AudioControls({ url, source, children }: { url: string | null; source?:
   const [current, setCurrent] = useState(0);
   const [continuous, setContinuous] = useState(true);
   const preferences = useUserPreferences();
-  const { playbackRate: rate, listeningLayout = "inline" } = preferences.data.practice;
-  const inline = Boolean(source && listeningLayout === "inline");
-  const [dialogRequested, setDialogOpen] = useState(false);
-  const dialogOpen = Boolean(source && !inline && dialogRequested);
+  const rate = preferences.data.practice.playbackRate;
   const [loaded, setLoaded] = useState<ListeningTrack | "failed" | null>(null);
   const [retry, setRetry] = useState(0);
-  const active = inline || dialogOpen;
   const { reference, file, ask } = source ?? {};
   // Two questions can share one recording without restarting the active cue.
-  const track = useMemo(() => active && loaded && loaded !== "failed" ? { ...loaded, ask } : undefined, [active, loaded, ask]);
+  const track = useMemo(() => reference && loaded && loaded !== "failed" ? { ...loaded, ask } : undefined, [reference, loaded, ask]);
   const cue = track?.cues[current];
   const duration = mediaDuration || track?.duration || 0;
 
   useEffect(() => {
-    if (!active || !reference || !file) return;
+    if (!reference || !file) return;
     let cancelled = false;
     loadListeningTrack({ reference, file }).then(data => {
       if (cancelled) return;
@@ -94,12 +82,7 @@ function AudioControls({ url, source, children }: { url: string | null; source?:
       setLoaded(data);
     }).catch(() => { if (!cancelled) setLoaded("failed"); });
     return () => { cancelled = true; };
-  }, [active, reference, file, retry]);
-
-  function showDialog(open: boolean) {
-    audioRef.current?.pause();
-    setDialogOpen(open);
-  }
+  }, [reference, file, retry]);
 
   useEffect(() => {
     if (audioRef.current) { audioRef.current.defaultPlaybackRate = rate; audioRef.current.playbackRate = rate; }
@@ -219,7 +202,7 @@ function AudioControls({ url, source, children }: { url: string | null; source?:
       onTimeUpdate={(event) => setPosition(event.currentTarget.currentTime)} />
   );
   const controls = <section aria-label={t("听力播放器")} data-pen-control
-    className={inline ? "listening-bar listening-bar-pinned" : dialogOpen ? "listening-bar" : "listening-bar mt-5"}>
+    className={source ? "listening-bar listening-bar-pinned" : "listening-bar mt-5"}>
     {url ? <>
       <div className="flex h-12 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2 sm:gap-3 sm:px-3">
         <button type="button" aria-label={t(playing ? "暂停听力" : "播放听力")} aria-pressed={playing}
@@ -251,9 +234,7 @@ function AudioControls({ url, source, children }: { url: string | null; source?:
 
   const transcript = track
     ? <ListeningTranscript track={track} current={current} playing={playing} continuous={continuous}
-        onModeChange={changeMode} onSelect={index => void play(Boolean(error), track.cues[index].start)}>
-        {dialogOpen && controls}
-      </ListeningTranscript>
+        onModeChange={changeMode} onSelect={index => void play(Boolean(error), track.cues[index].start)} />
     : <div className="m-auto p-5 text-center text-sm text-slate-600">
         {loaded === "failed" ? <>
           <p role="alert">{t("暂时无法加载听力字幕。")}</p>
@@ -262,12 +243,12 @@ function AudioControls({ url, source, children }: { url: string | null; source?:
         </> : <p role="status">{t("正在加载听力字幕…")}</p>}
       </div>;
 
-  return <ControlsContext.Provider value={dialogOpen ? null : controls}>
+  return <ControlsContext.Provider value={controls}>
     {audio}
-    <ReviewContext.Provider value={source ? { inline, dialogOpen, setDialogOpen: showDialog, track, transcript } : null}>
-      <InlineStatusContext.Provider value={!inline ? "off" : track ? "ready" : "pending"}>
+    <TranscriptContext.Provider value={source ? transcript : null}>
+      <InlineStatusContext.Provider value={!source ? "off" : track ? "ready" : "pending"}>
         {children}
       </InlineStatusContext.Provider>
-    </ReviewContext.Provider>
+    </TranscriptContext.Provider>
   </ControlsContext.Provider>;
 }
