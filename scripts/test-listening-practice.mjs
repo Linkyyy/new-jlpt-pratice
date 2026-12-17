@@ -54,7 +54,7 @@ test('July 2026 N1 uses a single player with inline review by default and an opt
       assert.equal(html.match(/<audio /g)?.length,1);
       assert.equal(html.match(/type="range"/g)?.length,1);
       if(paper==='202607-N1'){
-        assert.match(html,/listening-bar-pinned.*<\/fieldset>.*listening-inline.*题库解析/s);
+        assert.match(html,/listening-bar-pinned.*<\/fieldset>.*listening-inline.*<\/section><section aria-labelledby="result-title".*题库解析/s);
         assert.doesNotMatch(html,/<dialog/);
         const dialog=render(question,true,'dialog');
         assert.match(dialog,/aria-haspopup="dialog".*逐句精听/s);
@@ -64,16 +64,34 @@ test('July 2026 N1 uses a single player with inline review by default and an opt
   }
 });
 
-test('every line has an inline speaker, selectable Japanese, a translation toggle and a playback control without timestamps',async()=>{
+test('the transcript highlights one row and keeps keyboard playback, lookup and quiet translation controls without extra transport buttons',async()=>{
   const {default:Transcript}=loadTs('src/components/listening-transcript.tsx');
   const {listeningSource,loadListeningTrack}=loadTs('src/data/listening-subtitles.ts');
   const {questions}=require('../src/data/imported-bank/questions/202607-N1-4.json');
   const track=await loadListeningTrack(listeningSource(questions[0]));
-  const html=renderToStaticMarkup(React.createElement(Transcript,{track,current:0,playing:false,continuous:false}));
-  for(const marker of ['listening-speaker','data-ja-lookup','aria-label="显示本句译文"','aria-label="播放本句"']){
+  const html=renderToStaticMarkup(React.createElement(Transcript,{track,current:7,playing:true,continuous:true}));
+  for(const marker of ['listening-speaker','data-ja-lookup','aria-label="显示本句译文"','aria-keyshortcuts="Enter Space"']){
     assert.equal(html.split(marker).length-1,track.cues.length,marker);
   }
-  assert.doesNotMatch(html,/\d+:\d\d/);
+  assert.doesNotMatch(html,/\d+:\d\d|listening-play-line|上一句|下一句|重听本句/);
+  assert.match(html,/aria-pressed="true">连续播放/);
+  assert.equal(html.match(/aria-current="true"/g)?.length,1);
+  const active=html.split('<li ').find(row=>row.startsWith('aria-current="true"'));
+  assert.match(active,/data-playing=""[^>]*>.*あ、はい。/);
+  assert.equal(html.split('<ol ')[1].match(/<button /g)?.length,track.cues.length);
+});
+
+test('speaker numbering follows dialogue order and ignores announcements and narrated options',async()=>{
+  const {listeningSource,loadListeningTrack}=loadTs('src/data/listening-subtitles.ts');
+  const {questions}=require('../src/data/imported-bank/questions/202607-N1-4.json');
+  const numbered={'女店长1':'女1','女店长2':'女2','男教师':'男1','男学生':'男2'};
+  for(const question of questions){
+    const {cues}=await loadListeningTrack(listeningSource(question));
+    for(const cue of cues){
+      const expected=question.sourceQuestionNumber>=94?numbered[cue.speaker]??cue.speaker[0]:cue.speaker[0];
+      assert.equal(cue.speakerLabel,expected,question.id+' '+cue.speaker);
+    }
+  }
 });
 
 test('all 30 questions use the correct recording, timing, speaker and both translations across 430 non-overlapping cues',async()=>{

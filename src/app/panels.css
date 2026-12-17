@@ -582,15 +582,7 @@ body:has(dialog:modal) { overflow: hidden; }
 }
 @media (max-height: 500px) {
   .intensive-listening-dialog { --drawer-height: calc(100dvh - env(safe-area-inset-top) - 6px); }
-  .intensive-listening-dialog header { padding: 0; }
-  .intensive-listening-dialog header h2 { position: absolute; clip-path: inset(50%); }
-  .intensive-listening-dialog header span { display: none; }
-  .intensive-listening-dialog header button { position: absolute; top: 6px; right: 6px; }
-  .intensive-listening-dialog .listening-modes { padding: 4px 60px 4px 12px; }
   .intensive-listening-dialog footer { padding: 6px 10px; }
-}
-@media (min-width: 540px) and (max-height: 500px) {
-  .intensive-listening-dialog footer { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 }
 @media (min-width: 1024px) {
   .intensive-listening-dialog {
@@ -628,69 +620,112 @@ body:has(dialog:modal) { overflow: hidden; }
 .listening-sheet-head .reading-subquestions { position: static; padding: 3px; }
 .listening-sheet-head .listening-bar { position: static; flex: 1 1 280px; padding: 0; margin: 0; min-width: 0; }
 .listening-sheet-head + .question-card { --listening-offset: 58px; }
-.listening-inline { margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-.listening-modes, .listening-actions, .listening-heading, .listening-navigation button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.listening-modes { flex: none; flex-wrap: wrap; padding: 10px 12px; }
-.listening-heading { min-height: 36px; font-weight: 700; font-size: 15px; color: var(--ink); }
-.listening-actions { margin-left: auto; max-width: 100%; }
-.listening-navigation { display: flex; gap: 4px; }
-.listening-navigation button {
-  flex: 1;
-  min-width: 36px;
-  min-height: 40px;
-  justify-content: center;
-  padding: 4px 8px;
+.listening-inline {
+  margin-top: 16px;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent-text);
+  border-radius: 14px;
+  background: var(--surface);
+  outline: none;
 }
-.listening-navigation button:nth-child(2) { background: var(--accent-surface); border-color: var(--accent-line); }
-.listening-navigation button:disabled { opacity: .4; }
-.listening-navigation button:not(:disabled):hover { background: var(--accent-soft); }
-.listening-inline .listening-navigation button span { display: none; }
-.listening-transcript { border-top: 1px solid var(--line); padding: 6px; }
-.listening-transcript li, .question-card:has(.listening-inline) #result-title {
+.listening-inline, .listening-transcript li {
   scroll-margin-block: calc(72px + var(--listening-offset, 0px)) 12px;
 }
-.listening-transcript li {
+.listening-modes, .listening-actions, .listening-heading {
   display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  padding: 8px 10px 8px 4px;
+  align-items: center;
+  white-space: nowrap;
+}
+.listening-modes { flex: none; gap: 10px; padding: 9px 14px; }
+.listening-heading, .listening-dialog-heading { font-size: 15px; font-weight: 700; color: var(--subtle); }
+.listening-heading { min-height: 36px; gap: 7px; }
+.listening-heading::before {
+  content: "";
+  border-block: .32em solid transparent;
+  border-left: .5em solid currentColor;
+}
+.listening-heading[aria-expanded="true"]::before { transform: rotate(90deg); }
+.listening-dialog-heading { display: none; }
+.listening-modes output { font-size: 12px; color: var(--muted); }
+.listening-actions { margin-left: auto; padding: 3px; background: var(--surface-muted); border-radius: 10px; }
+.listening-actions button {
+  padding: 0 12px;
+  min-height: 32px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.listening-actions button[aria-pressed="true"] { background: var(--accent-solid); color: var(--on-solid); }
+.listening-transcript { border-top: 1px solid var(--line); padding: 6px; }
+.listening-transcript li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 7px 36px 7px 10px;
   color: var(--ink);
   cursor: pointer;
 }
-.listening-transcript [data-ja-lookup] { cursor: text; }
+.listening-transcript li:focus-visible { outline: 2px solid var(--accent-focus); }
+@media (hover: hover) {
+  .listening-transcript li:hover { background: var(--surface-muted); }
+}
+.listening-transcript li[aria-current] {
+  background: var(--accent-surface);
+  color: var(--accent-text);
+}
+.listening-transcript li[data-playing] { box-shadow: inset 3px 0 var(--accent-solid); }
+.listening-speaker {
+  flex: none;
+  min-width: 1.65em;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.listening-transcript li[aria-current] .listening-speaker { color: inherit; }
+.listening-transcript .passage-inline-translate {
+  position: absolute;
+  top: 7px;
+  right: 3px;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.listening-transcript .passage-inline-translate:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
 .listening-transcript .passage-inline-translation { cursor: auto; color: var(--subtle); }
-.listening-transcript li:hover { background: var(--surface-muted); }
-.listening-transcript li[aria-current] { background: var(--accent-surface); border-color: var(--accent-line); color: var(--accent-text); }
-.listening-speaker { font-size: 12px; font-weight: 600; margin-right: .6em; color: var(--muted); }
-.listening-play-line { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-muted); color: var(--muted); }
-.listening-play-line:hover, li[aria-current] > .listening-play-line { background: var(--accent-solid); color: var(--on-solid); }
 .intensive-listening-dialog .listening-transcript { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-bottom: 1px solid var(--line); }
 .intensive-listening-dialog .listening-transcript li { scroll-margin-block: 8px; }
-.intensive-listening-dialog .listening-modes output { order: 1; margin-left: auto; }
-.intensive-listening-dialog .listening-actions { margin: 0; }
-@media (max-width: 640px) {
-  .question-card [aria-labelledby="result-title"]:has(.listening-inline) { padding: 12px; }
-  .listening-inline { margin-inline: -6px; }
-  .listening-inline .listening-modes { gap: 4px; padding: 4px 8px 8px; }
-  .listening-inline .listening-modes output { margin-left: auto; }
-  .listening-inline .listening-actions { flex: 1 0 100%; flex-wrap: wrap; justify-content: space-between; gap: 4px; }
-  .listening-inline .listening-navigation { margin-left: auto; }
+
+@media (max-width: 640px), (max-height: 500px) {
+  .intensive-listening-dialog header { padding: 0; }
+  .intensive-listening-dialog header h2 { position: absolute; clip-path: inset(50%); }
+  .intensive-listening-dialog header span { display: none; }
+  .intensive-listening-dialog header button { position: absolute; top: 2px; right: 2px; }
+  .intensive-listening-dialog .listening-modes { padding-right: 46px; }
+  .listening-dialog-heading { display: block; }
+  .listening-modes { gap: 7px; padding: 6px 9px; }
+  .listening-heading, .listening-dialog-heading { font-size: 13px; }
+  .listening-heading { gap: 5px; }
+  .listening-modes output { font-size: 11px; }
+  .listening-actions button { font-size: 12px; padding: 0 8px; min-height: 29px; }
   .listening-transcript { padding: 4px; }
-  .listening-transcript li { gap: 4px; padding: 7px 5px 7px 2px; }
+  .listening-transcript li { gap: 5px; padding: 6px 30px 6px 8px; }
   .listening-speaker { font-size: 11px; }
-  .listening-navigation button { padding-inline: 4px; gap: 3px; }
-  .listening-transcript .passage-inline-translate { min-width: 28px; min-height: 28px; }
+  .listening-transcript .passage-inline-translate { top: 5px; right: 0; font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .listening-modes { gap: 5px; padding-inline: 6px; }
+  .listening-actions button { padding-inline: 5px; font-size: 11px; }
 }
 @media (max-width: 460px) {
   .listening-sheet-head + .question-card { --listening-offset: 108px; }

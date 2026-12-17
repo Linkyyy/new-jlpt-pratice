@@ -48,11 +48,11 @@ export default function QuestionAnswer({ question, selectedOptionId, locked, rev
         </div>
       </fieldset>
       <p aria-live="polite" aria-atomic="true" className="sr-only">{t(revealAnswer ? `${feedback}，答案已锁定。` : "")}</p>
+      {revealAnswer && question.category === "听力" && <IntensiveListening />}
       {revealAnswer && (
         <section aria-labelledby="result-title" className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5">
           <h2 ref={feedbackRef} tabIndex={-1} id="result-title" className={`scroll-mt-6 text-lg font-bold outline-none ${question.correctOptionId === null || selectedOptionId === null ? "text-slate-600" : isCorrect ? "text-emerald-700" : "text-rose-700"}`}>{t(feedback)}</h2>
           <p className="mt-2 text-sm text-slate-600">{t("你的选择：")}{optionLabel(question, selectedOptionId)} {t("· 正确答案：")}{question.correctOptionId === null ? t("待补充") : optionLabel(question, question.correctOptionId)}</p>
-          {question.category === "听力" && <IntensiveListening />}
           <h3 className="mt-5 font-semibold">{t(question.richText ? "题库解析" : "中文解析")}</h3>
           <QuestionExplanation question={question} showTranslation={showTranslation} />
         </section>

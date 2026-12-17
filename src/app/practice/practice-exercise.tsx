@@ -103,8 +103,10 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
     const previous = previousAnswer.current;
     previousAnswer.current = { id: question.id, submitted };
     if (previous.id !== question.id || previous.submitted || !submitted) return;
-    resultRef.current?.focus({ preventScroll: true });
-    resultRef.current?.scrollIntoView({ block: "nearest" });
+    const listening = resultRef.current?.closest(".question-answers")?.querySelector<HTMLElement>(".listening-inline");
+    const target = listening ?? resultRef.current;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: listening ? "start" : "nearest" });
   }, [question.id, submitted]);
 
   useEffect(() => {

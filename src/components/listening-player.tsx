@@ -67,7 +67,7 @@ function AudioControls({ url, source, children }: { url: string | null; source?:
   const [position, setPosition] = useState(0);
   const [mediaDuration, setDuration] = useState(0);
   const [current, setCurrent] = useState(0);
-  const [continuous, setContinuous] = useState(false);
+  const [continuous, setContinuous] = useState(true);
   const preferences = useUserPreferences();
   const { playbackRate: rate, listeningLayout = "inline" } = preferences.data.practice;
   const inline = Boolean(source && listeningLayout === "inline");

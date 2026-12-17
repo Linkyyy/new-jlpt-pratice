@@ -25,7 +25,6 @@ export default function FavoriteQuestion({ questionId, item, folderName, loading
   const q = item?.question;
   const explanation = q && <>
     <p className="text-sm font-semibold">{t("正确答案：")}{q.correctOptionId === null ? t("待补充") : q.options.find(option => option.id === q.correctOptionId)?.label ?? q.correctOptionId}</p>
-    {showExplanation && q.category === "听力" && <IntensiveListening />}
     <QuestionExplanation question={q} />
   </>;
   return <article data-question-id={questionId} className="favorite-question relative rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
@@ -41,6 +40,7 @@ export default function FavoriteQuestion({ questionId, item, folderName, loading
     {!q && loading ? <LoadingSkeleton label="正在读取收藏题目" variant="question" /> : !q ? <p className="mt-4 break-words text-sm leading-7 text-slate-500">{questionId}{t("。收藏记录已保留，可通过星标管理收藏。")}</p> : <>
       <QuestionBody question={q} lookup={showExplanation}>
         <ol lang="ja" className="mt-4 grid gap-2">{q.options.map(option => <li key={option.id} className="flex items-start gap-2 rounded-xl border border-slate-200 px-3 py-3"><span className="pt-0.5 text-sm font-semibold text-slate-500">{option.label ?? option.id}.</span><RichContent text={option.text} html={q.richText} lookup={showExplanation} inkPart={`option-${option.id}`} className="question-text flex-1" /></li>)}</ol>
+        {showExplanation && q.category === "听力" && <IntensiveListening />}
         <details onToggle={event => setShowExplanation(event.currentTarget.open)} className="mt-4 rounded-xl bg-slate-50 p-4"><summary className="cursor-pointer text-sm font-semibold text-indigo-700">{t("查看答案与解析")}</summary><div className="mt-3">{explanation}</div></details>
       </QuestionBody>
       <div className="mt-4 flex flex-wrap items-center gap-4"><Link href={`/favorites/practice?${new URLSearchParams({ view: collectionView, question: q.id, ...(collectionView !== "favorites" ? { fresh: "1" } : {}) })}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-indigo-600">{t("练习本题 →")}</Link></div>

@@ -7,6 +7,7 @@ export interface ListeningCue {
   readonly zh: string;
   readonly en: string;
   readonly speaker: string;
+  readonly speakerLabel: string;
   readonly ask?: number;
 }
 
@@ -39,13 +40,23 @@ export async function loadListeningTrack(source: ListeningSource): Promise<Liste
   const { default: exam } = await import("./listening-subtitles/202607n1.json");
   const recording = exam.questions.find(row => row.audio_file === source.file);
   if (!recording) throw new Error("Missing listening recording");
-  const cues = exam.subtitles.filter(row => row.audio_file === source.file).map(row => ({
+  const rows = exam.subtitles.filter(row => row.audio_file === source.file);
+  // Only number participants in the dialogue, never the narrator or exam prompts.
+  const labels = new Map<string, string>();
+  for (const voice of ["男", "女"]) {
+    const speakers = new Set(rows.filter(row => row.type === "speech" && row.voice === voice).map(row => row.speaker));
+    if (speakers.size > 1) {
+      [...speakers].forEach((speaker, i) => labels.set(speaker, `${voice}${i + 1}`));
+    }
+  }
+  const cues = rows.map(row => ({
     start: row.start_ms / 1000,
     end: row.end_ms / 1000,
     text: row.text,
     zh: row.text_zh,
     en: row.text_en,
     speaker: row.speaker,
+    speakerLabel: labels.get(row.speaker) ?? row.voice,
     ask: row.ask_no,
   }));
   if (!cues.length) throw new Error("Missing listening subtitles");

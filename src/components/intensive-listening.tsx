@@ -10,7 +10,7 @@ export default function IntensiveListening() {
   const dialog = useRef<HTMLDialogElement>(null);
   const review = useListeningReview();
   if (!review) return null;
-  if (review.inline) return <section aria-label={t("逐句精听")} data-pen-control className="listening-inline">
+  if (review.inline) return <section aria-label={t("逐句精听")} tabIndex={-1} data-pen-control className="listening-inline">
     {review.transcript}
   </section>;
 
