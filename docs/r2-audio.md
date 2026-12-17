@@ -20,6 +20,12 @@
 
 播放无需另外配置 Vercel 环境变量即可使用默认域名。若已有 `NEXT_PUBLIC_AUDIO_BASE_URL`，该变量优先于默认域名；需要指向本次 Bucket，或删除旧值后重新部署。正式切换自定义域名时仍建议通过这个变量覆盖。公开域名不是上传凭据。
 
+### 逐句精听试点
+
+2026 年 7 月 N1 听力的答案解析提供「逐句精听」。点击字幕从该句起点播放，单句模式到句末暂停，连续模式按原录音播放并跟随字幕。原题 95、96 共用 `29.mp3`，字幕中的 `ask_no` 区分两次提问。
+
+音频仍由 R2 提供。打开精听时才加载随应用发布的字幕文件 `src/data/listening-subtitles/202607n1.json`，内容来自 `audio/202607n1/202607n1.json`。每段录音按 `audio_file` 匹配，`start_ms` 和 `end_ms` 均从该 MP3 的开头计算。更新 R2 字幕后，需同步替换仓库中的 JSON 并重新部署。用 `node --test scripts/test-listening-practice.mjs` 检查映射与时间范围。
+
 ## 1. 在 Cloudflare 中操作
 
 1. 启用 R2，创建一个 Bucket，例如 `jlpt-audio`；约 500 MB 无需特殊分片或应用服务器存储。

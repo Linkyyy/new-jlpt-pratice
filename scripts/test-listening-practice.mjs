@@ -15,14 +15,87 @@ async function loadTs(filename){
   const source=await fs.readFile(new URL(`../${filename}`,import.meta.url),'utf8'),exports={};
   const explanation=filename.endsWith('/question-answer.tsx')?await loadTs('src/components/question-explanation.tsx'):undefined;
   const grammarAnswers=filename.endsWith('/question-explanation.tsx')?await loadTs('src/data/grammar-answers.ts'):undefined;
+  const intensive=filename.endsWith('/question-explanation.tsx')?await loadTs('src/components/intensive-listening.tsx'):undefined;
+  const subtitles=filename.endsWith('/intensive-listening.tsx')?await loadTs('src/data/listening-subtitles.ts'):undefined;
+  const tips=filename.endsWith('/score-report.tsx')?await loadTs('src/components/study-tips.tsx'):undefined;
   vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText,
     {exports,require:name=>name==='@/lib/i18n'?{useI18n:()=>({t:(text,params={})=>text.replace(/\{(\w+)\}/g,(match,key)=>String(params[key]??match))})}:name==='@/components/rich-content'?{default:({text})=>React.createElement('p',null,text)}:
       name==='@/components/question-explanation'?explanation:
+      name==='@/components/japanese-dictionary'?{JapaneseDictionaryHint:()=>null}:
+      name==='@/components/intensive-listening'?intensive:
+      name==='@/data/listening-subtitles'?subtitles:
+      name==='./listening-subtitles/202607n1.json'?{default:require('../src/data/listening-subtitles/202607n1.json')}:
+      name==='./listening-player'?{default:()=>null}:
+      name==='./study-tips'?tips:
       name==='@/components/passage-translation'?{default:()=>null}:
       name==='@/data/grammar-answers'?grammarAnswers:
       name==='@/data/practice-question'?{optionLabel:(question,id)=>question.options.find(o=>o.id===id)?.label??'未作答'}:require(name)});
   return exports;
 }
+
+test('only revealed answers for July 2026 N1 offer sentence playback, including shared questions',async()=>{
+  const {default:QuestionAnswer}=await loadTs('src/app/practice/question-answer.tsx');
+  const render=(question,revealAnswer)=>renderToStaticMarkup(React.createElement(QuestionAnswer,{
+    question,selectedOptionId:'C',locked:revealAnswer,revealAnswer,showTranslation:false,onSelect(){}
+  }));
+  for(const paper of ['202607-N1','202607-N2','202512-N1']){
+    const {questions}=require(`../src/data/imported-bank/questions/${paper}-4.json`);
+    for(const question of [questions[0],...questions.slice(-2)]){
+      assert.doesNotMatch(render(question,false),/逐句精听/);
+      assert.equal(render(question,true).includes('逐句精听'),paper==='202607-N1',question.id);
+    }
+  }
+});
+
+test('all 30 questions use the correct recording, timing, and speaker across 430 non-overlapping cues',async()=>{
+  const {listeningSource,loadListeningTrack,cueIndexAt}=await loadTs('src/data/listening-subtitles.ts');
+  const {questions}=require('../src/data/imported-bank/questions/202607-N1-4.json');
+  const exam=require('../src/data/listening-subtitles/202607n1.json');
+  const tracks=new Map();
+  assert.equal(questions.length,30);
+  for(const question of questions){
+    const source=listeningSource(question);
+    assert.equal(source.reference,question.media.audio);
+    const track=await loadListeningTrack(source);
+    const original=exam.subtitles.filter(row=>'audio/202607n1/'+row.audio_file===question.media.audio);
+    assert.ok(track.cues.length>0);
+    assert.equal(track.cues.length,original.length);
+    for(const [index,cue] of track.cues.entries()){
+      assert.ok(cue.start>=(track.cues[index-1]?.end ?? 0) && cue.start<cue.end && cue.end<=track.duration);
+      assert.equal(cue.start,original[index].start_ms/1000);
+      assert.equal(cue.end,original[index].end_ms/1000);
+      assert.equal(cue.text,original[index].text);
+      assert.equal(cue.speaker,original[index].speaker);
+      assert.equal(cueIndexAt(track.cues,cue.start),index);
+      assert.equal(cueIndexAt(track.cues,cue.end-0.001),index);
+    }
+    if(source.file==='29.mp3'){
+      const ask=question.sourceQuestionNumber===95?1:2;
+      assert.equal(track.ask,ask);
+      assert.equal(track.cues.find(cue=>cue.ask===ask)?.text,`質問${ask}`);
+    }else assert.equal(track.ask,undefined);
+    tracks.set(source.file,track);
+  }
+  assert.equal(tracks.size,29);
+  assert.equal([...tracks.values()].flatMap(track=>track.cues).length,430);
+  const first=tracks.get('1.mp3').cues;
+  assert.equal(cueIndexAt(first,0),0);
+  assert.equal(cueIndexAt(first,24.969),6);
+  assert.equal(first[cueIndexAt(first,24.97)].text,'あ、はい。');
+});
+
+test('seeking during the long prep pause keeps continuous playback in place and moves single playback forward',async()=>{
+  const {listeningSource,loadListeningTrack,cueIndexAt,sentenceSeek}=await loadTs('src/data/listening-subtitles.ts');
+  const {questions}=require('../src/data/imported-bank/questions/202607-N1-4.json');
+  const {cues}=await loadListeningTrack(listeningSource(questions[6]));
+  const before=cueIndexAt(cues,35);
+  assert.equal(cues[before].end,11.82);
+  assert.equal(sentenceSeek(cues,35).index,before+1);
+  assert.equal(sentenceSeek(cues,35).time,35.85);
+  assert.equal(sentenceSeek(cues,36).time,36);
+  assert.equal(sentenceSeek(cues,0).time,cues[0].start);
+  assert.equal(sentenceSeek(cues,Infinity).time,cues.at(-1).end);
+});
 
 test('feedback and score UI show pending answer keys without red wrong-answer states or a fabricated zero score',async()=>{
   const question=convertListeningPractice(fixture()).questions[0];
