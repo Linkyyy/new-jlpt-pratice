@@ -17,6 +17,8 @@ interface QuestionBodyProps {
   part?: "all" | "passage" | "question";
   audioGroupId?: string;
   hideAudio?: boolean;
+  hideInstruction?: boolean;
+  compact?: boolean;
   lookup?: boolean;
   preview?: boolean;
   reviewing?: boolean;
@@ -24,14 +26,17 @@ interface QuestionBodyProps {
   children?: ReactNode;
 }
 
-export default function QuestionBody({ question, part = "all", audioGroupId, hideAudio, inlineTranslation, lookup, preview = false, reviewing = lookup, children }: QuestionBodyProps) {
+export default function QuestionBody({ question, part = "all", audioGroupId, hideAudio, hideInstruction, compact, inlineTranslation, lookup, preview = false, reviewing = lookup, children }: QuestionBodyProps) {
   const { t } = useI18n();
   const passageText = question.passage;
   const comparableText = (text: string) => (question.richText ? richContentText(text) : text).replace(/\s/gu, "");
   const referencesPassage = part !== "passage" && passageText !== undefined && passageText.trim() !== "" && (
     passageText === question.prompt || comparableText(passageText) === comparableText(question.prompt)
   );
-  const prompt = referencesPassage
+  const placeholder = compact && question.prompt.trim().match(/^请选择第\s*(\d+)\s*题的答案（对应文章(?:或音频)?中的题号）。$/);
+  const audioPlaceholder = compact && question.category === "听力" &&
+    (placeholder || /^听力第\s*\d+\s*题：请听音频后选择答案。$/.test(question.prompt.trim()));
+  const prompt = placeholder && question.category === "语法" ? t("第 {0} 空", { 0: placeholder[1] }) : referencesPassage
     ? question.category === "语法" ? t("请选择文章中{0}的答案。", { 0: question.sourceQuestionNumber != null ? t("第 {0} 空", { 0: question.sourceQuestionNumber }) : t("当前空格") }) : t("请根据上方文章选择答案。")
     : question.prompt;
   const written = isWrittenPassage(question);
@@ -47,13 +52,13 @@ export default function QuestionBody({ question, part = "all", audioGroupId, hid
     {!question.passage && translation}
   </>;
   const materials = part !== "question" && <>
-    {instruction}
+    {!hideInstruction && instruction}
     {passageKey && !preview ? <PassagePen key={passageKey} contentKey={passageKey}>{passage}</PassagePen> : passage}
     {!hideAudio && question.media?.audio && <ListeningPlayer reference={question.media.audio} questionId={audioGroupId ?? question.id} />}
   </>;
   const content = <>
     {!shared && materials}
-    <RichContent text={prompt} html={question.richText && !referencesPassage} lang={referencesPassage ? undefined : "ja"} lookup={lookup && !referencesPassage} inkPart={referencesPassage ? "passage-reference" : "prompt"} className="question-prompt question-text mt-4 sm:mt-7 whitespace-pre-line" />
+    {!audioPlaceholder && <RichContent text={prompt} html={question.richText && !referencesPassage} lang={referencesPassage ? undefined : "ja"} lookup={lookup && !referencesPassage} inkPart={referencesPassage ? "passage-reference" : "prompt"} className="question-prompt question-text mt-4 sm:mt-7 whitespace-pre-line" />}
     {question.media?.questionImages?.map(src => <QuestionImage key={src} reference={src} />)}
     {children}
   </>;

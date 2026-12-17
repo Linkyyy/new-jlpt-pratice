@@ -13,6 +13,7 @@ import type { QuestionStatus } from "./question-overview";
 
 const statusLabels: Record<QuestionStatus, string> = { empty: "未作答", draft: "待提交", correct: "回答正确", incorrect: "回答错误", answered: "已作答" };
 interface ReadingWorkspaceProps {
+  mobile: boolean;
   question: PracticeQuestion;
   questions: readonly PracticeQuestion[];
   questionIndex: number;
@@ -25,10 +26,60 @@ interface ReadingWorkspaceProps {
 
 export default function ReadingWorkspace(props: ReadingWorkspaceProps) {
   if (!usesArticleDrawer(props.question, props.questions)) return props.children;
-  const sheet = <ReadingSheet key={articleGroupKey(props.question)} {...props} />;
-  return props.question.category === "听力"
-    ? <ListeningWorkspace question={props.question} reviewing={props.translateInline}>{sheet}</ListeningWorkspace>
-    : sheet;
+  const key = articleGroupKey(props.question);
+  const listening = props.question.category === "听力";
+  const content = props.mobile && listening ? <MobileSharedListening key={key} {...props} />
+    : <ReadingSheet key={key} {...props} />;
+  return listening ? <ListeningWorkspace question={props.question} reviewing={props.translateInline}>{content}</ListeningWorkspace> : content;
+}
+
+function Subquestions({ group, listening, questionIndex, getStatus, onNavigate }: Pick<ReadingWorkspaceProps, "questionIndex" | "getStatus" | "onNavigate"> & {
+  group: ReturnType<typeof articleGroup>;
+  listening: boolean;
+}) {
+  const { t } = useI18n();
+  return (
+    <nav aria-label={t(listening ? "同段听力子题" : "同篇文章子题")} className="reading-subquestions">
+      {group.map(({ item, index }) => {
+        const status = getStatus(item);
+        const current = index === questionIndex;
+        return <button key={item.id} type="button" onClick={() => onNavigate(index)} aria-current={current ? "step" : undefined}
+          aria-label={t(`本篇第 ${index + 1} 题，${statusLabels[status]}`)}
+          className={`question-number question-${status}${current ? " question-current" : ""}`}>{index + 1}</button>;
+      })}
+    </nav>
+  );
+}
+
+function InstructionToggle({ open, onToggle }: { open: boolean; onToggle: () => void }) {
+  const { t } = useI18n();
+  return <button type="button" className="instruction-toggle" onClick={onToggle} aria-expanded={open}>
+    {t("题型说明")}
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m4 6 4 4 4-4" />
+    </svg>
+  </button>;
+}
+
+function MobileSharedListening({ question, questions, questionIndex, getStatus, onNavigate, translateInline, children }: ReadingWorkspaceProps) {
+  const [instructions, setInstructions] = useState(false);
+  const container = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    container.current?.closest(".session-content")?.scrollTo({ top: 0 });
+  }, [question.id, instructions]);
+
+  // A shared recording stays mounted across subquestions, submissions and transcript review.
+  return <div ref={container} className="reading-workspace shared-listening">
+    <div className="shared-listening-head">
+      {question.media?.audio && <ListeningPlayer reference={question.media.audio} questionId={articleGroupKey(question)} />}
+      <div className="flex items-center justify-between gap-2">
+        <Subquestions group={articleGroup(questions, question)} listening questionIndex={questionIndex} getStatus={getStatus} onNavigate={onNavigate} />
+        {question.instruction && <InstructionToggle open={instructions} onToggle={() => setInstructions(!instructions)} />}
+      </div>
+    </div>
+    <QuestionBody question={question} part="passage" hideAudio hideInstruction={!instructions} lookup={translateInline} />
+    {children}
+  </div>;
 }
 
 function sheetBounds(sheet: HTMLElement, header: HTMLElement) {
@@ -59,8 +110,9 @@ function passageEnding(article: HTMLElement): Element | Range {
   return last;
 }
 
-function ReadingSheet({ question, questions, questionIndex, reviewing = false, onNavigate, getStatus, translateInline, children }: ReadingWorkspaceProps) {
+function ReadingSheet({ question, questions, questionIndex, reviewing = false, onNavigate, getStatus, translateInline, children, mobile }: ReadingWorkspaceProps) {
   const { t } = useI18n();
+  const [instructions, setInstructions] = useState(false);
   const [expanded, setExpanded] = useState(reviewing);
   const [height, setHeight] = useState<number | null>(null);
   const id = useId();
@@ -263,27 +315,22 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
       </span> : action}
     </button>
   );
-  const subquestions = group.length > 1 && (
-    <nav aria-label={t(listening ? "同段听力子题" : "同篇文章子题")} className="reading-subquestions">
-      {group.map(({ item, index }) => {
-        const status = getStatus(item);
-        const current = index === questionIndex;
-        return <button key={item.id} type="button" onClick={() => onNavigate(index)} aria-current={current ? "step" : undefined}
-          aria-label={t(`本篇第 ${index + 1} 题，${statusLabels[status]}`)}
-          className={`question-number question-${status}${current ? " question-current" : ""}`}>{index + 1}</button>;
-      })}
-    </nav>
-  );
+  const subquestions = group.length > 1 && <Subquestions group={group} listening={listening} questionIndex={questionIndex} getStatus={getStatus}
+    onNavigate={index => {
+      if (!expanded) toggle();
+      onNavigate(index);
+    }} />;
 
   return (
     <div className={`reading-workspace${listening ? "" : " reading-workspace-written"}`}>
       <article ref={articleRef} tabIndex={listening ? undefined : 0} aria-label={t(articleTitle)} className="reading-article rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <div className="article-heading flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <h2 className="text-lg font-bold">{t(articleTitle)}</h2>
+          {mobile && question.instruction && <InstructionToggle open={instructions} onToggle={() => setInstructions(!instructions)} />}
           {translateInline && translation && hasPassageText && <PassageTranslationMode bySentence={bySentence} onChange={setBySentence} />}
         </div>
-        <p className="mt-2 text-xs leading-6 text-slate-500">{t(listening ? "本段共" : "本篇共")}{group.length} {t("题 · 拖动底部题目栏调整高度，点击可展开或收起。")}</p>
-        <QuestionBody question={question} part="passage" hideAudio={Boolean(pinnedAudio)} audioGroupId={listening ? articleGroupKey(question) : undefined} inlineTranslation={inlineTranslation} lookup={translateInline} />
+        <p className="mt-2 hidden text-xs leading-6 text-slate-500 lg:block">{t(listening ? "本段共" : "本篇共")}{group.length} {t("题 · 拖动底部题目栏调整高度，点击可展开或收起。")}</p>
+        <QuestionBody question={question} part="passage" hideInstruction={mobile && !instructions} hideAudio={Boolean(pinnedAudio)} audioGroupId={listening ? articleGroupKey(question) : undefined} inlineTranslation={inlineTranslation} lookup={translateInline} />
       </article>
       <section ref={sheetRef}
         onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}
@@ -296,7 +343,7 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
           }
         }}
         style={height === null ? undefined : { height }} aria-label={t(listening ? "听力题目抽屉" : question.category === "语法" ? "语法题目抽屉" : "阅读题目抽屉")} className={`reading-sheet ${expanded ? "reading-sheet-expanded" : ""}${height === null && !listening ? " reading-sheet-auto" : ""}`}>
-        {listening ? handle : <div ref={toolbarRef} className="reading-sheet-toolbar">{expanded && subquestions}{handle}</div>}
+        {listening ? handle : <div ref={toolbarRef} className="reading-sheet-toolbar">{(expanded || mobile) && subquestions}{handle}</div>}
         <div ref={questionsRef} id={id} hidden={!expanded} className="reading-sheet-content">
           {pinnedAudio ? <div className="listening-sheet-head">
             {subquestions}

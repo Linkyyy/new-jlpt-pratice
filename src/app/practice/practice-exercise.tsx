@@ -55,7 +55,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
   const [showResults, setShowResults] = useState(attempt.status === "completed" && !initialReview);
   const preferences = useUserPreferences();
   const { instantFeedback, swipeEnabled, buttonsEnabled, keyboardEnabled } = preferences.data.practice;
-  const { fontSize, setFontSize, savedFontSizes } = useQuestionFontSize(attempt);
+  const { mobile, fontSize, setFontSize, savedFontSizes } = useQuestionFontSize(attempt);
   const [confirmationAction, setConfirmationAction] = useState<ConfirmationAction | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -68,7 +68,8 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
   const returnHref = paper.source === "favorites" ? collectionReturnHref(paper.id) : "/";
   const article = usesArticleDrawer(question, paper.questions);
   const group = articleGroup(paper.questions, question);
-  const groupComplete = group.every(({ item }) => answers[item.id] !== undefined);
+  const groupAnswered = group.filter(({ item }) => answers[item.id] !== undefined).length;
+  const groupComplete = groupAnswered === group.length;
   const nextGroupDraft = (followQuestionOrder ? group.find(({ item, index }) => index > questionIndex && answers[item.id] === undefined) : undefined)
     ?? group.find(({ item }) => answers[item.id] === undefined);
   const advanceByArticle = article && !followQuestionOrder;
@@ -246,30 +247,30 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
           <SessionResults paper={paper} answers={selectedAnswers} headingRef={headingRef} onReview={goToQuestion} onRestart={() => requestConfirmation("restart")} />
         ) : (
           <>
-        <ReadingWorkspace question={question} questions={paper.questions} questionIndex={questionIndex} reviewing={finished} onNavigate={goToQuestion} getStatus={questionStatus} translateInline={finished || group.every(({ item }) => answers[item.id]?.submitted)}>
+        <ReadingWorkspace mobile={mobile} question={question} questions={paper.questions} questionIndex={questionIndex} reviewing={finished} onNavigate={goToQuestion} getStatus={questionStatus} translateInline={finished || group.every(({ item }) => answers[item.id]?.submitted)}>
         <section {...swipe} aria-labelledby="question-title" className="question-card relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
           <header className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <h1 ref={headingRef} tabIndex={-1} id="question-title" className="question-title scroll-mt-6 text-xl font-bold outline-none sm:text-2xl">{t("第 {0} 题 · {1}", { 0: questionIndex + 1, 1: t(question.category) })}{!followQuestionOrder && question.sourceQuestionNumber != null && t(" · 原题号 {0}", { 0: question.sourceQuestionNumber })}</h1>
+              <h1 ref={headingRef} tabIndex={-1} id="question-title" className="question-title scroll-mt-6 text-xl font-bold outline-none sm:text-2xl">{t("第 {0} 题 · {1}", { 0: questionIndex + 1, 1: t(question.category) })}{!followQuestionOrder && question.sourceQuestionNumber != null && !(mobile && article && question.sourceQuestionNumber === questionIndex + 1) && t(" · 原题号 {0}", { 0: question.sourceQuestionNumber })}</h1>
               {sourcePeriod && <p className="mt-1 text-xs leading-5 text-slate-500">{t("题目来源：{0}", { 0: t(formatPeriod(sourcePeriod)) })}</p>}
             </div>
             <QuestionActions key={question.id} questionId={question.id} question={question} />
           </header>
           <p id="answer-help" className="sr-only">{t(finished ? "解析回顾：本次练习已交卷，答案不可修改。" : submitted ? "本题已提交，答案已锁定。查看解析后可继续作答或交卷。" : article ? "先完成本篇所有小题，再一次提交本篇答案。切换小题会保留选择。" : instantFeedback ? "点击选项立即显示答案和解析，并锁定本题；已有草稿可再次点击已选项进行判定。" : "选择答案后提交，切题会保留选择。")}</p>
           <form key={`answer-${question.id}`} onSubmit={handleSubmit}>
-            <QuestionBody question={question} part={article ? "question" : "all"} lookup={submitted || finished}>
+            <QuestionBody question={question} compact={mobile && article} part={article ? "question" : "all"} lookup={submitted || finished}>
               <div className="question-answers mt-7">
                 <QuestionAnswer question={question} selectedOptionId={selectedOptionId} locked={submitted || finished} revealAnswer={submitted || finished} onSelect={selectOption} feedbackRef={resultRef} showTranslation={!article} />
               </div>
             </QuestionBody>
 
-            {article && !finished && !submitted && <p role="status" className="mt-4 text-sm text-slate-500">{t("本篇已选择")}{group.filter(({ item }) => answers[item.id] !== undefined).length} / {group.length} {t("题，全部选择后统一提交判定。")}</p>}
+            {article && !finished && !submitted && <p role="status" className="mt-4 text-sm text-slate-500 max-lg:sr-only">{t("本篇已选择")}{groupAnswered} / {group.length} {t("题，全部选择后统一提交判定。")}</p>}
             <div className="answer-actions mt-5">
               {buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex - 1)} disabled={questionIndex === 0} className={secondaryButton}>{t("← 上一题")}</button>}
               {finished ? (
                 !lastQuestion && buttonsEnabled && <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t("下一题 →")}</button>
               ) : article && !submitted ? (
-                !groupComplete && buttonsEnabled && selectedOptionId !== null && nextGroupDraft ? <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t("下一小题 →")}</button> : <button type="submit" disabled={!groupComplete} className={`${primaryButton} flex-1`}>{t(question.category === "听力" ? "提交本组答案" : "提交本篇答案")}</button>
+                !groupComplete && buttonsEnabled && selectedOptionId !== null && nextGroupDraft ? <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t("下一小题 →")}</button> : <button type="submit" disabled={!groupComplete} className={`${primaryButton} flex-1`}>{t(question.category === "听力" ? "提交本组答案" : "提交本篇答案")}{!groupComplete && group.length > 1 && <span className="lg:hidden"> · {groupAnswered}/{group.length}</span>}</button>
               ) : !submitted ? (
                 <>
                   {!instantFeedback && <button type="submit" disabled={selectedOptionId === null} className={`${primaryButton} flex-1`}>{t("提交答案")}</button>}

@@ -16,6 +16,7 @@ export function useQuestionFontSize(attempt: StudyAttempt) {
   const [desktopSize, setDesktopSize] = useState(attempt.fontSize);
   const [mobileSize, setMobileSize] = useState(attempt.mobileFontSize ?? 16);
   return {
+    mobile,
     fontSize: mobile ? mobileSize : desktopSize,
     setFontSize: (value: number) => { if (mobile) setMobileSize(value); else setDesktopSize(value); setUserPreferences("practice", mobile ? { mobileFontSize: value } : { fontSize: value }); },
     savedFontSizes: { fontSize: desktopSize, mobileFontSize: mobileSize },

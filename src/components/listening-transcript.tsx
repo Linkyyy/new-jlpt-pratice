@@ -44,6 +44,16 @@ export default function ListeningTranscript({ track, current, playing, continuou
     const follow = previous.current === null ? playing : previous.current !== current;
     previous.current = current;
     if (!follow || window.getSelection()?.isCollapsed === false || document.querySelector(".dictionary-lookup")) return;
+    // A shared recording keeps playing while the user switches back to the choices.
+    // Only follow it while the transcript is in view, away from the top of the question.
+    const shared = active.current?.closest(".shared-listening");
+    if (shared) {
+      const scroller = shared.closest(".session-content");
+      const list = active.current?.parentElement?.getBoundingClientRect();
+      const header = shared.querySelector(".shared-listening-head");
+      if (!scroller?.scrollTop || !list || !header || list.bottom <= header.getBoundingClientRect().bottom ||
+          list.top >= scroller.getBoundingClientRect().bottom) return;
+    }
     active.current?.scrollIntoView({ block: "nearest" });
   }, [current, expanded, playing]);
 
