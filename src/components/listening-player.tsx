@@ -17,7 +17,7 @@ function formatTime(value: number) {
 const TranscriptContext = createContext<ReactNode>(null);
 const ControlsContext = createContext<ReactNode>(undefined);
 // Keep the question and explanation independent of playback clock updates.
-const InlineStatusContext = createContext<"off" | "pending" | "ready">("off");
+const InlineStatusContext = createContext<"off" | "available" | "pending" | "ready">("off");
 
 export function useInlineListening() {
   return useContext(InlineStatusContext);
@@ -246,7 +246,7 @@ function AudioControls({ url, source, children }: { url: string | null; source?:
   return <ControlsContext.Provider value={controls}>
     {audio}
     <TranscriptContext.Provider value={source ? transcript : null}>
-      <InlineStatusContext.Provider value={!source ? "off" : track ? "ready" : "pending"}>
+      <InlineStatusContext.Provider value={!source ? "available" : track ? "ready" : "pending"}>
         {children}
       </InlineStatusContext.Provider>
     </TranscriptContext.Provider>

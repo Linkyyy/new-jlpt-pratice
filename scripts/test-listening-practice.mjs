@@ -43,7 +43,7 @@ function loadTs(filename){
   return exports;
 }
 
-test('July 2026 N1 always uses a single inline review player, even with a legacy dialog preference',()=>{
+test('listening papers use one inline player and load subtitles only during review',()=>{
   const {default:QuestionAnswer}=loadTs('src/app/practice/question-answer.tsx');
   const {default:ListeningPlayer,ListeningWorkspace}=loadTs('src/components/listening-player.tsx');
   const render=(question,revealAnswer,value)=>renderToStaticMarkup(React.createElement(layout.Provider,{value},
@@ -51,7 +51,7 @@ test('July 2026 N1 always uses a single inline review player, even with a legacy
       React.createElement(ListeningPlayer,{reference:question.media.audio,questionId:question.id}),
       React.createElement(QuestionAnswer,{question,selectedOptionId:'C',locked:revealAnswer,revealAnswer,showTranslation:false,onSelect(){}})
     )));
-  for(const paper of ['202607-N1','202607-N2','202512-N1']){
+  for(const paper of ['201007-N1','201107-N2','201907-N3','202607-N1','202607-N2','202512-N1']){
     const {questions}=require(`../src/data/imported-bank/questions/${paper}-4.json`);
     for(const question of [questions[0],...questions.slice(-2)]){
       assert.doesNotMatch(render(question,false),/逐句精听|listening-bar-pinned/);
@@ -60,12 +60,90 @@ test('July 2026 N1 always uses a single inline review player, even with a legacy
         assert.equal(html.match(/<audio /g)?.length,1);
         assert.equal(html.match(/type="range"/g)?.length,1);
         assert.doesNotMatch(html,/<dialog|aria-haspopup="dialog"/);
-        if(paper==='202607-N1'){
-          assert.match(html,/listening-bar-pinned.*<\/fieldset>.*listening-inline.*<\/section><section aria-labelledby="result-title".*题库解析/s);
-        }else assert.doesNotMatch(html,/逐句精听|listening-bar-pinned/);
+        assert.match(html,/listening-bar-pinned.*<\/fieldset>.*listening-inline.*<\/section><section aria-labelledby="result-title".*题库解析/s);
       }
     }
   }
+});
+
+test('every supported bank recording has ordered trilingual cues, including shuffled and shared questions',async()=>{
+  const {listeningSource,loadListeningTrack,cueIndexAt,sentenceSeek}=loadTs('src/data/listening-subtitles.ts');
+  const {groups}=require('../src/data/imported-bank/index.json');
+  const catalog=require('../src/data/listening-subtitle-index.json');
+  const missing=[],seen=new Set(),papers=new Set();
+  let count=0,shared=0,totalCues=0;
+  for(const {file} of groups.filter(group=>group.type==='listening')){
+    const {questions}=require('../src/data/imported-bank/questions/'+file);
+    if(!questions.length)continue;
+    const paper=file.slice(0,6)+file.slice(7,9).toLowerCase();
+    papers.add(paper);
+    const exam=require('../src/data/listening-subtitles/'+paper+'.json');
+    assert.equal(exam.exam_id,paper);
+    assert.equal(exam.session.replace('-',''),file.slice(0,6));
+    assert.equal(exam.level,file.slice(7,9));
+    assert.equal(exam.questions.length,Object.keys(catalog[paper]).length);
+    for(const q of questions.toReversed()){
+      const source=listeningSource(q);
+      if(!source){missing.push(q.id);continue;}
+      count++;
+      assert.equal(source.reference,q.media.audio);
+      assert.equal('audio/'+paper+'/'+source.file,q.media.audio);
+      const siblings=questions.filter(item=>item.media.audio===source.reference);
+      const ask=siblings.length>1?siblings.indexOf(q)+1:undefined;
+      const track=await loadListeningTrack(source);
+      assert.equal(track.ask,ask,q.id);
+      if(ask){
+        if(ask===1)shared++;
+        const markers=track.cues.filter(cue=>cue.ask===ask);
+        // This incomplete draft jumps from the dialogue to the second question.
+        if(paper==='202307n2'&&ask===1)assert.ok(track.incomplete&&!markers.length);
+        else assert.ok(markers.length&&markers.every(cue=>cue.speakerLabel==='Q'),q.id);
+      }
+      if(seen.has(source.reference))continue;
+      seen.add(source.reference);
+      const rows=exam.subtitles.filter(r=>r.audio_file===source.file);
+      assert.ok(rows.length&&rows.length===track.cues.length,source.reference);
+      totalCues+=rows.length;
+      for(const [i,cue] of track.cues.entries()){
+        assert.ok((track.cues[i-1]?.end??0)<=cue.start&&cue.start<cue.end&&cue.end<=track.duration,q.id);
+        assert.equal(cue.start,rows[i].start_ms/1000);
+        assert.equal(cue.end,rows[i].end_ms/1000);
+        assert.equal(cueIndexAt(track.cues,cue.start),i);
+        assert.equal(sentenceSeek(track.cues,cue.start).index,i);
+        assert.ok(cue.text.trim()&&cue.zh.trim()&&cue.en.trim()&&cue.speakerLabel.trim(),q.id);
+      }
+    }
+  }
+  assert.deepEqual(missing.sort(),[
+    'imported:201207:N2:4:2800:87','imported:201512:N3:4:8079:95',
+    'imported:201807:N1:4:4758:104','imported:201807:N1:4:4759:105','imported:201912:N2:4:993:82',
+  ]);
+  assert.deepEqual(Object.keys(catalog).sort(),[...papers].sort());
+  assert.deepEqual([papers.size,count,seen.size,shared,totalCues],[92,2865,2802,63,43684]);
+});
+
+test('recording identity prevents mismatched subjects, years, tracks and mislabeled speakers',async()=>{
+  const {listeningSource,loadListeningTrack}=loadTs('src/data/listening-subtitles.ts');
+  const question=(paper,n)=>require('../src/data/imported-bank/questions/'+paper+'-4.json').questions.find(q=>q.sourceQuestionNumber===n);
+  const q=question('201007-N2',100);
+  assert.equal(listeningSource(q).file,'26.mp3');
+  assert.equal(listeningSource(question('201007-N2',101)).file,'25.mp3');
+  assert.equal(listeningSource({...q,category:'语法'}),null);
+  assert.equal(listeningSource({...q,level:'N1'}),null);
+  for(const audio of ['audio/201007n2/25.mp3','audio/201012n2/26.mp3','audio/../26.mp3','audio/201007n2/99.mp3']){
+    assert.equal(listeningSource({...q,media:{audio}}),null);
+  }
+  await assert.rejects(loadListeningTrack({reference:q.media.audio,file:'25.mp3'}),/Unknown listening source/);
+  const shared=listeningSource(question('202112-N2',101));
+  assert.equal(shared.file,'29.mp3');
+  assert.equal(shared.ask,2);
+  const track=await loadListeningTrack(listeningSource(question('201907-N3',97)));
+  assert.ok(track.draft);
+  assert.deepEqual(Array.from(track.cues,c=>c.speakerLabel),['Q','男','男','男','Q','女','Q','女','Q','女']);
+  assert.equal(track.cues[1].en,'Kato,');
+  const intro=await loadListeningTrack(listeningSource(require('../src/data/imported-bank/questions/202607-N2-4.json').questions.at(-1)));
+  assert.equal(intro.cues.find(c=>c.speaker==='女电视播音员').speakerLabel,'播音员');
+  assert.equal(intro.cues.find(c=>c.speaker==='女观众').speakerLabel,'女');
 });
 
 test('the transcript highlights one row and keeps keyboard playback, lookup and quiet translation controls without extra transport buttons',async()=>{
@@ -116,7 +194,7 @@ test('a lecture before a dialogue keeps the teacher role and a multi-line reply 
     ['26.mp3',['Q','男','Q','女','Q','女','女','Q','女']],
     ['29.mp3',['Q',...Array(11).fill('教师'),'女','男','男','女','男','男','男','男','女','女','女','女','男','女','女','女','Q','Q','Q','Q']],
   ]){
-    const track=await loadListeningTrack({file});
+    const track=await loadListeningTrack({reference:'audio/202607n1/'+file,file});
     const html=renderToStaticMarkup(React.createElement(Transcript,{track,current:3,playing:true,continuous:true}));
     const rows=html.split('<li ').slice(1);
     assert.deepEqual(rows.map(row=>row.match(/class="listening-speaker"[^>]*>([^<]*)</)?.[1]??null),expected);
@@ -134,7 +212,7 @@ test('every cue displays a localized speaker badge while preserving its styling 
     en:{'教师':'Teacher','导游':'Guide','专家':'Expert','播音员':'Announcer','营养师':'Dietitian','男':'M','女':'F','女1':'F1','女2':'F2'},
   };
   for(const recording of questions){
-    const track=await loadListeningTrack({file:recording.audio_file});
+    const track=await loadListeningTrack({reference:'audio/202607n1/'+recording.audio_file,file:recording.audio_file});
     for(const locale of ['zh','ja','en']){
       const html=renderToStaticMarkup(React.createElement(testLocale.Provider,{value:locale},
         React.createElement(Transcript,{track,current:0,playing:false,continuous:true})));

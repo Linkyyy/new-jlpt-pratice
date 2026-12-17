@@ -27,7 +27,17 @@ export default function QuestionExplanation({ question, showTranslation = true, 
     </dl>}
     {lookup && !hasTranscript && <JapaneseDictionaryHint />}
     {showTranslation && <PassageTranslationButton questionId={question.id} segmentOriginal={question.category === "阅读"} />}
-    {explanation.map((paragraph, index) => hasTranscript && paragraph.startsWith("<p>听力原文</p>") ? null
-      : <RichContent key={index} text={paragraph} html={richText} lookup={lookup && "selection"} inkPart={`explanation-${index}`} className="question-text mt-2 text-slate-700" />)}
+    {explanation.map((paragraph, index) => {
+      const content = <RichContent key={index} text={paragraph} html={richText} lookup={lookup && "selection"}
+        inkPart={`explanation-${index}`} className="question-text mt-2 text-slate-700" />;
+      if (!hasTranscript || !paragraph.startsWith("<p>听力原文</p>")) return content;
+      // The bank's own transcript can contain lines missing from the automatic captions.
+      return <details key={`${question.id}-${index}`} className="mt-2">
+        <summary className="cursor-pointer py-2 text-sm font-semibold text-indigo-700">
+          {t(paragraph.includes("<p>听力译文</p>") ? "查看题库原文与译文" : "查看题库原文")}
+        </summary>
+        {content}
+      </details>;
+    })}
   </>;
 }

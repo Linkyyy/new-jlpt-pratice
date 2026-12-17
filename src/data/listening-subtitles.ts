@@ -1,4 +1,33 @@
 import type { PracticeQuestion } from "./practice-question";
+import recordingIndex from "./listening-subtitle-index.json";
+
+// Only this small file-to-question map is needed before an answer is revealed.
+const papers: Record<string, Record<string, number[]>> = recordingIndex;
+
+interface SubtitlePaper {
+  exam_id: string;
+  status?: string;
+  questions: {
+    audio_file: string;
+    section_no: number;
+    subquestion_no: number;
+    duration_ms: number;
+    monologue_speakers?: string[];
+    incomplete?: boolean;
+  }[];
+  subtitles: {
+    audio_file: string;
+    start_ms: number;
+    end_ms: number;
+    text: string;
+    text_zh: string;
+    text_en: string;
+    type: string;
+    speaker: string;
+    voice: string;
+    ask_no?: number;
+  }[];
+}
 
 export interface ListeningCue {
   readonly start: number;
@@ -18,6 +47,8 @@ export interface ListeningTrack {
   readonly number: number;
   readonly duration: number;
   readonly ask?: number;
+  readonly draft: boolean;
+  readonly incomplete: boolean;
 }
 
 export interface ListeningSource {
@@ -26,36 +57,53 @@ export interface ListeningSource {
   readonly ask?: number;
 }
 
+function recordingFor(reference: string) {
+  const match = /^audio\/(\d{6}n[1-5])\/([1-9]\d*)\.mp3$/.exec(reference);
+  if (!match) return null;
+  const [, paper, track] = match;
+  const numbers = papers[paper]?.[track];
+  return numbers ? { paper, file: track + ".mp3", numbers } : null;
+}
+
 export function listeningSource(question: PracticeQuestion): ListeningSource | null {
-  if (question.category !== "听力" || !question.id.startsWith("imported:202607:N1:4:")) return null;
   const reference = question.media?.audio;
-  const file = reference?.match(/^audio\/202607n1\/((?:[1-9]|[12]\d)\.mp3)$/)?.[1];
-  if (!reference || !file) return null;
-  // The two questions on the last recording keep their original identities in shuffled practice.
-  const number = question.sourceQuestionNumber;
-  const ask = number === 95 ? 1 : number === 96 ? 2 : undefined;
-  return { reference, file, ask };
+  if (question.category !== "听力" || !reference) return null;
+  const recording = recordingFor(reference);
+  const id = /^imported:(\d{6}):(N[1-5]):4:\d+:(\d+)$/.exec(question.id);
+  if (!recording || !id || id[2] !== question.level || id[1] + id[2].toLowerCase() !== recording.paper) return null;
+  // Review sets and shuffled practice can contain only the second half of a shared recording.
+  const original = Number(id[3]);
+  const index = recording.numbers.indexOf(original);
+  if (index < 0 || original !== question.sourceQuestionNumber) return null;
+  return { reference, file: recording.file, ask: recording.numbers.length > 1 ? index + 1 : undefined };
 }
 
 function speakerRole(speaker: string): string {
   // Speaker metadata may include a voice prefix and a name in parentheses.
   const role = speaker.replace(/^[男女]/u, "").replace(/（.*$/u, "").trim();
-  return role === "大学教师" ? "教师" : role || "讲者";
+  if (/(教师|老师)$/.test(role)) return "教师";
+  if (/(播音员|播报员|主持人)$/.test(role)) return "播音员";
+  if (role.endsWith("专家")) return "专家";
+  return ["导游", "营养师", "店员"].includes(role) ? role : "讲者";
 }
 
 export async function loadListeningTrack(source: ListeningSource): Promise<ListeningTrack> {
-  const { default: exam } = await import("./listening-subtitles/202607n1.json");
+  const match = recordingFor(source.reference);
+  if (!match || source.file !== match.file) throw new Error("Unknown listening source");
+  const { default: exam }: { default: SubtitlePaper } = await import(`./listening-subtitles/${match.paper}.json`);
+  if (exam.exam_id !== match.paper) throw new Error("Mismatched listening paper");
   const recording = exam.questions.find(row => row.audio_file === source.file);
   if (!recording) throw new Error("Missing listening recording");
   const rows = exam.subtitles.filter(row => row.audio_file === source.file);
   // In 即時応答 the prompt and candidate replies are spoken in character.
   // In the other sections, the options are read out by the exam narrator.
-  const inCharacter = (row: typeof rows[number]) => row.type === "speech"
-    || (row.section_no === 4 && (row.type === "prompt" || row.type === "option"));
+  const responseSection = recording.section_no === (match.paper.endsWith("n3") ? 5 : 4);
+  const inCharacter = (row: typeof rows[number]) => !row.ask_no && (row.type === "speech"
+    || (responseSection && (row.type === "prompt" || row.type === "option")));
   // A recording may begin with a separate lecture before the dialogue.
   const monologues = new Set(recording.monologue_speakers);
   const participants = new Map(rows
-    .filter(row => inCharacter(row) && !monologues.has(row.speaker))
+    .filter(row => inCharacter(row) && row.voice !== "未知" && !monologues.has(row.speaker))
     .map(row => [row.speaker, row.voice]));
   const labels = new Map<string, string>();
   if (participants.size > 1) {
@@ -76,7 +124,8 @@ export async function loadListeningTrack(source: ListeningSource): Promise<Liste
   }));
   if (!cues.length) throw new Error("Missing listening subtitles");
   return { cues, section: recording.section_no, number: recording.subquestion_no,
-    duration: recording.duration_ms / 1000, ask: source.ask };
+    duration: recording.duration_ms / 1000, ask: source.ask,
+    draft: exam.status === "machine_draft", incomplete: Boolean(recording.incomplete) };
 }
 
 /** Keep the last line selected through pauses in the recording. */

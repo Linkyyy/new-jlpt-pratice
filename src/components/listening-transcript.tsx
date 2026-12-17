@@ -74,6 +74,7 @@ export default function ListeningTranscript({ track, current, playing, continuou
         </button>)}
       </div>
     </div>
+    {expanded && track.incomplete && <p className="px-3 pt-2 text-xs text-slate-500">{t("部分语句缺少独立时间戳，完整原文见题库解析。")}</p>}
     <ol id={listId} hidden={!expanded} aria-label={t("听力原文")} className="listening-transcript">
       {cues.map((cue, index) => {
         const selected = index === current;
@@ -95,5 +96,6 @@ export default function ListeningTranscript({ track, current, playing, continuou
         </li>;
       })}
     </ol>
+    {expanded && track.draft && <p className="px-3 pb-2 text-xs text-slate-500">{t("字幕和译文由自动识别与翻译生成，仅供参考。")}</p>}
   </>;
 }
