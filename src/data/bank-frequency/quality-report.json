@@ -1,5 +1,5 @@
 {
-  "revision": "8e9eb85fde6eefbcc283ed7ebc650736c3bbe8a27edfa70ad9cf56d913edf9cf",
+  "revision": "cac217b24bfa609f2ba7fbd57144b95860e29f052d1726636452400df4e75d41",
   "excludedTerms": 2283,
   "reasons": {
     "personal_or_organization_name": 420,
@@ -8988,10 +8988,9 @@
       "pos": "名词",
       "kind": "word",
       "reason": "unverified_word_or_spelling",
-      "occurrences": 3,
+      "occurrences": 2,
       "examples": [
         "imported:201407:N3:1:8299:9",
-        "imported:202412:N2:2:40:40",
         "imported:202507:N1:4:168507686976934:72"
       ]
     },

@@ -153,6 +153,21 @@ test("audited answers and repeated passage prompts are fixed in practice and fav
   assert.doesNotMatch(chopsticks.explanation[0], /(?:20|21|22|23)\s*空/);
 });
 
+test("reported N2 reading and grammar corrections agree with the answer keys", async () => {
+  const vocabulary = await papers.loadPracticePaper("imported", "N2", "201712", "vocabulary");
+  const fire = vocabulary.questions.find(question => question.id === "imported:201712:N2:1:1541:3");
+  assert.equal(fire.correctOptionId, "D");
+  assert.equal(fire.options.find(option => option.id === fire.correctOptionId).text, "つよび");
+  assert.match(fire.explanation.join(""), /正确答案是选项④「つよび」/);
+  assert.doesNotMatch(fire.explanation.join(""), /きょうか/);
+
+  const grammar = await papers.loadPracticePaper("imported", "N2", "202412", "grammar");
+  const laundry = grammar.questions.find(question => question.id === "imported:202412:N2:2:40:40");
+  assert.equal(laundry.correctOptionId, "D");
+  assert.equal(laundry.options.find(option => option.id === laundry.correctOptionId).text, "洗濯するところだった");
+  assert.match(laundry.explanation.join(""), /「洗濯するところだった」/);
+});
+
 test("full imported papers include listening after the written sections", async () => {
   const paper = await papers.loadPracticePaper("imported", "N2", "202412", "all");
   assert.equal(paper.id, "imported-N2-202412-all");
