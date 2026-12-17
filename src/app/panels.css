@@ -123,7 +123,6 @@ body:has(dialog:modal) { overflow: hidden; }
   .session-layout > header { margin-bottom: 16px; }
   .session-content { margin-top: 16px; }
   .session-content > section { padding: 18px; }
-  .session-content form { margin-top: 20px; }
 }
 
 .question-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 8px; margin-bottom: 16px; padding: 4px; }
@@ -352,6 +351,20 @@ body:has(dialog:modal) { overflow: hidden; }
   .session-content > section, .session-content .question-card { padding: 14px; }
   .session-content .question-card .question-title { font-size: 15px; line-height: 24px; scroll-margin-top: 12px; }
   .session-content .question-card .question-instruction { margin-top: 12px; padding: 10px; line-height: 1.6; }
+  /* The source date belongs below the title, not in the row used to center the icons. */
+  .session-content .question-card > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 4px;
+  }
+  .question-card > header > div:first-child { display: contents; }
+  .question-card > header > div:first-child > p { grid-row: 2; grid-column: 1 / -1; }
+  .question-actions { grid-area: 1 / 2; }
+  .question-actions:has(.instruction-toggle) { gap: 0; }
+  @media (max-width: 360px) {
+    .session-content .question-card .question-title { font-size: 13px; }
+  }
   .session-content .question-card .question-prompt { margin-top: 14px; }
   .session-content .question-text { line-height: 1.65; }
   .session-content .question-passage { line-height: 1.9; }
@@ -409,8 +422,8 @@ body:has(dialog:modal) { overflow: hidden; }
   .reading-sheet-auto:not([data-resizing]) .reading-sheet-content { max-height: min(15dvh, 7.75rem); }
 }
 @media (max-width: 1023px) {
-  /* Keep ink controls beside the answer card, clear of both reading panes. */
-  .session-layout:has(.reading-workspace):has(> .passage-pen-tools) {
+  /* Keep pen tools beside the answer card so a shorter question never puts Skip underneath them. */
+  .session-layout:has(> .answer-card-panel):has(> .passage-pen-tools) {
     grid-template-columns: minmax(0, 1fr) auto;
 
     > :is(.session-header, .session-review, .session-timer, .session-content) { grid-column: 1 / -1; }
@@ -477,22 +490,37 @@ body:has(dialog:modal) { overflow: hidden; }
 
 .passage-inline-translate {
   display: inline-grid;
-  min-width: 24px;
-  min-height: 24px;
+  position: absolute;
+  width: 30px;
+  height: 30px;
   place-items: center;
-  margin-inline-start: .35em;
-  padding-inline: 4px;
-  border: 1px solid var(--accent-line);
+  margin: 0;
+  padding: 0;
+  border: none;
   border-radius: 5px;
-  background: var(--accent-surface);
-  color: var(--accent-text);
-  font-size: .7em;
-  font-weight: 600;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
   line-height: 1.25;
-  vertical-align: middle;
 }
-.passage-inline-translate[aria-expanded="true"] { background: var(--accent-text); color: var(--surface); }
+.passage-inline-translate:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
 .passage-inline-translate:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 2px; }
+/* Align each control with the last line it translates, outside the selectable text. */
+.reading-article .question-passage:has(.passage-inline-translate) { padding-inline-end: 40px; }
+.question-passage [data-passage-insert] {
+  position: relative;
+  display: flow-root;
+  padding-bottom: 6px;
+}
+.question-passage .passage-inline-translate {
+  inset-inline-start: calc(100% + 2px);
+  top: calc(-1 * var(--practice-font-size, 18px));
+  transform: translateY(-50%);
+}
 .passage-inline-translation:not([hidden]) {
   display: block;
   margin-block: .25em .5em;
@@ -518,11 +546,7 @@ body:has(dialog:modal) { overflow: hidden; }
 .session-layout:has(.reading-workspace-written, .reading-workspace > .reading-sheet:not(.reading-sheet-expanded)) > .passage-pen-tools {
   --pen-dock-bottom: calc(var(--reading-sheet-bottom, var(--answer-card-height, 0px)) + var(--reading-sheet-height, 36px) + 8px);
 }
-.session-layout:has(> .passage-pen-tools):not(:has(.reading-workspace-written, .shared-listening)) .question-card::after,
 .favorites-browser:has(> .passage-pen-tools) .favorites-detail-pane::after { content: ""; display: block; height: var(--pen-dock-space, 52px); }
-.session-layout:has(> .passage-pen-tools):not(:has(.reading-workspace-written, .shared-listening)) :is(.reading-sheet-content, .session-content:has(> .question-card)) {
-  scroll-padding-bottom: var(--pen-dock-space, 52px);
-}
 .passage-pen-tools button { pointer-events: auto; touch-action: manipulation; display: grid; flex: none; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--accent-text); box-shadow: 0 2px 8px color-mix(in srgb, var(--overlay) 18%, transparent); }
 .passage-pen-tools button svg { pointer-events: none; }
 .passage-pen-tools button[aria-pressed] { border-color: var(--accent-line); background: var(--accent-surface); }
@@ -618,7 +642,7 @@ body:has(dialog:modal) { overflow: hidden; }
 .listening-inline, .listening-transcript li {
   scroll-margin-block: calc(72px + var(--listening-offset, 0px)) 12px;
 }
-.listening-modes, .listening-actions, .listening-heading {
+.listening-modes, .listening-actions, .translation-actions, .listening-heading {
   display: flex;
   align-items: center;
   white-space: nowrap;
@@ -632,8 +656,9 @@ body:has(dialog:modal) { overflow: hidden; }
 }
 .listening-heading[aria-expanded="true"]::before { transform: rotate(90deg); }
 .listening-modes output { font-size: 12px; color: var(--muted); }
-.listening-actions { margin-left: auto; padding: 3px; background: var(--surface-muted); border-radius: 10px; }
-.listening-actions button {
+.listening-actions { margin-left: auto; }
+.listening-actions, .translation-actions { padding: 3px; background: var(--surface-muted); border-radius: 10px; }
+:is(.listening-actions, .translation-actions) button {
   padding: 0 12px;
   min-height: 32px;
   border-radius: 8px;
@@ -641,7 +666,7 @@ body:has(dialog:modal) { overflow: hidden; }
   font-size: 13px;
   font-weight: 600;
 }
-.listening-actions button[aria-pressed="true"] { background: var(--accent-solid); color: var(--on-solid); }
+:is(.listening-actions, .translation-actions) button[aria-pressed="true"] { background: var(--accent-solid); color: var(--on-solid); }
 .listening-transcript { --speaker-tint: var(--muted); border-top: 1px solid var(--line); padding: 6px; }
 .listening-transcript li {
   position: relative;
@@ -682,22 +707,8 @@ body:has(dialog:modal) { overflow: hidden; }
   background: color-mix(in srgb, var(--speaker-tint) 14%, var(--surface));
 }
 .listening-transcript .passage-inline-translate {
-  position: absolute;
   top: 7px;
   right: 3px;
-  width: 30px;
-  height: 30px;
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 400;
-}
-.listening-transcript .passage-inline-translate:is(:hover, :focus-visible, [aria-expanded="true"]) {
-  color: var(--accent-text);
-  background: var(--accent-soft);
 }
 .listening-transcript .passage-inline-translation { cursor: auto; color: var(--subtle); }
 
@@ -705,15 +716,16 @@ body:has(dialog:modal) { overflow: hidden; }
   .listening-modes { gap: 7px; padding: 6px 9px; }
   .listening-heading { gap: 5px; font-size: 13px; }
   .listening-modes output { font-size: 11px; }
-  .listening-actions button { font-size: 12px; padding: 0 8px; min-height: 29px; }
+  :is(.listening-actions, .translation-actions) button { font-size: 12px; padding: 0 8px; min-height: 29px; }
   .listening-transcript { padding: 4px; }
   .listening-transcript li { gap: 5px; padding: 6px 30px 6px 8px; }
   .listening-speaker { font-size: 11px; }
-  .listening-transcript .passage-inline-translate { top: 5px; right: 0; font-size: 11px; }
+  .passage-inline-translate { font-size: 11px; }
+  .listening-transcript .passage-inline-translate { top: 5px; right: 0; }
 }
 @media (max-width: 360px) {
   .listening-modes { gap: 5px; padding-inline: 6px; }
-  .listening-actions button { padding-inline: 5px; font-size: 11px; }
+  :is(.listening-actions, .translation-actions) button { padding-inline: 5px; font-size: 11px; }
 }
 @media (max-width: 460px) {
   .listening-sheet-head + .question-card { --listening-offset: 108px; }
@@ -762,6 +774,9 @@ body:has(dialog:modal) { overflow: hidden; }
   .instruction-toggle[aria-expanded="true"] { color: var(--accent-text); }
   .instruction-toggle[aria-expanded="true"] .instruction-chevron { transform: rotate(180deg); }
   .instruction-info { display: none; }
+  .instruction-icon { width: 40px; justify-content: center; }
+  .instruction-icon .instruction-info { display: block; }
+  .instruction-icon[aria-expanded="true"] { background: var(--accent-surface); }
   @media (max-width: 480px) {
     .article-tools:has([role="group"]) { gap: 2px; }
     .article-tools:has([role="group"]) .instruction-toggle { width: 40px; justify-content: center; }
@@ -784,6 +799,8 @@ body:has(dialog:modal) { overflow: hidden; }
     margin-top: 6px;
     line-height: 1.75;
   }
+  .reading-article .question-passage:has(.passage-inline-translate) { padding-inline-end: 32px; }
+  .question-passage .passage-inline-translate { top: calc(-.875 * var(--practice-font-size, 15px)); }
   .reading-article .passage-pen-surface > .flow-root > .mt-5 { margin-top: 6px; }
   .session-layout .reading-workspace-written .reading-sheet-toolbar { padding: 10px 10px 0; }
   .reading-sheet-toolbar .reading-grip { height: 13px; }
@@ -794,14 +811,12 @@ body:has(dialog:modal) { overflow: hidden; }
     max-height: calc(var(--sheet-available-height) * .6 - 54px);
   }
   .reading-workspace-written .reading-sheet-content .question-card { padding: 0 3px 4px; }
-  .session-content .reading-workspace .question-card > header { align-items: center; }
   .session-content .reading-workspace .question-card .question-title {
     color: var(--muted);
     font-size: 13px;
     line-height: 1.45;
     font-weight: 600;
   }
-  .reading-workspace .question-card form { margin-top: 0; }
   .session-content .reading-workspace .question-card .question-prompt {
     margin-top: 2px;
     line-height: 1.65;

@@ -29,6 +29,7 @@ const random = load(path.join(root, "src/data/random-practice.ts"));
 const catalog = load(path.join(root, "src/data/bank-catalog.ts"));
 const papers = load(path.join(root, "src/data/imported-papers.server.ts"));
 const article = load(path.join(root, "src/app/practice/article-questions.ts"));
+const { firstInstructionIds } = load(path.join(root, "src/app/practice/question-overview-format.ts"));
 const restore = load(path.join(root, "src/lib/restore-practice-paper.ts"));
 const validation = load(path.join(root, "src/lib/backup-validation.ts"));
 const collections = load(path.join(root, "src/app/favorites/collection-practice.ts"));
@@ -39,6 +40,36 @@ const ids = questions => questions.map(question => question.id).join("|");
 function collectionQuestion(number, category, part, fields = {}) {
   return { id: `imported:202412:N2:1:${number}:${number}`, level: "N2", category, instruction: `問題 ${part}`, sourceQuestionNumber: number, ...fields };
 }
+
+test("instructions open only on the first question of each answer-card group across a full paper", () => {
+  const questions = [1, 2, 3, 4].flatMap(type => require(`../src/data/imported-bank/questions/202607-N1-${type}.json`).questions);
+  const open = firstInstructionIds({ questions, level: "N1", year: "202607", source: "imported" });
+  assert.deepEqual(questions.filter(q => open.has(q.id)).map(q => q.sourceQuestionNumber),
+    [1, 7, 14, 20, 26, 36, 41, 45, 49, 57, 60, 62, 65, 67, 72, 78, 83, 94]);
+});
+
+test("shuffled instruction defaults follow internal grouping, not the year or original question number", () => {
+  const questions = [
+    collectionQuestion(11, "词汇", 2),
+    collectionQuestion(26, "词汇", 3, { instruction: undefined }),
+    collectionQuestion(7, "词汇", 2, { id: "imported:202307:N2:1:7:7" }),
+    collectionQuestion(23, "词汇", 3),
+  ];
+  const randomSubtypes = Object.fromEntries(questions.map((q, i) => [q.id, { index: i % 2, label: `问题${2 + i % 2}` }]));
+  const open = firstInstructionIds({ questions, level: "N2", year: seed(1), randomSubtypes });
+  assert.deepEqual([...open], [questions[0].id, questions[3].id]);
+});
+
+test("a flat collection shows each instruction once per level and category, even for interleaved questions", () => {
+  const questions = [
+    collectionQuestion(80, "听力", 1),
+    collectionQuestion(4, "词汇", 1),
+    collectionQuestion(3, "词汇", 1, { level: "N1" }),
+    collectionQuestion(70, "听力", 1, { id: "imported:202307:N2:4:70:70", instruction: "問題１　" }),
+  ];
+  const open = firstInstructionIds({ questions, source: "favorites", level: "混合", year: "" });
+  assert.deepEqual([...open], questions.slice(0, 3).map(q => q.id));
+});
 
 test("collection modes retain default priorities and limit only to supported counts", () => {
   const { collectionPracticeOrder, collectionPracticeLimit } = collections;

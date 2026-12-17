@@ -24,6 +24,7 @@ import QuestionBody from "@/components/question-body";
 import type { StudyAttempt } from "@/lib/study-store";
 import { useStudyPersistence } from "./use-study-persistence";
 import { useQuestionFontSize } from "./use-question-font-size";
+import { useQuestionInstructions } from "./use-question-instructions";
 import { isRandomPeriod, questionPeriod } from "@/data/random-practice";
 import { formatPeriod } from "@/data/bank-catalog";
 import { useUserPreferences } from "@/lib/user-preferences";
@@ -68,6 +69,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
   const article = usesArticleDrawer(question, paper.questions);
   const written = article && question.category !== "听力";
   const { mobile, fontSize, setFontSize, savedFontSizes } = useQuestionFontSize(attempt, written);
+  const instructions = useQuestionInstructions(paper, question, mobile);
   const [articleTools, setArticleTools] = useState<HTMLDivElement | null>(null);
   const group = articleGroup(paper.questions, question);
   const groupAnswered = group.filter(({ item }) => answers[item.id] !== undefined).length;
@@ -244,18 +246,18 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
           <SessionResults paper={paper} answers={selectedAnswers} headingRef={headingRef} onReview={goToQuestion} onRestart={() => requestConfirmation("restart")} />
         ) : (
           <>
-        <ReadingWorkspace mobile={mobile} articleTools={articleTools} question={question} questions={paper.questions} questionIndex={questionIndex} reviewing={finished} onNavigate={goToQuestion} getStatus={questionStatus} translateInline={finished || group.every(({ item }) => answers[item.id]?.submitted)}>
+        <ReadingWorkspace mobile={mobile} articleTools={articleTools} instructions={instructions} question={question} questions={paper.questions} questionIndex={questionIndex} reviewing={finished} onNavigate={goToQuestion} getStatus={questionStatus} translateInline={finished || group.every(({ item }) => answers[item.id]?.submitted)}>
         <section {...swipe} aria-labelledby="question-title" className="question-card relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
           <header className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <h1 ref={headingRef} tabIndex={-1} id="question-title" className="question-title scroll-mt-6 text-xl font-bold outline-none sm:text-2xl">{t("第 {0} 题 · {1}", { 0: questionIndex + 1, 1: t(question.category) })}{!followQuestionOrder && question.sourceQuestionNumber != null && !(mobile && article && question.sourceQuestionNumber === questionIndex + 1) && t(" · 原题号 {0}", { 0: question.sourceQuestionNumber })}</h1>
               {sourcePeriod && <p className="mt-1 text-xs leading-5 text-slate-500">{t("题目来源：{0}", { 0: t(formatPeriod(sourcePeriod)) })}</p>}
             </div>
-            <QuestionActions key={question.id} questionId={question.id} question={question} />
+            <QuestionActions key={question.id} questionId={question.id} question={question} instructions={article ? undefined : instructions} />
           </header>
           <p id="answer-help" className="sr-only">{t(finished ? "解析回顾：本次练习已交卷，答案不可修改。" : submitted ? "本题已提交，答案已锁定。查看解析后可继续作答或交卷。" : article ? "先完成本篇所有小题，再一次提交本篇答案。切换小题会保留选择。" : instantFeedback ? "点击选项立即显示答案和解析，并锁定本题；已有草稿可再次点击已选项进行判定。" : "选择答案后提交，切题会保留选择。")}</p>
           <form key={`answer-${question.id}`} onSubmit={handleSubmit}>
-            <QuestionBody question={question} compact={mobile && article} part={article ? "question" : "all"} lookup={submitted || finished}>
+            <QuestionBody question={question} hideInstruction={instructions?.open === false} compact={mobile && article} part={article ? "question" : "all"} lookup={submitted || finished}>
               <div className="question-answers mt-7">
                 <QuestionAnswer question={question} selectedOptionId={selectedOptionId} locked={submitted || finished} revealAnswer={submitted || finished} onSelect={selectOption} feedbackRef={resultRef} showTranslation={!article} />
               </div>

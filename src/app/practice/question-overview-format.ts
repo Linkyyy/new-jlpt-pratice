@@ -1,6 +1,6 @@
 import type { PracticePaper } from "@/data/practice-papers";
 import type { PracticeQuestion } from "@/data/practice-question";
-import { isRandomPeriod } from "@/data/random-practice";
+import { isRandomPeriod, sourceProblemNumber } from "@/data/random-practice";
 import { collectionOverviewGroups } from "../favorites/collection-practice";
 import { sourcePaper } from "./article-questions";
 
@@ -34,4 +34,21 @@ export function questionOverviewFormat(paper: Pick<PracticePaper, "source" | "le
     stacked: Boolean(paper.randomSubtypes || collectionGroups),
     showSourceNumber: !collection && !isRandomPeriod(paper.year),
   };
+}
+
+/** Follow the displayed order, including shuffled questions from different papers. */
+export function firstInstructionIds(paper: PracticePaper) {
+  const { groups } = questionOverviewFormat(paper);
+  const seen = new Set<string>();
+  const first = new Set<string>();
+  for (const question of paper.questions) {
+    if (!question.instruction?.trim()) continue;
+    // Collections sorted by mistakes or recency may have a flat answer sheet.
+    const group = groups?.[question.id]?.key ?? sourceProblemNumber(question) ?? "all";
+    const key = `${question.level}:${question.category}:${group}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    first.add(question.id);
+  }
+  return first;
 }
