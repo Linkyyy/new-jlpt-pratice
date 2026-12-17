@@ -6,7 +6,11 @@ import { useI18n } from "@/lib/i18n";
 import RichContent from "./rich-content";
 import { JapaneseWordText } from "./japanese-dictionary";
 
-function TranslationToggle({ entry, bySentence }: { entry: TranslatedSentence; bySentence: boolean }) {
+export function TranslationToggle({ entry, bySentence, lang = "zh-CN" }: {
+  entry: Pick<TranslatedSentence, "translation" | "combined">;
+  bySentence: boolean;
+  lang?: "zh-CN" | "en";
+}) {
   const { t } = useI18n();
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -15,7 +19,7 @@ function TranslationToggle({ entry, bySentence }: { entry: TranslatedSentence; b
   return <span data-passage-insert="">
     <button type="button" className="passage-inline-translate" aria-label={label} aria-expanded={open} aria-controls={id}
       title={entry.combined ? t("这几句原文合在一起对照。") : label} onClick={() => setOpen(value => !value)}>{t("译")}</button>
-    <span hidden={!open} id={id} lang="zh-CN" className="passage-inline-translation">{open && entry.translation}</span>
+    <span hidden={!open} id={id} lang={lang} className="passage-inline-translation">{open && entry.translation}</span>
   </span>;
 }
 

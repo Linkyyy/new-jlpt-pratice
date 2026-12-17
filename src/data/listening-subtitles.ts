@@ -4,6 +4,8 @@ export interface ListeningCue {
   readonly start: number;
   readonly end: number;
   readonly text: string;
+  readonly zh: string;
+  readonly en: string;
   readonly speaker: string;
   readonly ask?: number;
 }
@@ -41,6 +43,8 @@ export async function loadListeningTrack(source: ListeningSource): Promise<Liste
     start: row.start_ms / 1000,
     end: row.end_ms / 1000,
     text: row.text,
+    zh: row.text_zh,
+    en: row.text_en,
     speaker: row.speaker,
     ask: row.ask_no,
   }));

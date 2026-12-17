@@ -8,6 +8,7 @@ import { useState } from "react";
 import QuestionActions from "@/components/question-actions";
 import QuestionBody from "@/components/question-body";
 import QuestionExplanation from "@/components/question-explanation";
+import IntensiveListening from "@/components/intensive-listening";
 import RichContent from "@/components/rich-content";
 import { formatPeriod } from "@/data/bank-catalog";
 import type { CatalogQuestion } from "@/data/practice-papers";
@@ -24,6 +25,7 @@ export default function FavoriteQuestion({ questionId, item, folderName, loading
   const q = item?.question;
   const explanation = q && <>
     <p className="text-sm font-semibold">{t("正确答案：")}{q.correctOptionId === null ? t("待补充") : q.options.find(option => option.id === q.correctOptionId)?.label ?? q.correctOptionId}</p>
+    {showExplanation && q.category === "听力" && <IntensiveListening />}
     <QuestionExplanation question={q} />
   </>;
   return <article data-question-id={questionId} className="favorite-question relative rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">

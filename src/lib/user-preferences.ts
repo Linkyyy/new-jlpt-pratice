@@ -19,7 +19,18 @@ export interface UserPreferences {
     readonly showStudySuggestions?: boolean;
     readonly showRecentAttempts?: boolean;
   };
-  readonly practice: { readonly swipeEnabled: boolean; readonly buttonsEnabled: boolean; readonly keyboardEnabled: boolean; readonly instantFeedback: boolean; readonly passagePenEnabled?: boolean; readonly dictionaryLookupEnabled?: boolean; readonly fontSize: number; readonly mobileFontSize: number; readonly playbackRate: number };
+  readonly practice: {
+    readonly swipeEnabled: boolean;
+    readonly buttonsEnabled: boolean;
+    readonly keyboardEnabled: boolean;
+    readonly instantFeedback: boolean;
+    readonly passagePenEnabled?: boolean;
+    readonly dictionaryLookupEnabled?: boolean;
+    readonly listeningLayout?: "inline" | "dialog";
+    readonly fontSize: number;
+    readonly mobileFontSize: number;
+    readonly playbackRate: number;
+  };
   readonly favorites: { readonly mode: "preview" | "cards"; readonly fontSize: number; readonly sort: FavoriteSort; readonly mistakesSort: FavoriteSort; readonly dueSort: FavoriteSort };
   readonly frequency?: { readonly examplesExpanded: boolean; readonly previewsExpanded: boolean };
 }
@@ -28,7 +39,7 @@ export const PREFERENCES_STORAGE_KEY = "jlpt-practice.preferences.v1";
 export const defaultPreferences: UserPreferences = {
   version: 1,
   home: { source: "imported", level: "N1", year: "201412", type: "all", mode: "practice" },
-  practice: { swipeEnabled: true, buttonsEnabled: true, keyboardEnabled: true, instantFeedback: false, passagePenEnabled: true, dictionaryLookupEnabled: true, fontSize: 18, mobileFontSize: 16, playbackRate: 1 },
+  practice: { swipeEnabled: true, buttonsEnabled: true, keyboardEnabled: true, instantFeedback: false, passagePenEnabled: true, dictionaryLookupEnabled: true, listeningLayout: "inline", fontSize: 18, mobileFontSize: 16, playbackRate: 1 },
   favorites: { mode: "preview", fontSize: 16, sort: "recent", mistakesSort: "wrong", dueSort: "due" },
   frequency: defaultFrequencyDisplay,
 };

@@ -5,6 +5,7 @@ import { useI18n } from "@/lib/i18n";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import type { PracticeQuestion } from "@/data/practice-question";
 import QuestionBody from "@/components/question-body";
+import ListeningPlayer, { ListeningWorkspace, useInlineListening } from "@/components/listening-player";
 import PassageTranslationMode from "@/components/passage-translation-mode";
 import { passageTranslationLocation } from "@/data/passage-translation";
 import { articleGroup, articleGroupKey, usesArticleDrawer } from "./article-questions";
@@ -24,7 +25,10 @@ interface ReadingWorkspaceProps {
 
 export default function ReadingWorkspace(props: ReadingWorkspaceProps) {
   if (!usesArticleDrawer(props.question, props.questions)) return props.children;
-  return <ReadingSheet key={articleGroupKey(props.question)} {...props} />;
+  const sheet = <ReadingSheet key={articleGroupKey(props.question)} {...props} />;
+  return props.question.category === "听力"
+    ? <ListeningWorkspace question={props.question} reviewing={props.translateInline}>{sheet}</ListeningWorkspace>
+    : sheet;
 }
 
 function sheetBounds(sheet: HTMLElement, header: HTMLElement) {
@@ -71,6 +75,8 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
   const dragged = useRef(false);
   const group = articleGroup(questions, question);
   const listening = question.category === "听力";
+  const inline = useInlineListening() !== "off";
+  const pinnedAudio = expanded && inline && question.media?.audio;
   const translationId = group[0].item.id;
   const translation = passageTranslationLocation(translationId);
   const hasPassageText = Boolean(question.passage?.trim());
@@ -261,12 +267,15 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
           {translateInline && translation && hasPassageText && <PassageTranslationMode bySentence={bySentence} onChange={setBySentence} />}
         </div>
         <p className="mt-2 text-xs leading-6 text-slate-500">{t(listening ? "本段共" : "本篇共")}{group.length} {t("题 · 拖动底部题目栏调整高度，点击可展开或收起。")}</p>
-        <QuestionBody question={question} part="passage" audioGroupId={listening ? articleGroupKey(question) : undefined} inlineTranslation={inlineTranslation} lookup={translateInline} />
+        <QuestionBody question={question} part="passage" hideAudio={Boolean(pinnedAudio)} audioGroupId={listening ? articleGroupKey(question) : undefined} inlineTranslation={inlineTranslation} lookup={translateInline} />
       </article>
       <section ref={sheetRef} style={height === null ? undefined : { height }} aria-label={t(listening ? "听力题目抽屉" : question.category === "语法" ? "语法题目抽屉" : "阅读题目抽屉")} className={`reading-sheet ${expanded ? "reading-sheet-expanded" : ""}${height === null && !listening ? " reading-sheet-auto" : ""}`}>
         {listening ? handle : <div ref={toolbarRef} className="reading-sheet-toolbar">{expanded && subquestions}{handle}</div>}
         <div ref={questionsRef} id={id} hidden={!expanded} className="reading-sheet-content">
-          {listening && subquestions}
+          {pinnedAudio ? <div className="listening-sheet-head">
+            {subquestions}
+            <ListeningPlayer reference={pinnedAudio} questionId={articleGroupKey(question)} />
+          </div> : listening && subquestions}
           {children}
         </div>
       </section>

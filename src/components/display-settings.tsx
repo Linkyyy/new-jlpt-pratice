@@ -9,6 +9,7 @@ import { setUserPreferences, useUserPreferences } from "@/lib/user-preferences";
 import ActionLabel, { actionButtonClass } from "./action-label";
 import DictionaryLookupSetting from "./dictionary-lookup-setting";
 import FloatingSettings from "./floating-settings";
+import ListeningLayoutSetting from "./listening-layout-setting";
 import SettingSwitch from "./setting-switch";
 
 export function DisplaySync() {
@@ -95,7 +96,10 @@ export function AppPreferenceFields() {
       ))}
       {homePreferences.error && <p role="status" className="mt-2 text-xs text-amber-800">{t(homePreferences.error)}</p>}
     </fieldset>
-    <div className="mt-2 border-t border-slate-200 pt-1"><DictionaryLookupSetting /></div>
+    <div className="mt-2 grid gap-2 border-t border-slate-200 pt-1">
+      <DictionaryLookupSetting />
+      <ListeningLayoutSetting />
+    </div>
     {storageError && <p role="status" className="mt-2 text-xs text-amber-800">{t("当前设置已生效，但浏览器未允许保存。")}</p>}
   </>;
 }

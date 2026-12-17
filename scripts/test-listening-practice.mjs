@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -11,44 +12,72 @@ import ts from 'typescript';
 import {convertListeningPractice,importListeningPractice} from './import-listening-practice.mjs';
 
 const require=createRequire(import.meta.url);
-async function loadTs(filename){
-  const source=await fs.readFile(new URL(`../${filename}`,import.meta.url),'utf8'),exports={};
-  const explanation=filename.endsWith('/question-answer.tsx')?await loadTs('src/components/question-explanation.tsx'):undefined;
-  const grammarAnswers=filename.endsWith('/question-explanation.tsx')?await loadTs('src/data/grammar-answers.ts'):undefined;
-  const intensive=filename.endsWith('/question-explanation.tsx')?await loadTs('src/components/intensive-listening.tsx'):undefined;
-  const subtitles=filename.endsWith('/intensive-listening.tsx')?await loadTs('src/data/listening-subtitles.ts'):undefined;
-  const tips=filename.endsWith('/score-report.tsx')?await loadTs('src/components/study-tips.tsx'):undefined;
-  vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText,
-    {exports,require:name=>name==='@/lib/i18n'?{useI18n:()=>({t:(text,params={})=>text.replace(/\{(\w+)\}/g,(match,key)=>String(params[key]??match))})}:name==='@/components/rich-content'?{default:({text})=>React.createElement('p',null,text)}:
-      name==='@/components/question-explanation'?explanation:
-      name==='@/components/japanese-dictionary'?{JapaneseDictionaryHint:()=>null}:
-      name==='@/components/intensive-listening'?intensive:
-      name==='@/data/listening-subtitles'?subtitles:
-      name==='./listening-subtitles/202607n1.json'?{default:require('../src/data/listening-subtitles/202607n1.json')}:
-      name==='./listening-player'?{default:()=>null}:
-      name==='./study-tips'?tips:
-      name==='@/components/passage-translation'?{default:()=>null}:
-      name==='@/data/grammar-answers'?grammarAnswers:
-      name==='@/data/practice-question'?{optionLabel:(question,id)=>question.options.find(o=>o.id===id)?.label??'未作答'}:require(name)});
+const layout=React.createContext(undefined);
+const modules=new Map();
+function loadTs(filename){
+  if(modules.has(filename))return modules.get(filename);
+  const source=readFileSync(new URL(`../${filename}`,import.meta.url),'utf8'),exports={};
+  modules.set(filename,exports);
+  function resolve(name){
+    if(!name.startsWith('@/')&&!name.startsWith('.'))return require(name);
+    const id=name.startsWith('@/')?name.replace('@/','src/'):path.posix.join(path.posix.dirname(filename),name);
+    switch(id){
+      case 'src/lib/i18n':return {useI18n:()=>({locale:'zh',t:(text,params={})=>text.replace(/\{(\w+)\}/g,(match,key)=>String(params[key]??match))})};
+      case 'src/lib/user-preferences':return {useUserPreferences:()=>({data:{practice:{playbackRate:1,listeningLayout:React.useContext(layout)}}})};
+      case 'src/lib/audio-url.mjs':return {getAudioUrl:reference=>reference};
+      case 'src/components/rich-content':return {default:({text})=>React.createElement('p',null,text)};
+      case 'src/components/japanese-dictionary':return {JapaneseDictionaryHint:()=>null,JapaneseWordText:({text})=>text};
+      case 'src/components/passage-translation':return {default:()=>null};
+      case 'src/data/passage-translation':return {};
+    }
+    if(id.endsWith('.json'))return {default:require(`../${id}`)};
+    return loadTs(id+(id.startsWith('src/components/')?'.tsx':'.ts'));
+  }
+  const compilerOptions={module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022};
+  vm.runInNewContext(ts.transpileModule(source,{compilerOptions}).outputText,{exports,require:resolve});
   return exports;
 }
 
-test('only revealed answers for July 2026 N1 offer sentence playback, including shared questions',async()=>{
-  const {default:QuestionAnswer}=await loadTs('src/app/practice/question-answer.tsx');
-  const render=(question,revealAnswer)=>renderToStaticMarkup(React.createElement(QuestionAnswer,{
-    question,selectedOptionId:'C',locked:revealAnswer,revealAnswer,showTranslation:false,onSelect(){}
-  }));
+test('July 2026 N1 uses a single player with inline review by default and an optional dialog',()=>{
+  const {default:QuestionAnswer}=loadTs('src/app/practice/question-answer.tsx');
+  const {default:ListeningPlayer,ListeningWorkspace}=loadTs('src/components/listening-player.tsx');
+  const render=(question,revealAnswer,value)=>renderToStaticMarkup(React.createElement(layout.Provider,{value},
+    React.createElement(ListeningWorkspace,{question,reviewing:revealAnswer},
+      React.createElement(ListeningPlayer,{reference:question.media.audio,questionId:question.id}),
+      React.createElement(QuestionAnswer,{question,selectedOptionId:'C',locked:revealAnswer,revealAnswer,showTranslation:false,onSelect(){}})
+    )));
   for(const paper of ['202607-N1','202607-N2','202512-N1']){
     const {questions}=require(`../src/data/imported-bank/questions/${paper}-4.json`);
     for(const question of [questions[0],...questions.slice(-2)]){
-      assert.doesNotMatch(render(question,false),/逐句精听/);
-      assert.equal(render(question,true).includes('逐句精听'),paper==='202607-N1',question.id);
+      assert.doesNotMatch(render(question,false),/逐句精听|listening-bar-pinned/);
+      const html=render(question,true);
+      assert.equal(html.match(/<audio /g)?.length,1);
+      assert.equal(html.match(/type="range"/g)?.length,1);
+      if(paper==='202607-N1'){
+        assert.match(html,/listening-bar-pinned.*<\/fieldset>.*listening-inline.*题库解析/s);
+        assert.doesNotMatch(html,/<dialog/);
+        const dialog=render(question,true,'dialog');
+        assert.match(dialog,/aria-haspopup="dialog".*逐句精听/s);
+        assert.doesNotMatch(dialog,/listening-inline|listening-bar-pinned/);
+      }else assert.doesNotMatch(html,/逐句精听|listening-bar-pinned/);
     }
   }
 });
 
-test('all 30 questions use the correct recording, timing, and speaker across 430 non-overlapping cues',async()=>{
-  const {listeningSource,loadListeningTrack,cueIndexAt}=await loadTs('src/data/listening-subtitles.ts');
+test('every line has an inline speaker, selectable Japanese, a translation toggle and a playback control without timestamps',async()=>{
+  const {default:Transcript}=loadTs('src/components/listening-transcript.tsx');
+  const {listeningSource,loadListeningTrack}=loadTs('src/data/listening-subtitles.ts');
+  const {questions}=require('../src/data/imported-bank/questions/202607-N1-4.json');
+  const track=await loadListeningTrack(listeningSource(questions[0]));
+  const html=renderToStaticMarkup(React.createElement(Transcript,{track,current:0,playing:false,continuous:false}));
+  for(const marker of ['listening-speaker','data-ja-lookup','aria-label="显示本句译文"','aria-label="播放本句"']){
+    assert.equal(html.split(marker).length-1,track.cues.length,marker);
+  }
+  assert.doesNotMatch(html,/\d+:\d\d/);
+});
+
+test('all 30 questions use the correct recording, timing, speaker and both translations across 430 non-overlapping cues',async()=>{
+  const {listeningSource,loadListeningTrack,cueIndexAt}=loadTs('src/data/listening-subtitles.ts');
   const {questions}=require('../src/data/imported-bank/questions/202607-N1-4.json');
   const exam=require('../src/data/listening-subtitles/202607n1.json');
   const tracks=new Map();
@@ -66,6 +95,9 @@ test('all 30 questions use the correct recording, timing, and speaker across 430
       assert.equal(cue.end,original[index].end_ms/1000);
       assert.equal(cue.text,original[index].text);
       assert.equal(cue.speaker,original[index].speaker);
+      assert.ok(cue.zh.trim() && cue.en.trim());
+      assert.equal(cue.zh,original[index].text_zh);
+      assert.equal(cue.en,original[index].text_en);
       assert.equal(cueIndexAt(track.cues,cue.start),index);
       assert.equal(cueIndexAt(track.cues,cue.end-0.001),index);
     }
@@ -85,7 +117,7 @@ test('all 30 questions use the correct recording, timing, and speaker across 430
 });
 
 test('seeking during the long prep pause keeps continuous playback in place and moves single playback forward',async()=>{
-  const {listeningSource,loadListeningTrack,cueIndexAt,sentenceSeek}=await loadTs('src/data/listening-subtitles.ts');
+  const {listeningSource,loadListeningTrack,cueIndexAt,sentenceSeek}=loadTs('src/data/listening-subtitles.ts');
   const {questions}=require('../src/data/imported-bank/questions/202607-N1-4.json');
   const {cues}=await loadListeningTrack(listeningSource(questions[6]));
   const before=cueIndexAt(cues,35);
@@ -99,10 +131,10 @@ test('seeking during the long prep pause keeps continuous playback in place and 
 
 test('feedback and score UI show pending answer keys without red wrong-answer states or a fabricated zero score',async()=>{
   const question=convertListeningPractice(fixture()).questions[0];
-  const component=await loadTs('src/app/practice/question-answer.tsx');
+  const component=loadTs('src/app/practice/question-answer.tsx');
   const html=renderToStaticMarkup(React.createElement(component.default,{question,selectedOptionId:'B',locked:true,revealAnswer:true,onSelect(){}}));
   assert.match(html,/参考答案待补充/);assert.doesNotMatch(html,/回答错误|回答正确|bg-rose-50/);
-  const scoring=await loadTs('src/lib/practice-scoring.ts'),report=await loadTs('src/components/score-report.tsx');
+  const scoring=loadTs('src/lib/practice-scoring.ts'),report=loadTs('src/components/score-report.tsx');
   const result=scoring.calculatePracticeScore({level:'N1',questions:[question]},{[question.id]:'B'});
   const summary=renderToStaticMarkup(React.createElement(report.default,{result}));
   assert.match(summary,/参考答案待补充/);assert.doesNotMatch(summary,/得分 0\/60/);
@@ -110,8 +142,8 @@ test('feedback and score UI show pending answer keys without red wrong-answer st
 
 test('reviewed production keys grade choices and display partial versus complete listening results',async()=>{
   const registry=JSON.parse(await fs.readFile(new URL('../src/data/listening-answer-review/entries.json',import.meta.url),'utf8'));
-  const component=await loadTs('src/app/practice/question-answer.tsx');
-  const scoring=await loadTs('src/lib/practice-scoring.ts'),report=await loadTs('src/components/score-report.tsx');
+  const component=loadTs('src/app/practice/question-answer.tsx');
+  const scoring=loadTs('src/lib/practice-scoring.ts'),report=loadTs('src/components/score-report.tsx');
   for(const name of new Set(registry.entries.map(row=>`${row.period}-${row.level}`))){
     const bank=JSON.parse(await fs.readFile(new URL(`../src/data/imported-bank/questions/${name}-4.json`,import.meta.url),'utf8'));
     const question=bank.questions.find(q=>q.correctOptionId!==null);
@@ -170,7 +202,7 @@ test('numeric HTML entities in printed options still retain the required diagram
 });
 
 test('all eight real exams expose 236 playable questions and 230 recording paths with six shared final recordings',async()=>{
-  const drawer=await loadTs('src/app/practice/article-questions.ts');
+  const drawer=loadTs('src/app/practice/article-questions.ts');
   const directory=new URL('../src/data/frequency-listening/',import.meta.url);
   const index=JSON.parse(await fs.readFile(new URL('index.json',directory),'utf8'));
   let count=0,recordings=0,shared=0;

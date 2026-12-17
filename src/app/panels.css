@@ -327,7 +327,8 @@ body:has(dialog:modal) { overflow: hidden; }
     grid-row: 4;
     min-height: 0;
     margin: 0;
-    padding: 12px;
+    --content-inset: 12px;
+    padding: var(--content-inset);
     overflow-y: auto;
     overscroll-behavior-y: contain;
     scroll-padding-block: 12px;
@@ -548,7 +549,7 @@ body:has(dialog:modal) { overflow: hidden; }
   }
 }
 @media (max-width: 360px) and (max-height: 680px) {
-  .session-layout > .session-content { padding: 8px; }
+  .session-layout > .session-content { --content-inset: 8px; }
   .session-content .question-card { padding: 12px; }
   .session-content .question-card .question-instruction { padding: 8px; font-size: 13px; line-height: 1.5; }
   .session-content .question-card .question-prompt { margin-top: 10px; }
@@ -599,4 +600,98 @@ body:has(dialog:modal) { overflow: hidden; }
     border-radius: 20px;
     box-shadow: 0 18px 64px color-mix(in srgb, var(--overlay) 18%, transparent);
   }
+}
+
+/* Keep the answering controls accessible while the transcript scrolls. */
+.listening-bar-pinned {
+  position: sticky;
+  top: calc(var(--listening-offset, 0px) - var(--content-inset, 0px));
+  z-index: 5;
+  margin-block: 12px -8px;
+  padding-block: 8px;
+  background: var(--surface);
+}
+@media (min-width: 1024px) {
+  .session-review ~ .session-content { --listening-offset: 70px; }
+}
+.listening-sheet-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  padding-block: 5px;
+  background: var(--surface);
+}
+.listening-sheet-head .reading-subquestions { position: static; padding: 3px; }
+.listening-sheet-head .listening-bar { position: static; flex: 1 1 280px; padding: 0; margin: 0; min-width: 0; }
+.listening-sheet-head + .question-card { --listening-offset: 58px; }
+.listening-inline { margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.listening-modes, .listening-actions, .listening-heading, .listening-navigation button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.listening-modes { flex: none; flex-wrap: wrap; padding: 10px 12px; }
+.listening-heading { min-height: 36px; font-weight: 700; font-size: 15px; color: var(--ink); }
+.listening-actions { margin-left: auto; max-width: 100%; }
+.listening-navigation { display: flex; gap: 4px; }
+.listening-navigation button {
+  flex: 1;
+  min-width: 36px;
+  min-height: 40px;
+  justify-content: center;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.listening-navigation button:nth-child(2) { background: var(--accent-surface); border-color: var(--accent-line); }
+.listening-navigation button:disabled { opacity: .4; }
+.listening-navigation button:not(:disabled):hover { background: var(--accent-soft); }
+.listening-inline .listening-navigation button span { display: none; }
+.listening-transcript { border-top: 1px solid var(--line); padding: 6px; }
+.listening-transcript li, .question-card:has(.listening-inline) #result-title {
+  scroll-margin-block: calc(72px + var(--listening-offset, 0px)) 12px;
+}
+.listening-transcript li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 8px 10px 8px 4px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.listening-transcript [data-ja-lookup] { cursor: text; }
+.listening-transcript .passage-inline-translation { cursor: auto; color: var(--subtle); }
+.listening-transcript li:hover { background: var(--surface-muted); }
+.listening-transcript li[aria-current] { background: var(--accent-surface); border-color: var(--accent-line); color: var(--accent-text); }
+.listening-speaker { font-size: 12px; font-weight: 600; margin-right: .6em; color: var(--muted); }
+.listening-play-line { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-muted); color: var(--muted); }
+.listening-play-line:hover, li[aria-current] > .listening-play-line { background: var(--accent-solid); color: var(--on-solid); }
+.intensive-listening-dialog .listening-transcript { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-bottom: 1px solid var(--line); }
+.intensive-listening-dialog .listening-transcript li { scroll-margin-block: 8px; }
+.intensive-listening-dialog .listening-modes output { order: 1; margin-left: auto; }
+.intensive-listening-dialog .listening-actions { margin: 0; }
+@media (max-width: 640px) {
+  .question-card [aria-labelledby="result-title"]:has(.listening-inline) { padding: 12px; }
+  .listening-inline { margin-inline: -6px; }
+  .listening-inline .listening-modes { gap: 4px; padding: 4px 8px 8px; }
+  .listening-inline .listening-modes output { margin-left: auto; }
+  .listening-inline .listening-actions { flex: 1 0 100%; flex-wrap: wrap; justify-content: space-between; gap: 4px; }
+  .listening-inline .listening-navigation { margin-left: auto; }
+  .listening-transcript { padding: 4px; }
+  .listening-transcript li { gap: 4px; padding: 7px 5px 7px 2px; }
+  .listening-speaker { font-size: 11px; }
+  .listening-navigation button { padding-inline: 4px; gap: 3px; }
+  .listening-transcript .passage-inline-translate { min-width: 28px; min-height: 28px; }
+}
+@media (max-width: 460px) {
+  .listening-sheet-head + .question-card { --listening-offset: 108px; }
 }

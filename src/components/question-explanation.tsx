@@ -4,12 +4,13 @@ import { useI18n } from "@/lib/i18n";
 import { completedGrammarSentence } from "@/data/grammar-answers";
 import type { PracticeQuestion } from "@/data/practice-question";
 import { JapaneseDictionaryHint } from "@/components/japanese-dictionary";
-import IntensiveListening from "@/components/intensive-listening";
+import { useInlineListening } from "@/components/listening-player";
 import PassageTranslationButton from "@/components/passage-translation";
 import RichContent from "@/components/rich-content";
 
 export default function QuestionExplanation({ question, showTranslation = true }: { question: PracticeQuestion; showTranslation?: boolean }) {
   const { t } = useI18n();
+  const hasTranscript = useInlineListening() === "ready";
   const { orderedSentence, explanation, richText } = question;
   const sentence = orderedSentence?.original ?? completedGrammarSentence(question);
 
@@ -24,9 +25,9 @@ export default function QuestionExplanation({ question, showTranslation = true }
         <dd><RichContent text={orderedSentence.translation} lang="zh-CN" inkPart="ordered-sentence-translation" className="question-text mt-1 whitespace-pre-line text-slate-700" /></dd>
       </div>}
     </dl>}
-    {question.category === "听力" && <IntensiveListening question={question} />}
-    <JapaneseDictionaryHint />
+    {!hasTranscript && <JapaneseDictionaryHint />}
     {showTranslation && <PassageTranslationButton questionId={question.id} segmentOriginal={question.category === "阅读"} />}
-    {explanation.map((paragraph, index) => <RichContent key={index} text={paragraph} html={richText} lookup="selection" inkPart={`explanation-${index}`} className="question-text mt-2 text-slate-700" />)}
+    {explanation.map((paragraph, index) => hasTranscript && paragraph.startsWith("<p>听力原文</p>") ? null
+      : <RichContent key={index} text={paragraph} html={richText} lookup="selection" inkPart={`explanation-${index}`} className="question-text mt-2 text-slate-700" />)}
   </>;
 }

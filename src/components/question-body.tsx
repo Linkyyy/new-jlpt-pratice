@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import QuestionImage from "./question-image";
 import type { PracticeQuestion } from "@/data/practice-question";
 import RichContent, { richContentText } from "./rich-content";
-import ListeningPlayer from "./listening-player";
+import ListeningPlayer, { ListeningWorkspace } from "./listening-player";
 import PassagePen from "./passage-pen";
 import InlinePassageTranslation from "./inline-passage-translation";
 
@@ -15,12 +15,13 @@ interface QuestionBodyProps {
   question: PracticeQuestion;
   part?: "all" | "passage" | "question";
   audioGroupId?: string;
+  hideAudio?: boolean;
   lookup?: boolean;
   inlineTranslation?: { questionId: string; enabled: boolean; bySentence: boolean };
   children?: ReactNode;
 }
 
-export default function QuestionBody({ question, part = "all", audioGroupId, inlineTranslation, lookup, children }: QuestionBodyProps) {
+export default function QuestionBody({ question, part = "all", audioGroupId, hideAudio, inlineTranslation, lookup, children }: QuestionBodyProps) {
   const { t } = useI18n();
   const passageText = question.passage;
   const comparableText = (text: string) => (question.richText ? richContentText(text) : text).replace(/\s/gu, "");
@@ -45,11 +46,11 @@ export default function QuestionBody({ question, part = "all", audioGroupId, inl
   const materials = part !== "question" && <>
     {instruction}
     {passageKey ? <PassagePen key={passageKey} contentKey={passageKey}>{passage}</PassagePen> : passage}
-    {question.media?.audio && <ListeningPlayer reference={question.media.audio} questionId={audioGroupId ?? question.id} />}
+    {!hideAudio && question.media?.audio && <ListeningPlayer reference={question.media.audio} questionId={audioGroupId ?? question.id} />}
   </>;
   if (part === "passage") return materials;
 
-  return <>
+  const body = <>
     {shared && materials}
     <PassagePen key={question.id} contentKey={question.id} scope="question">
       {!shared && materials}
@@ -58,4 +59,7 @@ export default function QuestionBody({ question, part = "all", audioGroupId, inl
       {children}
     </PassagePen>
   </>;
+  return part === "all" && question.category === "听力"
+    ? <ListeningWorkspace question={question} reviewing={Boolean(lookup)}>{body}</ListeningWorkspace>
+    : body;
 }
