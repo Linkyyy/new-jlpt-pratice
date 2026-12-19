@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "sourceFile": "N5_2012年12月_uxVTybAUwd.json",
+  "period": "201212",
+  "level": "N5",
+  "type": "reading",
+  "questions": [
+    {
+      "id": "imported:201212:N5:3:193184529082730:27",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "大学のそばに何がありますか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（1）　</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　今日、安木駅から　バスに　乗って　京山大学へ　行きました。大学の　中には　大きな　としょかんや　食堂が　ありました。大学の　となりには　広い　こうえんも　ありました。とてもいいところでした。</p>",
+      "instruction": "問題4 つぎの　(1)から　(3)の　ぶんしようを　読んで、しつもんに　こたえて　ください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "安木駅"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "としょかん"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "食堂"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "こうえん"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4  大学旁边有什么？\n关键内容在文章最后两句。大学旁边有一个很大的公园。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（1）</p><p class=\"moj-trans\">我今天从安木站坐公交车去了京山大学。大学里有很大的图书馆和食堂。大学的旁边也有宽敞的公园。这个地方真不错。</p>"
+      ],
+      "sourceQuestionNumber": 27,
+      "sourceId": 193184529082730
+    },
+    {
+      "id": "imported:201212:N5:3:66036631751978:28",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "日本語Aクラスの　学生は、来週の　水曜日に　どのきょうしつへ　行きますか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（2）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　これは、山田先生が　日本語Aクラスの　学生に　書いた　メールです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">日本語Aクラスの　みなさん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　来週　水曜日の　午前の　じゅぎょうで　DVDを見ます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　いつもの　103きょうしつではなくて、105きょうしつに　来てください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　午後の　じゅぎょうは　いつもと同じ　103きょうしつです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">山田</p>",
+      "instruction": "問題4 つぎの　(1)から　(3)の　ぶんしようを　読んで、しつもんに　こたえて　ください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "午前は　103きょうしつ、午後も　103きょうしつ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "午前は　105きょうしつ、午後も　105きょうしつ"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "午前は　103きょうしつ、午後は　105きょうしつ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "午前は　105きょうしつ、午後は　103きょうしつ"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4 日语A班的学生下周三要去哪个教室？\n根据邮件正文内容可知，A班的学生上午要去105教室看DVD，下午要去103教室上课。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（2）</p><p class=\"moj-trans\">这是山田老师给日语A班的学生写的邮件。</p><p class=\"moj-trans\">日语A班的各位同学</p><p class=\"moj-trans\">我们在下周三上午的课上会看DVD。</p><p class=\"moj-trans\">不是去平时的103号教室，请来到105号教室。</p><p class=\"moj-trans\">下午的课和往常一样是103号教室。</p><p class=\"moj-trans\">山田</p>"
+      ],
+      "sourceQuestionNumber": 28,
+      "sourceId": 66036631751978
+    },
+    {
+      "id": "imported:201212:N5:3:9074570255862:29",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "エミさんの　机の上に　だれの　きっぷが　ありますか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（３）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">(会社で)エミさんの　机の　上に、この　メモと　電車の　きっぷが　あります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">エミさんへ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　電車の　きっぷを　買ってきました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　1枚は　エミさんの　です。もう　1枚は、高木さんに　わたしてください。アリさんには、わたしが　わたします。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　よろしく　おねがいします。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">大西</p>",
+      "instruction": "問題4 つぎの　(1)から　(3)の　ぶんしようを　読んで、しつもんに　こたえて　ください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "エミさんと　高木さんと　アリさんと　大西さん"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "エミさんと　高木さんと　アリさん"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "エミさんと　高木さん"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "エミさんと　アリさん"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3 艾米的桌上有谁的车票？\n根据邮件第二段内容可知，大西先生把艾米和高木先生的票放在了艾米的桌上",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（３）</p><p class=\"moj-trans\">（在公司）艾米的桌子上有这张纸条和电车票。</p><p class=\"moj-trans\">艾米小姐：</p><p class=\"moj-trans\">我买了电车票。</p><p class=\"moj-trans\">一张是你的。另一张请你给高木先生。阿里先生的电车票由我来给他。</p><p class=\"moj-trans\">麻烦你了。</p><p class=\"moj-trans\">大西山田</p>"
+      ],
+      "sourceQuestionNumber": 29,
+      "sourceId": 9074570255862
+    },
+    {
+      "id": "imported:201212:N5:3:152606059764476:30",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "ラジャさんは　先週何を　しましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　ラジャさんは　山中さんの　かぞくに　手紙を　書きました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　みなさん　お元気ですか。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　先週は　いろいろ　ありがとうございました。みなさんと　いっしょの　夏休みは　とても楽しかったです。一週間　日本語で　たくさん　話が　できました。京子さんと　プールで　泳いだり、お母さんと　日本の　りょうりを　作ったりしました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしは　はじめて　おすしと　おにぎりを　作りました。おすしは　むずかしかったです。でも、おにぎりは　かんたんでしたから、また　自分で　作りたいです。お母さんが　作った　みそしるは　おいしかったです。わたしが　作った　カレーも　みなさんが　「おいしいですね。」　と言いましたから、うれしかったです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　みなさんと　とった　しゃしんを　見ながら､この手紙を　書いています。来週の　月曜日から　また学校が　始まります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　それでは　また。</p>",
+      "instruction": "問題5 つぎの　ぶんしようを　読んで、しつもんに　こたえてください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "しゃしんを　とったり、学校で　日本語を　習ったりしました。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "プールに　行ったり、りょうりを　作って　食べたりしました。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "国の　ことばで　たくさん　話したり、手紙を　書いたりしました。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "おにぎりの　作り方を　教えたり、みそしるを　作ったりしました。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2 拉贾上周做了什么？\n2关键句是第一段的最后两句“一週間日本語でたくさん話ができました。京子さんとプールで泳いだり、お母さんと日本のりょうりを作ったりしました。”作者去了泳池，还和寄宿家的妈妈做了日本菜。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">拉贾给山中先生的家人写了信。</p><p class=\"moj-trans\">大家都好吗？</p><p class=\"moj-trans\">上周谢谢您的关照。暑假和大家一起生活，很开心。在这个星期内，我用日语说了很多话。和京子在游泳池里游泳，和妈妈一起做了日本的料理。</p><p class=\"moj-trans\">我第一次做了寿司和饭团。寿司很难做。但是饭团很容易做，所以我今后还想自己做。妈妈做的酱汤很好喝。大家还说我做的咖喱也很好吃。所以我很高兴。</p><p class=\"moj-trans\">我一边看着和大家拍的照片，一边写着这封信。下周一又要开学了。</p><p class=\"moj-trans\">那么，我们下次再见。</p>"
+      ],
+      "sourceQuestionNumber": 30,
+      "sourceId": 152606059764476
+    },
+    {
+      "id": "imported:201212:N5:3:70721500800452:31",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "この手紙で　ラジャさんは　何が　いちばん　言いたいてすか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　ラジャさんは　山中さんの　かぞくに　手紙を　書きました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　みなさん　お元気ですか。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　先週は　いろいろ　ありがとうございました。みなさんと　いっしょの　夏休みは　とても楽しかったです。一週間　日本語で　たくさん　話が　できました。京子さんと　プールで　泳いだり、お母さんと　日本の　りょうりを　作ったりしました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしは　はじめて　おすしと　おにぎりを　作りました。おすしは　むずかしかったです。でも、おにぎりは　かんたんでしたから、また　自分で　作りたいです。お母さんが　作った　みそしるは　おいしかったです。わたしが　作った　カレーも　みなさんが　「おいしいですね。」　と言いましたから、うれしかったです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　みなさんと　とった　しゃしんを　見ながら､この手紙を　書いています。来週の　月曜日から　また学校が　始まります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　それでは　また。</p>",
+      "instruction": "問題5 つぎの　ぶんしようを　読んで、しつもんに　こたえてください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "おすしの　作り方を　習いたいです。おねがいします。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "カレーが　おいしかったです。また　作ってください。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "先週は　楽しかったです。ありがとうございました。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "月曜日から　学校が始まります。うれしいです。"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3  拉贾最想通过这封信表达什么？\n文章首尾呼应，第一段提到“先週はいろいろありがとうございました。みなさんといっしょの夏休みはとても楽しかったです。”作者表示自己这次的暑假过得很开心，并表示了感谢；信件末尾提到“みなさんととったしゃしんを見ながら、この手紙を書いています。”可知正文主要描述了作者对此次暑假的美好回忆。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">拉贾给山中先生的家人写了信。</p><p class=\"moj-trans\">大家都好吗？</p><p class=\"moj-trans\">上周谢谢您的关照。暑假和大家一起生活，很开心。在这个星期内，我用日语说了很多话。和京子在游泳池里游泳，和妈妈一起做了日本的料理。</p><p class=\"moj-trans\">我第一次做了寿司和饭团。寿司很难做。但是饭团很容易做，所以我今后还想自己做。妈妈做的酱汤很好喝。大家还说我做的咖喱也很好吃。所以我很高兴。</p><p class=\"moj-trans\">我一边看着和大家拍的照片，一边写着这封信。下周一又要开学了。</p><p class=\"moj-trans\">那么，我们下次再见。</p>"
+      ],
+      "sourceQuestionNumber": 31,
+      "sourceId": 70721500800452
+    },
+    {
+      "id": "imported:201212:N5:3:24156295757823:32",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "アンさんは、「はじめまして　パーティー」に　行きます。アンさんは　Cクラスです。何を　持っていきますか。",
+      "instruction": "問題6 右の　ページを　見て、下の　ぶんしようを　読んで、しつもんに　こたえてください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "300円"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "おかし"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "くだもの"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "飲み物"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解：3 安同学要去“迎新晚会”，他是C班的学生，需要带什么？\n根据“持ってくるもの”中表格内对应内容可知，A班和B班的学生需要带点心，而C班的学生需要带水果。"
+      ],
+      "sourceQuestionNumber": 32,
+      "sourceId": 24156295757823,
+      "media": {
+        "images": [
+          "pic/520121232.jpg"
+        ]
+      }
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "ccf08af62bf52161ec7d488e4f418de32f3f3de52a0870fe172a2174bda4f1a6",
+    "examId": "uxVTybAUwd",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:201212:N5:3:193184529082730:27",
+        "objectId": "dF4aTD0CYn",
+        "identity": "201212N5010310062*27",
+        "globalQuestionNumber": 62,
+        "sectionId": "Ng7oDJZZt8",
+        "questionType": 31,
+        "parentObjectId": "Rq2F16CpvS",
+        "originalInstruction": "つぎの　(1)から　(3)の　ぶんしようを　読んで、しつもんに　こたえて　ください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:3:66036631751978:28",
+        "objectId": "LRbpODtKlF",
+        "identity": "201212N5010310063*28",
+        "globalQuestionNumber": 63,
+        "sectionId": "Ng7oDJZZt8",
+        "questionType": 31,
+        "parentObjectId": "2gpxlaiLoe",
+        "originalInstruction": "つぎの　(1)から　(3)の　ぶんしようを　読んで、しつもんに　こたえて　ください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:3:9074570255862:29",
+        "objectId": "4zhF5P9rRc",
+        "identity": "201212N5010310064*29",
+        "globalQuestionNumber": 64,
+        "sectionId": "Ng7oDJZZt8",
+        "questionType": 31,
+        "parentObjectId": "J0hhaeXVn6",
+        "originalInstruction": "つぎの　(1)から　(3)の　ぶんしようを　読んで、しつもんに　こたえて　ください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:3:152606059764476:30",
+        "objectId": "YvZwxklDcT",
+        "identity": "201212N5010311065*30",
+        "globalQuestionNumber": 65,
+        "sectionId": "ywxnMF9RKB",
+        "questionType": 32,
+        "parentObjectId": "PCZUAV2GjO",
+        "originalInstruction": "つぎの　ぶんしようを　読んで、しつもんに　こたえてください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんでください。"
+      },
+      {
+        "id": "imported:201212:N5:3:70721500800452:31",
+        "objectId": "PK3gOtQprW",
+        "identity": "201212N5010311066*31",
+        "globalQuestionNumber": 66,
+        "sectionId": "ywxnMF9RKB",
+        "questionType": 32,
+        "parentObjectId": "PCZUAV2GjO",
+        "originalInstruction": "つぎの　ぶんしようを　読んで、しつもんに　こたえてください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんでください。"
+      },
+      {
+        "id": "imported:201212:N5:3:24156295757823:32",
+        "objectId": "qarFpoy7ct",
+        "identity": "201212N5010315067*32",
+        "globalQuestionNumber": 67,
+        "sectionId": "38Ap6ClObu",
+        "questionType": 36,
+        "parentObjectId": "F3qAqCIBZI",
+        "originalInstruction": "右の　ページを　見て、下の　ぶんしようを　読んで、しつもんに　こたえてください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんでください。",
+        "images": {
+          "passage": "mojitest/exams/picture/5adaec06-f005-4b4b-a69c-e62a3c26cea9.png",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/520121232.jpg",
+          "question": ""
+        }
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 11,
+    "containers": 5
+  }
+}

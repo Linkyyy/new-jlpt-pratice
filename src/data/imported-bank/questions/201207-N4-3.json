@@ -1,0 +1,525 @@
+{
+  "version": 1,
+  "sourceFile": "N4_2012年7月_4pYqBu9FGZ.json",
+  "period": "201207",
+  "level": "N4",
+  "type": "reading",
+  "questions": [
+    {
+      "id": "imported:201207:N4:3:207306182134392:26",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "石川さんは、来週、何をすると言っていますか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（１）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">アリさんの机の上に、このメモと本が置いてあります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">アリさん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　アリさんから借りた本を置いておきます。ありがとうございました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　アリさんが借りたいと言っていた本も、一緒に置きます。重いので、今日は2冊しか持ってきませんでした。来週、ほかの３冊を持ってきます。</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "アリさんに本を2冊返します。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "アリさんに本を3冊返します。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "アリさんに本を2冊貸します。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "アリさんに本を3冊貸します。"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4  解析：石川先生说他下周要做什么？\n4关键内容在正文的第二段。石川提到之前アリ想找他借的书，他带了两本来，另外三本他下周再带来。所以下周他会再借三本书给アリ。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（１）</p><p class=\"moj-trans\">阿里先生的桌子上放着这张纸条和书。</p><p class=\"moj-trans\">阿里先生</p><p class=\"moj-trans\">我把你借给我的书放在这了，非常感谢你借给我。</p><p class=\"moj-trans\">你说想要借的书，也放在这了。书太重了，所以今天只拿了两本。下周我会把另外三本带过来。</p>"
+      ],
+      "sourceQuestionNumber": 26,
+      "sourceId": 207306182134392
+    },
+    {
+      "id": "imported:201207:N4:3:177929530194275:27",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "このお知らせから、公園についてわかることは何ですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（２）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">公園の入り口に、このお知らせがあります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">公園で遊ぶときの注意</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">公園が開いている時間は、午前6時から午後9時です。これ以外の時間は入れません。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">自転車やオートバイは、公園の入り口にとめてください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">中に入れてはいけません。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">公園の中で、次のことをしてはいけません。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">・ボールを使って遊ぶこと</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">・たばこを吸うこと</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "午後10時に公園に入ってもいいです"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "入り口にオートバイをとめてはいけません"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "サッカーの練習をしてはいけません"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "たばこを吸ってもいいです"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解：3  解析：通过这则通知，了解到有关公园的什么信息？\n3这则通知主要提醒游客三点内容：公园开放时间为早上6点至晚上9点；自行车和摩托车需停在入口处不得入内；不允许在公园中玩球类运动或吸烟。只有选项3与通知表述内容相符。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（２）</p><p class=\"moj-trans\">公园的入口处有这一则通知。</p><p class=\"moj-trans\">在公园游玩时的注意事项</p><p class=\"moj-trans\">公园开放的时间是上午6点到晚上9点。除此之外的时间不能进入。</p><p class=\"moj-trans\">自行车和摩托车请停在公园的入口处。</p><p class=\"moj-trans\">不可以骑进公园。</p><p class=\"moj-trans\">在公园里，不能做以下事情：</p><p class=\"moj-trans\">・玩球</p><p class=\"moj-trans\">・吸烟</p>"
+      ],
+      "sourceQuestionNumber": 27,
+      "sourceId": 177929530194275
+    },
+    {
+      "id": "imported:201207:N4:3:69218019956404:28",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "トムさんは、山田先生に何を知らせなければなりませんか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（３）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これは、山田先生からトムさんに届いたメールです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">トムさん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　明日（30日）の約束ですが、会議に出なければならなくなりました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　それで、すみませんが、約束を31日の午後3時に変えられませんか。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　トムさんの都合がよければ、オフィスで待っています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　このメールを読んだら、返事をください。</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "約束を明日に変えられるかどうか"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "約束をあさってに変えられるかどうか"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "トムさんの明日の午後の都合"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "トムさんのあさっての午前の都合"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2 解析：汤姆先生必须告知山田先生什么？\n2根据邮件内容可知，两人本来约好了明天见面，但因为山田先生要参加会议，所以想把时间改为后天下午三点。山田先生希望汤姆先生回复他，告知后天下午是否有空，能否把时间改到那个时候。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（３）</p><p class=\"moj-trans\">这是山田老师给汤姆的邮件。</p><p class=\"moj-trans\">汤姆</p><p class=\"moj-trans\">虽然约好了明天（30日）见面，但我明天有场会议要参加。</p><p class=\"moj-trans\">不好意思，能把约定时间改到31号下午3点吗？</p><p class=\"moj-trans\">如果方便的话，我会在办公室等你。</p><p class=\"moj-trans\">读了这封邮件后请回复我。</p>"
+      ],
+      "sourceQuestionNumber": 28,
+      "sourceId": 69218019956404
+    },
+    {
+      "id": "imported:201207:N4:3:155413265093861:29",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "石田さんの仕事ではないものはどれですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　（４）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　石田さんは、川下図書館で働いています。本についての相談を受けたり、どこにどの本を置くのがいいか考えたりします。それから、図書館の新聞によい本の紹介文を書いたり、小さな子どもたちに絵本を読んだりします。</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "相談に来た人に本について紹介します。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "本を置く場所はどこがいいか、考えます。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "新聞にのっている、よい本の紹介文をさがします。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "小さな子どもたちに、いろいろな絵本を読みます。"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解：3 解析：下列哪项不是石田先生的工作？\n3根据文章内容可知，石田先生一共有四项工作内容：接受关于图书的咨询；考虑书本如何摆放；写书本介绍；给孩子们读绘本。选项3“查找好的书本介绍”与文章内容表述不符。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（４）</p><p class=\"moj-trans\">石田女士在川下图书馆工作。石田在川下图书馆上班，负责回答读者有关图书的咨询，思考哪些图书应该放在哪里等工作。她还为图书馆的报纸撰写好书介绍，并为小孩子朗读图书。</p>"
+      ],
+      "sourceQuestionNumber": 29,
+      "sourceId": 155413265093861
+    },
+    {
+      "id": "imported:201207:N4:3:212582113431582:30",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "<u></u>どんな①<u>ホテルに泊まりました</u>か。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　今年の夏、わたしは家族で山の中にある ① <u>ホテル&nbsp;に泊まりました</u>。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　駅からホテルの近くのバス停まで、バスで2時間以上かかりました。バス停からホテルまでは、細い道を30分近く歩きました。ホテルは小さくて古かったですが、中はとてもきれいでした。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　ホテルに着くと、息子は「テレビが見たい。」「ゲームがしたい。」と言いました。しかし、このホテルにはどちらもありません。それから、冷蔵庫もエアコンもありません。このホテルは便利ではありませんでしたが、山や湖でいろいろなことができました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　部屋に荷物を置いて窓を開けると、湖から涼しい風が入ってきました。少し休んでから、まだ明るかったので、散歩に出かけました。空気がおいしくて、景色も美しかったです。夜は、星がとてもきれいでした。ホテルにいる間は毎日、みんなで散歩をしたり、湖で泳いだり、虫をとったり、昼寝をしたりしました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\"><u></u>　ホテルには一週間いました。わたしたちは「楽しかったね。 ② <u>こんな生活&nbsp;</u>もたまにはいいね、」と話しながら、家に帰りました。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "山の中の大きなホテル"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "古いが、中はきれいなホテル"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "テレビやゲームが楽しめるホテル"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "いろいろなものがあって、便利なホテル"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2  解析：①处提到所住的“旅馆”是怎样的？\n2关键句是第二段最后一句“ホテルは小さくて古かったですが、中はとてもきれいでした。”和文章第三段内容。旅馆虽然又小又旧，但是内部很干净。不过那里没有电视和游戏机，冰箱和空调也没有，很不方便。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">今年夏天，我和家人住在山上的一家酒店。</p><p class=\"moj-trans\">乘坐公交车从火车站到酒店附近的公交车站需要两个多小时。我们从公交车站沿着一条狭窄的小路走了近 30 分钟，到达了酒店。酒店又小又旧，但里面非常干净。</p><p class=\"moj-trans\">当我们到达酒店时，我儿子说他想看电视，还说想玩游戏。但酒店里既没有电视，也没有游戏机。而且也没有冰箱和空调。酒店虽然不方便，但可以在山上和湖边做很多事情。</p><p class=\"moj-trans\">我把行李放进房间，打开窗户，一阵凉风从湖面吹来。休息片刻后，天还亮着，我便出去散了步。空气很好，风景也很美。晚上星星非常漂亮。在酒店的每一天，我们都会去散步、在湖里游泳、捉虫子、睡午觉。</p><p class=\"moj-trans\">我们在酒店待了一个星期。回家的途中，我们都说：“酒店那里真好玩，偶尔过一下这样的生活也不错”。</p>"
+      ],
+      "sourceQuestionNumber": 30,
+      "sourceId": 212582113431582
+    },
+    {
+      "id": "imported:201207:N4:3:176706288729270:31",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "駅からホテルまでどうやって行きましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　今年の夏、わたしは家族で山の中にある ① <u>ホテル&nbsp;に泊まりました</u>。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　駅からホテルの近くのバス停まで、バスで2時間以上かかりました。バス停からホテルまでは、細い道を30分近く歩きました。ホテルは小さくて古かったですが、中はとてもきれいでした。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　ホテルに着くと、息子は「テレビが見たい。」「ゲームがしたい。」と言いました。しかし、このホテルにはどちらもありません。それから、冷蔵庫もエアコンもありません。このホテルは便利ではありませんでしたが、山や湖でいろいろなことができました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　部屋に荷物を置いて窓を開けると、湖から涼しい風が入ってきました。少し休んでから、まだ明るかったので、散歩に出かけました。空気がおいしくて、景色も美しかったです。夜は、星がとてもきれいでした。ホテルにいる間は毎日、みんなで散歩をしたり、湖で泳いだり、虫をとったり、昼寝をしたりしました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\"><u></u>　ホテルには一週間いました。わたしたちは「楽しかったね。 ② <u>こんな生活&nbsp;</u>もたまにはいいね、」と話しながら、家に帰りました。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "駅から30分バスに乗って、バス停から２時間以上歩きました。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "駅から30分バス停まで歩いて、バスに2時間以上乗りました。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "駅から2時間近くバスに乗って、バス停から30分以上歩きました。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "駅から2時間以上バスに乗って、バス停から30分近く歩きました。"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4 解析：如何从车站去往旅馆？\n4关键句是文章第二段中的“駅からホテルの近くのバス停まで、バスで２時間以上かかりました。バス停からホテルまでは、細い道を３０分近く歩きました。”、作者先坐两个多小时车到旅馆附件的车站，再从车站步行30分钟左右去旅馆。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">今年夏天，我和家人住在山上的一家酒店。</p><p class=\"moj-trans\">乘坐公交车从火车站到酒店附近的公交车站需要两个多小时。我们从公交车站沿着一条狭窄的小路走了近 30 分钟，到达了酒店。酒店又小又旧，但里面非常干净。</p><p class=\"moj-trans\">当我们到达酒店时，我儿子说他想看电视，还说想玩游戏。但酒店里既没有电视，也没有游戏机。而且也没有冰箱和空调。酒店虽然不方便，但可以在山上和湖边做很多事情。</p><p class=\"moj-trans\">我把行李放进房间，打开窗户，一阵凉风从湖面吹来。休息片刻后，天还亮着，我便出去散了步。空气很好，风景也很美。晚上星星非常漂亮。在酒店的每一天，我们都会去散步、在湖里游泳、捉虫子、睡午觉。</p><p class=\"moj-trans\">我们在酒店待了一个星期。回家的途中，我们都说：“酒店那里真好玩，偶尔过一下这样的生活也不错”。</p>"
+      ],
+      "sourceQuestionNumber": 31,
+      "sourceId": 176706288729270
+    },
+    {
+      "id": "imported:201207:N4:3:237087292865534:32",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "ホテルに着いてから、何をしましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　今年の夏、わたしは家族で山の中にある ① <u>ホテル&nbsp;に泊まりました</u>。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　駅からホテルの近くのバス停まで、バスで2時間以上かかりました。バス停からホテルまでは、細い道を30分近く歩きました。ホテルは小さくて古かったですが、中はとてもきれいでした。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　ホテルに着くと、息子は「テレビが見たい。」「ゲームがしたい。」と言いました。しかし、このホテルにはどちらもありません。それから、冷蔵庫もエアコンもありません。このホテルは便利ではありませんでしたが、山や湖でいろいろなことができました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　部屋に荷物を置いて窓を開けると、湖から涼しい風が入ってきました。少し休んでから、まだ明るかったので、散歩に出かけました。空気がおいしくて、景色も美しかったです。夜は、星がとてもきれいでした。ホテルにいる間は毎日、みんなで散歩をしたり、湖で泳いだり、虫をとったり、昼寝をしたりしました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\"><u></u>　ホテルには一週間いました。わたしたちは「楽しかったね。 ② <u>こんな生活&nbsp;</u>もたまにはいいね、」と話しながら、家に帰りました。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "部屋に行かないで、すくに湖に行きました。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "部屋に行って、夜までずっと休みました。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "部屋でテレビを見てから、星を見に外へ出ました。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "部屋で少し休んでから、散歩に行きました。"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4  解析：到达旅馆后做了什么？\n4关键句是第四段中的“少し休んでから、まだ明るかったので、散歩に出かけました。空気がおいしくて、景色も美しかったです。”作者在稍事休息后，出去散步了。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">今年夏天，我和家人住在山上的一家酒店。</p><p class=\"moj-trans\">乘坐公交车从火车站到酒店附近的公交车站需要两个多小时。我们从公交车站沿着一条狭窄的小路走了近 30 分钟，到达了酒店。酒店又小又旧，但里面非常干净。</p><p class=\"moj-trans\">当我们到达酒店时，我儿子说他想看电视，还说想玩游戏。但酒店里既没有电视，也没有游戏机。而且也没有冰箱和空调。酒店虽然不方便，但可以在山上和湖边做很多事情。</p><p class=\"moj-trans\">我把行李放进房间，打开窗户，一阵凉风从湖面吹来。休息片刻后，天还亮着，我便出去散了步。空气很好，风景也很美。晚上星星非常漂亮。在酒店的每一天，我们都会去散步、在湖里游泳、捉虫子、睡午觉。</p><p class=\"moj-trans\">我们在酒店待了一个星期。回家的途中，我们都说：“酒店那里真好玩，偶尔过一下这样的生活也不错”。</p>"
+      ],
+      "sourceQuestionNumber": 32,
+      "sourceId": 237087292865534
+    },
+    {
+      "id": "imported:201207:N4:3:198821788908901:33",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "<u></u><u>こんな生活</u>とありますが、どんな生活ですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　今年の夏、わたしは家族で山の中にある ① <u>ホテル&nbsp;に泊まりました</u>。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　駅からホテルの近くのバス停まで、バスで2時間以上かかりました。バス停からホテルまでは、細い道を30分近く歩きました。ホテルは小さくて古かったですが、中はとてもきれいでした。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　ホテルに着くと、息子は「テレビが見たい。」「ゲームがしたい。」と言いました。しかし、このホテルにはどちらもありません。それから、冷蔵庫もエアコンもありません。このホテルは便利ではありませんでしたが、山や湖でいろいろなことができました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　部屋に荷物を置いて窓を開けると、湖から涼しい風が入ってきました。少し休んでから、まだ明るかったので、散歩に出かけました。空気がおいしくて、景色も美しかったです。夜は、星がとてもきれいでした。ホテルにいる間は毎日、みんなで散歩をしたり、湖で泳いだり、虫をとったり、昼寝をしたりしました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\"><u></u>　ホテルには一週間いました。わたしたちは「楽しかったね。 ② <u>こんな生活&nbsp;</u>もたまにはいいね、」と話しながら、家に帰りました。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "山で遊んだり、昼寝をしたりする生活"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ゲームをしたり、虫をとったりする生活"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "散歩をしたり、テレビを見たりする生活"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "おいしいものを食べて、何もしない生活"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解：1 解析：②处提到“这样的生活”指的是怎样的生活？\n1关键句是 第四段的最后一句“ホテルにいる間は毎日、みんなで散歩をしたり、湖で泳いだり、虫をとったり、昼寝をしたりしました。”作者认为一周的旅程十分愉快，“这样的生活”指的就是每天散散步、游游泳，捉捉虫、睡睡懒觉的生活。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">今年夏天，我和家人住在山上的一家酒店。</p><p class=\"moj-trans\">乘坐公交车从火车站到酒店附近的公交车站需要两个多小时。我们从公交车站沿着一条狭窄的小路走了近 30 分钟，到达了酒店。酒店又小又旧，但里面非常干净。</p><p class=\"moj-trans\">当我们到达酒店时，我儿子说他想看电视，还说想玩游戏。但酒店里既没有电视，也没有游戏机。而且也没有冰箱和空调。酒店虽然不方便，但可以在山上和湖边做很多事情。</p><p class=\"moj-trans\">我把行李放进房间，打开窗户，一阵凉风从湖面吹来。休息片刻后，天还亮着，我便出去散了步。空气很好，风景也很美。晚上星星非常漂亮。在酒店的每一天，我们都会去散步、在湖里游泳、捉虫子、睡午觉。</p><p class=\"moj-trans\">我们在酒店待了一个星期。回家的途中，我们都说：“酒店那里真好玩，偶尔过一下这样的生活也不错”。</p>"
+      ],
+      "sourceQuestionNumber": 33,
+      "sourceId": 198821788908901
+    },
+    {
+      "id": "imported:201207:N4:3:178282233974554:34",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "自転車を借りて乗りたい人は、いくら払わなければなりませんか。",
+      "instruction": "問題6 次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "ただ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "100円"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "200円"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "300円"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解：3 解析：想租借自行车的人，必须支付多少钱？\n3关键句是表格下方的提示“自転車を借りる人は２００円かかります。”，可知想租借自行车需要支付200日元。"
+      ],
+      "sourceQuestionNumber": 34,
+      "sourceId": 178282233974554,
+      "media": {
+        "images": [
+          "pic/420120734.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201207:N4:3:207104087002436:35",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "バスケットボールのルールや、やり方を習ってから試合に出たい人は。まずどうしなければなりませんか。",
+      "instruction": "問題6 次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "１０：００までに受付に行きます"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "１０：００までに体育館に行きます。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "１３：００までに受付に行きます。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "１３：００までに体育館に行きます。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2  解析：想要在学习篮球规则和打法后参加比赛的人，首先必须做什么？\n2根据表格可知，篮球属于第②类，根据“サッカーは第２運動場、バスケットボールは体育館に、１０：００までに来てください。”和“初めてサッカーやバスケットボールをする人は、ぜひ午前の教室から来てください。”、可知首先要在10点前到达体育馆，进行学习。"
+      ],
+      "sourceQuestionNumber": 35,
+      "sourceId": 207104087002436,
+      "media": {
+        "images": [
+          "pic/420120734.jpg"
+        ]
+      }
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "33ee36e6becd42fedc851ca5d5343300826a5fc6f90eb75deaca674258bdab38",
+    "examId": "4pYqBu9FGZ",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:201207:N4:3:207306182134392:26",
+        "objectId": "GkDngrag5I",
+        "identity": "201207N4010310060*26",
+        "globalQuestionNumber": 60,
+        "sectionId": "qXi6wT9uvx",
+        "questionType": 31,
+        "parentObjectId": "rT706JZduJ",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201207:N4:3:177929530194275:27",
+        "objectId": "z4BsHpW4Ls",
+        "identity": "201207N4010310061*27",
+        "globalQuestionNumber": 61,
+        "sectionId": "qXi6wT9uvx",
+        "questionType": 31,
+        "parentObjectId": "4jXxdE3kwH",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201207:N4:3:69218019956404:28",
+        "objectId": "znE7gmMaxo",
+        "identity": "201207N4010310062*28",
+        "globalQuestionNumber": 62,
+        "sectionId": "qXi6wT9uvx",
+        "questionType": 31,
+        "parentObjectId": "8IBdWXsGe2",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201207:N4:3:155413265093861:29",
+        "objectId": "8SWcUhnkSx",
+        "identity": "201207N4010310063*29",
+        "globalQuestionNumber": 63,
+        "sectionId": "qXi6wT9uvx",
+        "questionType": 31,
+        "parentObjectId": "yDc3YySIOB",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201207:N4:3:212582113431582:30",
+        "objectId": "aO7FXmNEYs",
+        "identity": "201207N4010311064*30",
+        "globalQuestionNumber": 64,
+        "sectionId": "x1ESOet4KM",
+        "questionType": 32,
+        "parentObjectId": "FQTHlifiNv",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201207:N4:3:176706288729270:31",
+        "objectId": "gS5TE1T4ZM",
+        "identity": "201207N4010311065*31",
+        "globalQuestionNumber": 65,
+        "sectionId": "x1ESOet4KM",
+        "questionType": 32,
+        "parentObjectId": "FQTHlifiNv",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201207:N4:3:237087292865534:32",
+        "objectId": "xrcUevCxlZ",
+        "identity": "201207N4010311066*32",
+        "globalQuestionNumber": 66,
+        "sectionId": "x1ESOet4KM",
+        "questionType": 32,
+        "parentObjectId": "FQTHlifiNv",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201207:N4:3:198821788908901:33",
+        "objectId": "vw9qaBJXpJ",
+        "identity": "201207N4010311067*33",
+        "globalQuestionNumber": 67,
+        "sectionId": "x1ESOet4KM",
+        "questionType": 32,
+        "parentObjectId": "FQTHlifiNv",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201207:N4:3:178282233974554:34",
+        "objectId": "sYErdbKzNp",
+        "identity": "201207N4010315068*34",
+        "globalQuestionNumber": 68,
+        "sectionId": "SRAG9FGMTo",
+        "questionType": 36,
+        "parentObjectId": "8lE7yC4SKe",
+        "originalInstruction": "次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+        "images": {
+          "passage": "mojitest/exams/picture/b3fc9989-ed67-48d7-9a35-f71077be8f7b.jpg",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/420120734.jpg",
+          "question": ""
+        }
+      },
+      {
+        "id": "imported:201207:N4:3:207104087002436:35",
+        "objectId": "TTPnMzRY8b",
+        "identity": "201207N4010315069*35",
+        "globalQuestionNumber": 69,
+        "sectionId": "SRAG9FGMTo",
+        "questionType": 36,
+        "parentObjectId": "8lE7yC4SKe",
+        "originalInstruction": "次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+        "images": {
+          "passage": "mojitest/exams/picture/b3fc9989-ed67-48d7-9a35-f71077be8f7b.jpg",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/420120734.jpg",
+          "question": ""
+        }
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 16,
+    "containers": 6
+  }
+}

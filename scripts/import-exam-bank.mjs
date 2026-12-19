@@ -9,8 +9,8 @@ import {getImageObjectKey} from '../src/lib/image-url.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const generator = 'jlpt-practice/import-question-bank/v1';
 const converter = 'jlpt-practice/import-exam-bank/v1';
-const types = {1: 'vocabulary', 2: 'grammar', 3: 'reading'};
-const categories = {1: '词汇', 2: '语法', 3: '阅读'};
+const types = {1: 'vocabulary', 2: 'grammar', 3: 'reading', 4: 'listening'};
+const categories = {1: '词汇', 2: '语法', 3: '阅读', 4: '听力'};
 const letters = ['A', 'B', 'C', 'D'];
 const text = value => typeof value === 'string' ? value.replace(/<\/?MOJiTest_URL\s*>/gi, '').replace(/\r\n?/g, '\n').trim() : '';
 const visible = value => text(value).replace(/<[^>]*>/g, '').replace(/&nbsp;|&#160;/gi, ' ').trim();
@@ -22,8 +22,20 @@ const readingProblemNumbers = {
   N4: {31: 4, 32: 5, 36: 6}, N5: {31: 4, 32: 5, 36: 6},
 };
 
+// Two sections in the July 2010 N5 export repeat the preceding section's directions.
+const correctedInstructions = {
+  xqOeAQPbxY: '＿＿の　ことばは　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。',
+  VxLqEhH85L: '（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。',
+};
+
 export function examInstruction(section, level) {
   const instruction = text(section.title), expected = readingProblemNumbers[level]?.[section.questionType];
+  // In older exports the problem number occurs only in the section identity.
+  const problem = Number(section.identity?.[0]?.split('*')[1]);
+  if ((level === 'N4' || level === 'N5') && Number.isInteger(problem) && problem > 0) {
+    const body = correctedInstructions[section.objectId] ?? instruction.replace(/^(?:問[題题]|もんだい)\s*[\d０-９]+\s*/u, '');
+    return `問題${problem} ${body}`.trim();
+  }
   return expected ? instruction.replace(/(問[題题]\s*)[\d０-９]+/, (_, prefix) => `${prefix}${expected}`) : instruction;
 }
 
@@ -32,15 +44,15 @@ function sourceIdentity(row, period, level) {
   assert(identity, `Missing or mismatched identity: ${row.objectId}`);
   const [prefix, printed] = identity.split('*');
   const number = prefix.match(/(\d{3})(?:-\d{3})?$/);
-  assert(number && /^\d+$/.test(printed), `Invalid written question number: ${identity}`);
-  // N3 vocabulary and grammar/reading have separate printed numbering.
+  assert(number && /^\d+$/.test(printed), `Invalid question number: ${identity}`);
+  // N3–N5 restart printed numbering between vocabulary and grammar/reading.
   return {identity, number: Number(printed), globalNumber: Number(number[1])};
 }
 
-function readingImageNames(input, sections, period, level) {
+function writtenImageNames(input, sections, period, level) {
   const images = new Map();
   const assign = (reference, name) => { if (text(reference) && !images.has(text(reference))) images.set(text(reference), name); };
-  const rows = input.items.filter(row => Math.floor(sections.get(row?._parent?.sectionId)?.questionType / 10) === 3)
+  const rows = input.items.filter(row => Math.floor(sections.get(row?._parent?.sectionId)?.questionType / 10) < 4)
     .filter(row => text(row.imageId) || row.items?.some(child => text(child.imageId)))
     .map(row => ({row, children: row.items?.length ? row.items : [row]}))
     .map(item => ({...item, first: Math.min(...item.children.map(child => sourceIdentity(child, period, level).number))}))
@@ -55,8 +67,37 @@ function readingImageNames(input, sections, period, level) {
   return images;
 }
 
+// R2 has one recording per listening parent, in exam order, even for shared audio.
+function listeningTracks(input, sections, period, level) {
+  const recordings = input.items.filter(row => Math.floor(sections.get(row?._parent?.sectionId)?.questionType / 10) === 4)
+    .map(row => {
+      assert(text(row.mediaId), `Missing source recording: ${row.objectId}`);
+      const children = row.items?.length ? row.items : [row];
+      const first = Math.min(...children.map(child => sourceIdentity(child, period, level).globalNumber));
+      return {first, id: row.objectId};
+    })
+    .sort((a, b) => a.first - b.first);
+  return new Map(recordings.map(({id}, index) => [id, `audio/${period}${level.toLowerCase()}/${index + 1}.mp3`]));
+}
+
+function examExplanation(row, parent, listening) {
+  // 201307 N4 grammar 12: the printed analysis says 1 but explains 会えない (key 2).
+  const analysis = row.objectId === 'pIhRYN3RIG' ? text(row.analysis).replace(/^正解:1/, '正解:2') : text(row.analysis);
+  if (!listening) {
+    const explanation = [analysis || '该题库未提供解析。'];
+    if (visible(parent?.translation)) explanation.push(`<p><strong>文章译文</strong></p>${text(parent.translation)}`);
+    return explanation;
+  }
+  const explanation = [];
+  if (analysis && !/^[1-4]$/.test(analysis)) explanation.push(analysis);
+  const transcript = text(row.subtitle) || text(parent?.subtitle);
+  const translation = text(row.translation) || text(parent?.translation);
+  if (transcript) explanation.push(`<p>听力原文</p>${transcript}${translation ? `<p>听力译文</p>${translation}` : ''}`);
+  return explanation.length ? explanation : ['该题库未提供解析。'];
+}
+
 /** Convert the nested exam export without changing the application's question schema. */
-export function convertExamBank(input, {sourceFile, checksum = digest(JSON.stringify(input)), availableImages = new Set()} = {}) {
+export function convertExamBank(input, {sourceFile, checksum = digest(JSON.stringify(input)), availableImages = new Set(), uploadedMedia = false} = {}) {
   assert(input && typeof input === 'object' && input.exam && Array.isArray(input.sections) && Array.isArray(input.items), 'Expected an exam export with exam, sections and items');
   assert(typeof sourceFile === 'string' && path.basename(sourceFile) === sourceFile, 'Expected a source filename');
   const {exam} = input;
@@ -69,10 +110,12 @@ export function convertExamBank(input, {sourceFile, checksum = digest(JSON.strin
   assert(!metadata.title || metadata.title === exam.title, 'Exam metadata period mismatch');
   const sections = new Map(input.sections.map(section => [section.objectId, section]));
   assert.equal(sections.size, input.sections.length, 'Duplicate section IDs');
-  const uploadNames = readingImageNames(input, sections, period, level);
-  const groups = new Map([1, 2, 3].map(type => [type, {
+  const uploadNames = writtenImageNames(input, sections, period, level);
+  const tracks = uploadedMedia ? listeningTracks(input, sections, period, level) : new Map();
+  const groups = new Map((tracks.size ? [1, 2, 3, 4] : [1, 2, 3]).map(type => [type, {
     version: 1, sourceFile, period, level, type: types[type], questions: [], unavailable: [],
-    sourceMetadata: {format: converter, checksum, examId: exam.id, sourceStatus: input.status ?? null, questions: []},
+    sourceMetadata: {format: converter, checksum, examId: exam.id, sourceStatus: input.status ?? null,
+      ...(uploadedMedia ? {mediaAvailability: 'owner-confirmed'} : {}), questions: []},
     importStats: {sourceRecords: 0, containers: 0},
   }]));
   const seen = new Set(), numbers = new Set(), sectionCounts = new Map(), warnings = [];
@@ -86,16 +129,18 @@ export function convertExamBank(input, {sourceFile, checksum = digest(JSON.strin
     assert(type >= 1 && type <= 4, `Unknown section type: ${section.questionType}`);
     if (Array.isArray(row.items) && row.items.length) {
       assert(!parent, 'Unexpected nested passage containers');
-      if (type !== 4) { groups.get(type).importStats.containers++; groups.get(type).importStats.sourceRecords++; }
+      if (groups.has(type)) { groups.get(type).importStats.containers++; groups.get(type).importStats.sourceRecords++; }
       for (const child of row.items) visit(child, section, row);
       return;
     }
     sectionCounts.set(section.objectId, (sectionCounts.get(section.objectId) ?? 0) + 1);
-    // No listening questions, guessed audio paths or placeholder recordings are imported.
-    if (type === 4) { listeningSkipped++; return; }
+    if (type === 4 && !uploadedMedia) { listeningSkipped++; return; }
     const group = groups.get(type);
     group.importStats.sourceRecords++;
     const source = sourceIdentity(row, period, level);
+    // Listening *01, *02, ... restart per problem. The R2 images and practice IDs
+    // use the full exam number encoded immediately before the first asterisk.
+    if (type === 4) source.number = source.globalNumber;
     const key = `${type}:${source.number}`;
     assert(!numbers.has(key), `Duplicate printed question number: ${key}`);
     numbers.add(key);
@@ -105,29 +150,45 @@ export function convertExamBank(input, {sourceFile, checksum = digest(JSON.strin
     const id = `imported:${period}:${level}:${type}:${sourceId}:${source.number}`;
     assert(!group.sourceMetadata.questions.some(item => item.id === id), `Source ID collision: ${id}`);
     const instruction = examInstruction(section, level);
-    const passage = parent ? text(parent.title) : '';
-    const title = text(row.title);
-    const prompt = visible(title) ? title : parent ? `请选择第 ${source.number} 题的答案（对应文章中的题号）。` : '';
-    const options = Array.isArray(row.options) ? row.options.map((value, index) => ({id: letters[index], label: String(index + 1), text: text(value)})) : [];
+    const listening = type === 4;
+    const passage = !listening && visible(parent?.title) ? text(parent.title) : '';
+    const title = text(row.title).replace(/&#9733;/g, '★');
+    const prompt = visible(title) ? title : listening ? `听力第 ${source.number} 题：请听音频后选择答案。` : parent ? `请选择第 ${source.number} 题的答案（对应文章中的题号）。` : '';
+    const options = Array.isArray(row.options) ? row.options.map((value, index) => ({id: letters[index], label: String(index + 1), text: text(Number.isInteger(value) ? String(value) : value)})) : [];
     const answer = /^(?:0|1|2|3)$/.test(String(row.rightAnswer)) ? Number(row.rightAnswer) : -1;
-    const explanation = [text(row.analysis) || '该题库未提供解析。'];
-    if (text(parent?.translation)) explanation.push(`<p><strong>文章译文</strong></p>${text(parent.translation)}`);
+    const explanation = examExplanation(row, parent, listening);
     const parentImage = text(parent?.imageId), questionImage = text(row.imageId);
     const uploadImages = {passage: uploadNames.get(parentImage) ?? parentImage, question: uploadNames.get(questionImage) ?? questionImage};
+    const media = {};
+    if (listening) {
+      media.audio = tracks.get((parent ?? row).objectId);
+      assert(media.audio, `Missing recording mapping: ${id}`);
+      // 絵を見て話す (44) uses a drawing even if the export omitted its imageId.
+      const illustrated = parentImage || questionImage || section.questionType === 44;
+      media.images = illustrated ? [`pic/${level.slice(1)}${period}${source.number}.jpg`] : [];
+    }
     const reasons = [];
     if (!visible(prompt)) reasons.push('题干缺失');
-    if (options.length !== 4 || options.some(option => !visible(option.text)) || answer < 0 || answer >= options.length) reasons.push('选项或答案不完整');
-    if ([uploadImages.passage, uploadImages.question].filter(Boolean).some(key => getImageObjectKey(key) !== key || !availableImages.has(key))) reasons.push('缺少配套图片');
-    if (parent && !visible(passage) && !parentImage) reasons.push('文章缺失');
-    const articleImage = parent ? uploadImages.passage : uploadImages.question;
-    const ownImage = parent && uploadImages.question !== uploadImages.passage ? uploadImages.question : '';
+    if (!(options.length === 4 || listening && options.length === 3) || options.some(option => !visible(option.text)) || answer < 0 || answer >= options.length) reasons.push('选项或答案不完整');
+    if (listening) {
+      assert(!reasons.length, `Invalid listening question: ${id}`);
+    } else {
+      const keys = [uploadImages.passage, uploadImages.question].filter(Boolean);
+      if (keys.some(key => getImageObjectKey(key) !== key || !uploadedMedia && !availableImages.has(key))) reasons.push('缺少配套图片');
+      if (parent && !visible(passage) && !parentImage) reasons.push('文章缺失');
+      const articleImage = parent ? uploadImages.passage : uploadImages.question;
+      const ownImage = parent && uploadImages.question !== uploadImages.passage ? uploadImages.question : '';
+      if (keys.length) media.images = articleImage ? [articleImage] : [];
+      if (ownImage) media.questionImages = [ownImage];
+    }
     const question = {id, level, category: categories[type], prompt, ...(passage ? {passage} : {}), ...(instruction ? {instruction} : {}), richText: true,
       options, correctOptionId: letters[answer] ?? null, explanation, sourceQuestionNumber: source.number, sourceId,
-      ...(articleImage || ownImage ? {media: {images: articleImage ? [articleImage] : [], ...(ownImage ? {questionImages: [ownImage]} : {})}} : {})};
+      ...(media.images ? {media} : {})};
     group.sourceMetadata.questions.push({id, objectId: row.objectId, identity: source.identity, globalQuestionNumber: source.globalNumber,
       sectionId: section.objectId, questionType: section.questionType, ...(parent ? {parentObjectId: parent.objectId} : {}),
       ...(instruction !== text(section.title) ? {originalInstruction: text(section.title)} : {}),
-      ...(parentImage || questionImage ? {images: {passage: parentImage, question: questionImage}, uploadImages} : {})});
+      ...(listening ? {audio: media.audio, images: media.images, audioMapping: 'parent-order-convention', answerStatus: 'source'}
+        : parentImage || questionImage ? {images: {passage: parentImage, question: questionImage}, uploadImages} : {})});
     if (reasons.length) {
       // Keep the established unavailable-record shape so resource checks and text statistics still work.
       const raw = {id: sourceId, time: period, level, type, questionId: source.number, bigTitle: instruction,
@@ -138,7 +199,7 @@ export function convertExamBank(input, {sourceFile, checksum = digest(JSON.strin
         media: {picture: uploadImages.passage || uploadImages.question, ...(questionImage ? {questionPicture: uploadImages.question} : {}), audio: ''}, raw});
     } else group.questions.push(question);
     if (row.questionType !== section.questionType) warnings.push({id, issue: 'question-type-mismatch', sourceType: row.questionType, sectionType: section.questionType, resolution: 'Use the enclosing section type'});
-    if (instruction !== text(section.title)) warnings.push({id, issue: 'problem-number-mismatch', original: text(section.title), resolved: instruction, resolution: 'Use the official reading problem number for the source section type and level'});
+    if (instruction !== text(section.title) && !/^N[45]$/.test(level)) warnings.push({id, issue: 'problem-number-mismatch', original: text(section.title), resolved: instruction, resolution: 'Use the official reading problem number for the source section type and level'});
   }
 
   for (const row of input.items) {
@@ -150,23 +211,25 @@ export function convertExamBank(input, {sourceFile, checksum = digest(JSON.strin
   }
   const sectionResults = input.sections.map(section => ({id: section.objectId, expected: section.questionsNum, actual: sectionCounts.get(section.objectId) ?? 0}));
   for (const section of sectionResults) assert.equal(section.actual, section.expected, `Expanded section count mismatch: ${section.id}`);
-  const expected = [metadata.vocabularyNum, metadata.grammarNum, metadata.readingNum];
+  const expected = [metadata.vocabularyNum, metadata.grammarNum, metadata.readingNum, metadata.listeningNum];
   const results = [...groups].map(([type, payload]) => {
     const count = payload.questions.length + payload.unavailable.length;
     if (expected[type - 1] != null) assert.equal(count, expected[type - 1], `Written question count mismatch: ${period}/${level}/${types[type]}`);
+    if (uploadedMedia) payload.questions.sort((a, b) => a.sourceQuestionNumber - b.sourceQuestionNumber);
     return {file: `${period}-${level}-${type}.json`, payload};
   });
-  if (metadata.listeningNum != null) assert.equal(listeningSkipped, metadata.listeningNum, 'Listening count mismatch');
+  const listeningImported = groups.get(4)?.questions.length ?? 0;
+  if (metadata.listeningNum != null) assert.equal(listeningSkipped + listeningImported, metadata.listeningNum, 'Listening count mismatch');
   const report = {sourceFile, checksum, level, period, sourceStatus: input.status ?? null,
-    written: results.reduce((sum, {payload}) => sum + payload.questions.length + payload.unavailable.length, 0),
+    written: results.filter(group => group.payload.type !== 'listening').reduce((sum, {payload}) => sum + payload.questions.length + payload.unavailable.length, 0),
     available: results.reduce((sum, {payload}) => sum + payload.questions.length, 0),
-    unavailable: results.reduce((sum, {payload}) => sum + payload.unavailable.length, 0), listeningSkipped,
+    unavailable: results.reduce((sum, {payload}) => sum + payload.unavailable.length, 0), listeningSkipped, listeningImported,
     expandedSectionsComplete: true, sectionCounts: sectionResults, warnings};
   return {groups: results, report};
 }
 
 /** Merge only the selected exam groups, retaining every other bank and stable ID. */
-export async function importExamBanks({sourceDirectory, outputDirectory, reportFile, imageReportFile, verifiedImagesFile, uploadedImagesFile}) {
+export async function importExamBanks({sourceDirectory, outputDirectory, reportFile, imageReportFile, verifiedImagesFile, uploadedImagesFile, uploadedMedia = false}) {
   let verification;
   const persistedVerification = path.join(outputDirectory, 'verified-reading-images.json');
   try { verification = JSON.parse(await fs.readFile(verifiedImagesFile ?? persistedVerification, 'utf8')); }
@@ -193,7 +256,7 @@ export async function importExamBanks({sourceDirectory, outputDirectory, reportF
   const exams = [], selected = new Set();
   for (const sourceFile of files) {
     const bytes = await fs.readFile(path.join(sourceDirectory, sourceFile));
-    const result = convertExamBank(JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, '')), {sourceFile, checksum: digest(bytes), availableImages});
+    const result = convertExamBank(JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, '')), {sourceFile, checksum: digest(bytes), availableImages, uploadedMedia});
     const key = `${result.report.level}:${result.report.period}`;
     assert(!selected.has(key), `Multiple input files for the same exam: ${key}`);
     selected.add(key); exams.push(result);
@@ -243,12 +306,13 @@ export async function importExamBanks({sourceDirectory, outputDirectory, reportF
   await fs.rename(`${manifestPath}.tmp`, manifestPath);
   if (verification) await fs.writeFile(persistedVerification, `${JSON.stringify(verification, null, 2)}\n`);
   if (uploads) await fs.writeFile(persistedUploads, `${JSON.stringify(uploads, null, 2)}\n`);
-  const summary = {format: converter, files: exams.length, written: 0, available: 0, unavailable: 0, listeningSkipped: 0, papers: exams.map(exam => exam.report)};
-  for (const exam of exams) for (const field of ['written', 'available', 'unavailable', 'listeningSkipped']) summary[field] += exam.report[field];
+  const summary = {format: converter, files: exams.length, written: 0, available: 0, unavailable: 0, listeningSkipped: 0, listeningImported: 0, papers: exams.map(exam => exam.report)};
+  for (const exam of exams) for (const field of ['written', 'available', 'unavailable', 'listeningSkipped', 'listeningImported']) summary[field] += exam.report[field];
   if (reportFile) await fs.writeFile(reportFile, `${JSON.stringify(summary, null, 2)}\n`);
   if (imageReportFile) {
     const images = new Map();
     for (const {report: paper, groups} of exams) for (const {payload} of groups) for (const question of payload.sourceMetadata.questions) {
+      if (!question.uploadImages) continue;
       for (const [kind, reference] of Object.entries(question.images ?? {})) {
         if (!reference) continue;
         const uploadPath = question.uploadImages[kind];
@@ -271,7 +335,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const args = process.argv.slice(2);
   const value = name => { const index = args.indexOf(name); assert(index < 0 || args[index + 1] && !args[index + 1].startsWith('--'), `${name} requires a value`); return index < 0 ? null : path.resolve(args[index + 1]); };
   const sourceDirectory = value('--source');
-  assert(sourceDirectory, 'Usage: node scripts/import-exam-bank.mjs --source <exam JSON directory> [--output <bank directory>] [--report <report.json>] [--image-report <images.json>] [--verified-images <verification.json>] [--uploaded-images <owner-confirmed-checklist.json>]');
-  const result = await importExamBanks({sourceDirectory, outputDirectory: value('--output') ?? path.join(root, 'src/data/imported-bank'), reportFile: value('--report'), imageReportFile: value('--image-report'), verifiedImagesFile: value('--verified-images'), uploadedImagesFile: value('--uploaded-images')});
+  assert(sourceDirectory, 'Usage: node scripts/import-exam-bank.mjs --source <exam JSON directory> [--output <bank directory>] [--report <report.json>] [--image-report <images.json>] [--verified-images <verification.json>] [--uploaded-images <owner-confirmed-checklist.json>] [--uploaded-media]');
+  const result = await importExamBanks({sourceDirectory, outputDirectory: value('--output') ?? path.join(root, 'src/data/imported-bank'), reportFile: value('--report'), imageReportFile: value('--image-report'), verifiedImagesFile: value('--verified-images'), uploadedImagesFile: value('--uploaded-images'), uploadedMedia: args.includes('--uploaded-media')});
   console.log(JSON.stringify(result, (key, value) => key === 'sectionCounts' ? undefined : value, 2));
 }

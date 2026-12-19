@@ -1,9 +1,13 @@
+import { levels, type JLPTLevel } from "./practice-question";
 import n1Index from "./passage-translations/n1-index.json";
 import n2Index from "./passage-translations/n2-index.json";
 import n3Index from "./passage-translations/n3-index.json";
+import n4Index from "./passage-translations/n4-index.json";
+import n5Index from "./passage-translations/n5-index.json";
 
-const levels = ["N1", "N2", "N3"] as const;
-const indices: Record<(typeof levels)[number], Readonly<Record<string, number>>> = { N1: n1Index, N2: n2Index, N3: n3Index };
+const indices: Record<JLPTLevel, Readonly<Record<string, number>>> = {
+  N1: n1Index, N2: n2Index, N3: n3Index, N4: n4Index, N5: n5Index,
+};
 
 export interface TranslatedParagraph {
   readonly original: string;
@@ -25,7 +29,7 @@ export interface PassageTranslationReview extends PassageTranslation {
 }
 
 interface PassageLocation {
-  readonly level: (typeof levels)[number];
+  readonly level: JLPTLevel;
   readonly position: number;
 }
 

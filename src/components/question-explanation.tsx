@@ -2,6 +2,7 @@
 
 import { useI18n } from "@/lib/i18n";
 import { completedGrammarSentence } from "@/data/grammar-answers";
+import { passageTranslationLocation } from "@/data/passage-translation";
 import type { PracticeQuestion } from "@/data/practice-question";
 import { JapaneseDictionaryHint } from "@/components/japanese-dictionary";
 import { useInlineListening } from "@/components/listening-player";
@@ -28,6 +29,10 @@ export default function QuestionExplanation({ question, showTranslation = true, 
     {lookup && !hasTranscript && <JapaneseDictionaryHint />}
     {showTranslation && <PassageTranslationButton questionId={question.id} segmentOriginal={question.category === "阅读"} />}
     {explanation.map((paragraph, index) => {
+      // The N4/N5 index pairs the bank's own translation with the original text.
+      // Keep the raw translation as a fallback for passages without an index.
+      if ((question.level === "N4" || question.level === "N5") && paragraph.startsWith("<p><strong>文章译文</strong></p>")
+        && passageTranslationLocation(question.id)) return null;
       const content = <RichContent key={index} text={paragraph} html={richText} lookup={lookup && "selection"}
         inkPart={`explanation-${index}`} className="question-text mt-2 text-slate-700" />;
       if (!hasTranscript || !paragraph.startsWith("<p>听力原文</p>")) return content;

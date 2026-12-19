@@ -1,0 +1,959 @@
+{
+  "version": 1,
+  "sourceFile": "N4_2024年12月_HBTysGfAkA.json",
+  "period": "202412",
+  "level": "N4",
+  "type": "grammar",
+  "questions": [
+    {
+      "id": "imported:202412:N4:2:47134360068900:1",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "A「今から　サッカーを　しませんか。」\nB「すみません、ともだち　（　　）待たせて　いるので、また　今度　さそって　ください。」",
+      "instruction": "問題1 次の文の（　　　）に入れるのに最もよいものを、１・２・３・４から一つ選",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "を"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "の"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "へ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "で"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：A：“现在去踢球吗？”B：“不好意思，朋友还在等我，下次再约我吧。”\n「人を待たせる」表示让某人等。这里用①を标记等候的人。②の、③へ、&#9315;で都不能在这个结构中标记该对象。"
+      ],
+      "sourceQuestionNumber": 1,
+      "sourceId": 47134360068900
+    },
+    {
+      "id": "imported:202412:N4:2:77845487874694:2",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "（ケーキ屋で）客「すみません。いちごの　ケーキと、チョコレートの　ケーキを　二つ　（　　）ください。」",
+      "instruction": "問題1 次の文の（　　　）に入れるのに最もよいものを、１・２・３・４から一つ選",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "と"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "が"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ずつ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "など"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：顾客说，草莓蛋糕和巧克力蛋糕请各给我两个。\n两种蛋糕数量相同，用③「数量＋ずつ」表示每种各两个。①と列举，②が标记主语，&#9315;など表示举例，都没有平均分配的意思。"
+      ],
+      "sourceQuestionNumber": 2,
+      "sourceId": 77845487874694
+    },
+    {
+      "id": "imported:202412:N4:2:189859663755755:3",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "今日　ともだちと　冬休みの　旅行　（　　）そうだんしました。",
+      "instruction": "問題1 次の文の（　　　）に入れるのに最もよいものを、１・２・３・４から一つ選",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "について"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "に"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "のほうが"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "が"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：今天和朋友商量了寒假旅行的事。\n①「旅行について」指出商量的话题。②に可标记商量的对象，如「先生に相談する」，但旅行是事情。③のほうが用于比较，&#9315;が不能标记谈论的话题。"
+      ],
+      "sourceQuestionNumber": 3,
+      "sourceId": 189859663755755
+    },
+    {
+      "id": "imported:202412:N4:2:104504909088486:4",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "（会社で）森「中村さんを　さがして　いるんですが、どこに　いる　（　　）わかりますか。」\n石川「すみません、わかりません。」",
+      "instruction": "問題1 次の文の（　　　）に入れるのに最もよいものを、１・２・３・４から一つ選",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "は"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "か"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "を"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "が"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "句意：森：“我在找中村，你知道他在哪里吗？”石川：“不好意思，我不知道。”\n把「どこにいる」作为「わかりますか」询问的内容，嵌入疑问句末尾用②か。①は、③を、&#9315;が都不能完成这个间接疑问结构。"
+      ],
+      "sourceQuestionNumber": 4,
+      "sourceId": 104504909088486
+    },
+    {
+      "id": "imported:202412:N4:2:106529911365682:5",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "A「外が　うるさいですね。（　　）音ですか。」\nB「ああ、工事の　音ですよ。」",
+      "instruction": "問題1 次の文の（　　　）に入れるのに最もよいものを、１・２・３・４から一つ選",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "どの"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "どんな"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "なんの"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "なんで"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：A：“外面真吵。是什么声音？”B：“是施工的声音。”\n答语「工事の音」说明声音的来源，因此用③なんの。①どの问哪一个，②どんな问声音的特征，&#9315;なんで问原因或手段。"
+      ],
+      "sourceQuestionNumber": 5,
+      "sourceId": 106529911365682
+    },
+    {
+      "id": "imported:202412:N4:2:186311016388909:6",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "A「足の　けがは　だいじょうぶですか。まだ　痛いですか。」\nB「だいじょうぶです。（　）痛く　ありません。」",
+      "instruction": "問題1 次の文の（　　　）に入れるのに最もよいものを、１・２・３・４から一つ選",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "もう"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "よく"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "かならず"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "だんだん"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：A：“脚伤没事了吧，还疼吗？”B：“没事了，已经不疼了。”\n①「もう＋否定」表示原先有的情况已经结束，恰好回答「まだ痛いですか」。②よく表示经常或很好，③かならず表示一定，&#9315;だんだん表示渐变。"
+      ],
+      "sourceQuestionNumber": 6,
+      "sourceId": 186311016388909
+    },
+    {
+      "id": "imported:202412:N4:2:231465422605761:7",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "雨が　少し　降って　いましたが、駅から　家まで　近いので、かさを　（　　）帰りました。",
+      "instruction": "問題1 次の文の（　　　）に入れるのに最もよいものを、１・２・３・４から一つ選",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "ささなかった"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ささなくて"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ささなく"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ささないで"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：下着小雨，不过车站离家近，我就没打伞回去了。\n&#9315;「かさをささないで帰る」表示在没有打伞的状态下回去。①是过去式，不能直接连接「帰る」。②多表示原因或并列，③不能在这里表达伴随状态。"
+      ],
+      "sourceQuestionNumber": 7,
+      "sourceId": 231465422605761
+    },
+    {
+      "id": "imported:202412:N4:2:46987165577277:8",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "姉は　赤ちゃんが　昼寝を　（　　）あいだに、料理を　します。",
+      "instruction": "問題1 次の文の（　　　）に入れるのに最もよいものを、１・２・３・４から一つ選",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "して　いく"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "して　きた"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "して　いる"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "して　いた"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：姐姐趁宝宝午睡的时候做饭。\n这是日常习惯，用③「しているあいだに」表示在午睡持续的这段时间里。①②引入向后或向前延伸的意义。&#9315;是过去某次正在做，与这里的一般性叙述不合。"
+      ],
+      "sourceQuestionNumber": 8,
+      "sourceId": 46987165577277
+    },
+    {
+      "id": "imported:202412:N4:2:144499540810633:9",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "Yホテルは　ペットと　いっしょに　（　　）が　できます。",
+      "instruction": "問題1 次の文の（　　　）に入れるのに最もよいものを、１・２・３・４から一つ選",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "泊まる"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "泊まること"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "泊まれる"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "泊まれること"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "句意：在Y酒店可以和宠物一起住宿。\n「动词辞书形＋ことができる」表示可以做某事，故选②泊まること。①③缺少名词化的「こと」，&#9315;重复使用可能形式。"
+      ],
+      "sourceQuestionNumber": 9,
+      "sourceId": 144499540810633
+    },
+    {
+      "id": "imported:202412:N4:2:65000347106624:10",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "（道で）A「急げば、次の　電車に　間に合いそうだよ。走ろうか。」\nB「（　　）たぶん　間に合わないよ。歩いて　行かない？」",
+      "instruction": "問題1 次の文の（　　　）に入れるのに最もよいものを、１・２・３・４から一つ選",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "走るのに"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "走ってから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "走るより"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "走っても"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：A：“快一点可能赶得上下一班车。跑过去吧？”B：“就算跑恐怕也赶不上，走过去吧？”\n&#9315;「走っても」表示即便跑也不改变结果，能解释后面的提议。①表示转折或用途，②表示先后，③引出比较。"
+      ],
+      "sourceQuestionNumber": 10,
+      "sourceId": 65000347106624
+    },
+    {
+      "id": "imported:202412:N4:2:218157455238514:11",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "最近、私は　仕事が　いそがしくて、なかなか　ともだちと　（　　）。",
+      "instruction": "問題1 次の文の（　　　）に入れるのに最もよいものを、１・２・３・４から一つ選",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "会える"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "会えない"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "会う"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "会った"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "句意：最近工作很忙，很难见到朋友。\n②「なかなか＋可能形式的否定」表示想做却难以做到。「会えない」是见不到。①表示能见到，③&#9315;分别为见面、见过，均不能表达这里的困难。"
+      ],
+      "sourceQuestionNumber": 11,
+      "sourceId": 218157455238514
+    },
+    {
+      "id": "imported:202412:N4:2:248423112297878:12",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "（会社で）田中「林さんが　来月　（　　）よ。」\n青木「え、そうなんですか。」",
+      "instruction": "問題1 次の文の（　　　）に入れるのに最もよいものを、１・２・３・４から一つ選",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "けっこんするそうです"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "けっこんしたことが　あります"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "けっこんしたいです"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "けっこんしようと　思います"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：田中：“听说林下个月结婚。”青木：“是吗？”\n①「普通形＋そうです」转述听到的消息。②表示过去的经历，与「来月」矛盾。③和&#9315;通常表达说话人自己的愿望和打算，不适合直接报告林的消息。"
+      ],
+      "sourceQuestionNumber": 12,
+      "sourceId": 248423112297878
+    },
+    {
+      "id": "imported:202412:N4:2:279232256850772:13",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "（学校で）先生「あしたから　漢字の　じゅぎょうが　始まるので、漢字の　教科書を　（　　）。」",
+      "instruction": "問題1 次の文の（　　　）に入れるのに最もよいものを、１・２・３・４から一つ選",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "忘れないでしょうか"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "忘れるかもしれませんよ"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "忘れても　しかたないですね"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "忘れないように　して　ください"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：老师说，明天开始上汉字课了，请大家记得带汉字课本。\n&#9315;「忘れないようにしてください」是提醒学生注意别忘记。①询问或推测，②表示可能忘记，③表示忘记也没办法，均不符合老师提醒学生的语境。"
+      ],
+      "sourceQuestionNumber": 13,
+      "sourceId": 279232256850772
+    },
+    {
+      "id": "imported:202412:N4:2:105938472329214:14",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "（田中さんの　家で）山下「ねえ、田中さんが　＿＿　＿＿　<u>　★　</u>　＿＿　言う　黒い　虫が　台所に　いましたよ。」田中「えっ！」",
+      "instruction": "問題2 次の文の__★__に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "名前を"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "のも"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "聞く"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "いやだと"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "句意：山下：“厨房里有你说过连名字都不想听到的那种黑虫子。”田中：“啊！”\n语序①→③→②→&#9315;。田中さんが　名前を　聞く　のも　いやだと　言う　黒い　虫。「の」把听名字这件事名词化，「も」表示连这件事也讨厌。第三空是②のも。"
+      ],
+      "sourceQuestionNumber": 14,
+      "sourceId": 105938472329214
+    },
+    {
+      "id": "imported:202412:N4:2:234147401759560:15",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "＿＿　＿＿　<u>　★　</u>　＿＿　が　あるので、図書館へ　行って　きます。",
+      "instruction": "問題2 次の文の__★__に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "本"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "に"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "返さないと　いけない"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "今日中"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：有一本今天之内必须归还的书，我去趟图书馆。\n语序&#9315;→②→③→①。今日中に　返さないと　いけない　本が　あるので、図書館へ　行って　きます。「今日中に」给出期限，「返さないといけない」修饰「本」。第三空是③。"
+      ],
+      "sourceQuestionNumber": 15,
+      "sourceId": 234147401759560
+    },
+    {
+      "id": "imported:202412:N4:2:233690449127108:16",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "妹「ねえ、週末に　お花見に　行かない？」\n姉「いいね。私は　土曜日でも　＿＿　＿＿　<u>　★　</u>　＿＿　いい？」\n妹「じゃあ、土曜日に　行こうか。」",
+      "instruction": "問題2 次の文の__★__に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "いいけど"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "どっちでも"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "日曜日でも"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "どっちが"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：妹妹：“周末去赏花吗？”姐姐：“好啊，我周六周日都可以，你觉得哪天好？”妹妹：“那就周六吧。”\n语序③→②→①→&#9315;。土曜日でも　日曜日でも　どっちでも　いいけど、どっちが　いい？前半表示我两天都行，后半询问对方的选择。第三空是①いいけど。"
+      ],
+      "sourceQuestionNumber": 16,
+      "sourceId": 233690449127108
+    },
+    {
+      "id": "imported:202412:N4:2:178188700983991:17",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "（教室で）先生「来週の　じゅぎょうまでに、23ページと　24ページを　読んで、わからない　言葉が　＿＿　＿＿　<u>　★　</u>　＿＿　ください。」",
+      "instruction": "問題2 次の文の__★__に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "意味を"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "あったら"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "おいて"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "調べて"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：老师说，下周上课前读完第23、24页，遇到不懂的词，请提前查好意思。\n语序②→①→&#9315;→③。わからない　言葉が　あったら、意味を　調べて　おいて　ください。「あったら」提出条件，「調べておく」表示提前查好。第三空是&#9315;調べて。"
+      ],
+      "sourceQuestionNumber": 17,
+      "sourceId": 178188700983991
+    },
+    {
+      "id": "imported:202412:N4:2:6709624036585:18",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 18 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">下の　文章は、留学生の　作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">私が　会いたい　人</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">コルナリ　エリカ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私が　会いたい　人は、国に　いる　ともだちの　リタと　サラです。二人（　18　）二年前に　国の　大学の　日本語の　クラスで　初めて　会いました。私たちは　みんな　映画が　好きです。それで、いろいろ　話すように　なって、休みの　日は　よく　三人で　映画を　見に　行ったり、食事を　したり　して　いました。ときどき　日本の　映画も　見ました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t今、私は　東京に　いるので、リタと　サラに　会えません。でも、冬休みに　なれば　会えます。二人が　東京に（　19　）のです。私は　二人と　いっしょに　映画館で　映画を　見るつもりです。（　20　）、私の　好きな　食堂や　そば屋に　二人を　つれて　いきたいです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t二人と　いろいろな　所に　行ったり、たくさん　話したり　して、冬休みを（　21　）。</p>",
+      "instruction": "問題3 次の文章を読んで、[小题题号]から[小题题号]の中に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "より"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ずつ"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "でも"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "には"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "「人に会う」表示见某人，用「は」把前面提到的两位朋友作为话题，合成&#9315;「二人には」。①表示比较或起点，②表示分配，③表示即便、之类，均不符。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">下面是一位留学生的作文。</p><p class=\"moji-trans\">我想见的人</p><p class=\"moji-trans\">作者：科尔纳里·埃里卡</p><p class=\"moji-trans\">我想见的是在家乡的朋友丽塔和萨拉。两年前，我在家乡大学的日语班上第一次见到她们。我们都喜欢电影，因此渐渐聊起各种话题。休息日我们三个人常一起看电影、吃饭，有时也看日本电影。</p><p class=\"moji-trans\">我现在住在东京，见不到丽塔和萨拉。不过到了寒假我们就能见面，因为她们要来东京看我。我打算和她们一起去电影院，还想带她们去我喜欢的食堂和荞麦面店。</p><p class=\"moji-trans\">我想和她们一起到处走走，好好聊聊天，尽情享受寒假。</p>"
+      ],
+      "sourceQuestionNumber": 18,
+      "sourceId": 6709624036585
+    },
+    {
+      "id": "imported:202412:N4:2:238545435865377:19",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 19 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">下の　文章は、留学生の　作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">私が　会いたい　人</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">コルナリ　エリカ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私が　会いたい　人は、国に　いる　ともだちの　リタと　サラです。二人（　18　）二年前に　国の　大学の　日本語の　クラスで　初めて　会いました。私たちは　みんな　映画が　好きです。それで、いろいろ　話すように　なって、休みの　日は　よく　三人で　映画を　見に　行ったり、食事を　したり　して　いました。ときどき　日本の　映画も　見ました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t今、私は　東京に　いるので、リタと　サラに　会えません。でも、冬休みに　なれば　会えます。二人が　東京に（　19　）のです。私は　二人と　いっしょに　映画館で　映画を　見るつもりです。（　20　）、私の　好きな　食堂や　そば屋に　二人を　つれて　いきたいです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t二人と　いろいろな　所に　行ったり、たくさん　話したり　して、冬休みを（　21　）。</p>",
+      "instruction": "問題3 次の文章を読んで、[小题题号]から[小题题号]の中に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "来て　もらう"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "来て　くれる"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "行って　きて　もらう"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "行って　きて　くれる"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "主语是「二人が」，两位朋友朝作者所在的东京来，用②「来てくれる」。①若从接受帮助者出发，通常用「二人に来てもらう」。③&#9315;还含有去一趟再回来的意思。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">下面是一位留学生的作文。</p><p class=\"moji-trans\">我想见的人</p><p class=\"moji-trans\">作者：科尔纳里·埃里卡</p><p class=\"moji-trans\">我想见的是在家乡的朋友丽塔和萨拉。两年前，我在家乡大学的日语班上第一次见到她们。我们都喜欢电影，因此渐渐聊起各种话题。休息日我们三个人常一起看电影、吃饭，有时也看日本电影。</p><p class=\"moji-trans\">我现在住在东京，见不到丽塔和萨拉。不过到了寒假我们就能见面，因为她们要来东京看我。我打算和她们一起去电影院，还想带她们去我喜欢的食堂和荞麦面店。</p><p class=\"moji-trans\">我想和她们一起到处走走，好好聊聊天，尽情享受寒假。</p>"
+      ],
+      "sourceQuestionNumber": 19,
+      "sourceId": 238545435865377
+    },
+    {
+      "id": "imported:202412:N4:2:77692253873416:20",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 20 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">下の　文章は、留学生の　作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">私が　会いたい　人</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">コルナリ　エリカ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私が　会いたい　人は、国に　いる　ともだちの　リタと　サラです。二人（　18　）二年前に　国の　大学の　日本語の　クラスで　初めて　会いました。私たちは　みんな　映画が　好きです。それで、いろいろ　話すように　なって、休みの　日は　よく　三人で　映画を　見に　行ったり、食事を　したり　して　いました。ときどき　日本の　映画も　見ました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t今、私は　東京に　いるので、リタと　サラに　会えません。でも、冬休みに　なれば　会えます。二人が　東京に（　19　）のです。私は　二人と　いっしょに　映画館で　映画を　見るつもりです。（　20　）、私の　好きな　食堂や　そば屋に　二人を　つれて　いきたいです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t二人と　いろいろな　所に　行ったり、たくさん　話したり　して、冬休みを（　21　）。</p>",
+      "instruction": "問題3 次の文章を読んで、[小题题号]から[小题题号]の中に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "それから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "だから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "たとえば"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "では"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "看电影之后，作者又补充了带朋友吃饭这一安排，故选①それから（另外、接着）。②表示因果，③引出例子，&#9315;多用于转换话题或场面。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">下面是一位留学生的作文。</p><p class=\"moji-trans\">我想见的人</p><p class=\"moji-trans\">作者：科尔纳里·埃里卡</p><p class=\"moji-trans\">我想见的是在家乡的朋友丽塔和萨拉。两年前，我在家乡大学的日语班上第一次见到她们。我们都喜欢电影，因此渐渐聊起各种话题。休息日我们三个人常一起看电影、吃饭，有时也看日本电影。</p><p class=\"moji-trans\">我现在住在东京，见不到丽塔和萨拉。不过到了寒假我们就能见面，因为她们要来东京看我。我打算和她们一起去电影院，还想带她们去我喜欢的食堂和荞麦面店。</p><p class=\"moji-trans\">我想和她们一起到处走走，好好聊聊天，尽情享受寒假。</p>"
+      ],
+      "sourceQuestionNumber": 20,
+      "sourceId": 77692253873416
+    },
+    {
+      "id": "imported:202412:N4:2:194832919983956:21",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 21 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">下の　文章は、留学生の　作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">私が　会いたい　人</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">コルナリ　エリカ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私が　会いたい　人は、国に　いる　ともだちの　リタと　サラです。二人（　18　）二年前に　国の　大学の　日本語の　クラスで　初めて　会いました。私たちは　みんな　映画が　好きです。それで、いろいろ　話すように　なって、休みの　日は　よく　三人で　映画を　見に　行ったり、食事を　したり　して　いました。ときどき　日本の　映画も　見ました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t今、私は　東京に　いるので、リタと　サラに　会えません。でも、冬休みに　なれば　会えます。二人が　東京に（　19　）のです。私は　二人と　いっしょに　映画館で　映画を　見るつもりです。（　20　）、私の　好きな　食堂や　そば屋に　二人を　つれて　いきたいです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t二人と　いろいろな　所に　行ったり、たくさん　話したり　して、冬休みを（　21　）。</p>",
+      "instruction": "問題3 次の文章を読んで、[小题题号]から[小题题号]の中に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "楽しんで　います"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "楽しんで　いることです"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "楽しもうと　思います"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "楽しもうと　思うことです"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "作者在说即将到来的寒假计划，用③「意向形＋と思います」表达打算。①表示正在享受，②&#9315;以「ことです」结尾，不能自然承接此处的「冬休みを」来表达计划。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">下面是一位留学生的作文。</p><p class=\"moji-trans\">我想见的人</p><p class=\"moji-trans\">作者：科尔纳里·埃里卡</p><p class=\"moji-trans\">我想见的是在家乡的朋友丽塔和萨拉。两年前，我在家乡大学的日语班上第一次见到她们。我们都喜欢电影，因此渐渐聊起各种话题。休息日我们三个人常一起看电影、吃饭，有时也看日本电影。</p><p class=\"moji-trans\">我现在住在东京，见不到丽塔和萨拉。不过到了寒假我们就能见面，因为她们要来东京看我。我打算和她们一起去电影院，还想带她们去我喜欢的食堂和荞麦面店。</p><p class=\"moji-trans\">我想和她们一起到处走走，好好聊聊天，尽情享受寒假。</p>"
+      ],
+      "sourceQuestionNumber": 21,
+      "sourceId": 194832919983956
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "f92748c8b665a030e3159c83db31ac1e9946503ef052e884e010dd749b6f412c",
+    "examId": "HBTysGfAkA",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:202412:N4:2:47134360068900:1",
+        "objectId": "IyzkgDqxBr",
+        "identity": "202412N4010207029*01",
+        "globalQuestionNumber": 29,
+        "sectionId": "870EHmsPOO",
+        "questionType": 21
+      },
+      {
+        "id": "imported:202412:N4:2:77845487874694:2",
+        "objectId": "TLywDPWgFX",
+        "identity": "202412N4010207030*02",
+        "globalQuestionNumber": 30,
+        "sectionId": "870EHmsPOO",
+        "questionType": 21
+      },
+      {
+        "id": "imported:202412:N4:2:189859663755755:3",
+        "objectId": "tQ26Pv1ods",
+        "identity": "202412N4010207031*03",
+        "globalQuestionNumber": 31,
+        "sectionId": "870EHmsPOO",
+        "questionType": 21
+      },
+      {
+        "id": "imported:202412:N4:2:104504909088486:4",
+        "objectId": "rrSFNJWgR5",
+        "identity": "202412N4010207032*04",
+        "globalQuestionNumber": 32,
+        "sectionId": "870EHmsPOO",
+        "questionType": 21
+      },
+      {
+        "id": "imported:202412:N4:2:106529911365682:5",
+        "objectId": "ygZ2MpIiKq",
+        "identity": "202412N4010207033*05",
+        "globalQuestionNumber": 33,
+        "sectionId": "870EHmsPOO",
+        "questionType": 21
+      },
+      {
+        "id": "imported:202412:N4:2:186311016388909:6",
+        "objectId": "R56XDutZvz",
+        "identity": "202412N4010207034*06",
+        "globalQuestionNumber": 34,
+        "sectionId": "870EHmsPOO",
+        "questionType": 21
+      },
+      {
+        "id": "imported:202412:N4:2:231465422605761:7",
+        "objectId": "y4njQEKTsE",
+        "identity": "202412N4010207035*07",
+        "globalQuestionNumber": 35,
+        "sectionId": "870EHmsPOO",
+        "questionType": 21
+      },
+      {
+        "id": "imported:202412:N4:2:46987165577277:8",
+        "objectId": "aCHO1Thvsk",
+        "identity": "202412N4010207036*08",
+        "globalQuestionNumber": 36,
+        "sectionId": "870EHmsPOO",
+        "questionType": 21
+      },
+      {
+        "id": "imported:202412:N4:2:144499540810633:9",
+        "objectId": "RHaiCGsBJe",
+        "identity": "202412N4010207037*09",
+        "globalQuestionNumber": 37,
+        "sectionId": "870EHmsPOO",
+        "questionType": 21
+      },
+      {
+        "id": "imported:202412:N4:2:65000347106624:10",
+        "objectId": "w19oWM2orl",
+        "identity": "202412N4010207038*10",
+        "globalQuestionNumber": 38,
+        "sectionId": "870EHmsPOO",
+        "questionType": 21
+      },
+      {
+        "id": "imported:202412:N4:2:218157455238514:11",
+        "objectId": "AAGuQeTkSi",
+        "identity": "202412N4010207039*11",
+        "globalQuestionNumber": 39,
+        "sectionId": "870EHmsPOO",
+        "questionType": 21
+      },
+      {
+        "id": "imported:202412:N4:2:248423112297878:12",
+        "objectId": "FVWCGAvRNl",
+        "identity": "202412N4010207040*12",
+        "globalQuestionNumber": 40,
+        "sectionId": "870EHmsPOO",
+        "questionType": 21
+      },
+      {
+        "id": "imported:202412:N4:2:279232256850772:13",
+        "objectId": "04TxK4lTqT",
+        "identity": "202412N4010207041*13",
+        "globalQuestionNumber": 41,
+        "sectionId": "870EHmsPOO",
+        "questionType": 21
+      },
+      {
+        "id": "imported:202412:N4:2:105938472329214:14",
+        "objectId": "kLOA9fcJOM",
+        "identity": "202412N4010208042*14",
+        "globalQuestionNumber": 42,
+        "sectionId": "NqpAjPj2L2",
+        "questionType": 22
+      },
+      {
+        "id": "imported:202412:N4:2:234147401759560:15",
+        "objectId": "GGgwAmsaWE",
+        "identity": "202412N4010208043*15",
+        "globalQuestionNumber": 43,
+        "sectionId": "NqpAjPj2L2",
+        "questionType": 22
+      },
+      {
+        "id": "imported:202412:N4:2:233690449127108:16",
+        "objectId": "m1xGI3MUE5",
+        "identity": "202412N4010208044*16",
+        "globalQuestionNumber": 44,
+        "sectionId": "NqpAjPj2L2",
+        "questionType": 22
+      },
+      {
+        "id": "imported:202412:N4:2:178188700983991:17",
+        "objectId": "LOmpgxpDi0",
+        "identity": "202412N4010208045*17",
+        "globalQuestionNumber": 45,
+        "sectionId": "NqpAjPj2L2",
+        "questionType": 22
+      },
+      {
+        "id": "imported:202412:N4:2:6709624036585:18",
+        "objectId": "WdE5X1JZoV",
+        "identity": "202412N4010209046*18",
+        "globalQuestionNumber": 46,
+        "sectionId": "IUNrzrUSBS",
+        "questionType": 23,
+        "parentObjectId": "CiLmgeQZhe"
+      },
+      {
+        "id": "imported:202412:N4:2:238545435865377:19",
+        "objectId": "dMrw9bLJkH",
+        "identity": "202412N4010209047*19",
+        "globalQuestionNumber": 47,
+        "sectionId": "IUNrzrUSBS",
+        "questionType": 23,
+        "parentObjectId": "CiLmgeQZhe"
+      },
+      {
+        "id": "imported:202412:N4:2:77692253873416:20",
+        "objectId": "Q8weYT5WJF",
+        "identity": "202412N4010209048*20",
+        "globalQuestionNumber": 48,
+        "sectionId": "IUNrzrUSBS",
+        "questionType": 23,
+        "parentObjectId": "CiLmgeQZhe"
+      },
+      {
+        "id": "imported:202412:N4:2:194832919983956:21",
+        "objectId": "wpKeb5Qtox",
+        "identity": "202412N4010209049*21",
+        "globalQuestionNumber": 49,
+        "sectionId": "IUNrzrUSBS",
+        "questionType": 23,
+        "parentObjectId": "CiLmgeQZhe"
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 22,
+    "containers": 1
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "sourceFile": "N5_2018年7月_KDXBNKaPMJ.json",
+  "period": "201807",
+  "level": "N5",
+  "type": "reading",
+  "questions": [
+    {
+      "id": "imported:201807:N5:3:138001630781388:27",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "けさ「わたし」は　学校へ　行く　前に、何を　食べましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（一）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしは　毎朝　ご飯と　なっとうか、パンと　たまご　を食べて、学校へ　行きます。でも、けさは　なにも　食べませんでした。バナナを　学校へ　持って　いきました。起きた　時間が　おそかったからです。</p>",
+      "instruction": "問題4 つぎの（一）から（三）の文章を読んで、しつもんに答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "ご飯と　なっとうを　食べました。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "パンと　たまごを　食べました。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "なにも　食べませんでした。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "バナナを　食べました。"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "27.正解：3  解析：“我”今早去学校前吃了什么？\n关键内容在文章的后半段。作者今天起晚了，所以早上什么都没吃，只带了香蕉去学校。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（一）</p><p class=\"moj-trans\">我每天早上都是吃完米饭和纳豆或面包和鸡蛋，再去上学。但我今天早上什么都没吃，只带了根香蕉到学校去。因为今天起晚了。</p>"
+      ],
+      "sourceQuestionNumber": 27,
+      "sourceId": 138001630781388
+    },
+    {
+      "id": "imported:201807:N5:3:252749103886593:28",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "大学は「日本語１」の　クラスの　学生に　何が　言いたいですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（二）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（大学で）学生が　この　紙を　見ました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　　　「日本語１」と　「日本語２」の　クラスの　みなさんへ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　今日　出川先生は　お昼まで　お休みです。午前の　「日本語１」の　クラスは　ありません。午後の　「日本語２」の　クラスは　あります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　「日本語１」の　しゅくだいは　来週　出して　ください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">2018年1月1日　高見大学</p>",
+      "instruction": "問題4 つぎの（一）から（三）の文章を読んで、しつもんに答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "今日　クラスが　ありますから、しゅくだいを　出して　ください。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "今日　クラスが　ありますが、しゅくだいは　来週　出して　ください。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "今日　クラスは　ありません。しゅくだいは　午後　出して　ください。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "今日　クラスは　ありません。しゅくだいは　来週　出して　ください。"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "28.正解：4  解析：大学想对“日语1班”的学生说什么？\n根据通知第一段可知，老师上午休息，所以今天只有日语2班有课，1班没有课。根据通知第二段可知，日语1班的学生需要在下周上交作业。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（二）</p><p class=\"moj-trans\">（在大学里）学生看到了这张纸。</p><p class=\"moj-trans\">“日语1班”和“日语2班”的各位同学</p><p class=\"moj-trans\">今天出川老师请假到中午。所以上午“日语1班”没有课，下午“日语2班”依然有课。</p><p class=\"moj-trans\">“日语1班”的作业请于下周提交。</p><p class=\"moj-trans\">2018年1月1日　高见大学</p>"
+      ],
+      "sourceQuestionNumber": 28,
+      "sourceId": 252749103886593
+    },
+    {
+      "id": "imported:201807:N5:3:101759461663223:29",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "この　メモを　読んで、ボゴさんは　はじめに　何を　しますか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（三）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（会社で）ボゴさんの机の上に、このメモとにもつがあります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">ボゴさん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　10時ごろ　ゆうびんきょくの　ひとが　この　にもつを　とりに　来ますから、にもつと　お金を　わたして　ください。お金は　中西さんが　持って　います。ゆうびんきょくの　ひとが　来る前に　もらいに　行って　ください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　よろしくおねがいします。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">多田</p>",
+      "instruction": "問題4 つぎの（一）から（三）の文章を読んで、しつもんに答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "中西さんに　お金を　もらいます。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "中西さんに　荷物と　お金を　渡します。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ゆうびんきょくの　人に　にもつを　もらいます。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ゆうびんきょくの　人に　荷物と　お金を　わたします。"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "29.正解：1  解析：读了这则留言后，ボゴ首先要做什么？\n通读留言全文，可知多田先生写这则留言是为交代ボゴ去找中西先生拿钱，然后把钱交给邮局上门取包裹的人。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（三）</p><p class=\"moj-trans\">（在公司）在博戈先生的桌子上，放着这张纸条和货物。</p><p class=\"moj-trans\">博戈先生</p><p class=\"moj-trans\">10点左右邮局的人会来取货，请你把货和钱交给他。钱在中西先生那。请你在邮局的人来之前去找他拿。</p><p class=\"moj-trans\">拜托了。</p><p class=\"moj-trans\">多田</p>"
+      ],
+      "sourceQuestionNumber": 29,
+      "sourceId": 101759461663223
+    },
+    {
+      "id": "imported:201807:N5:3:55705823910897:30",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "どうして　けさは　８時に　起きましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これはチンさんが書いたさくぶんです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　　　まちがえました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　　　チン　シュン</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしはきのうの日曜日、友だちとサッカーをしました。朝からゆうがたまでしましたから、とてもつかれました。ゆうべは　ばんご飯を食べたあとで、すぐにねました。ですから、今日のかんじテストのべんきょうができませんでした。けさは８時に　起きました。シャワーをあびて、朝ご飯を食べました。それから、すぐかんじのテキストの４１ページから６０ページまでべんきょうしました。それから、学校へ行きました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　しかし、きょうしつでかんじをべんきょうしている人はいませんでした。まちがえました。テストは　今日ではなくて、あしたでした。</p>",
+      "instruction": "問題5 つぎの文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "朝から　ゆうがたまで　サッカーを　したかったから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "シャワーを　あびて、朝ご飯を　食べたかったから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "かんじテストの　べんきょうが　したかったから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "学校へ　行って、べんきょうが　したかったから"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "30.正解：3  解析：今天为什么8点起床？\n关键句是“ゆうべは　ばんご飯を　食べた　あとで、すぐに　ねました。ですから、今日の　かんじテストの　べんきょうが　できませんでした。”和“それから、すぐ　かんじの　テキストの　４１ページから　６０ページまで　べんきょうしました。”。可知作者早起是因为昨天没复习考试内容，想赶在今早上学前进行复习。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">这是陈同学写的作文。</p><p class=\"moj-trans\">弄错了</p><p class=\"moj-trans\">陈俊</p><p class=\"moj-trans\">昨天是周日，我和朋友一起踢了足球。从早上踢到了傍晚，非常累。昨晚吃完晚饭，我马上就去睡了，所以没有复习今天汉字考试的内容。今天早上我8点起床，洗完澡，吃了早饭，就马上复习了汉字教材第41页到第60页。然后我就去学校了。</p><p class=\"moj-trans\">但教室里没有人在复习汉字。我弄错了，考试不是今天，而是明天。</p>"
+      ],
+      "sourceQuestionNumber": 30,
+      "sourceId": 55705823910897
+    },
+    {
+      "id": "imported:201807:N5:3:33839744756469:31",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "チンさんは　何を　まちがえましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これはチンさんが書いたさくぶんです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　　　まちがえました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　　　チン　シュン</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしはきのうの日曜日、友だちとサッカーをしました。朝からゆうがたまでしましたから、とてもつかれました。ゆうべは　ばんご飯を食べたあとで、すぐにねました。ですから、今日のかんじテストのべんきょうができませんでした。けさは８時に　起きました。シャワーをあびて、朝ご飯を食べました。それから、すぐかんじのテキストの４１ページから６０ページまでべんきょうしました。それから、学校へ行きました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　しかし、きょうしつでかんじをべんきょうしている人はいませんでした。まちがえました。テストは　今日ではなくて、あしたでした。</p>",
+      "instruction": "問題5 つぎの文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "かんじの　テストを　する　きょうしつ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "かんじの　テストが　ある　日"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "かんじの　テストの　ページ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "かんじの　テキスト"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "31.正解：2  解析：小陈弄错了什么？\n关键句是文章最后两句“まちがえました。テストは　今日ではなくて、あしたでした。”可知作者弄错了考试时间，汉字考试实际在明天。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">这是陈同学写的作文。</p><p class=\"moj-trans\">弄错了</p><p class=\"moj-trans\">陈俊</p><p class=\"moj-trans\">昨天是周日，我和朋友一起踢了足球。从早上踢到了傍晚，非常累。昨晚吃完晚饭，我马上就去睡了，所以没有复习今天汉字考试的内容。今天早上我8点起床，洗完澡，吃了早饭，就马上复习了汉字教材第41页到第60页。然后我就去学校了。</p><p class=\"moj-trans\">但教室里没有人在复习汉字。我弄错了，考试不是今天，而是明天。</p>"
+      ],
+      "sourceQuestionNumber": 31,
+      "sourceId": 33839744756469
+    },
+    {
+      "id": "imported:201807:N5:3:206995669722614:32",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "パブロさんは　高木大学に　行きたいです。花田駅か　糸川駅から　乗ります。駅から　大学まで　かかる　お金は　５００円までで、時間は　みじかい　ほうが　いいです。パブロさんは　どの　行き方で　行きますか。",
+      "instruction": "問題6 右のページを見て、下の質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "④"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "32.正解：4  解析：パブロ要去高木大学，要从花田站或糸川站出发。从车站到大学的费用控制在500日元内，时间越短越好，他要选择哪种方法去往高木大学？\n可用排除法和对比法解题。因为他要从花田站或线川站出发，可排除①；因为费用要控制在500日元以内，可以排除②；对比③和④两种方案，④只需花费35分钟，时间更短，故答案为④。"
+      ],
+      "sourceQuestionNumber": 32,
+      "sourceId": 206995669722614,
+      "media": {
+        "images": [
+          "pic/520180732.jpg"
+        ]
+      }
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "d92f61070e79f27ea76f5c2e3eafe01766d1e60d5e5e9f9a5fcde61d1899d289",
+    "examId": "KDXBNKaPMJ",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:201807:N5:3:138001630781388:27",
+        "objectId": "Qz7FgYpZ6Q",
+        "identity": "201807N5010310062*27",
+        "globalQuestionNumber": 62,
+        "sectionId": "XEljiISb0m",
+        "questionType": 31,
+        "parentObjectId": "7t1C7WBcS3",
+        "originalInstruction": "つぎの（一）から（三）の文章を読んで、しつもんに答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:201807:N5:3:252749103886593:28",
+        "objectId": "qUwU02oN9y",
+        "identity": "201807N5010310063*28",
+        "globalQuestionNumber": 63,
+        "sectionId": "XEljiISb0m",
+        "questionType": 31,
+        "parentObjectId": "tMHIMefsIz",
+        "originalInstruction": "つぎの（一）から（三）の文章を読んで、しつもんに答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:201807:N5:3:101759461663223:29",
+        "objectId": "1ofIe7YLrv",
+        "identity": "201807N5010310064*29",
+        "globalQuestionNumber": 64,
+        "sectionId": "XEljiISb0m",
+        "questionType": 31,
+        "parentObjectId": "hMMqmlVfK3",
+        "originalInstruction": "つぎの（一）から（三）の文章を読んで、しつもんに答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:201807:N5:3:55705823910897:30",
+        "objectId": "91nnDpWr0Y",
+        "identity": "201807N5010311065*30",
+        "globalQuestionNumber": 65,
+        "sectionId": "0lquDJ3IHN",
+        "questionType": 32,
+        "parentObjectId": "kLXXFyEff5",
+        "originalInstruction": "つぎの文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:201807:N5:3:33839744756469:31",
+        "objectId": "SwSHlovUxy",
+        "identity": "201807N5010311066*31",
+        "globalQuestionNumber": 66,
+        "sectionId": "0lquDJ3IHN",
+        "questionType": 32,
+        "parentObjectId": "kLXXFyEff5",
+        "originalInstruction": "つぎの文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:201807:N5:3:206995669722614:32",
+        "objectId": "mzCfXabuNT",
+        "identity": "201807N5010315067*32",
+        "globalQuestionNumber": 67,
+        "sectionId": "F3XWDvXzXw",
+        "questionType": 36,
+        "parentObjectId": "ewfsdgI3nO",
+        "originalInstruction": "右のページを見て、下の質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+        "images": {
+          "passage": "mojitest/exams/picture/410109db-de18-41db-aaa0-83b2f02b8761.png",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/520180732.jpg",
+          "question": ""
+        }
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 11,
+    "containers": 5
+  }
+}

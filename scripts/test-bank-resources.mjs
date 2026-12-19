@@ -1,9 +1,46 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { collectBankResources, auditResources, probeResource, pendingListeningImports } from "./check-bank-resources.mjs";
+
+const bankRoot = new URL("../src/data/imported-bank/", import.meta.url);
+
+test("every level retains its playable questions, audio and picture mappings", async () => {
+  const { groups } = JSON.parse(await readFile(new URL("index.json", bankRoot), "utf8"));
+  for (const [level, audio, pictures] of [
+    ["N1", 1069, { reading: 33, listening: 7 }],
+    ["N2", 955, { reading: 33, listening: 15 }],
+    ["N3", 782, { reading: 30, listening: 151 }],
+    ["N4", 223, { reading: 9, listening: 74 }],
+    ["N5", 144, { vocabulary: 2, reading: 7, listening: 71 }],
+  ]) {
+    const banks = [];
+    for (const group of groups.filter(g => g.level === level)) {
+      const bank = JSON.parse(await readFile(new URL(`questions/${group.file}`, bankRoot), "utf8"));
+      assert.equal(group.unavailableCount, 0, group.file);
+      assert.equal(bank.unavailable.length, 0, group.file);
+      assert.equal(bank.questions.length, group.availableCount, group.file);
+      banks.push(bank);
+      if (group.type !== "listening" || !/^N[123]$/.test(level)) continue;
+      for (const q of bank.questions) {
+        const image = `pic/${level[1]}${group.period}${q.sourceQuestionNumber}.jpg`;
+        const picturePrompt = /[絵え]を見/.test(q.instruction);
+        const legend = /問題\s*[1１]\D/.test(q.instruction) && q.options.every(option =>
+          /^(?:[1-4]|[アイウエオ・、]+|[A-F]と[A-F]|选项[1-4]\(以音频为准\))$/.test(option.text.normalize("NFKC").replace(/<[^>]*>|\s/g, "")));
+        if (picturePrompt || legend) assert.ok(q.media.images.includes(image), q.id);
+        if (legend) assert.ok(!q.options.some(option => option.text.includes("以音频为准")), q.id);
+      }
+    }
+    const resources = collectBankResources(banks, "https://example.com");
+    assert.ok(resources.every(r => r.url && r.questions.every(q => q.enabled)), level);
+    assert.equal(resources.filter(r => r.kind === "audio").length, audio, level);
+    for (const [type, count] of Object.entries(pictures)) {
+      assert.equal(resources.filter(r => r.kind === "image" && r.questions.some(q => q.type === type)).length, count, level);
+    }
+  }
+});
 
 test("resource collection preserves shared audio and question-specific image mappings", () => {
   const media = { audio: "audio/202412n1/1.mp3", images: ["pic/shared.jpg"], questionImages: ["pic/child.jpg"] };

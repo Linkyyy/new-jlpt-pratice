@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "sourceFile": "N5_2024年7月_p7PjM7kmLn.json",
+  "period": "202407",
+  "level": "N5",
+  "type": "reading",
+  "questions": [
+    {
+      "id": "imported:202407:N5:3:120581451930499:18",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "この　メールで、ムムさんは　大友さんに　何が　言いたいですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（1）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（会社で）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tムムさんは　同じ　会社の　大友さんに　メールを　しました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t大友さん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t机の　上の　おかしを　ありがとう。旅行は　どうでしたか。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t今、大友さんの　ところに　行きましたが、いませんでしたから、メールをしました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tおいしかったです。ごちそうさまでした。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tムム</p>",
+      "instruction": "問題4 つぎの（一）から（  二  ）の文章を読んで、しつもんに答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "おかしを　ありがとうございます。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "わたしも　旅行に　行きたいです。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "今、大友さんは　どこに　いますか。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "わたしも　おかしが　好きです。"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：这封邮件中，姆姆想对大友说什么？\n邮件开头说「机の上のおかしをありがとう」，结尾说「おいしかったです。ごちそうさまでした」，主要是在感谢大友送的点心。旅行和对方不在只是附带内容。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">（1）</p><p class=\"moji-trans\">（在公司）</p><p class=\"moji-trans\">姆姆给同一家公司的大友发了一封邮件。</p><p class=\"moji-trans\">大友：</p><p class=\"moji-trans\">谢谢你放在桌上的点心。旅行怎么样？</p><p class=\"moji-trans\">刚才我去找你，但你不在，所以发了这封邮件。</p><p class=\"moji-trans\">点心很好吃。谢谢款待。</p><p class=\"moji-trans\">姆姆</p>"
+      ],
+      "sourceQuestionNumber": 18,
+      "sourceId": 120581451930499
+    },
+    {
+      "id": "imported:202407:N5:3:71367760751045:19",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "「私」は　今、電車の　中で　何を　しますか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（2）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t学生の　ころ、私は　いつも　友だちと　話しながら　電車で　学校に行って　いました。今は　一人で　電車で　会社に　行きます。会社まで　１時間、本を読みながら　行きます。今は　本が　私の　友だちです。</p>",
+      "instruction": "問題4 つぎの（一）から（  二  ）の文章を読んで、しつもんに答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "友だちと話します。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "友だちと本を読みます。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "一人で本を読みます。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "会社の人と話します。"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：“我”现在在电车上做什么？\n文中明确说「今は一人で電車で会社に行きます」「本を読みながら行きます」，所以现在独自看书。和朋友聊天是学生时代的习惯；「本が私の友だち」是把书比作朋友。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">（2）</p><p class=\"moji-trans\">学生时代，我总是和朋友一边聊天一边坐电车去学校。现在，我独自坐电车去公司。到公司要一小时，我一路看着书去。如今，书就是我的朋友。</p>"
+      ],
+      "sourceQuestionNumber": 19,
+      "sourceId": 71367760751045
+    },
+    {
+      "id": "imported:202407:N5:3:8920598816679:20",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "どうして　①<u>うれしかった</u>ですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tこれは　ランさんが　書いた　さくぶんです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t青木山に　のぼりました                  </p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">        ラン</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tきのう、はじめて　青木山に　のぼりました。山の　上の　さくらが　見たかったからです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t山の　入り口から　山の　上まで　2時間　かかります。私は　15分ぐらい　のぼって、すぐに　つかれました。でも、山で　会った　人たちが　みんな、私に　元気な　声で「こんにちは。」と　言いました。ちょっと　①<u>うれしかった</u>です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t１時ごろ　山の　上に　着きました。さくらの　木は　ありましたが、花は　ありませんでした。近くに　いた　女の人に「さくらの　花は　まだですか。」と　聞きました。女の人は「山の　上は　寒いですから、花は　まだですよ。来月の　はじめごろは　きれいですよ。」と　言いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tですから、②<u>来月　また　行きたい</u>です。</p>",
+      "instruction": "問題5 つぎの　ぶんしょうを　読んで、しつもんに　こたえて　ください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "はじめて　青木山に　のぼったから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "山で　ぜんぜん　つかれなかったから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "山で　会った　人たちと　いっしょに　山に　のぼったから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "山で　会った　人たちが　「私」に「こんにちは。」と　言ったから"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：为什么感到高兴？\n爬山很快就累了，但途中遇见的人都精神饱满地向“我”说“你好”，因此感到高兴，对应4。文中没有说与这些人结伴登山，也不是完全不累。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">这是兰写的作文。</p><p class=\"moji-trans\">登上青木山</p><p class=\"moji-trans\">兰</p><p class=\"moji-trans\">昨天，我第一次登上青木山，因为我想看山上的樱花。</p><p class=\"moji-trans\">从登山入口到山顶需要两小时。我爬了大约十五分钟，很快就累了。不过，在山上遇到的人都精神饱满地对我说“你好”。我有点高兴。</p><p class=\"moji-trans\">一点左右到了山顶。那里有樱花树，但花还没开。我问附近的一位女士：“樱花还没开吗？”她说：“山顶很冷，所以还没开呢。下个月初会很好看的。”</p><p class=\"moji-trans\">所以，我下个月还想再去。</p>"
+      ],
+      "sourceQuestionNumber": 20,
+      "sourceId": 8920598816679
+    },
+    {
+      "id": "imported:202407:N5:3:260055341660964:21",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "どうして　②<u>来月　また　行きたい</u>ですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tこれは　ランさんが　書いた　さくぶんです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t青木山に　のぼりました                  </p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">        ラン</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tきのう、はじめて　青木山に　のぼりました。山の　上の　さくらが　見たかったからです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t山の　入り口から　山の　上まで　2時間　かかります。私は　15分ぐらい　のぼって、すぐに　つかれました。でも、山で　会った　人たちが　みんな、私に　元気な　声で「こんにちは。」と　言いました。ちょっと　①<u>うれしかった</u>です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t１時ごろ　山の　上に　着きました。さくらの　木は　ありましたが、花は　ありませんでした。近くに　いた　女の人に「さくらの　花は　まだですか。」と　聞きました。女の人は「山の　上は　寒いですから、花は　まだですよ。来月の　はじめごろは　きれいですよ。」と　言いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tですから、②<u>来月　また　行きたい</u>です。</p>",
+      "instruction": "問題5 つぎの　ぶんしょうを　読んで、しつもんに　こたえて　ください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "さくらの　花が　見たいから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "さくらではない　ほかの　花も　見たいから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "山で　会った　女の人に　また　会いたいから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "山で　もっと　たくさんの　人と　話したいから"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：为什么下个月还想再去？\n登山本来是为了赏樱，但这次山顶的樱花还没开。女子说下月初樱花会很好看，所以作者想下个月再去看樱花。文中未提到其他花、再次见那位女子或与更多人聊天的愿望。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">这是兰写的作文。</p><p class=\"moji-trans\">登上青木山</p><p class=\"moji-trans\">兰</p><p class=\"moji-trans\">昨天，我第一次登上青木山，因为我想看山上的樱花。</p><p class=\"moji-trans\">从登山入口到山顶需要两小时。我爬了大约十五分钟，很快就累了。不过，在山上遇到的人都精神饱满地对我说“你好”。我有点高兴。</p><p class=\"moji-trans\">一点左右到了山顶。那里有樱花树，但花还没开。我问附近的一位女士：“樱花还没开吗？”她说：“山顶很冷，所以还没开呢。下个月初会很好看的。”</p><p class=\"moji-trans\">所以，我下个月还想再去。</p>"
+      ],
+      "sourceQuestionNumber": 21,
+      "sourceId": 260055341660964
+    },
+    {
+      "id": "imported:202407:N5:3:253857511672227:22",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "ダトさんは、たまごと　りんごを　安い　日に　買いたいです。いつ　どの　店へ　行きますか。",
+      "instruction": "問題6 下の　ページを　見て、下の　しつもんに　こたえて　ください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "13日に&#9315;、14日に②"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "13日に&#9315;、15日に①"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "14日に②、15日に①"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "14日に②、15日に&#9315;"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：达托想在鸡蛋和苹果便宜时购买。他什么时候去哪个店？\n店&#9315;「スーパーやまだ」13日苹果50日元，店②「とりのたかだ」14日鸡蛋99日元。因此先13日去&#9315;，再14日去②，选1。店①15日特价的是草莓，店&#9315;15日特价的是冰淇淋，都不符合条件。"
+      ],
+      "sourceQuestionNumber": 22,
+      "sourceId": 253857511672227,
+      "media": {
+        "images": [
+          "pic/520240722.jpg"
+        ]
+      }
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "87db375113c9ac1881f37090725dc70b7d0b1a038fc789d0d731760832200264",
+    "examId": "p7PjM7kmLn",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:202407:N5:3:120581451930499:18",
+        "objectId": "zxe5PNVEAv",
+        "identity": "202407N5010310039*18",
+        "globalQuestionNumber": 39,
+        "sectionId": "ETthKX6vyh",
+        "questionType": 31,
+        "parentObjectId": "hD8dZgH2zu",
+        "originalInstruction": "つぎの（一）から（  二  ）の文章を読んで、しつもんに答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202407:N5:3:71367760751045:19",
+        "objectId": "ayUWAxgk0a",
+        "identity": "202407N5010310040*19",
+        "globalQuestionNumber": 40,
+        "sectionId": "ETthKX6vyh",
+        "questionType": 31,
+        "parentObjectId": "J9ciQHDAXL",
+        "originalInstruction": "つぎの（一）から（  二  ）の文章を読んで、しつもんに答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202407:N5:3:8920598816679:20",
+        "objectId": "xlI3hAX9SH",
+        "identity": "202407N5010311041*20",
+        "globalQuestionNumber": 41,
+        "sectionId": "zNi1ptE96A",
+        "questionType": 32,
+        "parentObjectId": "NzxvmVbNaS",
+        "originalInstruction": "つぎの　ぶんしょうを　読んで、しつもんに　こたえて　ください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:202407:N5:3:260055341660964:21",
+        "objectId": "Blv3nR2n56",
+        "identity": "202407N5010311042*21",
+        "globalQuestionNumber": 42,
+        "sectionId": "zNi1ptE96A",
+        "questionType": 32,
+        "parentObjectId": "NzxvmVbNaS",
+        "originalInstruction": "つぎの　ぶんしょうを　読んで、しつもんに　こたえて　ください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:202407:N5:3:253857511672227:22",
+        "objectId": "0qWDnAj1qr",
+        "identity": "202407N5010315043*22",
+        "globalQuestionNumber": 43,
+        "sectionId": "0N2wKhVDIa",
+        "questionType": 36,
+        "parentObjectId": "wZU0rxchH3",
+        "originalInstruction": "下の　ページを　見て、下の　しつもんに　こたえて　ください。こたえは、1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+        "images": {
+          "passage": "mojitest/exams/picture/98ce99dd-9c6b-4c52-af8b-48f0c8a467aa.png",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/520240722.jpg",
+          "question": ""
+        }
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 9,
+    "containers": 4
+  }
+}

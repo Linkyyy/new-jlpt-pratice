@@ -75,6 +75,17 @@ npm run dev
 
 验证：`node --test scripts/test-practice-scoring.mjs scripts/test-practice-papers.mjs scripts/test-restore-practice-paper.mjs scripts/test-study-store.mjs`。
 
+## N4 与 N5 题库
+
+在首页选择「用户提供题库」，可按场次练习、模拟整卷考试或按题型随机抽题。新增 14 套共 1,252 题，含 367 道听力。音频和配图沿用 Cloudflare R2 路径。
+
+| 等级 | 场次 | 题数 | 听力题数 |
+| --- | --- | ---: | ---: |
+| N4 | 2010.07、2012.07、2013.07、2013.12、2014.07、2018.07、2021.12、2024.12 | 756 | 223 |
+| N5 | 2010.07、2012.12、2013.07、2018.07、2024.07、2025.12 | 496 | 144 |
+
+[题库导入说明](src/data/README.md#新版整卷导出格式) · [听力与精听覆盖情况](docs/r2-audio.md#当前覆盖) · [媒体资源检查](docs/resource-check.md)
+
 ## 阅读题图片
 
 原先因缺图排除的 84 个阅读组末尾共 168 题已开放，沿用题库中的 `pic/原文件名.jpg`，不根据题号推算图片名称。图片与听力使用同一个 R2 公开域名（`NEXT_PUBLIC_AUDIO_BASE_URL`），浏览器直接加载，不经过 Vercel 中转。图片尚未上传时提示加载失败，可点击“重新加载图片”重试，成功上传后无需修改题库或重新部署。

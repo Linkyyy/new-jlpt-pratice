@@ -121,7 +121,7 @@ test("imported sentence-ordering questions include the full Japanese text and a 
       ids.push(question.id);
       assert.deepEqual(question.orderedSentence, explanations[question.id]);
       assert.match(question.orderedSentence.original, /[ぁ-んァ-ン]/u, question.id);
-      assert.doesNotMatch(question.orderedSentence.original, /[_＿★☆]/u, question.id);
+      assert.doesNotMatch(question.orderedSentence.original, /[_＿★☆]|&(?:nbsp|#\d+);/u, question.id);
       assert.match(question.orderedSentence.translation, /\p{Script=Han}/u, question.id);
       assert.ok(matchesCompletedSentence(question), `Displayed options and ★ must complete the sentence: ${question.id}`);
     }
@@ -132,6 +132,17 @@ test("imported sentence-ordering questions include the full Japanese text and a 
   const [{ question }] = await papers.loadFavoriteQuestions([id]);
   assert.match(question.orderedSentence.original, /修理にかかる費用を考えるともう買い替え/);
   assert.match(question.orderedSentence.translation, /微波炉.*维修费.*换台新的/);
+
+  const [{ question: n4 }, { question: n5 }] = await papers.loadFavoriteQuestions([
+    "imported:202412:N4:2:105938472329214:14",
+    "imported:202512:N5:2:175132979137169:10",
+  ]);
+  assert.match(n4.orderedSentence.original, /名前を聞くのもいやだと言う黒い虫/);
+  assert.match(n4.orderedSentence.translation, /山下.*连名字都不想听到.*黑虫子.*\n田中/);
+  // The star in this question marks the second blank, に.
+  assert.equal(n5.options.find(option => option.id === n5.correctOptionId).text, "に");
+  assert.match(n5.orderedSentence.original, /1週間に2回ギターのれんしゅう/);
+  assert.match(n5.orderedSentence.translation, /每周练习两次吉他/);
 });
 
 test("audited answers and repeated passage prompts are fixed in practice and favorites", async () => {
@@ -179,6 +190,43 @@ test("full imported papers include listening after the written sections", async 
   assert.equal(paper.questions.slice(51, 71).every(question => question.category === "阅读"), true);
   assert.equal(paper.questions.slice(71).every(question => question.category === "听力" && question.media.audio), true);
   assert.equal(paper.questions[71].media.audio, "audio/202412n2/1.mp3");
+});
+
+test("beginner papers keep all four sections, distinct printed numbers and R2 keys in practice and favorites", async () => {
+  for (const [level, periods, total] of [
+    ["N4", ["202412", "202112", "201807", "201407", "201312", "201307", "201207", "201007"], 756],
+    ["N5", ["202512", "202407", "201807", "201307", "201212", "201007"], 496],
+  ]) {
+    assert.ok(catalog.getBankLevels("imported").includes(level));
+    const available = catalog.getBankPeriods("imported", level);
+    let count = 0;
+    for (const period of periods) {
+      assert.ok(available.includes(period));
+      const {questions, excludedCount} = await papers.loadPracticePaper("imported", level, period, "all");
+      assert.equal(excludedCount, 0);
+      assert.deepEqual([...new Set(questions.map(q => q.category))], ["词汇", "语法", "阅读", "听力"]);
+      count += questions.length;
+      let recording = 0;
+      for (const [index, q] of questions.entries()) {
+        assert.match(q.instruction, /^問題\d+ /u, q.id);
+        assert.ok(q.options.every(o => o.text.trim()) && q.options.some(o => o.id === q.correctOptionId), q.id);
+        if (q.category !== "听力") continue;
+        assert.equal(q.sourceQuestionNumber, index + 1, q.id);
+        assert.equal(q.media.audio, `audio/${period}${level.toLowerCase()}/${++recording}.mp3`, q.id);
+        assert.match(q.explanation.join(""), /听力原文[\s\S]+听力译文/u, q.id);
+      }
+    }
+    assert.equal(count, total);
+  }
+  const paper = await papers.loadPracticePaper("imported", "N5", "201007", "all");
+  const ids = paper.questions.filter(q => q.sourceQuestionNumber === 28).map(q => q.id);
+  const [vocabulary, reading] = await papers.loadFavoriteQuestions(ids);
+  assert.equal(vocabulary.question.media.images[0], "pic/520100728.jpg");
+  assert.equal(reading.question.media.questionImages[0], "pic/520100728-1.jpg");
+  const grammar = await papers.loadPracticePaper("imported", "N4", "201307", "grammar");
+  const item = grammar.questions.find(q => q.sourceQuestionNumber === 12);
+  assert.equal(item.correctOptionId, "B");
+  assert.match(item.explanation[0], /^正解:2/);
 });
 
 test("full-paper advertised counts match every imported level and period", async () => {

@@ -1,0 +1,1598 @@
+{
+  "version": 1,
+  "sourceFile": "N4_2013年12月_QwZHBEBawd.json",
+  "period": "201312",
+  "level": "N4",
+  "type": "vocabulary",
+  "questions": [
+    {
+      "id": "imported:201312:N4:1:229045587182156:1",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "<u>指</u>にけがをしました。",
+      "instruction": "問題1 の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "はな"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "あたま"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ゆび"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "うで"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3   解析:手指受伤了\n1はな（鼻）：鼻子\n2あたま（頭）：脑袋\n3ゆび（指）：手指\n4うで（腕）：胳膊"
+      ],
+      "sourceQuestionNumber": 1,
+      "sourceId": 229045587182156
+    },
+    {
+      "id": "imported:201312:N4:1:228880310780479:2",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "先月友だちと<u>旅行</u>しました。",
+      "instruction": "問題1 の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "りょこ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "りょこう"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "りょうこ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "りょうこう"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2   解析:上个月和朋友一起去旅行了。\n考察汉字词，“旅”音读为“りょ”、”行”音读为“こう・ぎょう・あん”"
+      ],
+      "sourceQuestionNumber": 2,
+      "sourceId": 228880310780479
+    },
+    {
+      "id": "imported:201312:N4:1:204487719200288:3",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "<u>急がなくても</u>いいですよ。",
+      "instruction": "問題1 の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "さわがなくても"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "いそがなくても"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "およがなくても"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ぬがなくても"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2  解析:可以不用那么赶时间\n1さわぐ（騒ぐ）：吵，吵闹\n2いそぐ（急ぐ）：赶紧，赶快\n3およぐ（泳ぐ）：游泳\n4ぬぐ（脱ぐ）：脱；摘掉"
+      ],
+      "sourceQuestionNumber": 3,
+      "sourceId": 204487719200288
+    },
+    {
+      "id": "imported:201312:N4:1:80839222363790:4",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "<u>工場</u>にはだれもいません。",
+      "instruction": "問題1 の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "おくじょ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "おくじょう"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "こうじょ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "こうじょう"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4  解析:工厂里一个人都没有。\n考察汉字词，“工”音读为“こう・く”，“場”音读为“じょう”。"
+      ],
+      "sourceQuestionNumber": 4,
+      "sourceId": 80839222363790
+    },
+    {
+      "id": "imported:201312:N4:1:9603321929120:5",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "わたしの<u>妹</u>は日本にすんでいます。",
+      "instruction": "問題1 の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "いもうと"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "あね"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "おとうと"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "あに"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1  解析:我妹妹住在日本\n1いもうと（妹）：妹妹\n2あね（姉）：姐姐\n3おとうと（弟）：弟弟\n4あに（兄）：哥哥"
+      ],
+      "sourceQuestionNumber": 5,
+      "sourceId": 9603321929120
+    },
+    {
+      "id": "imported:201312:N4:1:54933919935130:6",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "ちょっと<u>待って</u>ください。",
+      "instruction": "問題1 の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "まって"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "もって"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "とって"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "たって"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1   解析:请稍等一下。\n1まつ（待つ）：等待\n2もつ（持つ）：拿着\n3とる（取る）：拿，取\n4たつ（経つ）：经，过"
+      ],
+      "sourceQuestionNumber": 6,
+      "sourceId": 54933919935130
+    },
+    {
+      "id": "imported:201312:N4:1:76156368183623:7",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "かぜが少し<u>強く</u>なりました。",
+      "instruction": "問題1 の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "あたたかく"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "よわく"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "つよく"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "つめたく"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3  解析:风变大了点\n1あたたかい（暖かい）：温暖\n2よわい（弱い）：弱\n3つよい（強い）：强\n4つめたい（冷たい）：冷"
+      ],
+      "sourceQuestionNumber": 7,
+      "sourceId": 76156368183623
+    },
+    {
+      "id": "imported:201312:N4:1:263233458784426:8",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "<u>駅員</u>にみちを聞きました。",
+      "instruction": "問題1 の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "てんにん"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "えきにん"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "てんいん"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "えきいん"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4  解析:句意：向车站工作人员问了路\n考察汉字词，“駅”音读为“えき”、”員”音读为“いん”。"
+      ],
+      "sourceQuestionNumber": 8,
+      "sourceId": 263233458784426
+    },
+    {
+      "id": "imported:201312:N4:1:220813318016951:9",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "わたしはしょうらい<u>医者</u>になりたいです。",
+      "instruction": "問題1 の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "いじゃ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "いしゃ"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "いいじゃ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "いいしゃ"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2  解析:我将来想做一名医生。\n考察汉字词，“医”音读为“い”、”者”音读为“しゃ”"
+      ],
+      "sourceQuestionNumber": 9,
+      "sourceId": 220813318016951
+    },
+    {
+      "id": "imported:201312:N4:1:165825968616705:10",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "そのいけんには<u>はんたい</u>です。",
+      "instruction": "問題2 の　ことばは　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "反対"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "半対"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "反体"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "半体"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1   解析:我反对那个意见。\n1反对（はんたい）：反对\n其他选项为干扰项"
+      ],
+      "sourceQuestionNumber": 10,
+      "sourceId": 165825968616705
+    },
+    {
+      "id": "imported:201312:N4:1:221983092803910:11",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "テキストの１０ページを<u>ひらいて</u>ください。",
+      "instruction": "問題2 の　ことばは　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "関いて"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "閉いて"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "閑いて"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "開いて"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4  解析:请翻开课本第十页\n2閉じる（とじる）：关闭，合上\n4開く（ひらく）：开放；开门"
+      ],
+      "sourceQuestionNumber": 11,
+      "sourceId": 221983092803910
+    },
+    {
+      "id": "imported:201312:N4:1:264533433846407:12",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "この<u>あかい</u>じてんしゃはだれのですか。",
+      "instruction": "問題2 の　ことばは　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "黒い"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "青い"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "赤い"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "白い"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3   解析:这辆红色的自行车是谁的？\n1黒い（くろい）：黑色的\n2青い（あおい）：蓝色的\n3赤い（あかい）：红色的\n4白い（しろい）：白色的"
+      ],
+      "sourceQuestionNumber": 12,
+      "sourceId": 264533433846407
+    },
+    {
+      "id": "imported:201312:N4:1:259006298055593:13",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "毎日３０ぷん<u>はしって</u>います。",
+      "instruction": "問題2 の　ことばは　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "足って"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "走って"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "是って"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "定って"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2  解析:每天跑30分钟步\n1足る（たる）：足，够\n2走る（はしる）：跑\n3干扰项\n4定まる（さだまる）：稳定；决定"
+      ],
+      "sourceQuestionNumber": 13,
+      "sourceId": 259006298055593
+    },
+    {
+      "id": "imported:201312:N4:1:193854671431268:14",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "このへやは<u>くらい</u>ですね。",
+      "instruction": "問題2 の　ことばは　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "暗い"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "明い"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "暑い"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "寒い"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1   解析:句意：这间房间真暗啊。\n1暗い（くらい）：暗，黑暗\n2明るい（あかるい）：明亮，亮堂\n3暑い（あつい）：热，炎热\n4寒い（さむい）：冷，寒冷"
+      ],
+      "sourceQuestionNumber": 14,
+      "sourceId": 193854671431268
+    },
+    {
+      "id": "imported:201312:N4:1:121653014171247:15",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "いつもあのスーパーで<u>やさい</u>を買います。",
+      "instruction": "問題2 の　ことばは　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "理薬"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "野薬"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "理菜"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "野菜"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4   解析:我一直在那家超市买菜。\n4野菜（やさい）：蔬菜\n其他选项为干扰项"
+      ],
+      "sourceQuestionNumber": 15,
+      "sourceId": 121653014171247
+    },
+    {
+      "id": "imported:201312:N4:1:222062939890717:16",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "新しいしごとにはもう（　）。",
+      "instruction": "問題3 （　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "なれましたか"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "がんばりましたか"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "つとめましたか"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "かよいましたか"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1   解析:新工作习惯了吗？\n1なれる（慣れる）：习惯\n2がんばる（頑張る）：坚持；努力\n3つとめる（勤める）：工作\n4かよう（通う）：上（班）"
+      ],
+      "sourceQuestionNumber": 16,
+      "sourceId": 222062939890717
+    },
+    {
+      "id": "imported:201312:N4:1:83740732781937:17",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "雨が（　）、いい天気になりました。",
+      "instruction": "問題3 （　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "おわって"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "とまって"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "やんで"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "きえて"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3   解析:雨停了，天气变好了。\n1おわる（終わる）：完，结束\n2とまる（止まる）：停，停止\n3やむ（止む）：（雨）停\n4きえる（消える）：消失"
+      ],
+      "sourceQuestionNumber": 17,
+      "sourceId": 83740732781937
+    },
+    {
+      "id": "imported:201312:N4:1:218736284833572:18",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "この子は（　）ので、あまりひとと話をしません。",
+      "instruction": "問題3 （　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "かわいい"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "おとなしい"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "わかい"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "うつくしい"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2   解析:那个孩子沉稳安静，不怎么和人说话\n1かわいい（可愛い）：可爱\n2おとなしい（大人しい）：温顺，稳静\n3わかい（若い）：年轻\n4うつくしい（美しい）：美丽，漂亮"
+      ],
+      "sourceQuestionNumber": 18,
+      "sourceId": 218736284833572
+    },
+    {
+      "id": "imported:201312:N4:1:221157293605802:19",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "わたしがにゅういんしたとき、友だちが（　）に来てくれました。",
+      "instruction": "問題3 （　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "おみまい"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "おねがい"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "けんがく"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "けんぶつ"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1  解析:我住院的时候，我的朋友都来看望我了。\n1おみまい（お見舞い）：探望，慰问\n2おねがい（お願い）：希望，请求\n3けんがく（見学）：参观，考察\n4けんぶつ（見物）：观赏，游览"
+      ],
+      "sourceQuestionNumber": 19,
+      "sourceId": 221157293605802
+    },
+    {
+      "id": "imported:201312:N4:1:13247854905052:20",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "来月きこくするので、ひこうきのチケットを（　）しました。",
+      "instruction": "問題3 （　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "けいかく"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "よやく"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "うけつけ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "やくそく"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2   解析:下个月要回国，所以预定了机票\n1けいかく（計画）：规划，计划\n2よやく（予約）：预约\n3うけつけ（受付）：受理；接待\n4やくそく（約束）：约定"
+      ],
+      "sourceQuestionNumber": 20,
+      "sourceId": 13247854905052
+    },
+    {
+      "id": "imported:201312:N4:1:121607476779670:21",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "来週テストがあるので、今週は（　）べんきょうします。",
+      "instruction": "問題3 （　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "じょうぶに"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "しんせつに"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "まじめに"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "だいじに"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3   解析:下周有考试，所以这周要认真地学习\n1じょうぶ（丈夫）：坚固地，结实地\n2しんせつ（親切）：亲切地\n3まじめ（真面目）：认真，它踏实\n4だいじ（大事）：珍惜；小心"
+      ],
+      "sourceQuestionNumber": 21,
+      "sourceId": 121607476779670
+    },
+    {
+      "id": "imported:201312:N4:1:175203507217134:22",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "テーブルからコップを（　）、わってしまいました。",
+      "instruction": "問題3 （　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "わたして"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "なくして"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "こわして"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "おとして"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4   解析:把桌上的杯子摔到了地上，摔碎了。\n1わたす（渡す）：递，交\n2なくす（無くす）：丢，丢掉\n3こわす（壊す）：毁坏，损害\n4おとす（落とす）：使落下"
+      ],
+      "sourceQuestionNumber": 22,
+      "sourceId": 175203507217134
+    },
+    {
+      "id": "imported:201312:N4:1:45712983413654:23",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "この国には、たんじょうびにとくべつなものを食べる（　）があります。",
+      "instruction": "問題3 （　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "よてい"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "しゅうかん"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "けいけん"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "きょうみ"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "这个国家有在生日时吃某种特殊东西的习俗。\n\n解析：\n1.よてい（予定）：预定，计划\n2.しゅうかん（習慣）：习惯，风俗\n3.けいけん（経験）：经验\n4.きょうみ（興味）：兴趣"
+      ],
+      "sourceQuestionNumber": 23,
+      "sourceId": 45712983413654
+    },
+    {
+      "id": "imported:201312:N4:1:35830246253862:24",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "ドアのよこの（　）をおすと、へやの電気がつきます。",
+      "instruction": "問題3 （　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "チェック"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "スタート"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "チャンス"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "スイッチ"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "按下门边的开关，房间里的灯就会打开。\n\n１.チェック：检查，核对\n２.スタート：出发，启动\n３.チャンス：机会，时机\n４.スイッチ：开关"
+      ],
+      "sourceQuestionNumber": 24,
+      "sourceId": 35830246253862
+    },
+    {
+      "id": "imported:201312:N4:1:122864136753255:25",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "こんばんどこでしょくじをするか（　）。",
+      "instruction": "問題3 （　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "きめましょう"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "はいりましょう"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "はらいましょう"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "さそいましょう"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1   解析:决定一下今晚去哪里吃饭吧\n１きめる（決める）：决定\n２はいる（入る）：进，入\n３はらう（払う）：付款\n４さそう（誘う）：邀请"
+      ],
+      "sourceQuestionNumber": 25,
+      "sourceId": 122864136753255
+    },
+    {
+      "id": "imported:201312:N4:1:115280343062370:26",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "きのうの話はうそですよ。",
+      "instruction": "問題4 の　ぶんと　だいたい　おなじ　いみの　ぶんが　あります。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "きのうの話はほんとうですよ。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "きのうの話はほんとうじゃありませんよ。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "きのうの話はゆうめいですよ。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "きのうの話はゆうめいじゃありませんよ。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2   解析:昨天的话是骗你的（うそ：谎言，假话）\n1昨天的话是真的。\n2昨天的话不是真的。\n3昨天的话很有名。\n4昨天的话不怎么有名。"
+      ],
+      "sourceQuestionNumber": 26,
+      "sourceId": 115280343062370
+    },
+    {
+      "id": "imported:201312:N4:1:85050053915755:27",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "やまださんは何時ごろもどりますか。",
+      "instruction": "問題4 の　ぶんと　だいたい　おなじ　いみの　ぶんが　あります。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "やまださんは何時ごろかえってきますか。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "やまださんは何時ごろでかけますか。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "やまださんは何時ごろねますか。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "やまださんは何時ごろおきますか。"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1   解析:山田先生大概几点回来？（もどる：回，回来）\n1山田先生大概几点回来？\n2山田先生大概几点出门?\n3山田先生大概几点睡觉？\n4山田先生大概几点起床？"
+      ],
+      "sourceQuestionNumber": 27,
+      "sourceId": 85050053915755
+    },
+    {
+      "id": "imported:201312:N4:1:213388570833264:28",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "この国はこめをゆしゅつしていますか。",
+      "instruction": "問題4 の　ぶんと　だいたい　おなじ　いみの　ぶんが　あります。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "この国はこめをほかの国からもらっていますか。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "この国はこめをほかの国からかっていますか。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "この国はこめをほかの国にあげていますか。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "この国はこめをほかの国にうっていますか。"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4   解析:这个国家出口大米吗？（ゆしゅつ：出口）\n1这个国家从别的国家获得大米吗？\n2这个国家从别的国家买大米吗？\n3这个国家给别的国家大米吗？\n4这个国家向别的国家出售大米吗？"
+      ],
+      "sourceQuestionNumber": 28,
+      "sourceId": 213388570833264
+    },
+    {
+      "id": "imported:201312:N4:1:143141750999828:29",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "たなかさんはにこにこしていました。",
+      "instruction": "問題4 の　ぶんと　だいたい　おなじ　いみの　ぶんが　あります。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "たなかさんはこまっていました。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "たなかさんはやすんでいました。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "たなかさんはわらっていました。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "たなかさんはあそんでいました。"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3  解析:田中先生那时笑嘻嘻的。（にこにこ：笑嘻嘻）\n1田中先生那时很困扰。\n2田中先生那时在休息。\n3田中先生那时在笑。\n4田中先生那时在玩。"
+      ],
+      "sourceQuestionNumber": 29,
+      "sourceId": 143141750999828
+    },
+    {
+      "id": "imported:201312:N4:1:262711646333364:30",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "新しいかぐがほしいです。",
+      "instruction": "問題4 の　ぶんと　だいたい　おなじ　いみの　ぶんが　あります。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "新しいかばんやさいふがほしいです。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "新しいつくえやベッドがほしいです。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "新しいカメラやビデオがほしいです。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "新しいノートやペンがほしいです。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2   解析:想要新的家具。（かぐ：家具）\n1想要新的包和钱包。\n2想要新的书桌和床。\n3想要新的相机和录像机。\n4想要新的笔记本和钢笔。"
+      ],
+      "sourceQuestionNumber": 30,
+      "sourceId": 262711646333364
+    },
+    {
+      "id": "imported:201312:N4:1:266603977584664:31",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "せんたく",
+      "instruction": "問題5 つぎの　ことばの　つかいかたで　いちばん　いいものを　１・２・３・４から　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "シャンプーでかみを<u>せんたく</u>しました。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "にちようびにへやを<u>せんたく</u>します。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "しょくじのあとで、はを<u>せんたく</u>します。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "シャツとパンツを<u>せんたく</u>しました。"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4   解析:せんたく　意思是“洗”，选项4为\n正确应用。\n1洗う　用洗发水洗了头\n2掃除する　周日打扫房间\n3磨く　吃饭后刷牙\n4我把衬衫和内裤洗了"
+      ],
+      "sourceQuestionNumber": 31,
+      "sourceId": 266603977584664
+    },
+    {
+      "id": "imported:201312:N4:1:61223243442714:32",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "こむ",
+      "instruction": "問題5 つぎの　ことばの　つかいかたで　いちばん　いいものを　１・２・３・４から　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "ごはんを食べすぎて、おなかが<u>こんでいます</u>。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "このじしょはじが<u>こんでいて</u>、読みにくいです。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "もりさんのスーツケースはようふくで<u>こんでいます</u>。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "あさの電車は<u>こんでいて</u>、すわれません。"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4   解析:こむ　意思是“拥挤”，选项4为正确应用\n1膨れる　饭吃多了，吃撑了\n2ぎっしりと書かれる　那本辞典的字很密，读起来很困难。\n3詰まる森先生的行李箱里塞满了西服\n4早上的电车十分拥挤，没地方坐"
+      ],
+      "sourceQuestionNumber": 32,
+      "sourceId": 61223243442714
+    },
+    {
+      "id": "imported:201312:N4:1:31208928329908:33",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "にあう",
+      "instruction": "問題5 つぎの　ことばの　つかいかたで　いちばん　いいものを　１・２・３・４から　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "あのきょうだいはかおがよく<u>にあっています</u>ね。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "そのみどりのぼうしはよく<u>にあっています</u>よ。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "わたしとたなかさんはしゅみが<u>にあっています</u>。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "この会社のしごとはわたしに<u>にあっています</u>。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2\n解析:似合う（にあう）的主要用法是指外观、风格、氛围上是否相称，而不是广泛地说“适合”所有事物。\n1似る　那对兄弟长得好像啊\n2那项绿色的帽子很适合你。\n3合う　我和田中先生兴趣相投\n4合う　这家公司的工作很适合我"
+      ],
+      "sourceQuestionNumber": 33,
+      "sourceId": 31208928329908
+    },
+    {
+      "id": "imported:201312:N4:1:170090470526894:34",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "そだてる",
+      "instruction": "問題5 つぎの　ことばの　つかいかたで　いちばん　いいものを　１・２・３・４から　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "みんなでさくらの木をたいせつに<u>そだてています</u>。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "いろいろなしりょうをしらべて、レポートを<u>そだてました</u>。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "先月からここで新しいビルを<u>そだてています</u>。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "おいしくなるまで、ゆっくりとりょうりを<u>そだてます</u>。"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1  解析:そだてる　意思是“养；培育”，选项1为正确应用。\n1大家在精心培育樱花树。\n2完成する　查了很多资料，完成了报告\n3建てる　这里从上个月起就在建新大楼\n4調理する　耐心地烹调，做出好吃的菜"
+      ],
+      "sourceQuestionNumber": 34,
+      "sourceId": 170090470526894
+    },
+    {
+      "id": "imported:201312:N4:1:225289652803546:35",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "ぜひ",
+      "instruction": "問題5 つぎの　ことばの　つかいかたで　いちばん　いいものを　１・２・３・４から　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "<u>ぜひ</u>いちど読んでみてください。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "あしたも<u>ぜひ</u>はれるでしょう。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "あぶないので、<u>ぜひ</u>さわらないでください。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "かりたお金は<u>ぜひ</u>かえします。"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正确答案：1.ぜひいちど読んでみてください。\n解析：「ぜひ」的主要意思是“务必、一定”，用来表示强烈的希望或请求。\n1.ぜひいちど読んでみてください。→ “请务必读一读”，用法自然，符合「ぜひ」的语感。\n2. あしたもぜひはれるでしょう。→ “明天也一定会晴吧”，这里的「ぜひ」用得不自然，天气预测用「きっと」更合适。\n3.あぶないので、ぜひさわらないでください。→ “因为危险，请务必不要碰”，用法不对，否定句一般用「絶対に」或「決して」更合适。\n4. かりたお金はぜひかえします。→ “借的钱一定会还”，虽然意思通顺，但一般会说「必ず」或「必ず返します」，「ぜひ」用在这里不太自然。"
+      ],
+      "sourceQuestionNumber": 35,
+      "sourceId": 225289652803546
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "d868f6f89bc60d44fa6aa257695adce646662ac87977650de0ab8f06e28c3044",
+    "examId": "QwZHBEBawd",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:201312:N4:1:229045587182156:1",
+        "objectId": "8Jql5hkfmM",
+        "identity": "201312N4010101001*01",
+        "globalQuestionNumber": 1,
+        "sectionId": "ns6Yb7mZ2F",
+        "questionType": 11,
+        "originalInstruction": "の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:228880310780479:2",
+        "objectId": "EccybPSfiy",
+        "identity": "201312N4010101002*02",
+        "globalQuestionNumber": 2,
+        "sectionId": "ns6Yb7mZ2F",
+        "questionType": 11,
+        "originalInstruction": "の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:204487719200288:3",
+        "objectId": "2Feb7GBMbG",
+        "identity": "201312N4010101003*03",
+        "globalQuestionNumber": 3,
+        "sectionId": "ns6Yb7mZ2F",
+        "questionType": 11,
+        "originalInstruction": "の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:80839222363790:4",
+        "objectId": "kOZ0TJ3jhP",
+        "identity": "201312N4010101004*04",
+        "globalQuestionNumber": 4,
+        "sectionId": "ns6Yb7mZ2F",
+        "questionType": 11,
+        "originalInstruction": "の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:9603321929120:5",
+        "objectId": "xmhVv6R19d",
+        "identity": "201312N4010101005*05",
+        "globalQuestionNumber": 5,
+        "sectionId": "ns6Yb7mZ2F",
+        "questionType": 11,
+        "originalInstruction": "の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:54933919935130:6",
+        "objectId": "yB7eJ886Ks",
+        "identity": "201312N4010101006*06",
+        "globalQuestionNumber": 6,
+        "sectionId": "ns6Yb7mZ2F",
+        "questionType": 11,
+        "originalInstruction": "の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:76156368183623:7",
+        "objectId": "tBMgorcJcP",
+        "identity": "201312N4010101007*07",
+        "globalQuestionNumber": 7,
+        "sectionId": "ns6Yb7mZ2F",
+        "questionType": 11,
+        "originalInstruction": "の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:263233458784426:8",
+        "objectId": "fKFJbBYXG3",
+        "identity": "201312N4010101008*08",
+        "globalQuestionNumber": 8,
+        "sectionId": "ns6Yb7mZ2F",
+        "questionType": 11,
+        "originalInstruction": "の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:220813318016951:9",
+        "objectId": "fUQzUCp0aG",
+        "identity": "201312N4010101009*09",
+        "globalQuestionNumber": 9,
+        "sectionId": "ns6Yb7mZ2F",
+        "questionType": 11,
+        "originalInstruction": "の　ことばは　ひらがなで　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:165825968616705:10",
+        "objectId": "lbzH1T8BDT",
+        "identity": "201312N4010102010*10",
+        "globalQuestionNumber": 10,
+        "sectionId": "AgD7FudY2L",
+        "questionType": 12,
+        "originalInstruction": "の　ことばは　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:221983092803910:11",
+        "objectId": "TgJuFVdjZo",
+        "identity": "201312N4010102011*11",
+        "globalQuestionNumber": 11,
+        "sectionId": "AgD7FudY2L",
+        "questionType": 12,
+        "originalInstruction": "の　ことばは　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:264533433846407:12",
+        "objectId": "BCToVdx1NC",
+        "identity": "201312N4010102012*12",
+        "globalQuestionNumber": 12,
+        "sectionId": "AgD7FudY2L",
+        "questionType": 12,
+        "originalInstruction": "の　ことばは　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:259006298055593:13",
+        "objectId": "sEDSch4Kxf",
+        "identity": "201312N4010102013*13",
+        "globalQuestionNumber": 13,
+        "sectionId": "AgD7FudY2L",
+        "questionType": 12,
+        "originalInstruction": "の　ことばは　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:193854671431268:14",
+        "objectId": "YFK6vzIsg6",
+        "identity": "201312N4010102014*14",
+        "globalQuestionNumber": 14,
+        "sectionId": "AgD7FudY2L",
+        "questionType": 12,
+        "originalInstruction": "の　ことばは　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:121653014171247:15",
+        "objectId": "uzy6tH3HEX",
+        "identity": "201312N4010102015*15",
+        "globalQuestionNumber": 15,
+        "sectionId": "AgD7FudY2L",
+        "questionType": 12,
+        "originalInstruction": "の　ことばは　どう　かきますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:222062939890717:16",
+        "objectId": "N11gVpqnYh",
+        "identity": "201312N4010104016*16",
+        "globalQuestionNumber": 16,
+        "sectionId": "nZY7pRUuDG",
+        "questionType": 14,
+        "originalInstruction": "（　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:83740732781937:17",
+        "objectId": "rXZRtFE2ge",
+        "identity": "201312N4010104017*17",
+        "globalQuestionNumber": 17,
+        "sectionId": "nZY7pRUuDG",
+        "questionType": 14,
+        "originalInstruction": "（　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:218736284833572:18",
+        "objectId": "HMgbyJMg6f",
+        "identity": "201312N4010104018*18",
+        "globalQuestionNumber": 18,
+        "sectionId": "nZY7pRUuDG",
+        "questionType": 14,
+        "originalInstruction": "（　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:221157293605802:19",
+        "objectId": "pJV802tZ3i",
+        "identity": "201312N4010104019*19",
+        "globalQuestionNumber": 19,
+        "sectionId": "nZY7pRUuDG",
+        "questionType": 14,
+        "originalInstruction": "（　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:13247854905052:20",
+        "objectId": "uJpAHC1wcy",
+        "identity": "201312N4010104020*20",
+        "globalQuestionNumber": 20,
+        "sectionId": "nZY7pRUuDG",
+        "questionType": 14,
+        "originalInstruction": "（　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:121607476779670:21",
+        "objectId": "MJYsFRF4mn",
+        "identity": "201312N4010104021*21",
+        "globalQuestionNumber": 21,
+        "sectionId": "nZY7pRUuDG",
+        "questionType": 14,
+        "originalInstruction": "（　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:175203507217134:22",
+        "objectId": "BvNJZIzUyD",
+        "identity": "201312N4010104022*22",
+        "globalQuestionNumber": 22,
+        "sectionId": "nZY7pRUuDG",
+        "questionType": 14,
+        "originalInstruction": "（　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:45712983413654:23",
+        "objectId": "dlHQaTHZbs",
+        "identity": "201312N4010104023*23",
+        "globalQuestionNumber": 23,
+        "sectionId": "nZY7pRUuDG",
+        "questionType": 14,
+        "originalInstruction": "（　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:35830246253862:24",
+        "objectId": "cnfdAHMbSa",
+        "identity": "201312N4010104024*24",
+        "globalQuestionNumber": 24,
+        "sectionId": "nZY7pRUuDG",
+        "questionType": 14,
+        "originalInstruction": "（　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:122864136753255:25",
+        "objectId": "0nueeM0RLB",
+        "identity": "201312N4010104025*25",
+        "globalQuestionNumber": 25,
+        "sectionId": "nZY7pRUuDG",
+        "questionType": 14,
+        "originalInstruction": "（　）に　なにを　いれますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:115280343062370:26",
+        "objectId": "tIFdp3H01f",
+        "identity": "201312N4010105026*26",
+        "globalQuestionNumber": 26,
+        "sectionId": "0GqTRbzajr",
+        "questionType": 15,
+        "originalInstruction": "の　ぶんと　だいたい　おなじ　いみの　ぶんが　あります。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:85050053915755:27",
+        "objectId": "jHuTVwAHrE",
+        "identity": "201312N4010105027*27",
+        "globalQuestionNumber": 27,
+        "sectionId": "0GqTRbzajr",
+        "questionType": 15,
+        "originalInstruction": "の　ぶんと　だいたい　おなじ　いみの　ぶんが　あります。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:213388570833264:28",
+        "objectId": "vY2t7MbYAc",
+        "identity": "201312N4010105028*28",
+        "globalQuestionNumber": 28,
+        "sectionId": "0GqTRbzajr",
+        "questionType": 15,
+        "originalInstruction": "の　ぶんと　だいたい　おなじ　いみの　ぶんが　あります。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:143141750999828:29",
+        "objectId": "V5dvw5s4bu",
+        "identity": "201312N4010105029*29",
+        "globalQuestionNumber": 29,
+        "sectionId": "0GqTRbzajr",
+        "questionType": 15,
+        "originalInstruction": "の　ぶんと　だいたい　おなじ　いみの　ぶんが　あります。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:262711646333364:30",
+        "objectId": "iVcDlPsBUe",
+        "identity": "201312N4010105030*30",
+        "globalQuestionNumber": 30,
+        "sectionId": "0GqTRbzajr",
+        "questionType": 15,
+        "originalInstruction": "の　ぶんと　だいたい　おなじ　いみの　ぶんが　あります。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:266603977584664:31",
+        "objectId": "ZhHeryonqk",
+        "identity": "201312N4010106031*31",
+        "globalQuestionNumber": 31,
+        "sectionId": "SqJ9Ftsns2",
+        "questionType": 16,
+        "originalInstruction": "つぎの　ことばの　つかいかたで　いちばん　いいものを　１・２・３・４から　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:61223243442714:32",
+        "objectId": "JXhLdVU631",
+        "identity": "201312N4010106032*32",
+        "globalQuestionNumber": 32,
+        "sectionId": "SqJ9Ftsns2",
+        "questionType": 16,
+        "originalInstruction": "つぎの　ことばの　つかいかたで　いちばん　いいものを　１・２・３・４から　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:31208928329908:33",
+        "objectId": "hGGHxWEAH0",
+        "identity": "201312N4010106033*33",
+        "globalQuestionNumber": 33,
+        "sectionId": "SqJ9Ftsns2",
+        "questionType": 16,
+        "originalInstruction": "つぎの　ことばの　つかいかたで　いちばん　いいものを　１・２・３・４から　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:170090470526894:34",
+        "objectId": "KcjNTU6P1J",
+        "identity": "201312N4010106034*34",
+        "globalQuestionNumber": 34,
+        "sectionId": "SqJ9Ftsns2",
+        "questionType": 16,
+        "originalInstruction": "つぎの　ことばの　つかいかたで　いちばん　いいものを　１・２・３・４から　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:1:225289652803546:35",
+        "objectId": "NpaLau8ttY",
+        "identity": "201312N4010106035*35",
+        "globalQuestionNumber": 35,
+        "sectionId": "SqJ9Ftsns2",
+        "questionType": 16,
+        "originalInstruction": "つぎの　ことばの　つかいかたで　いちばん　いいものを　１・２・３・４から　ひとつ　えらんで　ください。"
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 35,
+    "containers": 0
+  }
+}

@@ -10,7 +10,7 @@ import * as lookupText from "../src/lib/japanese-tokenizer/text.mjs";
 
 const data = new URL("../src/data/", import.meta.url);
 const read = (file) => JSON.parse(readFileSync(new URL(file, data), "utf8"));
-const levels = ["N1", "N2", "N3"];
+const levels = ["N1", "N2", "N3", "N4", "N5"];
 const corpus = Object.fromEntries(levels.map(level => {
   const prefix = `passage-translations/${level.toLowerCase()}`;
   return [level, { index: read(`${prefix}-index.json`), passages: read(`${prefix}.zh.json`) }];
@@ -34,7 +34,8 @@ runInNewContext(ts.transpileModule(richSource, {
 function loadDataModule(file, dependencies) {
   const exports = {};
   runInNewContext(ts.transpileModule(readFileSync(new URL(file, data), "utf8"), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    fileName: file,
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
   }).outputText, { exports, require: name => dependencies[name] });
   return exports;
 }
@@ -48,7 +49,8 @@ const { hasReadingBlank, reviewPassageTranslation } = loadDataModule("passage-an
 for (const group of manifest.groups.filter(group => levels.includes(group.level) && ["grammar", "reading"].includes(group.type))) {
   for (const question of read(`imported-bank/questions/${group.file}`).questions) questions.set(question.id, question);
 }
-for (const level of levels) for (const { reading } of Object.values(questionBank.papers[level])) {
+// Only the original N1–N3 mock papers have separate translations.
+for (const level of ["N1", "N2", "N3"]) for (const { reading } of Object.values(questionBank.papers[level])) {
   for (const [id] of reading.questions) questions.set(id, { level, passage: reading.passage });
 }
 
@@ -65,7 +67,7 @@ function renderedText(text, html) {
   }));
 }
 
-test("N1–N3 text passages and verified transcriptions retain their source text", () => {
+test("N1–N5 text passages and verified transcriptions retain their source text", () => {
   for (const [questionId, question] of questions) {
     const { index, passages } = corpus[question.level];
     const imageRefs = question.media?.images ?? [];
@@ -83,6 +85,54 @@ test("N1–N3 text passages and verified transcriptions retain their source text
     assert.equal(compact(passage.paragraphs.map(paragraph => paragraph.original).join("")), original, questionId);
   }
   for (const level of levels) for (const id of Object.keys(corpus[level].index)) assert.equal(questions.get(id)?.level, level, id);
+});
+
+test("N4/N5 use the supplied translation once per passage and include each keyed grammar answer in review", () => {
+  const heading = "<p><strong>文章译文</strong></p>";
+  for (const level of ["N4", "N5"]) {
+    const { index, passages } = corpus[level];
+    const positions = new Map();
+    for (const [id, position] of Object.entries(index)) {
+      const question = questions.get(id);
+      const source = question.explanation.find(text => text.startsWith(heading));
+      assert.ok(source, id);
+      const passage = passages[position];
+      const key = JSON.stringify([id.split(":")[1], question.passage]);
+      if (positions.has(key)) assert.equal(position, positions.get(key), id);
+      positions.set(key, position);
+      assert.equal(compact(passage.paragraphs.map(pair => pair.translation).join("")), renderedText(source.slice(heading.length), true), id);
+      const review = passageReview(id);
+      assert.ok(review.sentences.every(pair => !/^[（(][一二三四][）)]$/u.test(pair.original)), id);
+      if (question.category !== "语法") continue;
+      const annotation = `（${question.sourceQuestionNumber}：${grammarAnswers.correctOptionText(question)}）`;
+      for (const entries of [review.paragraphs, review.sentences]) {
+        assert.equal(entries.filter(pair => pair.translation.includes(annotation) && pair.completedOriginal).length, 1, id);
+      }
+    }
+    assert.ok(positions.size > 0);
+    assert.equal(positions.size, passages.length);
+  }
+});
+
+test("N4/N5 explanations hide the indexed translation and retain unindexed text", () => {
+  const translations = loadDataModule("passage-translation.ts", {
+    "./practice-question": { levels },
+    ...Object.fromEntries(levels.map(level => [`./passage-translations/${level.toLowerCase()}-index.json`, { default: corpus[level].index }])),
+  });
+  const { default: Explanation } = loadDataModule("../components/question-explanation.tsx", {
+    "react/jsx-runtime": require("react/jsx-runtime"),
+    "@/lib/i18n": { useI18n: () => ({ t: text => text }) },
+    "@/data/grammar-answers": grammarAnswers,
+    "@/data/passage-translation": translations,
+    "@/components/listening-player": { useInlineListening: () => "off" },
+    "@/components/rich-content": richContent,
+  });
+  const render = question => renderToStaticMarkup(createElement(Explanation, { question, lookup: false, showTranslation: false }));
+  for (const level of ["N4", "N5"]) {
+    const question = questions.get(Object.keys(corpus[level].index)[0]);
+    assert.doesNotMatch(render(question), /<strong>文章译文<\/strong>/);
+    assert.match(render({ ...question, id: "unindexed" }), /<strong>文章译文<\/strong>/);
+  }
 });
 
 test("sibling questions use the same translation and grammar blanks stay in the reviewed passage", () => {

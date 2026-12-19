@@ -52,7 +52,7 @@ test('listening papers use one inline player and load subtitles only during revi
       React.createElement(ListeningPlayer,{reference:question.media.audio,questionId:question.id}),
       React.createElement(QuestionAnswer,{question,selectedOptionId:'C',locked:revealAnswer,revealAnswer,showTranslation:false,onSelect(){}})
     )));
-  for(const paper of ['201007-N1','201107-N2','201907-N3','202607-N1','202607-N2','202512-N1']){
+  for(const paper of ['201007-N1','201107-N2','201907-N3','202607-N1','202607-N2','202512-N1','201312-N4','202512-N5']){
     const {questions}=require(`../src/data/imported-bank/questions/${paper}-4.json`);
     for(const question of [questions[0],...questions.slice(-2)]){
       assert.doesNotMatch(render(question,false),/逐句精听|listening-bar-pinned/);
@@ -67,7 +67,7 @@ test('listening papers use one inline player and load subtitles only during revi
   }
 });
 
-test('every supported bank recording has ordered trilingual cues, including shuffled and shared questions',async()=>{
+test('every supported bank recording has ordered, translated cues, including shuffled and shared questions',async()=>{
   const {listeningSource,loadListeningTrack,cueIndexAt,sentenceSeek}=loadTs('src/data/listening-subtitles.ts');
   const {groups}=require('../src/data/imported-bank/index.json');
   const catalog=require('../src/data/listening-subtitle-index.json');
@@ -79,6 +79,7 @@ test('every supported bank recording has ordered trilingual cues, including shuf
     const paper=file.slice(0,6)+file.slice(7,9).toLowerCase();
     papers.add(paper);
     const exam=require('../src/data/listening-subtitles/'+paper+'.json');
+    const bilingual=exam.level==='N4'||exam.level==='N5';
     assert.equal(exam.exam_id,paper);
     assert.equal(exam.session.replace('-',''),file.slice(0,6));
     assert.equal(exam.level,file.slice(7,9));
@@ -103,7 +104,7 @@ test('every supported bank recording has ordered trilingual cues, including shuf
       if(seen.has(source.reference))continue;
       seen.add(source.reference);
       const rows=exam.subtitles.filter(r=>r.audio_file===source.file);
-      const three=track.section===4||(track.section===5&&exam.level==='N3');
+      const three=bilingual||track.section===4||(track.section===5&&exam.level==='N3');
       const expectedCount=ask||track.section<3?0:three?3:4;
       if(expectedCount)assert.equal(q.options.length,expectedCount,q.id);
       const numbered=track.cues.filter(c=>c.optionNumber!==undefined);
@@ -130,16 +131,40 @@ test('every supported bank recording has ordered trilingual cues, including shuf
         }
         assert.equal(cueIndexAt(track.cues,cue.start),i);
         assert.equal(sentenceSeek(track.cues,cue.start).index,i);
-        assert.ok(cue.text.trim()&&cue.zh.trim()&&cue.en.trim()&&cue.speakerLabel.trim(),q.id);
+        assert.ok(cue.text.trim()&&cue.zh.trim()&&cue.speakerLabel.trim(),q.id);
+        if(bilingual)assert.equal(cue.en,undefined,q.id);
+        else assert.ok(cue.en.trim(),q.id);
       }
       assert.equal(next,rows.length,q.id);
     }
   }
   assert.deepEqual(missing.sort(),[
+    'imported:201312:N4:4:160438049621662:95',
     'imported:201807:N1:4:4758:104','imported:201807:N1:4:4759:105','imported:201912:N2:4:993:82',
   ]);
   assert.deepEqual(Object.keys(catalog).sort(),[...papers].sort());
-  assert.deepEqual([papers.size,count,seen.size,shared,totalCues,playable,options],[92,2867,2804,63,43675,38300,5526]);
+  assert.deepEqual([papers.size,count,seen.size,shared,totalCues,playable,options],[106,3233,3170,63,46420,41045,6030]);
+});
+
+test('N4/N5 preserve local recording times, translation language and numbering around untimed recordings',async()=>{
+  const {listeningSource,loadListeningTrack}=loadTs('src/data/listening-subtitles.ts');
+  const {default:Transcript}=loadTs('src/components/listening-transcript.tsx');
+  const n4=require('../src/data/imported-bank/questions/201312-N4-4.json').questions;
+  assert.equal(listeningSource(n4[24]),null);
+  assert.equal(listeningSource(n4[25]).file,'26.mp3');
+  const n5=require('../src/data/imported-bank/questions/201007-N5-4.json').questions;
+  const first=await loadListeningTrack(listeningSource(n5[0]));
+  assert.deepEqual(Array.from(first.cues,c=>c.speakerLabel),['Q','女','男','女','男','女','Q']);
+  assert.deepEqual([first.cues[1].start,first.cues[1].end],[17.22,20.84]);
+  assert.equal(first.cues[1].text,'子供の靴下、ありますか。');
+  assert.equal(first.cues[1].zh,'你们有给孩子穿的袜子吗？');
+  const track=await loadListeningTrack(listeningSource(n5[18]));
+  assert.equal(track.cues.at(-1).text,'3時です。');
+  assert.equal(track.cues.at(-1).zh,'3点。');
+  const html=renderToStaticMarkup(React.createElement(testLocale.Provider,{value:'en'},
+    React.createElement(Transcript,{track,current:0,playing:false,continuous:true})));
+  assert.equal(html.match(/lang="zh-CN"/g)?.length,track.cues.length);
+  assert.doesNotMatch(html,/lang="en"/);
 });
 
 test('spoken answer numbers share a single playable, translatable row with the body, even when the last marker is missing',async()=>{

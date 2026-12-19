@@ -1,0 +1,796 @@
+{
+  "version": 1,
+  "sourceFile": "N5_2025年12月_c0EQHFNLo8.json",
+  "period": "202512",
+  "level": "N5",
+  "type": "grammar",
+  "questions": [
+    {
+      "id": "imported:202512:N5:2:35446578816947:1",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "リンさんは　さくら大学（　　）りゅうがくせいです。",
+      "instruction": "問題1 （　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "へ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "と"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "が"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "の"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：リン是樱花大学的留学生。\n「名词＋の＋名词」表示所属或关联。「さくら大学のりゅうがくせい」就是“樱花大学的留学生”。「へ」表示方向，「と」表示并列或共同参与者，「が」提示主语，均不能在这里连接大学与留学生。"
+      ],
+      "sourceQuestionNumber": 1,
+      "sourceId": 35446578816947
+    },
+    {
+      "id": "imported:202512:N5:2:173700181890632:2",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "私は　きょねん　日本に　来ました。来月（　　）日本にいます。",
+      "instruction": "問題1 （　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "から"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "まで"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "に"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "で"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "句意：我去年到日本来，会在日本待到下个月。\n「时间＋まで」表示持续到某个时间点，后面的「います」表示停留。「から」表示起点；「に」可提示具体时间，但这里要表达停留的终点；「で」不用于这一时间终点。"
+      ],
+      "sourceQuestionNumber": 2,
+      "sourceId": 173700181890632
+    },
+    {
+      "id": "imported:202512:N5:2:173864430098037:3",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "A「少し　休んで、何（　　）飲みませんか。」B「いいですね。」",
+      "instruction": "問題1 （　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "は"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "を"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "か"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "に"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：A：“稍微休息一下，喝点什么好吗？”B：“好啊。”\n疑问词「何」加「か」构成「何か」，表示“某种东西、什么东西”。「何か飲みませんか」用于邀请对方喝点东西。「を」填入会变成询问“喝什么”，不符合这里的邀请表达；「は」「に」也不能表达“什么东西”。"
+      ],
+      "sourceQuestionNumber": 3,
+      "sourceId": 173864430098037
+    },
+    {
+      "id": "imported:202512:N5:2:35644619478014:4",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "この　みかんは　６こ（　　）３００円でした。",
+      "instruction": "問題1 （　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "に"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "で"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "の"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "を"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "句意：这些橘子6个一共300日元。\n「数量＋で＋金额」中的「で」表示合计的数量范围，「6こで300円」即“6个共300日元”。这里不是每个300日元。「に」「の」「を」不能构成这一数量与总价的表达。"
+      ],
+      "sourceQuestionNumber": 4,
+      "sourceId": 35644619478014
+    },
+    {
+      "id": "imported:202512:N5:2:85401885285191:5",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "（タクシーの中で）\nA「つぎの　こうさてんを　左（　　）まがって　ください。」\nB「はい、左ですね。」",
+      "instruction": "問題1 （　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "へ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "が"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "を"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "で"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：（在出租车里）A：“请在下一个路口向左转。”B：“好的，向左转是吧。”\n「左へまがる」表示向左转，「へ」提示方向。前面的「こうさてんを」已经表示转弯经过的地点；空格在「左」之后，需要方向助词。「が」「を」「で」均不符合这里的搭配。"
+      ],
+      "sourceQuestionNumber": 5,
+      "sourceId": 85401885285191
+    },
+    {
+      "id": "imported:202512:N5:2:155483344945768:6",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "アン「たろうくんは、今　いくつですか。」\nたろう「（　　）です。」",
+      "instruction": "問題1 （　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "9時"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "9人"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "9年"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "9さい"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：安：“太郎，你现在几岁？”太郎：“9岁。”\n「いくつ」在这里询问年龄，应以「9さい」回答。「9時」是9点，「9人」是9个人，「9年」是9年，都不是本句所问的年龄。"
+      ],
+      "sourceQuestionNumber": 6,
+      "sourceId": 155483344945768
+    },
+    {
+      "id": "imported:202512:N5:2:38309230508260:7",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "（食堂で）\n山下「田中さん、じゅぎょうが　始まりますよ。私は　きょうしつに行きますね。」\n田中「あ、（　　）待って　ください。いっしょに　行きましょう。」",
+      "instruction": "問題1 （　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "すぐ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "よく"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ちょっと"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ずっと"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：（在食堂）山下：“田中，要上课了。我去教室了。”田中：“啊，请稍等一下。一起走吧。”\n「ちょっと待ってください」是请求对方稍等的常用表达。「すぐ」是立刻，「よく」是经常或好好地，「ずっと」是一直，均不符合田中想让山下等一下、一起去教室的情境。"
+      ],
+      "sourceQuestionNumber": 7,
+      "sourceId": 38309230508260
+    },
+    {
+      "id": "imported:202512:N5:2:36829301090116:8",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "ともだちの　たんじょうびに（　　）プレゼントを　買いました。",
+      "instruction": "問題1 （　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "あげる"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "もらう"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "くれる"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "する"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：我买了准备在朋友生日时送给他的礼物。\n「あげる」表示自己或己方向别人给予物品。「ともだちのたんじょうびにあげる」修饰「プレゼント」，说明礼物的用途。「もらう」表示得到，「くれる」表示别人给自己或己方；「する」不能直接表达这里的赠送关系。修饰语用「あげる」，不受主句「買いました」的过去时限制。"
+      ],
+      "sourceQuestionNumber": 8,
+      "sourceId": 36829301090116
+    },
+    {
+      "id": "imported:202512:N5:2:185342260912176:9",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "あの　えいがは　ぜんぜん　おもしろく（　　）。",
+      "instruction": "問題1 （　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "でした"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ありました"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "なかったです"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ではありませんでした"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：那部电影一点也不好看。\n「おもしろい」是一类形容词，过去否定敬体为「おもしろくなかったです」；空格前已有「おもしろく」，所以选「なかったです」。「ぜんぜん」在这里与否定形式呼应。「でした」「ありました」不能直接接在「おもしろく」后；「ではありませんでした」通常接名词或二类形容词词干。"
+      ],
+      "sourceQuestionNumber": 9,
+      "sourceId": 185342260912176
+    },
+    {
+      "id": "imported:202512:N5:2:175132979137169:10",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "私は　____　<u>★</u>　____　____　の　れんしゅうを　して　います。",
+      "instruction": "問題2 次の文の__★__に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "2回"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "1週間"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "に"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ギター"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "完整语序：2 → 3 → 1 → 4，即「1週間 → に → 2回 → ギター」。\n完整句子：私は1週間に2回ギターのれんしゅうをしています。译文：我每周练习两次吉他。\n「期间＋に＋次数」表示一定期间内的频率，所以是「1週間に2回」；「ギターのれんしゅう」表示吉他练习。&#9733;在第二空，对应选项3「に」。"
+      ],
+      "sourceQuestionNumber": 10,
+      "sourceId": 175132979137169
+    },
+    {
+      "id": "imported:202512:N5:2:163296357273983:11",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "青木「大川さんの　おうちは　どちらですか。」\n大川「中山町です。」\n青木「そうですか。南中山駅と　北中山駅　____　____　<u>★</u>　____　ですか。」",
+      "instruction": "問題2 次の文の__★__に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "近い"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "が"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "と"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "どちら"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "完整语序：3 → 4 → 2 → 1，即「と → どちら → が → 近い」。\n完整句子：そうですか。南中山駅と北中山駅とどちらが近いですか。译文：这样啊。南中山站和北中山站，哪个离您家更近呢？\n比较两个事物时可用「AとBとどちらが～ですか」。「どちら」询问两者中的哪一个，「が」接在其后，「近い」作谓语。&#9733;在第三空，对应选项2「が」。"
+      ],
+      "sourceQuestionNumber": 11,
+      "sourceId": 163296357273983
+    },
+    {
+      "id": "imported:202512:N5:2:95339826216679:12",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "今日の　ひるごはんは　____　____　<u>★</u>　____　で　食べました。",
+      "instruction": "問題2 次の文の__★__に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "おいしい"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "が"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "レストラン"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ピザ"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "完整语序：4 → 2 → 1 → 3，即「ピザ → が → おいしい → レストラン」。\n完整句子：今日のひるごはんはピザがおいしいレストランで食べました。译文：今天的午饭是在一家披萨很好吃的餐厅吃的。\n「ピザがおいしい」整体修饰「レストラン」，表示“披萨很好吃的餐厅”；后面的「で」提示吃午饭的地点。&#9733;在第三空，对应选项1「おいしい」。"
+      ],
+      "sourceQuestionNumber": 12,
+      "sourceId": 95339826216679
+    },
+    {
+      "id": "imported:202512:N5:2:244439737988014:13",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "私は　毎朝　8時に　家　____　____　<u>★</u>　____　に　着きます。",
+      "instruction": "問題2 次の文の__★__に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "を"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "会社"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "出て"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "9時ごろ"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "完整语序：1 → 3 → 4 → 2，即「を → 出て → 9時ごろ → 会社」。\n完整句子：私は毎朝8時に家を出て9時ごろ会社に着きます。译文：我每天早上8点出门，9点左右到公司。\n「家を出る」中的「を」表示离开的地点；「出て」连接先后发生的动作；「9時ごろ」表示大约9点；「会社に着く」中的「に」表示到达地点。&#9733;在第三空，对应选项4「9時ごろ」。"
+      ],
+      "sourceQuestionNumber": 13,
+      "sourceId": 244439737988014
+    },
+    {
+      "id": "imported:202512:N5:2:210399327081178:14",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "请选择第 14 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（1）リーさんの　さくぶん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私は　まいばん、おふろに　入った　あとで、アイスクリームを　食べます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tアイスは　よく　私の　家の　近くの　スーパーで　買います。ときどき　コンビニ　（　14　）　買います。コンビニは　少し　遠いですが、私が　好きな　いちごの　アイスが　あります。いつも　じゅぎょうが　終わってから、アイスを　買って、家に　（　15　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（2）ダンさんの　さくぶん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私は　かんじが　好きです。毎朝、べんきょうしています。朝、きょうかしょを　見て、かんじを　5こ　えらびます。（　16　）、えらんだ　かんじを　ノートに　たくさん　書きます。音読みの　ことばと　くん読みの　ことばも　書いて、読みます。それから、ほかの　日に　ノートに　書いた　かんじも、また　書いたり　読んだり　（　17　）。かんじの　べんきょうは　楽しいです。</p>",
+      "instruction": "問題3 （14）から（17）に何を入れますか。ぶんしょうのいみをかんがえて、１２３４からいちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "でも"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "では"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "より"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "まで"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "「スーパーで買います」之后又说有时在便利店买，因此要表达“也在便利店买”，选「でも」。这里是表示购买地点的「で」加上表示追加的「も」，不是表示转折的接续词「でも」。\n「では」带有对比意味，不能像「でも」这样自然地承接新增的购买地点；「より」表示比较起点等，「まで」表示终点，均不符合本句。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">（1）リー的作文</p><p class=\"moji-trans\">我每天晚上洗完澡以后都会吃冰淇淋。</p><p class=\"moji-trans\">我经常在家附近的超市买冰淇淋，有时也在便利店买。便利店虽然有点远，但有我喜欢的草莓冰淇淋。我总是下课后买好冰淇淋，再回家。</p><p class=\"moji-trans\">（2）ダン的作文</p><p class=\"moji-trans\">我喜欢汉字，每天早上都在学习。早上，我先看教科书，选出5个汉字。然后，把选出的汉字在笔记本上写很多遍，也会写下用音读和训读来读的词语，并读一读。接着，还会把其他日子记在笔记本上的汉字再写一写、读一读。学习汉字很有趣。</p>"
+      ],
+      "sourceQuestionNumber": 14,
+      "sourceId": 210399327081178
+    },
+    {
+      "id": "imported:202512:N5:2:158576730880579:15",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "请选择第 15 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（1）リーさんの　さくぶん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私は　まいばん、おふろに　入った　あとで、アイスクリームを　食べます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tアイスは　よく　私の　家の　近くの　スーパーで　買います。ときどき　コンビニ　（　14　）　買います。コンビニは　少し　遠いですが、私が　好きな　いちごの　アイスが　あります。いつも　じゅぎょうが　終わってから、アイスを　買って、家に　（　15　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（2）ダンさんの　さくぶん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私は　かんじが　好きです。毎朝、べんきょうしています。朝、きょうかしょを　見て、かんじを　5こ　えらびます。（　16　）、えらんだ　かんじを　ノートに　たくさん　書きます。音読みの　ことばと　くん読みの　ことばも　書いて、読みます。それから、ほかの　日に　ノートに　書いた　かんじも、また　書いたり　読んだり　（　17　）。かんじの　べんきょうは　楽しいです。</p>",
+      "instruction": "問題3 （14）から（17）に何を入れますか。ぶんしょうのいみをかんがえて、１２３４からいちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "行きます"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "行くからです"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "帰ります"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "帰るからです"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "空格所在句意：我总是下课后买好冰淇淋，再回家。\n「家に帰ります」表示回家，符合下课后从外面回到住处的顺序。「家に行きます」通常只是说去某个家，不如「帰ります」符合这里“回自己家”的意思；两个「～からです」表示说明原因，而本段正在叙述习惯，没有需要解释的原因。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">（1）リー的作文</p><p class=\"moji-trans\">我每天晚上洗完澡以后都会吃冰淇淋。</p><p class=\"moji-trans\">我经常在家附近的超市买冰淇淋，有时也在便利店买。便利店虽然有点远，但有我喜欢的草莓冰淇淋。我总是下课后买好冰淇淋，再回家。</p><p class=\"moji-trans\">（2）ダン的作文</p><p class=\"moji-trans\">我喜欢汉字，每天早上都在学习。早上，我先看教科书，选出5个汉字。然后，把选出的汉字在笔记本上写很多遍，也会写下用音读和训读来读的词语，并读一读。接着，还会把其他日子记在笔记本上的汉字再写一写、读一读。学习汉字很有趣。</p>"
+      ],
+      "sourceQuestionNumber": 15,
+      "sourceId": 158576730880579
+    },
+    {
+      "id": "imported:202512:N5:2:7278646944863:16",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "请选择第 16 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（1）リーさんの　さくぶん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私は　まいばん、おふろに　入った　あとで、アイスクリームを　食べます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tアイスは　よく　私の　家の　近くの　スーパーで　買います。ときどき　コンビニ　（　14　）　買います。コンビニは　少し　遠いですが、私が　好きな　いちごの　アイスが　あります。いつも　じゅぎょうが　終わってから、アイスを　買って、家に　（　15　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（2）ダンさんの　さくぶん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私は　かんじが　好きです。毎朝、べんきょうしています。朝、きょうかしょを　見て、かんじを　5こ　えらびます。（　16　）、えらんだ　かんじを　ノートに　たくさん　書きます。音読みの　ことばと　くん読みの　ことばも　書いて、読みます。それから、ほかの　日に　ノートに　書いた　かんじも、また　書いたり　読んだり　（　17　）。かんじの　べんきょうは　楽しいです。</p>",
+      "instruction": "問題3 （14）から（17）に何を入れますか。ぶんしょうのいみをかんがえて、１２３４からいちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "それでは"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "だから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "しかし"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "そして"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "先从教科书里选5个汉字，然后把选出的字反复写在笔记本上，两个步骤顺序相接，应选「そして」，表示“然后、接着”。\n「それでは」用于承接前文开始行动或转换话题；「だから」表示因果；「しかし」表示转折。这里没有因果或转折，也不是转换话题。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">（1）リー的作文</p><p class=\"moji-trans\">我每天晚上洗完澡以后都会吃冰淇淋。</p><p class=\"moji-trans\">我经常在家附近的超市买冰淇淋，有时也在便利店买。便利店虽然有点远，但有我喜欢的草莓冰淇淋。我总是下课后买好冰淇淋，再回家。</p><p class=\"moji-trans\">（2）ダン的作文</p><p class=\"moji-trans\">我喜欢汉字，每天早上都在学习。早上，我先看教科书，选出5个汉字。然后，把选出的汉字在笔记本上写很多遍，也会写下用音读和训读来读的词语，并读一读。接着，还会把其他日子记在笔记本上的汉字再写一写、读一读。学习汉字很有趣。</p>"
+      ],
+      "sourceQuestionNumber": 16,
+      "sourceId": 7278646944863
+    },
+    {
+      "id": "imported:202512:N5:2:253842949961685:17",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "请选择第 17 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（1）リーさんの　さくぶん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私は　まいばん、おふろに　入った　あとで、アイスクリームを　食べます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tアイスは　よく　私の　家の　近くの　スーパーで　買います。ときどき　コンビニ　（　14　）　買います。コンビニは　少し　遠いですが、私が　好きな　いちごの　アイスが　あります。いつも　じゅぎょうが　終わってから、アイスを　買って、家に　（　15　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（2）ダンさんの　さくぶん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私は　かんじが　好きです。毎朝、べんきょうしています。朝、きょうかしょを　見て、かんじを　5こ　えらびます。（　16　）、えらんだ　かんじを　ノートに　たくさん　書きます。音読みの　ことばと　くん読みの　ことばも　書いて、読みます。それから、ほかの　日に　ノートに　書いた　かんじも、また　書いたり　読んだり　（　17　）。かんじの　べんきょうは　楽しいです。</p>",
+      "instruction": "問題3 （14）から（17）に何を入れますか。ぶんしょうのいみをかんがえて、１２３４からいちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "したいです"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "します"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "したかったです"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "しました"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "「～たり、～たりします」列举有代表性的动作。「書いたり読んだりします」表示“写一写、读一读”。全段在介绍每天学习汉字的习惯，因此用现在时「します」。\n「したいです」表示现在的愿望，「したかったです」表示过去的愿望，「しました」表示过去发生的动作，都不符合本段介绍日常习惯的语境。「たり」中的「た」不表示整句一定是过去时。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">（1）リー的作文</p><p class=\"moji-trans\">我每天晚上洗完澡以后都会吃冰淇淋。</p><p class=\"moji-trans\">我经常在家附近的超市买冰淇淋，有时也在便利店买。便利店虽然有点远，但有我喜欢的草莓冰淇淋。我总是下课后买好冰淇淋，再回家。</p><p class=\"moji-trans\">（2）ダン的作文</p><p class=\"moji-trans\">我喜欢汉字，每天早上都在学习。早上，我先看教科书，选出5个汉字。然后，把选出的汉字在笔记本上写很多遍，也会写下用音读和训读来读的词语，并读一读。接着，还会把其他日子记在笔记本上的汉字再写一写、读一读。学习汉字很有趣。</p>"
+      ],
+      "sourceQuestionNumber": 17,
+      "sourceId": 253842949961685
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "2f5f37e43f523fb21858991ee930ac25ea82a5d1058d73ac4c3c97909db2b0fa",
+    "examId": "c0EQHFNLo8",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:202512:N5:2:35446578816947:1",
+        "objectId": "NxkwyJutGW",
+        "identity": "202512N5010207022*01",
+        "globalQuestionNumber": 22,
+        "sectionId": "gZdW3BwT7N",
+        "questionType": 21,
+        "originalInstruction": "（　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:2:173700181890632:2",
+        "objectId": "BFwbPm1nof",
+        "identity": "202512N5010207023*02",
+        "globalQuestionNumber": 23,
+        "sectionId": "gZdW3BwT7N",
+        "questionType": 21,
+        "originalInstruction": "（　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:2:173864430098037:3",
+        "objectId": "F4ultcLV2J",
+        "identity": "202512N5010207024*03",
+        "globalQuestionNumber": 24,
+        "sectionId": "gZdW3BwT7N",
+        "questionType": 21,
+        "originalInstruction": "（　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:2:35644619478014:4",
+        "objectId": "lpDHmWjeJQ",
+        "identity": "202512N5010207025*04",
+        "globalQuestionNumber": 25,
+        "sectionId": "gZdW3BwT7N",
+        "questionType": 21,
+        "originalInstruction": "（　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:2:85401885285191:5",
+        "objectId": "jhMQ1jJJlA",
+        "identity": "202512N5010207026*05",
+        "globalQuestionNumber": 26,
+        "sectionId": "gZdW3BwT7N",
+        "questionType": 21,
+        "originalInstruction": "（　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:2:155483344945768:6",
+        "objectId": "5lGE8by3gI",
+        "identity": "202512N5010207027*06",
+        "globalQuestionNumber": 27,
+        "sectionId": "gZdW3BwT7N",
+        "questionType": 21,
+        "originalInstruction": "（　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:2:38309230508260:7",
+        "objectId": "HKnvKdTTeD",
+        "identity": "202512N5010207028*07",
+        "globalQuestionNumber": 28,
+        "sectionId": "gZdW3BwT7N",
+        "questionType": 21,
+        "originalInstruction": "（　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:2:36829301090116:8",
+        "objectId": "u1fWHUtiON",
+        "identity": "202512N5010207029*08",
+        "globalQuestionNumber": 29,
+        "sectionId": "gZdW3BwT7N",
+        "questionType": 21,
+        "originalInstruction": "（　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:2:185342260912176:9",
+        "objectId": "aqQekTOrbh",
+        "identity": "202512N5010207030*09",
+        "globalQuestionNumber": 30,
+        "sectionId": "gZdW3BwT7N",
+        "questionType": 21,
+        "originalInstruction": "（　　　　）に何を入れますか。１２３４からいちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:2:175132979137169:10",
+        "objectId": "pDMWfeK14v",
+        "identity": "202512N5010208031*10",
+        "globalQuestionNumber": 31,
+        "sectionId": "8ExwHAkaEe",
+        "questionType": 22
+      },
+      {
+        "id": "imported:202512:N5:2:163296357273983:11",
+        "objectId": "AjrCBJETA4",
+        "identity": "202512N5010208032*11",
+        "globalQuestionNumber": 32,
+        "sectionId": "8ExwHAkaEe",
+        "questionType": 22
+      },
+      {
+        "id": "imported:202512:N5:2:95339826216679:12",
+        "objectId": "FC0aFBuTUB",
+        "identity": "202512N5010208033*12",
+        "globalQuestionNumber": 33,
+        "sectionId": "8ExwHAkaEe",
+        "questionType": 22
+      },
+      {
+        "id": "imported:202512:N5:2:244439737988014:13",
+        "objectId": "kfl1ivDvSn",
+        "identity": "202512N5010208034*13",
+        "globalQuestionNumber": 34,
+        "sectionId": "8ExwHAkaEe",
+        "questionType": 22
+      },
+      {
+        "id": "imported:202512:N5:2:210399327081178:14",
+        "objectId": "7jRrpdzSHP",
+        "identity": "202512N5010209035*14",
+        "globalQuestionNumber": 35,
+        "sectionId": "VfAyJfyFyw",
+        "questionType": 23,
+        "parentObjectId": "q3uix2qaud",
+        "originalInstruction": "（14）から（17）に何を入れますか。ぶんしょうのいみをかんがえて、１２３４からいちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:2:158576730880579:15",
+        "objectId": "CHzSGbkdo3",
+        "identity": "202512N5010209036*15",
+        "globalQuestionNumber": 36,
+        "sectionId": "VfAyJfyFyw",
+        "questionType": 23,
+        "parentObjectId": "q3uix2qaud",
+        "originalInstruction": "（14）から（17）に何を入れますか。ぶんしょうのいみをかんがえて、１２３４からいちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:2:7278646944863:16",
+        "objectId": "ZnuuEzDsJs",
+        "identity": "202512N5010209037*16",
+        "globalQuestionNumber": 37,
+        "sectionId": "VfAyJfyFyw",
+        "questionType": 23,
+        "parentObjectId": "q3uix2qaud",
+        "originalInstruction": "（14）から（17）に何を入れますか。ぶんしょうのいみをかんがえて、１２３４からいちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:2:253842949961685:17",
+        "objectId": "ZhMqNXPY4e",
+        "identity": "202512N5010209038*17",
+        "globalQuestionNumber": 38,
+        "sectionId": "VfAyJfyFyw",
+        "questionType": 23,
+        "parentObjectId": "q3uix2qaud",
+        "originalInstruction": "（14）から（17）に何を入れますか。ぶんしょうのいみをかんがえて、１２３４からいちばんいいものを一つえらんでください。"
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 18,
+    "containers": 1
+  }
+}

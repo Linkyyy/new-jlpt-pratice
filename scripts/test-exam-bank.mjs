@@ -89,6 +89,46 @@ test('listening is counted as skipped without importing transcripts, audio paths
   assert.doesNotMatch(JSON.stringify(groups), /remote\/unknown|Do not use as a prompt|听力/);
 });
 
+test('confirmed media uses exam order for recordings, global listening numbers and printed written numbers', () => {
+  const input = fixture();
+  const first = input.items.at(-1);
+  first.subtitle = '<p>学生です。</p>';
+  first.translation = '<p>是学生。</p>';
+  const copy = (parent, number, printed) => ({
+    ...first, objectId: parent, items: [leaf('l' + number, number, '2', {
+      questionType: 41, title: '<br>', imageId: 'export-name.png', options: [1, 2, 3],
+      identity: [`202507N1020416${String(number).padStart(3, '0')}*${printed}*1番`],
+    })],
+  });
+  const second = copy('second', 11, '01');
+  first.items.push(...copy('unused', 10, '02').items);
+  input.items.unshift(second); // parent order differs from the recording order
+  input.examMetadata.listeningNum = input.sections.at(-1).questionsNum = 3;
+  input.items[1].imageId = 'vocabulary.png';
+  const {groups, report} = convertExamBank(input, {sourceFile, uploadedMedia: true});
+  assert.equal(report.written, 8);
+  assert.equal(report.listeningImported, 3);
+  assert.equal(report.listeningSkipped, 0);
+  assert.deepEqual(groups[0].payload.questions[0].media.images, ['pic/12025071.jpg']);
+  const questions = groups[3].payload.questions;
+  assert.deepEqual(questions.map(q => q.sourceQuestionNumber), [9, 10, 11]);
+  assert.deepEqual(questions.map(q => q.media.audio), ['audio/202507n1/1.mp3', 'audio/202507n1/1.mp3', 'audio/202507n1/2.mp3']);
+  assert.deepEqual(questions[2].media.images, ['pic/120250711.jpg']);
+  assert.deepEqual(questions[2].options.map(o => o.text), ['1', '2', '3']);
+  assert.equal(questions[2].correctOptionId, 'C');
+  assert.match(questions[2].explanation.join(''), /听力原文.*学生です。.*听力译文.*是学生。/);
+  assert.doesNotMatch(questions[2].prompt, /学生|<br>/);
+  delete second.mediaId;
+  assert.throws(() => convertExamBank(input, {sourceFile, uploadedMedia: true}), /Missing source recording/);
+});
+
+test('N4 and N5 section identities restore answer-sheet headings without duplicating kana or full-width prefixes', () => {
+  for (const title of ['では、まず', 'もんだい１では、まず', '問題1 では、まず']) {
+    assert.equal(examInstruction({title, identity:['202512N5020416044-050*01'], questionType:41}, 'N5'), '問題1 では、まず');
+  }
+  assert.equal(examInstruction({title:'次のページ', identity:['201007N4010315069-070*06'], questionType:36}, 'N4'), '問題6 次のページ');
+});
+
 test('missing passage and question images quarantine all affected children and preserve exact source references', () => {
   const input = fixture();
   input.items[5].imageId = 'mojitest/exams/picture/article.png';

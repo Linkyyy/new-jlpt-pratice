@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import test from 'node:test';
 import ExcelJS from 'exceljs';
+import {assertProductionQuestions} from './frequency-test-data.mjs';
 import {mergeFrequencyDuplicateWords} from '../src/lib/frequency-duplicates.mjs';
 import {mergeFrequencyWordVariants} from '../src/lib/frequency-variants.mjs';
 import {annotateFrequencySupplements} from '../src/lib/frequency-review.mjs';
@@ -53,7 +54,7 @@ test('actual index has one 安静 row, both POS filters and exported files retai
   assert.equal(book.worksheets[0].rowCount,2);assert.equal(book.worksheets[0].getCell('D2').value,'名词 / 形容词');assert.equal(book.worksheets[0].getCell('E2').value,5);
   assert.match((await createFrequencyPdf(result,frequencyMetadata(c))).toString('latin1'),/^%PDF-/);
   assert.equal(c.partsOfSpeech.length,c.terms.length);assert.equal(c.aliases.length,c.terms.length);assert.equal(c.definitions.length,c.terms.length);
-  assert.equal(c.questions.length,8759);
+  assertProductionQuestions(c);
 });
 test('saved legacy noun and adjective semantic links both resolve to the merged word', () => {
   const exports={};const source=fs.readFileSync(new URL('../src/lib/bank-frequency.server.ts',import.meta.url),'utf8');
@@ -98,9 +99,15 @@ test('production has no duplicate word headwords and both user examples retain c
   const c=JSON.parse(gunzipSync(fs.readFileSync(new URL('../src/data/bank-frequency/corpus.json.gz',import.meta.url))));
   const words=c.terms.filter(t=>['word','connective'].includes(t[3]));
   assert.equal(new Set(words.map(t=>`${t[0].normalize('NFKC')}\t${t[1]}`)).size,words.length);
-  for (const [canonical,alias,occurrences] of [['ばらばら','バラバラ',19],['生き生き','活き活き',26]]) {
+  for (const [canonical,alias,byLevel] of [['ばらばら','バラバラ',[11,3,7,0,0]],['生き生き','活き活き',[16,13,0,0,0]]]) {
     const result=query(c,{q:alias}),row=result.rows.find(row=>row.label===canonical);
-    assert.ok(row,alias);assert.equal(result.total,1);assert.equal(row.occurrences,occurrences);
+    assert.ok(row,alias);assert.equal(result.total,1);
+    assert.equal(row.occurrences,byLevel.reduce((sum,count)=>sum+count,0));
+    for(const [i,count] of byLevel.entries()) {
+      const level=`N${i+1}`;
+      const match=query(c,{q:alias,level}).rows.find(other=>other.id===row.id);
+      assert.equal(match?.occurrences??0,count,`${canonical} ${level}`);
+    }
     assert.ok(query(c,{q:canonical}).rows.some(other=>other.id===row.id));
     assert.ok(row.partsOfSpeech.length>1);assert.equal(query(c,{q:alias},row.id).detail.exampleTotal,row.questions);
   }

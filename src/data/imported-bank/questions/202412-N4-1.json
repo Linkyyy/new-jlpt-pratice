@@ -1,0 +1,1255 @@
+{
+  "version": 1,
+  "sourceFile": "N4_2024年12月_HBTysGfAkA.json",
+  "period": "202412",
+  "level": "N4",
+  "type": "vocabulary",
+  "questions": [
+    {
+      "id": "imported:202412:N4:1:38395753868923:1",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "いえの　前で　<u>工事</u>を　して　います。",
+      "instruction": "問題1 _____の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "こうじ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "こうごと"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "こじ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "こごと"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：家门前正在施工。\n①工事（こうじ）：施工。②こうごと：把「事」误读成ごと。③こじ：把こう的长音读短了。&#9315;こごと：两个字的读音都不符。"
+      ],
+      "sourceQuestionNumber": 1,
+      "sourceId": 38395753868923
+    },
+    {
+      "id": "imported:202412:N4:1:117043408056830:2",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "すずきさんは　そっちを　<u>持って</u>　ください。",
+      "instruction": "問題1 _____の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "はって"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "かぶって"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "もって"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ひろって"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：铃木，请拿住那一边。\n①貼って（はって）：贴。②被って（かぶって）：戴上。③持って（もって）：拿，是持つ（もつ）的て形。&#9315;拾って（ひろって）：捡起。"
+      ],
+      "sourceQuestionNumber": 2,
+      "sourceId": 117043408056830
+    },
+    {
+      "id": "imported:202412:N4:1:73098133384534:3",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "おふろで　子どもの　<u>体</u>を　あらいます。",
+      "instruction": "問題1 _____の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "からだ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "かお"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "あたま"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "かみ"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：洗澡时给孩子洗身体。\n①体（からだ）：身体。②顔（かお）：脸。③頭（あたま）：头。&#9315;髪（かみ）：头发。"
+      ],
+      "sourceQuestionNumber": 3,
+      "sourceId": 73098133384534
+    },
+    {
+      "id": "imported:202412:N4:1:31001712333890:4",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "来月　<u>入院</u>する　ことに　なりました。",
+      "instruction": "問題1 _____の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "りゅうえん"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "りゅういん"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "にゅうえん"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "にゅういん"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：已经定好下个月住院。\n①りゅうえん：两个字的读音都不符。②りゅういん：「入」的首音应是にゅ。③入園（にゅうえん）：入园。&#9315;入院（にゅういん）：住院。"
+      ],
+      "sourceQuestionNumber": 4,
+      "sourceId": 31001712333890
+    },
+    {
+      "id": "imported:202412:N4:1:110805630084332:5",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "この　アパートの　ほうが　少し　<u>広い</u>です。",
+      "instruction": "問題1 _____の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "ちかい"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "せまい"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ひろい"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "とおい"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：这套公寓稍微宽敞一点。\n①近い（ちかい）：近。②狭い（せまい）：狭窄。③広い（ひろい）：宽敞。&#9315;遠い（とおい）：远。"
+      ],
+      "sourceQuestionNumber": 5,
+      "sourceId": 110805630084332
+    },
+    {
+      "id": "imported:202412:N4:1:176268759943430:6",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "もう　<u>考えました</u>か。",
+      "instruction": "問題1 _____の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "こたえました"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "かんがえました"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "おぼえました"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "かえました"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "句意：你已经考虑过了吗？\n①答えました（こたえました）：回答了。②考えました（かんがえました）：考虑了。③覚えました（おぼえました）：记住了。&#9315;変えました（かえました）：改变了。"
+      ],
+      "sourceQuestionNumber": 6,
+      "sourceId": 176268759943430
+    },
+    {
+      "id": "imported:202412:N4:1:45445046035077:7",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "わたしは　<u>親指</u>が　みじかいんです。",
+      "instruction": "問題1 _____の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "しんゆび"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "おやゆび"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "おやよび"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "しんよび"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "句意：我的拇指比较短。\n①しんゆび：此词中的「親」读おや。②親指（おやゆび）：拇指。③おやよび：「指」应读ゆび。&#9315;しんよび：两个字的读音都不符。"
+      ],
+      "sourceQuestionNumber": 7,
+      "sourceId": 45445046035077
+    },
+    {
+      "id": "imported:202412:N4:1:87603708493471:8",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "今日は　<u>さむい</u>ですね。",
+      "instruction": "問題2 _____の言葉を漢字で書くとき、最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "冬い"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "暑い"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "夏い"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "寒い"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：今天真冷啊。\n①冬い：「冬（ふゆ）：冬天」是名词。②暑い（あつい）：天气热。③夏い：「夏（なつ）：夏天」不能这样表示冷。&#9315;寒い（さむい）：天气冷。"
+      ],
+      "sourceQuestionNumber": 8,
+      "sourceId": 87603708493471
+    },
+    {
+      "id": "imported:202412:N4:1:79903260919400:9",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "日本は　今　<u>あさ</u>です。",
+      "instruction": "問題2 _____の言葉を漢字で書くとき、最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "夕"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "朝"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "昼"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "夜"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "句意：日本现在是早晨。\n①夕（ゆう）：傍晚。②朝（あさ）：早晨。③昼（ひる）：白天、中午。&#9315;夜（よる）：夜晚。"
+      ],
+      "sourceQuestionNumber": 9,
+      "sourceId": 79903260919400
+    },
+    {
+      "id": "imported:202412:N4:1:158072316190565:10",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "はやしさんの　<u>せつめい</u>は　わかりやすかったです。",
+      "instruction": "問題2 _____の言葉を漢字で書くとき、最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "設名"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "説名"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "設明"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "説明"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：林的说明很容易懂。\n①設名：两个字都不对。②説名：第二字应为「明」。③設明：第一字应为「説」。&#9315;説明（せつめい）：说明、解释。"
+      ],
+      "sourceQuestionNumber": 10,
+      "sourceId": 158072316190565
+    },
+    {
+      "id": "imported:202412:N4:1:133036077640435:11",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "今、<u>くうこう</u>に　います。",
+      "instruction": "問題2 _____の言葉を漢字で書くとき、最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "空港"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "銀行"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "空行"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "銀港"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：我现在在机场。\n①空港（くうこう）：机场。②銀行（ぎんこう）：银行。③空行：空行、空白行。④銀港：不是常用词。"
+      ],
+      "sourceQuestionNumber": 11,
+      "sourceId": 133036077640435
+    },
+    {
+      "id": "imported:202412:N4:1:216920646764102:12",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "天気の　いい　日は　えきまで　<u>はしって</u>　います。",
+      "instruction": "問題2 _____の言葉を漢字で書くとき、最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "徒って"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "歩って"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "走って"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "捗って"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：天气好的日子，我都跑到车站。\n①徒って：首字不表示跑。②歩って：「歩く（あるく）：走路」的て形是「歩いて（あるいて）」。③走って（はしって）：跑，是走る（はしる）的て形。&#9315;捗って（はかどって）：进展顺利。"
+      ],
+      "sourceQuestionNumber": 12,
+      "sourceId": 216920646764102
+    },
+    {
+      "id": "imported:202412:N4:1:156433178335663:13",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "この　レストランには　日本語の　（　）しか　ないので、どんな　りょうりか　わかりません。",
+      "instruction": "問題3 （　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "レシート"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "アルバム"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "チップ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "メニュー"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：这家餐厅只有日文菜单，所以我不知道都是什么菜。\n①レシート：购物小票。②アルバム：相册。③チップ：小费。&#9315;メニュー：菜单。能让客人知道有些什么菜的是菜单。"
+      ],
+      "sourceQuestionNumber": 13,
+      "sourceId": 156433178335663
+    },
+    {
+      "id": "imported:202412:N4:1:30823752425922:14",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "テストが　あるので、じゅぎょうで　ならった　ことばを　（　）します。",
+      "instruction": "問題3 （　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "よしゅう"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ふくしゅう"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "けんがく"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "けんぶつ"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "句意：因为要考试，所以要复习课上学过的词。\n①予習（よしゅう）：预习。②復習（ふくしゅう）：复习。③見学（けんがく）：参观学习。&#9315;見物（けんぶつ）：观赏。「ならった」说明这些词已经学过。"
+      ],
+      "sourceQuestionNumber": 14,
+      "sourceId": 30823752425922
+    },
+    {
+      "id": "imported:202412:N4:1:168675215578172:15",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "その　まどは　われて　いて　あぶないので、（　）ください。",
+      "instruction": "問題3 （　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "つかまえないで"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "なげないで"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "さわらないで"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "つつまないで"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：那扇窗户破了，很危险，请不要碰。\n①捕まえないで（つかまえないで）：别抓住。②投げないで（なげないで）：别扔。③触らないで（さわらないで）：别碰。&#9315;包まないで（つつまないで）：别包起来。碎玻璃有割伤人的危险。"
+      ],
+      "sourceQuestionNumber": 15,
+      "sourceId": 168675215578172
+    },
+    {
+      "id": "imported:202412:N4:1:276429473548721:16",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "わたしと　おとうとは、あそんで　いる　ときに　（　）を　して、母に　しかられました。",
+      "instruction": "問題3 （　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "けんか"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "そうだん"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "かいわ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "あいさつ"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：我和弟弟玩的时候吵了架，被妈妈批评了。\n①喧嘩（けんか）：吵架、打架。②相談（そうだん）：商量。③会話（かいわ）：交谈。&#9315;挨拶（あいさつ）：打招呼。①能解释两人为什么挨训。"
+      ],
+      "sourceQuestionNumber": 16,
+      "sourceId": 276429473548721
+    },
+    {
+      "id": "imported:202412:N4:1:119927796889556:17",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "こんばん　どこで　しょくじを　するか　（　）。",
+      "instruction": "問題3 （　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "きめましょう"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "はいりましょう"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "はらいましょう"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "さそいましょう"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：我们决定一下今晚去哪儿吃饭吧。\n①決めましょう（きめましょう）：决定吧。②入りましょう（はいりましょう）：进去吧。③払いましょう（はらいましょう）：付钱吧。&#9315;誘いましょう（さそいましょう）：邀请吧。「どこで…するか」是要决定的事情。"
+      ],
+      "sourceQuestionNumber": 17,
+      "sourceId": 119927796889556
+    },
+    {
+      "id": "imported:202412:N4:1:197661615907831:18",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "いいと　おもうか、よくないと　おもうか、じぶんの　いけんを　（　）言って　ください。",
+      "instruction": "問題3 （　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "たいてい"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ちょうど"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "はっきり"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "けっこう"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：你觉得好还是不好？请把自己的意见说清楚。\n①大抵（たいてい）：通常。②ちょうど：恰好。③はっきり：清楚、明确。&#9315;結構（けっこう）：相当。「はっきり言う」指明确表态。"
+      ],
+      "sourceQuestionNumber": 18,
+      "sourceId": 197661615907831
+    },
+    {
+      "id": "imported:202412:N4:1:255864356059200:19",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "となりの　うちの　犬は　とても　大きいので、ちょっと　（　）です。",
+      "instruction": "問題3 （　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "ぬるい"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "こわい"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "かゆい"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ひどい"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "句意：邻居家的狗很大，我有点害怕。\n①温い（ぬるい）：温吞、不够热。②怖い（こわい）：害怕、可怕。③痒い（かゆい）：痒。&#9315;酷い（ひどい）：过分、糟糕。狗的体型使说话人感到害怕。"
+      ],
+      "sourceQuestionNumber": 19,
+      "sourceId": 255864356059200
+    },
+    {
+      "id": "imported:202412:N4:1:109877840703231:20",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "その　日は　（　）が　わるいので、行けません。",
+      "instruction": "問題3 （　　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "りゆう"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "かんけい"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "きょうみ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "つごう"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：那天我不方便，所以去不了。\n①理由（りゆう）：理由。②関係（かんけい）：关系。③興味（きょうみ）：兴趣。&#9315;都合（つごう）：时间或安排上的方便与否。「都合が悪い」表示时间不合适或不方便。"
+      ],
+      "sourceQuestionNumber": 20,
+      "sourceId": 109877840703231
+    },
+    {
+      "id": "imported:202412:N4:1:146927706563958:21",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "<u>これは　とても　だいじな　ものです。</u>",
+      "instruction": "問題4 _____の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "これは　とても　よい　ものです。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "これは　とても　ゆうめいな　ものです。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "これは　とても　たかい　ものです。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "これは　とても　たいせつな　ものです。"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：这是很重要的东西。\n①良い（よい）：好。②有名（ゆうめい）：有名。③高い（たかい）：这里指贵。&#9315;大切（たいせつ）：重要、珍贵，与大事（だいじ）意思相近。"
+      ],
+      "sourceQuestionNumber": 21,
+      "sourceId": 146927706563958
+    },
+    {
+      "id": "imported:202412:N4:1:201629239141777:22",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "<u>そふは　よろこんで　いました。</u>",
+      "instruction": "問題4 _____の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "そふは　げんきそうでした。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "そふは　うれしそうでした。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "そふは　いそがしそうでした。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "そふは　つまらなそうでした。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "句意：祖父当时很高兴。\n①元気そう（げんきそう）：看起来有精神。②嬉しそう（うれしそう）：看起来高兴。③忙しそう（いそがしそう）：看起来忙。&#9315;つまらなそう：看起来无聊。②与喜んでいました（よろこんでいました）：当时很高兴，对应。"
+      ],
+      "sourceQuestionNumber": 22,
+      "sourceId": 201629239141777
+    },
+    {
+      "id": "imported:202412:N4:1:217317361060358:23",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "<u>あすの　ほうが　いいです。</u>",
+      "instruction": "問題4 _____の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "あしたの　ほうが　いいです。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "あさっての　ほうが　いいです。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ひるの　ほうが　いいです。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "よるの　ほうが　いいです。"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：明天更合适。\n①明日（あした）：明天，与明日（あす）意思相同。②明後日（あさって）：后天。③昼（ひる）：白天、中午。&#9315;夜（よる）：晚上。"
+      ],
+      "sourceQuestionNumber": 23,
+      "sourceId": 217317361060358
+    },
+    {
+      "id": "imported:202412:N4:1:270757791734492:24",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "<u>たなかさんに　おれいを　言いました。</u>",
+      "instruction": "問題4 _____の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "たなかさんに　「おめでとう」と　言いました。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "たなかさんに　「ごめんなさい」と　言いました。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "たなかさんに　「ありがとう」と　言いました。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "たなかさんに　「はじめまして」と　言いました。"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：我向田中道了谢。\n①おめでとう：恭喜。②ごめんなさい：对不起。③ありがとう：谢谢。&#9315;はじめまして：初次见面。「お礼（おれい）を言う」就是道谢。"
+      ],
+      "sourceQuestionNumber": 24,
+      "sourceId": 270757791734492
+    },
+    {
+      "id": "imported:202412:N4:1:12317816339595:25",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "こしょう",
+      "instruction": "問題5 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "この　せんたくきは　<u>こしょう</u>して　いますから、つかえません。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "めがねを　おとしたら、<u>こしょう</u>しました。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "子どもの　シャツが　<u>こしょう</u>したので、なおしました。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "食べすぎて、おなかを　<u>こしょう</u>して　しまいました。"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：这台洗衣机坏了，不能用。\n故障（こしょう）：机器或设备不能正常运转。①洗濯機（せんたくき）：洗衣机，符合用法。②眼镜摔坏用壊れる（こわれる）：损坏。③衬衫破了用破れる（やぶれる）：破裂。&#9315;吃坏肚子用おなかを壊す（こわす）。"
+      ],
+      "sourceQuestionNumber": 25,
+      "sourceId": 12317816339595
+    },
+    {
+      "id": "imported:202412:N4:1:259232847279436:26",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "けしき",
+      "instruction": "問題5 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "この　たてものは、<u>けしき</u>は　ふるいですが、中は　きれいです。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "この　店の　ケーキは　おいしくて　<u>けしき</u>も　かわいいです。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "この　まちは　山も　うみも　あって、<u>けしき</u>が　きれいです。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "きむらさんの　きょうだいは　<u>けしき</u>が　にて　います。"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：这座城镇有山有海，风景很美。\n景色（けしき）：风景。①建筑外观和②蛋糕外表可用見た目（みため）：外观。③山（やま）和海（うみ）构成自然景色。&#9315;兄弟姐妹长相像，可说顔（かお）が似て（にて）います。"
+      ],
+      "sourceQuestionNumber": 26,
+      "sourceId": 259232847279436
+    },
+    {
+      "id": "imported:202412:N4:1:70797245771787:27",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "そだてる",
+      "instruction": "問題5 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "この　ほんだなは　じぶんで　<u>そだてました</u>。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "休みの　日は　よく　子どもと　ケーキを　<u>そだてます</u>。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "としょかんで　じゅぎょうの　しゅくだいの　レポートを　<u>そだてます</u>。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "わたしは　にわで　いろいろな　花を　<u>そだてて</u>　います。"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：我在院子里种着各种花。\n育てる（そだてる）：养育、栽培。①制作书架和②做蛋糕用作る（つくる）。③写报告用書く（かく）。&#9315;花を育てる（はなをそだてる）：种花、培育花卉。"
+      ],
+      "sourceQuestionNumber": 27,
+      "sourceId": 70797245771787
+    },
+    {
+      "id": "imported:202412:N4:1:264896329988926:28",
+      "level": "N4",
+      "category": "词汇",
+      "prompt": "ざあざあ",
+      "instruction": "問題5 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "外は　かぜが　<u>ざあざあ</u>　ふいて　いて、うるさいです。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "今日は　雨が　<u>ざあざあ</u>　ふって　いるので、出かけたくないです。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "こうえんで　<u>ざあざあ</u>　さわいで　いる　人たちが　います。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "さとうさんの　話を　聞いて、みんな　<u>ざあざあ</u>　わらいました。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "句意：今天大雨哗哗地下，我不想出门。\nざあざあ：形容大雨或大量流水的哗哗声。①風（かぜ）：风，常用びゅうびゅう。②雨（あめ）がざあざあ降る（ふる）：雨下得很大。③騒ぐ（さわぐ）：吵闹。&#9315;笑う（わらう）：笑。人声和笑声均不合此拟声词。"
+      ],
+      "sourceQuestionNumber": 28,
+      "sourceId": 264896329988926
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "f92748c8b665a030e3159c83db31ac1e9946503ef052e884e010dd749b6f412c",
+    "examId": "HBTysGfAkA",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:202412:N4:1:38395753868923:1",
+        "objectId": "dtqxDhaPhT",
+        "identity": "202412N4010101001*01",
+        "globalQuestionNumber": 1,
+        "sectionId": "M6obviwEW1",
+        "questionType": 11
+      },
+      {
+        "id": "imported:202412:N4:1:117043408056830:2",
+        "objectId": "rJ9B4U4lNP",
+        "identity": "202412N4010101002*02",
+        "globalQuestionNumber": 2,
+        "sectionId": "M6obviwEW1",
+        "questionType": 11
+      },
+      {
+        "id": "imported:202412:N4:1:73098133384534:3",
+        "objectId": "GqpSDMAZF4",
+        "identity": "202412N4010101003*03",
+        "globalQuestionNumber": 3,
+        "sectionId": "M6obviwEW1",
+        "questionType": 11
+      },
+      {
+        "id": "imported:202412:N4:1:31001712333890:4",
+        "objectId": "yCKiEjvIjD",
+        "identity": "202412N4010101004*04",
+        "globalQuestionNumber": 4,
+        "sectionId": "M6obviwEW1",
+        "questionType": 11
+      },
+      {
+        "id": "imported:202412:N4:1:110805630084332:5",
+        "objectId": "RyjYZeKesP",
+        "identity": "202412N4010101005*05",
+        "globalQuestionNumber": 5,
+        "sectionId": "M6obviwEW1",
+        "questionType": 11
+      },
+      {
+        "id": "imported:202412:N4:1:176268759943430:6",
+        "objectId": "PVYV15fHNW",
+        "identity": "202412N4010101006*06",
+        "globalQuestionNumber": 6,
+        "sectionId": "M6obviwEW1",
+        "questionType": 11
+      },
+      {
+        "id": "imported:202412:N4:1:45445046035077:7",
+        "objectId": "AOPfBDvpI0",
+        "identity": "202412N4010101007*07",
+        "globalQuestionNumber": 7,
+        "sectionId": "M6obviwEW1",
+        "questionType": 11
+      },
+      {
+        "id": "imported:202412:N4:1:87603708493471:8",
+        "objectId": "ZmXWZ3bzOo",
+        "identity": "202412N4010102008*08",
+        "globalQuestionNumber": 8,
+        "sectionId": "taRWAG3bpZ",
+        "questionType": 12
+      },
+      {
+        "id": "imported:202412:N4:1:79903260919400:9",
+        "objectId": "uOaHmnqEip",
+        "identity": "202412N4010102009*09",
+        "globalQuestionNumber": 9,
+        "sectionId": "taRWAG3bpZ",
+        "questionType": 12
+      },
+      {
+        "id": "imported:202412:N4:1:158072316190565:10",
+        "objectId": "NZEmxmoEPG",
+        "identity": "202412N4010102010*10",
+        "globalQuestionNumber": 10,
+        "sectionId": "taRWAG3bpZ",
+        "questionType": 12
+      },
+      {
+        "id": "imported:202412:N4:1:133036077640435:11",
+        "objectId": "O8H2LHW3BM",
+        "identity": "202412N4010102011*11",
+        "globalQuestionNumber": 11,
+        "sectionId": "taRWAG3bpZ",
+        "questionType": 12
+      },
+      {
+        "id": "imported:202412:N4:1:216920646764102:12",
+        "objectId": "tkY50Zl7ws",
+        "identity": "202412N4010102012*12",
+        "globalQuestionNumber": 12,
+        "sectionId": "taRWAG3bpZ",
+        "questionType": 12
+      },
+      {
+        "id": "imported:202412:N4:1:156433178335663:13",
+        "objectId": "XGzOqZ59Ox",
+        "identity": "202412N4010104013*13",
+        "globalQuestionNumber": 13,
+        "sectionId": "Qj99CqFESn",
+        "questionType": 14
+      },
+      {
+        "id": "imported:202412:N4:1:30823752425922:14",
+        "objectId": "zeXeAbwKCt",
+        "identity": "202412N4010104014*14",
+        "globalQuestionNumber": 14,
+        "sectionId": "Qj99CqFESn",
+        "questionType": 14
+      },
+      {
+        "id": "imported:202412:N4:1:168675215578172:15",
+        "objectId": "eK0JX5QXHi",
+        "identity": "202412N4010104015*15",
+        "globalQuestionNumber": 15,
+        "sectionId": "Qj99CqFESn",
+        "questionType": 14
+      },
+      {
+        "id": "imported:202412:N4:1:276429473548721:16",
+        "objectId": "94Dic5Ffkw",
+        "identity": "202412N4010104016*16",
+        "globalQuestionNumber": 16,
+        "sectionId": "Qj99CqFESn",
+        "questionType": 14
+      },
+      {
+        "id": "imported:202412:N4:1:119927796889556:17",
+        "objectId": "dH8iRyTOfp",
+        "identity": "202412N4010104017*17",
+        "globalQuestionNumber": 17,
+        "sectionId": "Qj99CqFESn",
+        "questionType": 14
+      },
+      {
+        "id": "imported:202412:N4:1:197661615907831:18",
+        "objectId": "FFzg9F8CqH",
+        "identity": "202412N4010104018*18",
+        "globalQuestionNumber": 18,
+        "sectionId": "Qj99CqFESn",
+        "questionType": 14
+      },
+      {
+        "id": "imported:202412:N4:1:255864356059200:19",
+        "objectId": "rhG7KKffhF",
+        "identity": "202412N4010104019*19",
+        "globalQuestionNumber": 19,
+        "sectionId": "Qj99CqFESn",
+        "questionType": 14
+      },
+      {
+        "id": "imported:202412:N4:1:109877840703231:20",
+        "objectId": "fOXF1ev2cR",
+        "identity": "202412N4010104020*20",
+        "globalQuestionNumber": 20,
+        "sectionId": "Qj99CqFESn",
+        "questionType": 14
+      },
+      {
+        "id": "imported:202412:N4:1:146927706563958:21",
+        "objectId": "urmnG5mJ4Z",
+        "identity": "202412N4010105021*21",
+        "globalQuestionNumber": 21,
+        "sectionId": "ykAZn4EXBb",
+        "questionType": 15
+      },
+      {
+        "id": "imported:202412:N4:1:201629239141777:22",
+        "objectId": "gbYVZUzdBP",
+        "identity": "202412N4010105022*22",
+        "globalQuestionNumber": 22,
+        "sectionId": "ykAZn4EXBb",
+        "questionType": 15
+      },
+      {
+        "id": "imported:202412:N4:1:217317361060358:23",
+        "objectId": "MWUBAln5U9",
+        "identity": "202412N4010105023*23",
+        "globalQuestionNumber": 23,
+        "sectionId": "ykAZn4EXBb",
+        "questionType": 15
+      },
+      {
+        "id": "imported:202412:N4:1:270757791734492:24",
+        "objectId": "Njl4xiz8X1",
+        "identity": "202412N4010105024*24",
+        "globalQuestionNumber": 24,
+        "sectionId": "ykAZn4EXBb",
+        "questionType": 15
+      },
+      {
+        "id": "imported:202412:N4:1:12317816339595:25",
+        "objectId": "fbv3IXaQIG",
+        "identity": "202412N4010106025*25",
+        "globalQuestionNumber": 25,
+        "sectionId": "ktCYlgmKwp",
+        "questionType": 16
+      },
+      {
+        "id": "imported:202412:N4:1:259232847279436:26",
+        "objectId": "aVbGYQHzw0",
+        "identity": "202412N4010106026*26",
+        "globalQuestionNumber": 26,
+        "sectionId": "ktCYlgmKwp",
+        "questionType": 16
+      },
+      {
+        "id": "imported:202412:N4:1:70797245771787:27",
+        "objectId": "INKkyGnNi5",
+        "identity": "202412N4010106027*27",
+        "globalQuestionNumber": 27,
+        "sectionId": "ktCYlgmKwp",
+        "questionType": 16
+      },
+      {
+        "id": "imported:202412:N4:1:264896329988926:28",
+        "objectId": "VvYBYGi4fQ",
+        "identity": "202412N4010106028*28",
+        "globalQuestionNumber": 28,
+        "sectionId": "ktCYlgmKwp",
+        "questionType": 16
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 28,
+    "containers": 0
+  }
+}

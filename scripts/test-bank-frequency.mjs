@@ -5,6 +5,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { gunzipSync } from 'node:zlib';
 import kuromoji from 'kuromoji';
+import { assertProductionQuestions } from './frequency-test-data.mjs';
 import { createFrequencyBuilder, frequencyMetadata, frequencySubtype, frequencyText, listeningTranscript, queryFrequency, parseFrequencyFilters, defaultFrequencyFilters, parseFrequencyDetailOptions, FrequencyInputError } from '../src/lib/bank-frequency.mjs';
 import { annotateFrequencyCorpus } from '../src/lib/frequency-definitions.mjs';
 import { grammarExpressions, connectiveExpressions } from '../src/lib/frequency-lexicon.mjs';
@@ -24,18 +25,6 @@ const question = (id, overrides = {}) => ({ id, source: 'imported', period: '202
 const build = questions => { const builder = createFrequencyBuilder(text => tokenizer.tokenize(text), {trustedWords: new Set(['ぎじゅつ'])}); questions.forEach(q => builder.addQuestion(q)); return builder.finish('fixture'); };
 const query = (corpus, overrides = {}) => queryFrequency(corpus, { ...defaultFrequencyFilters, ...overrides });
 const find = (corpus, label, overrides = {}) => query(corpus, { q: label, size: 100, ...overrides }).rows.find(row => row.label === label);
-
-function productionImportedIds(){
-  const manifest=JSON.parse(fs.readFileSync(new URL('../src/data/imported-bank/index.json',import.meta.url)));
-  const ids=new Set();
-  for(const group of manifest.groups){
-    const bank=JSON.parse(fs.readFileSync(new URL(`../src/data/imported-bank/questions/${group.file}`,import.meta.url)));
-    for(const question of [...bank.questions,...bank.unavailable])ids.add(question.id);
-  }
-  const transcripts=JSON.parse(fs.readFileSync(new URL('../src/data/frequency-listening/index.json',import.meta.url)));
-  for(const group of transcripts.groups)for(const question of JSON.parse(fs.readFileSync(new URL(`../src/data/frequency-listening/exams/${group.file}`,import.meta.url))).questions)ids.add(question.id);
-  return ids;
-}
 
 test('katakana filtering recognizes full/half-width headwords but excludes kanji with katakana aliases, preserving grammatical POS', () => {
   const terms = [
@@ -208,8 +197,7 @@ test('query validation rejects malformed, incompatible and unbounded input', () 
 test('the production corpus covers every available and unavailable question plus originals with valid postings', () => {
   const c = JSON.parse(gunzipSync(fs.readFileSync(new URL('../src/data/bank-frequency/corpus.json.gz', import.meta.url))));
   const meta = JSON.parse(fs.readFileSync(new URL('../src/data/bank-frequency/manifest.json', import.meta.url)));
-  const expectedIds=productionImportedIds();
-  assert.equal(c.questions.length,expectedIds.size+90);assert.deepEqual(new Set(c.questions.filter(q=>q[1]==='imported').map(q=>q[0])),expectedIds);
+  assertProductionQuestions(c);
   assert.equal(new Set(c.questions.map(q => q[0])).size, c.questions.length);
   assert.equal(c.revision, meta.revision); assert.equal(c.summary.questions, meta.summary.questions);
   for (const [field, ids, counts] of c.units) {
@@ -346,6 +334,24 @@ test('official item categories distinguish N2 word formation from context and re
   ]) assert.deepEqual(expected.map((_, i) => type(level, '阅读', start + i).id), expected.map(name => `reading-${name}`));
   assert.equal(type('N1', '阅读', 8).id, type('N2', '阅读', 10).id);
   assert.equal(frequencySubtype(question('unknown', {source:'original', instruction:'', prompt:'これは例です。'})).id, 'reading-other');
+});
+
+test('N4 and N5 grammar filters distinguish similar kana instructions by problem number', () => {
+  const instructions = [
+    ['choice', '問題１ （　）に　なにを　いれますか。'],
+    ['order', '問題２ ★に　はいる　ものは　どれですか。'],
+    ['passage', '問題３ （14）から（17）に　何を　入れますか。'],
+  ];
+  const levels = ['N4', 'N5'];
+  const c = build(levels.flatMap(level => instructions.map(([type, instruction]) =>
+    question(`${level}-${type}`, { level, category: '语法', instruction, prompt: '学生。' }))));
+  const metadata = frequencyMetadata(c);
+  assert.deepEqual(metadata.levels, levels);
+  for (const level of levels) for (const [type] of instructions) {
+    const filters = parseFrequencyFilters(new URLSearchParams({ level, category: 'grammar', subtype: `grammar-${type}` }), metadata);
+    const result = queryFrequency(c, filters, find(c, '学生').id);
+    assert.deepEqual(result.detail.examples.map(row => row.id), [`${level}-${type}`]);
+  }
 });
 
 test('official listening categories respect N1/N2 versus N3/N4/N5 differences', () => {
@@ -553,7 +559,8 @@ test('grammar and idiom levels use whole expressions, support ungraded, and neve
 test('the rebuilt production index excludes audited artifacts from every query and retains aligned sourced expression grades', () => {
   const c=JSON.parse(gunzipSync(fs.readFileSync(new URL('../src/data/bank-frequency/corpus.json.gz',import.meta.url))));
   const report=JSON.parse(fs.readFileSync(new URL('../src/data/bank-frequency/quality-report.json',import.meta.url)));
-  assert.ok(report.excludedTerms>500);assert.equal(c.summary.questions,productionImportedIds().size+90);assert.equal(c.terms.length,c.definitions.length);assert.equal(c.terms.length,c.referenceLevels.length);
+  assertProductionQuestions(c);
+  assert.ok(report.excludedTerms>500);assert.equal(c.terms.length,c.definitions.length);assert.equal(c.terms.length,c.referenceLevels.length);
   for(const label of ['!」「〇〇',')〇〇','々:','々(','ージー','ード','イペント','昭夫','遍い','しげい'])assert.equal(c.terms.some(row=>row[0]===label),false,label);
   assert.ok(c.terms.some(row=>row[0]==='Tシャツ'));assert.ok(c.terms.some(row=>row[0]==='雲'));
   for(const level of ['N1','N2','N3','N4','N5'])assert.ok(query(c,{kind:'grammar',grade:level}).total>0,level);

@@ -1,0 +1,525 @@
+{
+  "version": 1,
+  "sourceFile": "N4_2010年7月_WAQATJ0E60.json",
+  "period": "201007",
+  "level": "N4",
+  "type": "reading",
+  "questions": [
+    {
+      "id": "imported:201007:N4:3:19564955126034:26",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "これを読んで、山川さんが何をしなければならないか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（１）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">会社の山川さんの机の上に、この手紙があります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">山川さん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　さくらデパートのヨウさんから電話がありました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　山川さんが送ったファックスについて、質問があるそうです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　ヨウさんに電話をしてください（01－3333－2323）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　2時までは会議なので、電話に出られないそうです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">田中</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">8月２４日１２：５０</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "2時までにヨウさんに電話をします。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2時までにヨウさんにファックスを送ります。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "2時すぎにヨウさんに電話をします。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "2時すぎにヨウさんにファックスを送ります。"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解：3  解析：读完这封信之后，山川先生必须要做什么？\n3根据最后两句可知，山川先生需要给ヨウさん打电话，而ヨウさん下午两点之前一直在开会，没法接电话，所以山川先生需要在下午两点之后再给ヨウさん打电话。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（１）</p><p class=\"moj-trans\">公司的山川先生桌子上有这样一封信。</p><p class=\"moj-trans\">山川先生</p><p class=\"moj-trans\">樱花百货的杨先生来电话了。</p><p class=\"moj-trans\">对于您发来的传真，他有问题想问。</p><p class=\"moj-trans\">请您给杨先生回电话(01 - 3333 - 2323)。</p><p class=\"moj-trans\">他说自己有会议，会在两点结束，在这之前他无法接电话。</p><p class=\"moj-trans\">田中</p><p class=\"moj-trans\">8月24日12:50</p>"
+      ],
+      "sourceQuestionNumber": 26,
+      "sourceId": 19564955126034
+    },
+    {
+      "id": "imported:201007:N4:3:43925709404400:27",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "ジョンさんはアリさんに何を頼みましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（２）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これは、大学の友だちからアリさんに届いたメールです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">アリさん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　こんばんは。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　風邪をひいてしまったようで、熱があります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　明日の朝、病院に行ってから大学に行くので、午前中の授業は休みます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　すみませんが、先生に伝えてください。それから、あとで授業のノートを貸してくれませんか。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　よろしくお願いします。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">ジョン</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "病気になったので、家に来てほしい"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "明日の朝、一緒に病院に行ってほしい"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "先生に午前の授業に遅れると伝えてほしい"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "明日の授業のノートを貸してほしい"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4  解析：ジョンさん拜托アリさん做什么？\n4根据邮件内容可知，ジョン感冒发烧，明天上午的课去不了，于是拜托アリ明天转告老师，并且希望アリ把笔记本借给他。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（２）</p><p class=\"moj-trans\">下文是大学的朋友发给阿里的邮件。</p><p class=\"moj-trans\">阿里</p><p class=\"moj-trans\">晚上好。</p><p class=\"moj-trans\">我好像感冒了，发烧了。</p><p class=\"moj-trans\">明天早上我要去医院再去学校，所以上午的课请假不去了。</p><p class=\"moj-trans\">能麻烦你帮我转告老师吗？还有，之后能把上课的笔记借给我吗?</p><p class=\"moj-trans\">拜托你了。</p><p class=\"moj-trans\">约翰</p>"
+      ],
+      "sourceQuestionNumber": 27,
+      "sourceId": 43925709404400
+    },
+    {
+      "id": "imported:201007:N4:3:155912839477933:28",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "今朝、何をしましたか。<br>",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　（３）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　今朝は早く起きたので、一人で散歩に出かけました。時々座って休みながら、川の近くを1時間くらい歩きました。犬と散歩している人やジョギングをしている人に、たくさん会いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　家に帰ってから、朝ご飯を食べました。朝ご飯は、散歩の途中で買ったパンと、家にあった牛乳とヨーグルトです。昨日友達からもらったりんごも食べました。おなかがすいていたので、とてもおいしかったです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　朝、散歩すると、とても気持ちがいいです。</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "川の近くを一人で歩きました。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "川の近くで1時間座っていました"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "川の近くを犬とジョギングしました。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "川の近くで朝ご飯を食べました"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解：1 解析：（作者）今天早上做了什么？\n1根据第一段内容可知，（作者）今早一个人出去散步，边走边休息，沿着河边走了1个小时左右，途中还遇到了牵着狗散步的人和慢跑的人。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（３）</p><p class=\"moj-trans\">因为我今天起得早，所以独自去散步了。我在河边漫步了一小时左右，时不时坐下来歇息一会儿。我遇到了很多遛狗和慢跑的人。</p><p class=\"moj-trans\">回家之后，我吃了早饭。早饭是散步途中买的面包和家里的牛奶和酸奶。我还吃了昨天朋友给我的苹果。因为肚子饿了，所以觉得非常好吃。</p><p class=\"moj-trans\">早上起来散散步，心情就会很好。</p>"
+      ],
+      "sourceQuestionNumber": 28,
+      "sourceId": 155912839477933
+    },
+    {
+      "id": "imported:201007:N4:3:43927102631991:29",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "次の中で、朝ご飯の時に飲んだり、食べたりしたものは、どれですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　（３）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　今朝は早く起きたので、一人で散歩に出かけました。時々座って休みながら、川の近くを1時間くらい歩きました。犬と散歩している人やジョギングをしている人に、たくさん会いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　家に帰ってから、朝ご飯を食べました。朝ご飯は、散歩の途中で買ったパンと、家にあった牛乳とヨーグルトです。昨日友達からもらったりんごも食べました。おなかがすいていたので、とてもおいしかったです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　朝、散歩すると、とても気持ちがいいです。</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "昨日もらったりんご"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "自分で作ったパン"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "今朝買ったヨーグルト"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "散歩の時に買った牛乳"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解：1  解析：下面哪项是早饭时吃（喝）过的东西？\n1根据第二段内容可知，（作者）早饭吃过的东西有：今早散步时买的面包、家里的牛奶和酸奶、朋友昨天给的苹果。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（３）</p><p class=\"moj-trans\">因为我今天起得早，所以独自去散步了。我在河边漫步了一小时左右，时不时坐下来歇息一会儿。我遇到了很多遛狗和慢跑的人。</p><p class=\"moj-trans\">回家之后，我吃了早饭。早饭是散步途中买的面包和家里的牛奶和酸奶。我还吃了昨天朋友给我的苹果。因为肚子饿了，所以觉得非常好吃。</p><p class=\"moj-trans\">早上起来散散步，心情就会很好。</p>"
+      ],
+      "sourceQuestionNumber": 29,
+      "sourceId": 43927102631991
+    },
+    {
+      "id": "imported:201007:N4:3:56345319491211:30",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "<u>①一日がとても短いと思いました</u>とありますが、そうしてですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これは、休みのアルバイトの経験を書いたヤンさんの作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">休みのアルバイト</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">ヤンミン</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\"><u></u>　わたしは夏休みに、一週間に三日、本屋でアルバイトをしました。とても広い店でお客さんもおおぜい来ました。初めてのころは本の場所を覚えたり、並べ方を教えてもらったり、することがたくさんあって大変でしたから、①<u>一日がとても短いと思いました</u>。だんだん慣れましたが、失敗もありました。お客さんに「袋に入れましょうか。」と聞くと、②<u>「いいです。」</u>と言われました。わたしは「入れたほうがいいです。」という意味だと思って、本を袋に入れましたが、違いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　また、ペットの本をさがしているお客さんを、③<u>家具の本のところへ案内してしまった</u>こともありました。ペットがベッドと聞こえたのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　アルバイトを始めて一か月になるころ、店のみんなに「よくがんばっていますね」と言ってもらって、とてもうれしかったです。お客さんへのサービスのしかたも知ることができました。学校では勉強できない、よい経験ができました。いちばんうれしかったのは、自分で働いてお金をもらったことです。アルバイトをして、働くことの大変さ、お金の大切さを知りました。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "夏休みに一週間アルバイトをしたから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "お客様を接待のは大変だったから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "まだ仕事に慣れなかったから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "一日中、ずっと本や雑誌を並べていたから"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解：3\n译文：①处作者为什么“觉得一天的时间很短“？\n解析：\n原因从句（から前的内容）：“初めてのころ…することがたくさんあって大変でした”明确说明了感到“一天很短”的直接原因是：刚开始时，事情非常多、很辛苦。\n事情多的具体内容：“本の場所を覚えたり、並べ方を教えてもらったり”\n这里列举了“事情”的具体例子：记忆图书位置 和 学习（被教导）摆放方法。这两个例子共同指向一个核心状态：作为新人的学习和适应过程。\n这里“一天很短”是因为忙碌而感觉时间过得快，而忙碌的原因在于刚开始工作，还不熟悉，有很多需要学习的事情。<br>",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">下文是小杨写假期打工经历的作文。</p><p class=\"moj-trans\">假期的打工经历</p><p class=\"moj-trans\">杨敏</p><p class=\"moj-trans\">我暑假的时候，一周有三天在书店打工。书店很宽敞，店里顾客很多。刚开始的时候，要记书的位置，学习摆放方法等，要做很多事情，非常辛苦，所以我觉得一天的时间很短。后来逐渐能上手了，但有时还会犯错。我问顾客:“要装进袋子里吗？”，②顾客说“不用了”。我却以为是“放进去比较好”的意思，就把书装进了袋子里，其实搞错了。</p><p class=\"moj-trans\">还有一次，我把正在找宠物书的客人领到家具书那里。因为我把“宠物”听成了“床”。</p><p class=\"moj-trans\">开始打工一个月的时候，店里的人都夸我“很努力啊”，我非常高兴。也明白了如何为顾客提供服务。在打工的过程中，我收获了珍贵的经验，这是在学校里学不到的。最让我高兴的是，我能通过劳动挣钱了。打工让我知道了工作的辛苦和金钱的重要性。</p>"
+      ],
+      "sourceQuestionNumber": 30,
+      "sourceId": 56345319491211
+    },
+    {
+      "id": "imported:201007:N4:3:268153202985271:31",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "<u></u> お客さんの②<u>「いいです。」</u>は、どんな意味でしたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これは、休みのアルバイトの経験を書いたヤンさんの作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">休みのアルバイト</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">ヤンミン</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\"><u></u>　わたしは夏休みに、一週間に三日、本屋でアルバイトをしました。とても広い店でお客さんもおおぜい来ました。初めてのころは本の場所を覚えたり、並べ方を教えてもらったり、することがたくさんあって大変でしたから、①<u>一日がとても短いと思いました</u>。だんだん慣れましたが、失敗もありました。お客さんに「袋に入れましょうか。」と聞くと、②<u>「いいです。」</u>と言われました。わたしは「入れたほうがいいです。」という意味だと思って、本を袋に入れましたが、違いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　また、ペットの本をさがしているお客さんを、③<u>家具の本のところへ案内してしまった</u>こともありました。ペットがベッドと聞こえたのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　アルバイトを始めて一か月になるころ、店のみんなに「よくがんばっていますね」と言ってもらって、とてもうれしかったです。お客さんへのサービスのしかたも知ることができました。学校では勉強できない、よい経験ができました。いちばんうれしかったのは、自分で働いてお金をもらったことです。アルバイトをして、働くことの大変さ、お金の大切さを知りました。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "「袋が要ります」とお客様が言いました。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "「袋が要りません」とお客様が言いました。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "「袋に入れてください」とお客様が言いました。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "「自分で袋に入れます」とお客様が言いました。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2  解析：②处客人说“不用”是什么意思？\n2根据后面一句“我误解了客人的话，以为客人需要我帮忙把书装在袋子里，装完之后才发现是我弄错了”可知，客人说的“いいです”指的是不需要把书装到袋子里，即不需要袋子。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">下文是小杨写假期打工经历的作文。</p><p class=\"moj-trans\">假期的打工经历</p><p class=\"moj-trans\">杨敏</p><p class=\"moj-trans\">我暑假的时候，一周有三天在书店打工。书店很宽敞，店里顾客很多。刚开始的时候，要记书的位置，学习摆放方法等，要做很多事情，非常辛苦，所以我觉得一天的时间很短。后来逐渐能上手了，但有时还会犯错。我问顾客:“要装进袋子里吗？”，②顾客说“不用了”。我却以为是“放进去比较好”的意思，就把书装进了袋子里，其实搞错了。</p><p class=\"moj-trans\">还有一次，我把正在找宠物书的客人领到家具书那里。因为我把“宠物”听成了“床”。</p><p class=\"moj-trans\">开始打工一个月的时候，店里的人都夸我“很努力啊”，我非常高兴。也明白了如何为顾客提供服务。在打工的过程中，我收获了珍贵的经验，这是在学校里学不到的。最让我高兴的是，我能通过劳动挣钱了。打工让我知道了工作的辛苦和金钱的重要性。</p>"
+      ],
+      "sourceQuestionNumber": 31,
+      "sourceId": 268153202985271
+    },
+    {
+      "id": "imported:201007:N4:3:133390710405427:32",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "<u></u>③<u>家具の本のところへ案内してしまった</u>とありますが、どうしてですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これは、休みのアルバイトの経験を書いたヤンさんの作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">休みのアルバイト</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">ヤンミン</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\"><u></u>　わたしは夏休みに、一週間に三日、本屋でアルバイトをしました。とても広い店でお客さんもおおぜい来ました。初めてのころは本の場所を覚えたり、並べ方を教えてもらったり、することがたくさんあって大変でしたから、①<u>一日がとても短いと思いました</u>。だんだん慣れましたが、失敗もありました。お客さんに「袋に入れましょうか。」と聞くと、②<u>「いいです。」</u>と言われました。わたしは「入れたほうがいいです。」という意味だと思って、本を袋に入れましたが、違いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　また、ペットの本をさがしているお客さんを、③<u>家具の本のところへ案内してしまった</u>こともありました。ペットがベッドと聞こえたのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　アルバイトを始めて一か月になるころ、店のみんなに「よくがんばっていますね」と言ってもらって、とてもうれしかったです。お客さんへのサービスのしかたも知ることができました。学校では勉強できない、よい経験ができました。いちばんうれしかったのは、自分で働いてお金をもらったことです。アルバイトをして、働くことの大変さ、お金の大切さを知りました。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "まだお店の中がよくわからなかったから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ペットの本は家具の本の隣にあったから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "お客さんに家具の本の場所を聞かれたから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "お客さんの言った言葉を間違えて聞いたから"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4  解析：③处作者为什么“把客人带去了卖家具相关书籍的地方？”\n4根据后面一句“把宠物听成了床”可知，作者错把宠物听成了床，所以才把客人带到了卖家具相关书籍的地方。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">下文是小杨写假期打工经历的作文。</p><p class=\"moj-trans\">假期的打工经历</p><p class=\"moj-trans\">杨敏</p><p class=\"moj-trans\">我暑假的时候，一周有三天在书店打工。书店很宽敞，店里顾客很多。刚开始的时候，要记书的位置，学习摆放方法等，要做很多事情，非常辛苦，所以我觉得一天的时间很短。后来逐渐能上手了，但有时还会犯错。我问顾客:“要装进袋子里吗？”，②顾客说“不用了”。我却以为是“放进去比较好”的意思，就把书装进了袋子里，其实搞错了。</p><p class=\"moj-trans\">还有一次，我把正在找宠物书的客人领到家具书那里。因为我把“宠物”听成了“床”。</p><p class=\"moj-trans\">开始打工一个月的时候，店里的人都夸我“很努力啊”，我非常高兴。也明白了如何为顾客提供服务。在打工的过程中，我收获了珍贵的经验，这是在学校里学不到的。最让我高兴的是，我能通过劳动挣钱了。打工让我知道了工作的辛苦和金钱的重要性。</p>"
+      ],
+      "sourceQuestionNumber": 32,
+      "sourceId": 133390710405427
+    },
+    {
+      "id": "imported:201007:N4:3:270808909366959:33",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "ヤンさんがアルバイトをして、特にうれしかったことは何ですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これは、休みのアルバイトの経験を書いたヤンさんの作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">休みのアルバイト</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">ヤンミン</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\"><u></u>　わたしは夏休みに、一週間に三日、本屋でアルバイトをしました。とても広い店でお客さんもおおぜい来ました。初めてのころは本の場所を覚えたり、並べ方を教えてもらったり、することがたくさんあって大変でしたから、①<u>一日がとても短いと思いました</u>。だんだん慣れましたが、失敗もありました。お客さんに「袋に入れましょうか。」と聞くと、②<u>「いいです。」</u>と言われました。わたしは「入れたほうがいいです。」という意味だと思って、本を袋に入れましたが、違いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　また、ペットの本をさがしているお客さんを、③<u>家具の本のところへ案内してしまった</u>こともありました。ペットがベッドと聞こえたのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　アルバイトを始めて一か月になるころ、店のみんなに「よくがんばっていますね」と言ってもらって、とてもうれしかったです。お客さんへのサービスのしかたも知ることができました。学校では勉強できない、よい経験ができました。いちばんうれしかったのは、自分で働いてお金をもらったことです。アルバイトをして、働くことの大変さ、お金の大切さを知りました。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "店のみんなにほめてもらったこと"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "自分の力でお金を手に入れたこと"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "学校では習えない日本語を知ったこと"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "サービスのしかたについて勉強できたこと"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2 解析：作者觉得这次兼职中特别开心的事情是什么？\n2根据最后一段倒数第二句“いちばんうれしかったのは、自分で働いてお金をもらったことです”可知，作者觉得最开心的是通过自己的劳动赚钱。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">下文是小杨写假期打工经历的作文。</p><p class=\"moj-trans\">假期的打工经历</p><p class=\"moj-trans\">杨敏</p><p class=\"moj-trans\">我暑假的时候，一周有三天在书店打工。书店很宽敞，店里顾客很多。刚开始的时候，要记书的位置，学习摆放方法等，要做很多事情，非常辛苦，所以我觉得一天的时间很短。后来逐渐能上手了，但有时还会犯错。我问顾客:“要装进袋子里吗？”，②顾客说“不用了”。我却以为是“放进去比较好”的意思，就把书装进了袋子里，其实搞错了。</p><p class=\"moj-trans\">还有一次，我把正在找宠物书的客人领到家具书那里。因为我把“宠物”听成了“床”。</p><p class=\"moj-trans\">开始打工一个月的时候，店里的人都夸我“很努力啊”，我非常高兴。也明白了如何为顾客提供服务。在打工的过程中，我收获了珍贵的经验，这是在学校里学不到的。最让我高兴的是，我能通过劳动挣钱了。打工让我知道了工作的辛苦和金钱的重要性。</p>"
+      ],
+      "sourceQuestionNumber": 33,
+      "sourceId": 270808909366959
+    },
+    {
+      "id": "imported:201007:N4:3:209691344436605:34",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "日本語学校に通っているマリアさんは、学校が休みの日に日本の文化を習いたいと思っています。学校は土曜日と日曜日が休みです。少しでも安いほうがいいです。どの教室がいちばんいいですか。",
+      "instruction": "問題6 次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "いけ花"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "日本料理のマナー"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "着物の着付け"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "すし作り"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解：3 解析：マリア在日语学校学习，她想利用学校休息日学习日本文化。星期六和星期天是学校休息日，她想选便宜一些的教室学习。下面哪个最适合她？\n3根据表格里面的星期・时间这一栏可知，周末可以学习穿和服和做寿司，而学习穿和服是免费的，学习做寿司需要花费2000日元，所以最适合マリア的是学习穿和服。"
+      ],
+      "sourceQuestionNumber": 34,
+      "sourceId": 209691344436605,
+      "media": {
+        "images": [
+          "pic/420100734.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201007:N4:3:174745401172750:35",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "日本の大学で勉強しているアレンさんは、平日の夕方、大学の帰りに何か習いたいと思っています。大学の授業は平日5時までです。アレンさんの趣味は料理で、日本の料理を作れるようになりたいと思っています。どの教室がいちばんいいですか。",
+      "instruction": "問題6 次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "いけ花"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "日本料理のマナー"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "すし作り"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "天ぷら作り"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4  解析：アレン在日本的一所大学里学习。他希望能利用平时下午放学后的时间学点什么东西。大学课程下午五点结束。アレン的兴趣是做菜，他想要学习做日本菜。下面哪个最适合他？\n4根据表格可知，与做菜相关的有学习做寿司和炸鱼肉天妇罗，而学习做寿司是在星期天，学习炸鱼肉天妇罗在星期一和星期二的晚上，所以最适合アレン的是学习炸鱼肉天妇罗。"
+      ],
+      "sourceQuestionNumber": 35,
+      "sourceId": 174745401172750,
+      "media": {
+        "images": [
+          "pic/420100734.jpg"
+        ]
+      }
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "529c1481649efde579b9caa430bbfff16a38e8fc466bd89d203bc06064b4b0cd",
+    "examId": "WAQATJ0E60",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:201007:N4:3:19564955126034:26",
+        "objectId": "issSRy1oLD",
+        "identity": "201007N4010310061*26",
+        "globalQuestionNumber": 61,
+        "sectionId": "BYaOPJzQsP",
+        "questionType": 31,
+        "parentObjectId": "ZI4soDYVVw",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:3:43925709404400:27",
+        "objectId": "mSsVoxQYJY",
+        "identity": "201007N4010310062*27",
+        "globalQuestionNumber": 62,
+        "sectionId": "BYaOPJzQsP",
+        "questionType": 31,
+        "parentObjectId": "GGHIV7OmMO",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:3:155912839477933:28",
+        "objectId": "ZErP8iwgLH",
+        "identity": "201007N4010310063*28",
+        "globalQuestionNumber": 63,
+        "sectionId": "BYaOPJzQsP",
+        "questionType": 31,
+        "parentObjectId": "HxsxRJ3mVu",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:3:43927102631991:29",
+        "objectId": "s5b0YM6Jpm",
+        "identity": "201007N4010310064*29",
+        "globalQuestionNumber": 64,
+        "sectionId": "BYaOPJzQsP",
+        "questionType": 31,
+        "parentObjectId": "HxsxRJ3mVu",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:3:56345319491211:30",
+        "objectId": "JtQ3KaSsZH",
+        "identity": "201007N4010311065*30",
+        "globalQuestionNumber": 65,
+        "sectionId": "Mf5mB0ZIxL",
+        "questionType": 32,
+        "parentObjectId": "iCURrZWTcC",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:3:268153202985271:31",
+        "objectId": "GYTjm3v2jz",
+        "identity": "201007N4010311066*31",
+        "globalQuestionNumber": 66,
+        "sectionId": "Mf5mB0ZIxL",
+        "questionType": 32,
+        "parentObjectId": "iCURrZWTcC",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:3:133390710405427:32",
+        "objectId": "QgdTcXz29i",
+        "identity": "201007N4010311067*32",
+        "globalQuestionNumber": 67,
+        "sectionId": "Mf5mB0ZIxL",
+        "questionType": 32,
+        "parentObjectId": "iCURrZWTcC",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:3:270808909366959:33",
+        "objectId": "vmkffKMIx7",
+        "identity": "201007N4010311068*33",
+        "globalQuestionNumber": 68,
+        "sectionId": "Mf5mB0ZIxL",
+        "questionType": 32,
+        "parentObjectId": "iCURrZWTcC",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:3:209691344436605:34",
+        "objectId": "8BR1lVU0I5",
+        "identity": "201007N4010315069*34",
+        "globalQuestionNumber": 69,
+        "sectionId": "wuy2wQ4hpt",
+        "questionType": 36,
+        "parentObjectId": "JvOkgDkhps",
+        "originalInstruction": "次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+        "images": {
+          "passage": "mojitest/exams/picture/92b8b71a-d84b-4380-88eb-744f73ad1170.jpg",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/420100734.jpg",
+          "question": ""
+        }
+      },
+      {
+        "id": "imported:201007:N4:3:174745401172750:35",
+        "objectId": "90F9yUqH6b",
+        "identity": "201007N4010315070*35",
+        "globalQuestionNumber": 70,
+        "sectionId": "wuy2wQ4hpt",
+        "questionType": 36,
+        "parentObjectId": "JvOkgDkhps",
+        "originalInstruction": "次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+        "images": {
+          "passage": "mojitest/exams/picture/92b8b71a-d84b-4380-88eb-744f73ad1170.jpg",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/420100734.jpg",
+          "question": ""
+        }
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 15,
+    "containers": 5
+  }
+}

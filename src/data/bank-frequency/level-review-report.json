@@ -5875,6 +5875,893 @@
     },
     {
       "kind": "word",
+      "label": "めい",
+      "reading": "めい",
+      "levels": [
+        "N2"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1532940",
+          "levels": [
+            "N2"
+          ],
+          "sourceSpellings": [
+            "姪"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "さき",
+      "reading": "さき",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1387210",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "先",
+            "前",
+            "先き"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "てい",
+      "reading": "てい",
+      "levels": [
+        "N1"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1409160",
+          "levels": [
+            "N1"
+          ],
+          "sourceSpellings": [
+            "体",
+            "態"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "ふむ",
+      "reading": "ふむ",
+      "levels": [
+        "N4"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1450270",
+          "levels": [
+            "N4"
+          ],
+          "sourceSpellings": [
+            "踏む",
+            "履む",
+            "践む"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "はやい",
+      "reading": "はやい",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1404975",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "早い",
+            "速い"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "しょ",
+      "reading": "しょ",
+      "levels": [
+        "N1"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1344210",
+          "levels": [
+            "N1"
+          ],
+          "sourceSpellings": [
+            "諸"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "ネコ",
+      "reading": "ねこ",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1467640",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "猫"
+          ]
+        },
+        {
+          "id": "1467640",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": []
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "かんがえる",
+      "reading": "かんがえる",
+      "levels": [
+        "N4"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1281020",
+          "levels": [
+            "N4"
+          ],
+          "sourceSpellings": [
+            "考える"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "クラブ",
+      "reading": "くらぶ",
+      "levels": [
+        "N4"
+      ],
+      "method": "editorial",
+      "overridesVariant": true,
+      "reason": "Reviewed common spelling separately; rare kanji/alternate spelling grade must not be transferred to this elementary word."
+    },
+    {
+      "kind": "word",
+      "label": "びょう",
+      "reading": "びょう",
+      "levels": [
+        "N3"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1490430",
+          "levels": [
+            "N3"
+          ],
+          "sourceSpellings": [
+            "秒"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "あける",
+      "reading": "あける",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1202450",
+          "levels": [
+            "N3",
+            "N5"
+          ],
+          "sourceSpellings": [
+            "開ける",
+            "空ける",
+            "明ける"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "みせる",
+      "reading": "みせる",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1259210",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "見せる",
+            "観せる"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "まるい",
+      "reading": "まるい",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1604230",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "丸い",
+            "円い"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "あかい",
+      "reading": "あかい",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1383240",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "赤い",
+            "紅い",
+            "緋い",
+            "赭い",
+            "丹い"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "なんで",
+      "reading": "なんで",
+      "levels": [
+        "N3"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1611020",
+          "levels": [
+            "N3"
+          ],
+          "sourceSpellings": [
+            "何で"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "かぶる",
+      "reading": "かぶる",
+      "levels": [
+        "N5"
+      ],
+      "method": "word-list",
+      "evidence": "Exact spelling and reading in the supplementary reference word list."
+    },
+    {
+      "kind": "word",
+      "label": "ぜんぶ",
+      "reading": "ぜんぶ",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1396130",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "全部"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "ファクス",
+      "reading": "ふぁくす",
+      "levels": [
+        "N4"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "method": "reviewed-reading-variant",
+      "jmdictId": "1108180",
+      "referenceWord": "ファックス",
+      "referenceReading": "ファックス",
+      "source": {
+        "name": "Jonathan Waller / Tanos via Stephen Kraus; whole-word JMdict variant review",
+        "url": "https://github.com/stephenmk/yomitan-jlpt-vocab/tree/b062d4e38c4bdd0950ae1d4ec55f04b176182e03/original_data",
+        "revision": "b062d4e38c4bdd0950ae1d4ec55f04b176182e03",
+        "license": "CC BY-SA 4.0"
+      },
+      "reason": "整词人工复核：与公开词表的「ファックス／ファックス」为同一词的长音、表记或口语变体；仅此显式记录允许跨读音，不推广到同音词或其他读法。"
+    },
+    {
+      "kind": "word",
+      "label": "日本人",
+      "reading": "にっぽんじん",
+      "levels": [
+        "N5"
+      ],
+      "method": "editorial",
+      "reason": "Individually reviewed whole-word study estimate; meaning, reading and register checked."
+    },
+    {
+      "kind": "idiom",
+      "label": "よろしくお願いします",
+      "reading": "よろしくおねがいします",
+      "levels": [
+        "N5"
+      ],
+      "method": "editorial",
+      "reason": "Reviewed as a whole idiom, set phrase or established collocation; nonofficial site study estimate."
+    },
+    {
+      "kind": "idiom",
+      "label": "お腹が空く",
+      "reading": "おなかがすく",
+      "levels": [
+        "N5"
+      ],
+      "method": "editorial",
+      "reason": "Reviewed as a whole idiom, set phrase or established collocation; nonofficial site study estimate."
+    },
+    {
+      "kind": "idiom",
+      "label": "気持ちがいい",
+      "reading": "きもちがいい",
+      "levels": [
+        "N4"
+      ],
+      "method": "editorial",
+      "reason": "Reviewed as a whole idiom, set phrase or established collocation; nonofficial site study estimate."
+    },
+    {
+      "kind": "word",
+      "label": "本屋",
+      "reading": "ほんや",
+      "levels": [
+        "N5"
+      ],
+      "method": "editorial",
+      "reason": "Whole-word review of meaning, reading, register and learner prerequisites; study estimate, not an external published grade."
+    },
+    {
+      "kind": "word",
+      "label": "さがす",
+      "reading": "さがす",
+      "levels": [
+        "N4"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1593670",
+          "levels": [
+            "N2",
+            "N4"
+          ],
+          "sourceSpellings": [
+            "探す",
+            "捜す"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "作れる",
+      "reading": "つくれる",
+      "levels": [
+        "N4"
+      ],
+      "method": "editorial",
+      "reason": "Whole-word review of meaning, reading, register and learner prerequisites; study estimate, not an external published grade."
+    },
+    {
+      "kind": "word",
+      "label": "なお",
+      "reading": "なお",
+      "levels": [
+        "N3"
+      ],
+      "method": "word-list",
+      "evidence": "Exact spelling and reading in the supplementary reference word list."
+    },
+    {
+      "kind": "word",
+      "label": "書ける",
+      "reading": "かける",
+      "levels": [
+        "N4"
+      ],
+      "method": "editorial",
+      "reason": "Individually reviewed whole-word study estimate; meaning, reading and register checked."
+    },
+    {
+      "kind": "word",
+      "label": "さんぽ",
+      "reading": "さんぽ",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1303620",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "散歩",
+            "散步"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "つぎ",
+      "reading": "つぎ",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1316380",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "次"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "いちど",
+      "reading": "いちど",
+      "levels": [
+        "N4"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1576250",
+          "levels": [
+            "N4"
+          ],
+          "sourceSpellings": [
+            "一度",
+            "１度"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "ぼん",
+      "reading": "ぼん",
+      "levels": [
+        "N2"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1523700",
+          "levels": [
+            "N2"
+          ],
+          "sourceSpellings": [
+            "盆"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "たかい",
+      "reading": "たかい",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1283190",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "高い",
+            "高価い",
+            "高ーい"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "おなじ",
+      "reading": "おなじ",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1451750",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "同じ"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "エアコン",
+      "reading": "えあこん",
+      "levels": [
+        "N4"
+      ],
+      "method": "editorial",
+      "reason": "Whole-word review of meaning, reading, register and learner prerequisites; study estimate, not an external published grade."
+    },
+    {
+      "kind": "word",
+      "label": "じょうず",
+      "reading": "じょうず",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1353320",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "上手"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "さら",
+      "reading": "さら",
+      "levels": [
+        "N3"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1299680",
+          "levels": [
+            "N3"
+          ],
+          "sourceSpellings": [
+            "皿"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "あかるい",
+      "reading": "あかるい",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1532350",
+          "levels": [
+            "N1",
+            "N5"
+          ],
+          "sourceSpellings": [
+            "明るい",
+            "明い"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "くもる",
+      "reading": "くもる",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1457560",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "曇る"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "くに",
+      "reading": "くに",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1592250",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "国",
+            "邦"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "けっこん",
+      "reading": "けっこん",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1254790",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "結婚"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "おととし",
+      "reading": "おととし",
+      "levels": [
+        "N5"
+      ],
+      "method": "word-list",
+      "evidence": "Exact spelling and reading in the supplementary reference word list."
+    },
+    {
+      "kind": "word",
+      "label": "ラーメン",
+      "reading": "らーめん",
+      "levels": [
+        "N5"
+      ],
+      "method": "editorial",
+      "reason": "Individually reviewed whole-word study estimate; meaning, reading and register checked."
+    },
+    {
+      "kind": "word",
+      "label": "ほんとう",
+      "reading": "ほんとう",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1523060",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "本当",
+            "本當"
+          ]
+        },
+        {
+          "id": "1523060",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "本当",
+            "本當"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "かばん",
+      "reading": "かばん",
+      "levels": [
+        "N5"
+      ],
+      "method": "word-list",
+      "evidence": "Exact spelling and reading in the supplementary reference word list."
+    },
+    {
+      "kind": "word",
+      "label": "しょく",
+      "reading": "しょく",
+      "levels": [
+        "N3"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1357480",
+          "levels": [
+            "N3"
+          ],
+          "sourceSpellings": [
+            "職"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "きょうする",
+      "reading": "きょうする",
+      "levels": [
+        "N1"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1233550",
+          "levels": [
+            "N1"
+          ],
+          "sourceSpellings": [
+            "供する"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "ごちそうさま",
+      "reading": "ごちそうさま",
+      "levels": [
+        "N2"
+      ],
+      "method": "word-list",
+      "evidence": "Exact spelling and reading in the supplementary reference word list."
+    },
+    {
+      "kind": "word",
+      "label": "かす",
+      "reading": "かす",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1411160",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "貸す"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
       "label": "それる",
       "reading": "それる",
       "levels": [
@@ -6132,28 +7019,6 @@
     },
     {
       "kind": "word",
-      "label": "てい",
-      "reading": "てい",
-      "levels": [
-        "N1"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1409160",
-          "levels": [
-            "N1"
-          ],
-          "sourceSpellings": [
-            "体",
-            "態"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "であう",
       "reading": "であう",
       "levels": [
@@ -6226,16 +7091,6 @@
       "kind": "word",
       "label": "すなわち",
       "reading": "すなわち",
-      "levels": [
-        "N3"
-      ],
-      "method": "word-list",
-      "evidence": "Exact spelling and reading in the supplementary reference word list."
-    },
-    {
-      "kind": "word",
-      "label": "なお",
-      "reading": "なお",
       "levels": [
         "N3"
       ],
@@ -6352,16 +7207,6 @@
         }
       ],
       "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "日本人",
-      "reading": "にっぽんじん",
-      "levels": [
-        "N5"
-      ],
-      "method": "editorial",
-      "reason": "Individually reviewed whole-word study estimate; meaning, reading and register checked."
     },
     {
       "kind": "word",
@@ -7328,16 +8173,6 @@
     },
     {
       "kind": "idiom",
-      "label": "お腹が空く",
-      "reading": "おなかがすく",
-      "levels": [
-        "N5"
-      ],
-      "method": "editorial",
-      "reason": "Reviewed as a whole idiom, set phrase or established collocation; nonofficial site study estimate."
-    },
-    {
-      "kind": "idiom",
       "label": "様子を見る",
       "reading": "ようすをみる",
       "levels": [
@@ -7484,16 +8319,6 @@
     },
     {
       "kind": "word",
-      "label": "書ける",
-      "reading": "かける",
-      "levels": [
-        "N4"
-      ],
-      "method": "editorial",
-      "reason": "Individually reviewed whole-word study estimate; meaning, reading and register checked."
-    },
-    {
-      "kind": "word",
       "label": "支援",
       "reading": "しえん",
       "levels": [
@@ -7636,27 +8461,6 @@
       "evidence": "Exact spelling and reading in the supplementary reference word list."
     },
     {
-      "kind": "word",
-      "label": "つぎ",
-      "reading": "つぎ",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1316380",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "次"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
       "kind": "idiom",
       "label": "例を挙げる",
       "reading": "れいをあげる",
@@ -7685,49 +8489,6 @@
       ],
       "method": "editorial",
       "reason": "Whole-word review of meaning, reading, register and learner prerequisites; study estimate, not an external published grade."
-    },
-    {
-      "kind": "word",
-      "label": "本屋",
-      "reading": "ほんや",
-      "levels": [
-        "N5"
-      ],
-      "method": "editorial",
-      "reason": "Whole-word review of meaning, reading, register and learner prerequisites; study estimate, not an external published grade."
-    },
-    {
-      "kind": "word",
-      "label": "さき",
-      "reading": "さき",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1387210",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "先",
-            "前",
-            "先き"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "idiom",
-      "label": "よろしくお願いします",
-      "reading": "よろしくおねがいします",
-      "levels": [
-        "N5"
-      ],
-      "method": "editorial",
-      "reason": "Reviewed as a whole idiom, set phrase or established collocation; nonofficial site study estimate."
     },
     {
       "kind": "word",
@@ -7914,27 +8675,6 @@
           ],
           "sourceSpellings": [
             "免れる"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "しょ",
-      "reading": "しょ",
-      "levels": [
-        "N1"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1344210",
-          "levels": [
-            "N1"
-          ],
-          "sourceSpellings": [
-            "諸"
           ]
         }
       ],
@@ -8663,16 +9403,6 @@
     },
     {
       "kind": "word",
-      "label": "エアコン",
-      "reading": "えあこん",
-      "levels": [
-        "N4"
-      ],
-      "method": "editorial",
-      "reason": "Whole-word review of meaning, reading, register and learner prerequisites; study estimate, not an external published grade."
-    },
-    {
-      "kind": "word",
       "label": "おっしゃる",
       "reading": "おっしゃる",
       "levels": [
@@ -8722,27 +9452,6 @@
             "ことば遣い",
             "ことば使い",
             "言葉つかい"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "びょう",
-      "reading": "びょう",
-      "levels": [
-        "N3"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1490430",
-          "levels": [
-            "N3"
-          ],
-          "sourceSpellings": [
-            "秒"
           ]
         }
       ],
@@ -9038,27 +9747,6 @@
           ],
           "sourceSpellings": [
             "埋まる"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "なんで",
-      "reading": "なんで",
-      "levels": [
-        "N3"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1611020",
-          "levels": [
-            "N3"
-          ],
-          "sourceSpellings": [
-            "何で"
           ]
         }
       ],
@@ -9713,16 +10401,6 @@
       "evidence": "Exact spelling and reading in the supplementary reference word list."
     },
     {
-      "kind": "word",
-      "label": "作れる",
-      "reading": "つくれる",
-      "levels": [
-        "N4"
-      ],
-      "method": "editorial",
-      "reason": "Whole-word review of meaning, reading, register and learner prerequisites; study estimate, not an external published grade."
-    },
-    {
       "kind": "idiom",
       "label": "体を動かす",
       "reading": "からだをうごかす",
@@ -9766,29 +10444,6 @@
     },
     {
       "kind": "word",
-      "label": "さがす",
-      "reading": "さがす",
-      "levels": [
-        "N4"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1593670",
-          "levels": [
-            "N2",
-            "N4"
-          ],
-          "sourceSpellings": [
-            "探す",
-            "捜す"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "終る",
       "reading": "おわる",
       "levels": [
@@ -9796,30 +10451,6 @@
       ],
       "method": "word-list",
       "evidence": "Exact spelling and reading in the supplementary reference word list."
-    },
-    {
-      "kind": "word",
-      "label": "あける",
-      "reading": "あける",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1202450",
-          "levels": [
-            "N3",
-            "N5"
-          ],
-          "sourceSpellings": [
-            "開ける",
-            "空ける",
-            "明ける"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
     },
     {
       "kind": "word",
@@ -9877,28 +10508,6 @@
     },
     {
       "kind": "word",
-      "label": "はやい",
-      "reading": "はやい",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1404975",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "早い",
-            "速い"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "とどこおる",
       "reading": "とどこおる",
       "levels": [
@@ -9936,27 +10545,6 @@
             "呆然",
             "茫然",
             "ぼう然"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "めい",
-      "reading": "めい",
-      "levels": [
-        "N2"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1532940",
-          "levels": [
-            "N2"
-          ],
-          "sourceSpellings": [
-            "姪"
           ]
         }
       ],
@@ -11229,27 +11817,6 @@
     },
     {
       "kind": "word",
-      "label": "おなじ",
-      "reading": "おなじ",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1451750",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "同じ"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "人びと",
       "reading": "ひとびと",
       "levels": [
@@ -11310,17 +11877,6 @@
         }
       ],
       "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "クラブ",
-      "reading": "くらぶ",
-      "levels": [
-        "N4"
-      ],
-      "method": "editorial",
-      "overridesVariant": true,
-      "reason": "Reviewed common spelling separately; rare kanji/alternate spelling grade must not be transferred to this elementary word."
     },
     {
       "kind": "word",
@@ -11578,27 +12134,6 @@
           ],
           "sourceSpellings": [
             "深い"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "かす",
-      "reading": "かす",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1411160",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "貸す"
           ]
         }
       ],
@@ -12830,27 +13365,6 @@
     },
     {
       "kind": "word",
-      "label": "しょく",
-      "reading": "しょく",
-      "levels": [
-        "N3"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1357480",
-          "levels": [
-            "N3"
-          ],
-          "sourceSpellings": [
-            "職"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "向う",
       "reading": "むこう",
       "levels": [
@@ -13214,30 +13728,10 @@
     },
     {
       "kind": "word",
-      "label": "ラーメン",
-      "reading": "らーめん",
-      "levels": [
-        "N5"
-      ],
-      "method": "editorial",
-      "reason": "Individually reviewed whole-word study estimate; meaning, reading and register checked."
-    },
-    {
-      "kind": "word",
       "label": "ロウソク",
       "reading": "ろうそく",
       "levels": [
         "N2"
-      ],
-      "method": "word-list",
-      "evidence": "Exact spelling and reading in the supplementary reference word list."
-    },
-    {
-      "kind": "word",
-      "label": "かぶる",
-      "reading": "かぶる",
-      "levels": [
-        "N5"
       ],
       "method": "word-list",
       "evidence": "Exact spelling and reading in the supplementary reference word list."
@@ -13332,6 +13826,167 @@
       ],
       "method": "editorial",
       "reason": "Individually reviewed whole-word study estimate; meaning, reading and register checked."
+    },
+    {
+      "kind": "word",
+      "label": "くつ",
+      "reading": "くつ",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1246700",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "靴"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "だく",
+      "reading": "だく",
+      "levels": [
+        "N3"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "2844997",
+          "levels": [
+            "N3"
+          ],
+          "sourceSpellings": [
+            "抱く"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "こえる",
+      "reading": "こえる",
+      "levels": [
+        "N3"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1593070",
+          "levels": [
+            "N2",
+            "N3"
+          ],
+          "sourceSpellings": [
+            "越える",
+            "超える"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "とけい",
+      "reading": "とけい",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1316140",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "時計",
+            "自鳴鐘"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "中国語",
+      "reading": "ちゅうごくご",
+      "levels": [
+        "N5"
+      ],
+      "method": "editorial",
+      "reason": "Whole-word review of meaning, reading, register and learner prerequisites; study estimate, not an external published grade."
+    },
+    {
+      "kind": "word",
+      "label": "かる",
+      "reading": "かる",
+      "levels": [
+        "N3"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1209540",
+          "levels": [
+            "N3"
+          ],
+          "sourceSpellings": [
+            "刈る"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "あさって",
+      "reading": "あさって",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1584640",
+          "levels": [
+            "N1",
+            "N5"
+          ],
+          "sourceSpellings": [
+            "明後日"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "はたらき",
+      "reading": "はたらき",
+      "levels": [
+        "N3"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1451040",
+          "levels": [
+            "N3"
+          ],
+          "sourceSpellings": [
+            "働き"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
     },
     {
       "kind": "word",
@@ -14525,6 +15180,107 @@
     },
     {
       "kind": "word",
+      "label": "問",
+      "reading": "とい",
+      "levels": [
+        "N3"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1535930",
+          "levels": [
+            "N3"
+          ],
+          "sourceSpellings": [
+            "問い",
+            "問"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "ワイシャツ",
+      "reading": "わいしゃつ",
+      "levels": [
+        "N5"
+      ],
+      "method": "word-list",
+      "evidence": "Exact spelling and reading in the supplementary reference word list."
+    },
+    {
+      "kind": "word",
+      "label": "うえ",
+      "reading": "うえ",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1352130",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "上"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "のぼる",
+      "reading": "のぼる",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1352570",
+          "levels": [
+            "N2",
+            "N3",
+            "N5"
+          ],
+          "sourceSpellings": [
+            "上る",
+            "登る",
+            "昇る"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "あまり",
+      "reading": "あまり",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1584930",
+          "levels": [
+            "N3",
+            "N5"
+          ],
+          "sourceSpellings": [
+            "余り",
+            "剰り"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
       "label": "おろか",
       "reading": "おろか",
       "levels": [
@@ -14675,28 +15431,6 @@
             "呑む",
             "飮む",
             "吞む"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "いちど",
-      "reading": "いちど",
-      "levels": [
-        "N4"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1576250",
-          "levels": [
-            "N4"
-          ],
-          "sourceSpellings": [
-            "一度",
-            "１度"
           ]
         }
       ],
@@ -15268,29 +16002,6 @@
     },
     {
       "kind": "word",
-      "label": "あかるい",
-      "reading": "あかるい",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1532350",
-          "levels": [
-            "N1",
-            "N5"
-          ],
-          "sourceSpellings": [
-            "明るい",
-            "明い"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "スピーカ",
       "reading": "すぴーか",
       "levels": [
@@ -15377,27 +16088,6 @@
       ],
       "method": "editorial",
       "reason": "Reviewed as a whole idiom, set phrase or established collocation; nonofficial site study estimate."
-    },
-    {
-      "kind": "word",
-      "label": "じょうず",
-      "reading": "じょうず",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1353320",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "上手"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
     },
     {
       "kind": "word",
@@ -15543,29 +16233,6 @@
     },
     {
       "kind": "word",
-      "label": "あまり",
-      "reading": "あまり",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1584930",
-          "levels": [
-            "N3",
-            "N5"
-          ],
-          "sourceSpellings": [
-            "余り",
-            "剰り"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "もうす",
       "reading": "もうす",
       "levels": [
@@ -15680,48 +16347,6 @@
       "evidence": "Exact spelling and reading in the supplementary reference word list."
     },
     {
-      "kind": "idiom",
-      "label": "気持ちがいい",
-      "reading": "きもちがいい",
-      "levels": [
-        "N4"
-      ],
-      "method": "editorial",
-      "reason": "Reviewed as a whole idiom, set phrase or established collocation; nonofficial site study estimate."
-    },
-    {
-      "kind": "word",
-      "label": "ほんとう",
-      "reading": "ほんとう",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1523060",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "本当",
-            "本當"
-          ]
-        },
-        {
-          "id": "1523060",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "本当",
-            "本當"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
       "kind": "word",
       "label": "オッケー",
       "reading": "おっけー",
@@ -15771,6 +16396,336 @@
           "sourceSpellings": [
             "飛ぶ",
             "跳ぶ"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "果",
+      "reading": "はて",
+      "levels": [
+        "N1"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1192860",
+          "levels": [
+            "N1"
+          ],
+          "sourceSpellings": [
+            "果て",
+            "果",
+            "涯て"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "うつくしい",
+      "reading": "うつくしい",
+      "levels": [
+        "N4"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1486360",
+          "levels": [
+            "N4"
+          ],
+          "sourceSpellings": [
+            "美しい"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "ぬるい",
+      "reading": "ぬるい",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1183300",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "温い",
+            "緩い",
+            "微温い"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "いしゃ",
+      "reading": "いしゃ",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1159980",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "医者",
+            "醫者"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "こうち",
+      "reading": "こうち",
+      "levels": [
+        "N2"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1280990",
+          "levels": [
+            "N2"
+          ],
+          "sourceSpellings": [
+            "耕地"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "すべる",
+      "reading": "すべる",
+      "levels": [
+        "N4"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1208640",
+          "levels": [
+            "N4"
+          ],
+          "sourceSpellings": [
+            "滑る"
+          ]
+        },
+        {
+          "id": "1208640",
+          "levels": [
+            "N4"
+          ],
+          "sourceSpellings": []
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "しょうかい",
+      "reading": "しょうかい",
+      "levels": [
+        "N4"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1351430",
+          "levels": [
+            "N4"
+          ],
+          "sourceSpellings": [
+            "紹介"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "いくつ",
+      "reading": "いくつ",
+      "levels": [
+        "N5"
+      ],
+      "method": "word-list",
+      "evidence": "Exact spelling and reading in the supplementary reference word list."
+    },
+    {
+      "kind": "word",
+      "label": "正月",
+      "reading": "しょうがつ",
+      "levels": [
+        "N4"
+      ],
+      "method": "word-list",
+      "evidence": "Exact spelling and reading in the supplementary reference word list."
+    },
+    {
+      "kind": "word",
+      "label": "ヒガシ",
+      "reading": "ひがし",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1447440",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "東"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "きゅうじ",
+      "reading": "きゅうじ",
+      "levels": [
+        "N1"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1230240",
+          "levels": [
+            "N1"
+          ],
+          "sourceSpellings": [
+            "給仕"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "うた",
+      "reading": "うた",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1193180",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "歌",
+            "唄",
+            "詩"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "しずか",
+      "reading": "しずか",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1381820",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "静か"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "リン",
+      "reading": "りん",
+      "levels": [
+        "N1"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1555700",
+          "levels": [
+            "N1"
+          ],
+          "sourceSpellings": [
+            "輪"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "いか",
+      "reading": "いか",
+      "levels": [
+        "N4"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1155060",
+          "levels": [
+            "N4"
+          ],
+          "sourceSpellings": [
+            "以下"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "わらう",
+      "reading": "わらう",
+      "levels": [
+        "N4"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1351360",
+          "levels": [
+            "N4"
+          ],
+          "sourceSpellings": [
+            "笑う",
+            "哂う",
+            "咲う"
           ]
         }
       ],
@@ -16018,16 +16973,6 @@
     },
     {
       "kind": "word",
-      "label": "ごちそうさま",
-      "reading": "ごちそうさま",
-      "levels": [
-        "N2"
-      ],
-      "method": "word-list",
-      "evidence": "Exact spelling and reading in the supplementary reference word list."
-    },
-    {
-      "kind": "word",
       "label": "到る",
       "reading": "いたる",
       "levels": [
@@ -16226,27 +17171,6 @@
       ],
       "method": "word-list",
       "evidence": "Exact spelling and reading in the supplementary reference word list."
-    },
-    {
-      "kind": "word",
-      "label": "ぜんぶ",
-      "reading": "ぜんぶ",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1396130",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "全部"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
     },
     {
       "kind": "word",
@@ -16482,78 +17406,6 @@
     },
     {
       "kind": "word",
-      "label": "かる",
-      "reading": "かる",
-      "levels": [
-        "N3"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1209540",
-          "levels": [
-            "N3"
-          ],
-          "sourceSpellings": [
-            "刈る"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "わらう",
-      "reading": "わらう",
-      "levels": [
-        "N4"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1351360",
-          "levels": [
-            "N4"
-          ],
-          "sourceSpellings": [
-            "笑う",
-            "哂う",
-            "咲う"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "すべる",
-      "reading": "すべる",
-      "levels": [
-        "N4"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1208640",
-          "levels": [
-            "N4"
-          ],
-          "sourceSpellings": [
-            "滑る"
-          ]
-        },
-        {
-          "id": "1208640",
-          "levels": [
-            "N4"
-          ],
-          "sourceSpellings": []
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "引っかける",
       "reading": "ひっかける",
       "levels": [
@@ -16774,6 +17626,172 @@
     },
     {
       "kind": "word",
+      "label": "しょうらい",
+      "reading": "しょうらい",
+      "levels": [
+        "N4"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1347710",
+          "levels": [
+            "N4"
+          ],
+          "sourceSpellings": [
+            "将来",
+            "將來"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "コメ",
+      "reading": "こめ",
+      "levels": [
+        "N4"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1508750",
+          "levels": [
+            "N4"
+          ],
+          "sourceSpellings": [
+            "米"
+          ]
+        },
+        {
+          "id": "1508750",
+          "levels": [
+            "N4"
+          ],
+          "sourceSpellings": []
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "はじ",
+      "reading": "はじ",
+      "levels": [
+        "N1"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1421590",
+          "levels": [
+            "N1"
+          ],
+          "sourceSpellings": [
+            "恥",
+            "辱",
+            "羞",
+            "耻",
+            "恥じ"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "えり",
+      "reading": "えり",
+      "levels": [
+        "N1"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1588750",
+          "levels": [
+            "N1"
+          ],
+          "sourceSpellings": [
+            "襟",
+            "衿",
+            "領"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "まつり",
+      "reading": "まつり",
+      "levels": [
+        "N3"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1604130",
+          "levels": [
+            "N3"
+          ],
+          "sourceSpellings": [
+            "祭り",
+            "祭"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "なす",
+      "reading": "なす",
+      "levels": [
+        "N2"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "2861111",
+          "levels": [
+            "N2"
+          ],
+          "sourceSpellings": [
+            "為す",
+            "爲す"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "買いもの",
+      "reading": "かいもの",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1589730",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "買い物",
+            "買物",
+            "買いもの",
+            "買いもん"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
       "label": "すこやか",
       "reading": "すこやか",
       "levels": [
@@ -16835,16 +17853,6 @@
       ],
       "method": "editorial",
       "reason": "Reviewed as a whole idiom, set phrase or established collocation; nonofficial site study estimate."
-    },
-    {
-      "kind": "word",
-      "label": "おととし",
-      "reading": "おととし",
-      "levels": [
-        "N5"
-      ],
-      "method": "word-list",
-      "evidence": "Exact spelling and reading in the supplementary reference word list."
     },
     {
       "kind": "word",
@@ -17220,27 +18228,6 @@
     },
     {
       "kind": "word",
-      "label": "はたらき",
-      "reading": "はたらき",
-      "levels": [
-        "N3"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1451040",
-          "levels": [
-            "N3"
-          ],
-          "sourceSpellings": [
-            "働き"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "モノ",
       "reading": "もの",
       "levels": [
@@ -17332,27 +18319,6 @@
       ],
       "method": "editorial",
       "reason": "Reviewed as a whole idiom, set phrase or established collocation; nonofficial site study estimate."
-    },
-    {
-      "kind": "word",
-      "label": "かんがえる",
-      "reading": "かんがえる",
-      "levels": [
-        "N4"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1281020",
-          "levels": [
-            "N4"
-          ],
-          "sourceSpellings": [
-            "考える"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
     },
     {
       "kind": "word",
@@ -17474,13 +18440,25 @@
     },
     {
       "kind": "word",
-      "label": "いくつ",
-      "reading": "いくつ",
+      "label": "わかす",
+      "reading": "わかす",
       "levels": [
-        "N5"
+        "N4"
       ],
-      "method": "word-list",
-      "evidence": "Exact spelling and reading in the supplementary reference word list."
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1501660",
+          "levels": [
+            "N4"
+          ],
+          "sourceSpellings": [
+            "沸かす",
+            "沸す"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
     },
     {
       "kind": "word",
@@ -17840,48 +18818,6 @@
     },
     {
       "kind": "word",
-      "label": "いか",
-      "reading": "いか",
-      "levels": [
-        "N4"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1155060",
-          "levels": [
-            "N4"
-          ],
-          "sourceSpellings": [
-            "以下"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "リン",
-      "reading": "りん",
-      "levels": [
-        "N1"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1555700",
-          "levels": [
-            "N1"
-          ],
-          "sourceSpellings": [
-            "輪"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "なつく",
       "reading": "なつく",
       "levels": [
@@ -18233,47 +19169,6 @@
     },
     {
       "kind": "word",
-      "label": "中国語",
-      "reading": "ちゅうごくご",
-      "levels": [
-        "N5"
-      ],
-      "method": "editorial",
-      "reason": "Whole-word review of meaning, reading, register and learner prerequisites; study estimate, not an external published grade."
-    },
-    {
-      "kind": "word",
-      "label": "うえ",
-      "reading": "うえ",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1352130",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "上"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "ワイシャツ",
-      "reading": "わいしゃつ",
-      "levels": [
-        "N5"
-      ],
-      "method": "word-list",
-      "evidence": "Exact spelling and reading in the supplementary reference word list."
-    },
-    {
-      "kind": "word",
       "label": "ぬる",
       "reading": "ぬる",
       "levels": [
@@ -18295,71 +19190,6 @@
     },
     {
       "kind": "word",
-      "label": "さんぽ",
-      "reading": "さんぽ",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1303620",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "散歩",
-            "散步"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "あさって",
-      "reading": "あさって",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1584640",
-          "levels": [
-            "N1",
-            "N5"
-          ],
-          "sourceSpellings": [
-            "明後日"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "ヒガシ",
-      "reading": "ひがし",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1447440",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "東"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "チラシ",
       "reading": "ちらし",
       "levels": [
@@ -18367,27 +19197,6 @@
       ],
       "method": "editorial",
       "reason": "Individually reviewed whole-word study estimate; meaning, reading and register checked."
-    },
-    {
-      "kind": "word",
-      "label": "だく",
-      "reading": "だく",
-      "levels": [
-        "N3"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "2844997",
-          "levels": [
-            "N3"
-          ],
-          "sourceSpellings": [
-            "抱く"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
     },
     {
       "kind": "word",
@@ -18918,28 +19727,6 @@
       "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
     },
     {
-      "kind": "word",
-      "label": "みせる",
-      "reading": "みせる",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1259210",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "見せる",
-            "観せる"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
       "kind": "idiom",
       "label": "気が重い",
       "reading": "きがおもい",
@@ -18948,27 +19735,6 @@
       ],
       "method": "editorial",
       "reason": "Reviewed as a whole idiom, set phrase or established collocation; nonofficial site study estimate."
-    },
-    {
-      "kind": "word",
-      "label": "うつくしい",
-      "reading": "うつくしい",
-      "levels": [
-        "N4"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1486360",
-          "levels": [
-            "N4"
-          ],
-          "sourceSpellings": [
-            "美しい"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
     },
     {
       "kind": "word",
@@ -19003,49 +19769,6 @@
     },
     {
       "kind": "word",
-      "label": "けっこん",
-      "reading": "けっこん",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1254790",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "結婚"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "しょうらい",
-      "reading": "しょうらい",
-      "levels": [
-        "N4"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1347710",
-          "levels": [
-            "N4"
-          ],
-          "sourceSpellings": [
-            "将来",
-            "將來"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "ゆめ",
       "reading": "ゆめ",
       "levels": [
@@ -19061,27 +19784,6 @@
           "sourceSpellings": [
             "夢",
             "夣"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "しょうかい",
-      "reading": "しょうかい",
-      "levels": [
-        "N4"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1351430",
-          "levels": [
-            "N4"
-          ],
-          "sourceSpellings": [
-            "紹介"
           ]
         }
       ],
@@ -19353,27 +20055,6 @@
       "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
     },
     {
-      "kind": "word",
-      "label": "くもる",
-      "reading": "くもる",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1457560",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "曇る"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
       "kind": "grammar",
       "label": "さえも",
       "reading": "さえも",
@@ -19441,29 +20122,6 @@
           "sourceSpellings": [
             "手袋",
             "手ぶくろ"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "えり",
-      "reading": "えり",
-      "levels": [
-        "N1"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1588750",
-          "levels": [
-            "N1"
-          ],
-          "sourceSpellings": [
-            "襟",
-            "衿",
-            "領"
           ]
         }
       ],
@@ -20045,28 +20703,6 @@
     },
     {
       "kind": "word",
-      "label": "まるい",
-      "reading": "まるい",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1604230",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "丸い",
-            "円い"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "ほうぼう",
       "reading": "ほうぼう",
       "levels": [
@@ -20231,34 +20867,6 @@
     },
     {
       "kind": "word",
-      "label": "ネコ",
-      "reading": "ねこ",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1467640",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "猫"
-          ]
-        },
-        {
-          "id": "1467640",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": []
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "かきまわす",
       "reading": "かきまわす",
       "levels": [
@@ -20373,28 +20981,6 @@
           ],
           "sourceSpellings": [
             "飾り"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "くに",
-      "reading": "くに",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1592250",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "国",
-            "邦"
           ]
         }
       ],
@@ -20785,16 +21371,6 @@
     },
     {
       "kind": "word",
-      "label": "正月",
-      "reading": "しょうがつ",
-      "levels": [
-        "N4"
-      ],
-      "method": "word-list",
-      "evidence": "Exact spelling and reading in the supplementary reference word list."
-    },
-    {
-      "kind": "word",
       "label": "内緒",
       "reading": "ないしょ",
       "levels": [
@@ -20843,28 +21419,6 @@
           "sourceSpellings": [
             "濡らす",
             "濡す"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "いしゃ",
-      "reading": "いしゃ",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1159980",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "医者",
-            "醫者"
           ]
         }
       ],
@@ -20922,28 +21476,6 @@
       ],
       "method": "word-list",
       "evidence": "Exact spelling and reading in the supplementary reference word list."
-    },
-    {
-      "kind": "word",
-      "label": "ファクス",
-      "reading": "ふぁくす",
-      "levels": [
-        "N4"
-      ],
-      "pos": [
-        "名词"
-      ],
-      "method": "reviewed-reading-variant",
-      "jmdictId": "1108180",
-      "referenceWord": "ファックス",
-      "referenceReading": "ファックス",
-      "source": {
-        "name": "Jonathan Waller / Tanos via Stephen Kraus; whole-word JMdict variant review",
-        "url": "https://github.com/stephenmk/yomitan-jlpt-vocab/tree/b062d4e38c4bdd0950ae1d4ec55f04b176182e03/original_data",
-        "revision": "b062d4e38c4bdd0950ae1d4ec55f04b176182e03",
-        "license": "CC BY-SA 4.0"
-      },
-      "reason": "整词人工复核：与公开词表的「ファックス／ファックス」为同一词的长音、表记或口语变体；仅此显式记录允许跨读音，不推广到同音词或其他读法。"
     },
     {
       "kind": "word",
@@ -21052,28 +21584,6 @@
       ],
       "method": "word-list",
       "evidence": "Exact spelling and reading in the supplementary reference word list."
-    },
-    {
-      "kind": "word",
-      "label": "問",
-      "reading": "とい",
-      "levels": [
-        "N3"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1535930",
-          "levels": [
-            "N3"
-          ],
-          "sourceSpellings": [
-            "問い",
-            "問"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
     },
     {
       "kind": "word",
@@ -21307,29 +21817,6 @@
           ],
           "sourceSpellings": [
             "煮える"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "ふむ",
-      "reading": "ふむ",
-      "levels": [
-        "N4"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1450270",
-          "levels": [
-            "N4"
-          ],
-          "sourceSpellings": [
-            "踏む",
-            "履む",
-            "践む"
           ]
         }
       ],
@@ -21790,16 +22277,6 @@
     },
     {
       "kind": "word",
-      "label": "かばん",
-      "reading": "かばん",
-      "levels": [
-        "N5"
-      ],
-      "method": "word-list",
-      "evidence": "Exact spelling and reading in the supplementary reference word list."
-    },
-    {
-      "kind": "word",
       "label": "シャレる",
       "reading": "しゃれる",
       "levels": [
@@ -21835,27 +22312,6 @@
           ],
           "sourceSpellings": [
             "直接"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "きょうする",
-      "reading": "きょうする",
-      "levels": [
-        "N1"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1233550",
-          "levels": [
-            "N1"
-          ],
-          "sourceSpellings": [
-            "供する"
           ]
         }
       ],
@@ -22114,27 +22570,6 @@
     },
     {
       "kind": "word",
-      "label": "くつ",
-      "reading": "くつ",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1246700",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "靴"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "のっとる",
       "reading": "のっとる",
       "levels": [
@@ -22366,29 +22801,6 @@
     },
     {
       "kind": "word",
-      "label": "うた",
-      "reading": "うた",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1193180",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "歌",
-            "唄",
-            "詩"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "あぶる",
       "reading": "あぶる",
       "levels": [
@@ -22396,34 +22808,6 @@
       ],
       "method": "word-list",
       "evidence": "Exact spelling and reading in the supplementary reference word list."
-    },
-    {
-      "kind": "word",
-      "label": "コメ",
-      "reading": "こめ",
-      "levels": [
-        "N4"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1508750",
-          "levels": [
-            "N4"
-          ],
-          "sourceSpellings": [
-            "米"
-          ]
-        },
-        {
-          "id": "1508750",
-          "levels": [
-            "N4"
-          ],
-          "sourceSpellings": []
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
     },
     {
       "kind": "word",
@@ -22441,50 +22825,6 @@
           ],
           "sourceSpellings": [
             "議会"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "きゅうじ",
-      "reading": "きゅうじ",
-      "levels": [
-        "N1"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1230240",
-          "levels": [
-            "N1"
-          ],
-          "sourceSpellings": [
-            "給仕"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "ぬるい",
-      "reading": "ぬるい",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1183300",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "温い",
-            "緩い",
-            "微温い"
           ]
         }
       ],
@@ -22527,6 +22867,71 @@
           ],
           "sourceSpellings": [
             "凝る"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "ふたり",
+      "reading": "ふたり",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1582670",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "二人",
+            "２人"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "食べもの",
+      "reading": "たべもの",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1358340",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "食べ物",
+            "食べもの"
+          ]
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
+      "kind": "word",
+      "label": "ちかい",
+      "reading": "ちかい",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1242130",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "近い"
           ]
         }
       ],
@@ -22823,27 +23228,6 @@
     },
     {
       "kind": "word",
-      "label": "ちかい",
-      "reading": "ちかい",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1242130",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "近い"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "ソフトウェア",
       "reading": "そふとうぇあ",
       "levels": [
@@ -22874,27 +23258,6 @@
             "引留める",
             "ひき止める",
             "ひき留める"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "しずか",
-      "reading": "しずか",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1381820",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "静か"
           ]
         }
       ],
@@ -23165,30 +23528,6 @@
     },
     {
       "kind": "word",
-      "label": "買いもの",
-      "reading": "かいもの",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1589730",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "買い物",
-            "買物",
-            "買いもの",
-            "買いもん"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "くやむ",
       "reading": "くやむ",
       "levels": [
@@ -23204,31 +23543,6 @@
           "sourceSpellings": [
             "悔やむ",
             "悔む"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "はじ",
-      "reading": "はじ",
-      "levels": [
-        "N1"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1421590",
-          "levels": [
-            "N1"
-          ],
-          "sourceSpellings": [
-            "恥",
-            "辱",
-            "羞",
-            "耻",
-            "恥じ"
           ]
         }
       ],
@@ -23373,27 +23687,6 @@
             "組み立てる",
             "組立てる",
             "組み立る"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "こうち",
-      "reading": "こうち",
-      "levels": [
-        "N2"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1280990",
-          "levels": [
-            "N2"
-          ],
-          "sourceSpellings": [
-            "耕地"
           ]
         }
       ],
@@ -23861,31 +24154,6 @@
     },
     {
       "kind": "word",
-      "label": "のぼる",
-      "reading": "のぼる",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1352570",
-          "levels": [
-            "N2",
-            "N3",
-            "N5"
-          ],
-          "sourceSpellings": [
-            "上る",
-            "登る",
-            "昇る"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "じっせん",
       "reading": "じっせん",
       "levels": [
@@ -23948,28 +24216,6 @@
         "license": "CC BY-SA 4.0"
       },
       "reason": "整词人工复核：与公开词表的「どこか／どこか」为同一词的长音、表记或口语变体；仅此显式记录允许跨读音，不推广到同音词或其他读法。"
-    },
-    {
-      "kind": "word",
-      "label": "まつり",
-      "reading": "まつり",
-      "levels": [
-        "N3"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1604130",
-          "levels": [
-            "N3"
-          ],
-          "sourceSpellings": [
-            "祭り",
-            "祭"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
     },
     {
       "kind": "word",
@@ -24259,28 +24505,6 @@
     },
     {
       "kind": "word",
-      "label": "食べもの",
-      "reading": "たべもの",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1358340",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "食べ物",
-            "食べもの"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "飲みもの",
       "reading": "のみもの",
       "levels": [
@@ -24366,29 +24590,6 @@
             "鞠",
             "毬",
             "球"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "果",
-      "reading": "はて",
-      "levels": [
-        "N1"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1192860",
-          "levels": [
-            "N1"
-          ],
-          "sourceSpellings": [
-            "果て",
-            "果",
-            "涯て"
           ]
         }
       ],
@@ -25281,28 +25482,6 @@
     },
     {
       "kind": "word",
-      "label": "ふたり",
-      "reading": "ふたり",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1582670",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "二人",
-            "２人"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "見上げる",
       "reading": "みあげる",
       "levels": [
@@ -25778,28 +25957,6 @@
     },
     {
       "kind": "word",
-      "label": "なす",
-      "reading": "なす",
-      "levels": [
-        "N2"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "2861111",
-          "levels": [
-            "N2"
-          ],
-          "sourceSpellings": [
-            "為す",
-            "爲す"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "誉める",
       "reading": "ほめる",
       "levels": [
@@ -25816,29 +25973,6 @@
           "sourceSpellings": [
             "褒める",
             "誉める"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "こえる",
-      "reading": "こえる",
-      "levels": [
-        "N3"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1593070",
-          "levels": [
-            "N2",
-            "N3"
-          ],
-          "sourceSpellings": [
-            "越える",
-            "超える"
           ]
         }
       ],
@@ -26123,28 +26257,6 @@
     },
     {
       "kind": "word",
-      "label": "わかす",
-      "reading": "わかす",
-      "levels": [
-        "N4"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1501660",
-          "levels": [
-            "N4"
-          ],
-          "sourceSpellings": [
-            "沸かす",
-            "沸す"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
       "label": "ぼうちょう",
       "reading": "ぼうちょう",
       "levels": [
@@ -26181,49 +26293,6 @@
           ],
           "sourceSpellings": [
             "溶かす"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "とけい",
-      "reading": "とけい",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1316140",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "時計",
-            "自鳴鐘"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "ぼん",
-      "reading": "ぼん",
-      "levels": [
-        "N2"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1523700",
-          "levels": [
-            "N2"
-          ],
-          "sourceSpellings": [
-            "盆"
           ]
         }
       ],
@@ -26523,6 +26592,34 @@
       "reason": "Reviewed as a whole idiom, set phrase or established collocation; nonofficial site study estimate."
     },
     {
+      "kind": "word",
+      "label": "ヒマ",
+      "reading": "ひま",
+      "levels": [
+        "N5"
+      ],
+      "method": "dictionary-variant",
+      "evidence": [
+        {
+          "id": "1577280",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": [
+            "暇"
+          ]
+        },
+        {
+          "id": "1577280",
+          "levels": [
+            "N5"
+          ],
+          "sourceSpellings": []
+        }
+      ],
+      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
+    },
+    {
       "kind": "idiom",
       "label": "足を伸ばす",
       "reading": "あしをのばす",
@@ -26531,75 +26628,6 @@
       ],
       "method": "editorial",
       "reason": "Reviewed as a whole idiom, set phrase or established collocation; nonofficial site study estimate."
-    },
-    {
-      "kind": "word",
-      "label": "さら",
-      "reading": "さら",
-      "levels": [
-        "N3"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1299680",
-          "levels": [
-            "N3"
-          ],
-          "sourceSpellings": [
-            "皿"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "あかい",
-      "reading": "あかい",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1383240",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "赤い",
-            "紅い",
-            "緋い",
-            "赭い",
-            "丹い"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
-    },
-    {
-      "kind": "word",
-      "label": "たかい",
-      "reading": "たかい",
-      "levels": [
-        "N5"
-      ],
-      "method": "dictionary-variant",
-      "evidence": [
-        {
-          "id": "1283190",
-          "levels": [
-            "N5"
-          ],
-          "sourceSpellings": [
-            "高い",
-            "高価い",
-            "高ーい"
-          ]
-        }
-      ],
-      "selection": "Introductory attested level for a shared dictionary spelling; do not inherit harder alternate orthographies."
     },
     {
       "kind": "word",
@@ -29902,6 +29930,390 @@
     },
     {
       "kind": "word",
+      "label": "とまる",
+      "reading": "とまる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "じゅう",
+      "reading": "じゅう",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "理",
+      "reading": "り",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "菜",
+      "reading": "さい",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "うい",
+      "reading": "うい",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "つとめる",
+      "reading": "つとめる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "ぱい",
+      "reading": "ぱい",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "ちょう",
+      "reading": "ちょう",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "そく",
+      "reading": "そく",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "あやまる",
+      "reading": "あやまる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "きが",
+      "reading": "きが",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "さして",
+      "reading": "さして",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "おして",
+      "reading": "おして",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "かう",
+      "reading": "かう",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "かい",
+      "reading": "かい",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "いふ",
+      "reading": "いふ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "かえす",
+      "reading": "かえす",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "ふる",
+      "reading": "ふる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "が",
+      "reading": "が",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "ぼうし",
+      "reading": "ぼうし",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "スーパーマーケット",
+      "reading": "すーぱーまーけっと",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "なおす",
+      "reading": "なおす",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "したら",
+      "reading": "したら",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "夕食",
+      "reading": "ゆうしょく",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "いるか",
+      "reading": "いるか",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "ヨーグルト",
+      "reading": "よーぐると",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "並べ方",
+      "reading": "ならべかた",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "接待",
+      "reading": "せったい",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "マリア",
+      "reading": "まりあ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "天ぷら",
+      "reading": "てんぷら",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "宛先",
+      "reading": "あてさき",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "体育館",
+      "reading": "たいいくかん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "西山",
+      "reading": "にしやま",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "空き缶",
+      "reading": "あきかん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "ごみ箱",
+      "reading": "ごみばこ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "出口",
+      "reading": "いでぐち",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "クレジットカード",
+      "reading": "くれじっとかーど",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "せんする",
+      "reading": "せんする",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "せんしゅう",
+      "reading": "せんしゅう",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "きる",
+      "reading": "きる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "やむ",
+      "reading": "やむ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "うむ",
+      "reading": "うむ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "渋る",
+      "reading": "しぶる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "真",
+      "reading": "しん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "しゅく",
+      "reading": "しゅく",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "だい",
+      "reading": "だい",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "羊",
+      "reading": "ひつじ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "いむ",
+      "reading": "いむ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "ふく",
+      "reading": "ふく",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "はし",
+      "reading": "はし",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "くらい",
+      "reading": "くらい",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "たい",
+      "reading": "たい",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "しゃする",
+      "reading": "しゃする",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "こうえん",
+      "reading": "こうえん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "いが",
+      "reading": "いが",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "ごろ",
+      "reading": "ごろ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "中川",
+      "reading": "なかがわ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "うる",
+      "reading": "うる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "北山",
+      "reading": "きたやま",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "しょう",
+      "reading": "しょう",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "すき",
+      "reading": "すき",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "山口",
+      "reading": "やまぐち",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "おにぎり",
+      "reading": "おにぎり",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "バス停",
+      "reading": "ばすてい",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
       "label": "本筋",
       "reading": "ほんすじ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -29922,12 +30334,6 @@
       "kind": "word",
       "label": "探偵",
       "reading": "たんてい",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "つとめる",
-      "reading": "つとめる",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -30868,12 +31274,6 @@
     },
     {
       "kind": "word",
-      "label": "が",
-      "reading": "が",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "右手",
       "reading": "みぎて",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -30996,12 +31396,6 @@
       "kind": "word",
       "label": "てらう",
       "reading": "てらう",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "きる",
-      "reading": "きる",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -31558,12 +31952,6 @@
     },
     {
       "kind": "word",
-      "label": "ちょう",
-      "reading": "ちょう",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "ちり",
       "reading": "ちり",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -31572,12 +31960,6 @@
       "kind": "word",
       "label": "空き地",
       "reading": "あきち",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "かい",
-      "reading": "かい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -31608,12 +31990,6 @@
       "kind": "word",
       "label": "頼り",
       "reading": "たより",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "いが",
-      "reading": "いが",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -31722,12 +32098,6 @@
       "kind": "word",
       "label": "寝不足",
       "reading": "ねぶそく",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "中川",
-      "reading": "なかがわ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -31948,12 +32318,6 @@
     },
     {
       "kind": "word",
-      "label": "真",
-      "reading": "しん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "クリア",
       "reading": "くりあ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -32004,12 +32368,6 @@
       "kind": "word",
       "label": "慈善",
       "reading": "じぜん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "ふる",
-      "reading": "ふる",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -32292,12 +32650,6 @@
       "kind": "word",
       "label": "寝転がる",
       "reading": "ねころがる",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "そく",
-      "reading": "そく",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -33430,12 +33782,6 @@
     },
     {
       "kind": "word",
-      "label": "ふく",
-      "reading": "ふく",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "お尋ね",
       "reading": "おたずね",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -33790,12 +34136,6 @@
     },
     {
       "kind": "word",
-      "label": "うむ",
-      "reading": "うむ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "山場",
       "reading": "やまば",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -33928,12 +34268,6 @@
     },
     {
       "kind": "word",
-      "label": "しょう",
-      "reading": "しょう",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "徴",
       "reading": "しるし",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -34050,12 +34384,6 @@
       "kind": "word",
       "label": "送り出す",
       "reading": "おくりだす",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "したら",
-      "reading": "したら",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -34546,12 +34874,6 @@
     },
     {
       "kind": "word",
-      "label": "たい",
-      "reading": "たい",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "話し声",
       "reading": "はなしごえ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -34662,18 +34984,6 @@
       "kind": "word",
       "label": "はつ",
       "reading": "はつ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "かう",
-      "reading": "かう",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "山口",
-      "reading": "やまぐち",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -34948,12 +35258,6 @@
     },
     {
       "kind": "word",
-      "label": "しゅく",
-      "reading": "しゅく",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "しゃく",
       "reading": "しゃく",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -35086,20 +35390,8 @@
     },
     {
       "kind": "word",
-      "label": "夕食",
-      "reading": "ゆうしょく",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "見失う",
       "reading": "みうしなう",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "すき",
-      "reading": "すき",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -35884,12 +36176,6 @@
     },
     {
       "kind": "word",
-      "label": "とまる",
-      "reading": "とまる",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "軒先",
       "reading": "のきさき",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -36508,20 +36794,8 @@
     },
     {
       "kind": "word",
-      "label": "理",
-      "reading": "り",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "ふくす",
       "reading": "ふくす",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "うる",
-      "reading": "うる",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -36612,12 +36886,6 @@
       "kind": "word",
       "label": "ぬき",
       "reading": "ぬき",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "くらい",
-      "reading": "くらい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -37198,12 +37466,6 @@
     },
     {
       "kind": "word",
-      "label": "天ぷら",
-      "reading": "てんぷら",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "目当て",
       "reading": "めあて",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -37242,18 +37504,6 @@
       "kind": "word",
       "label": "どうちゃく",
       "reading": "どうちゃく",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "じゅう",
-      "reading": "じゅう",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "かえす",
-      "reading": "かえす",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -37420,20 +37670,8 @@
     },
     {
       "kind": "word",
-      "label": "体育館",
-      "reading": "たいいくかん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "しま",
       "reading": "しま",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "だい",
-      "reading": "だい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -37458,12 +37696,6 @@
       "kind": "word",
       "label": "あそべる",
       "reading": "あそべる",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "やむ",
-      "reading": "やむ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -38460,12 +38692,6 @@
       "kind": "word",
       "label": "行く行く",
       "reading": "ゆくゆく",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "空き缶",
-      "reading": "あきかん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -39742,12 +39968,6 @@
     },
     {
       "kind": "word",
-      "label": "さして",
-      "reading": "さして",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "古本屋",
       "reading": "ふるほんや",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -39762,6 +39982,90 @@
       "kind": "word",
       "label": "走り回る",
       "reading": "はしりまわる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "てん",
+      "reading": "てん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "がた",
+      "reading": "がた",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "はえる",
+      "reading": "はえる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "託す",
+      "reading": "たくす",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "ひろう",
+      "reading": "ひろう",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "さいき",
+      "reading": "さいき",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "みち",
+      "reading": "みち",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "にる",
+      "reading": "にる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "すいか",
+      "reading": "すいか",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "一員",
+      "reading": "いちいん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "冬休み",
+      "reading": "ふゆやすみ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "土日",
+      "reading": "どにち",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "ピアニスト",
+      "reading": "ぴあにすと",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "警察官",
+      "reading": "けいさつかん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -40374,12 +40678,6 @@
       "kind": "word",
       "label": "添わせる",
       "reading": "そわせる",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "一員",
-      "reading": "いちいん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -41092,12 +41390,6 @@
     },
     {
       "kind": "word",
-      "label": "がた",
-      "reading": "がた",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "参れる",
       "reading": "まいれる",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -41148,18 +41440,6 @@
       "kind": "word",
       "label": "要所",
       "reading": "ようしょ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "なおす",
-      "reading": "なおす",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "あやまる",
-      "reading": "あやまる",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -41752,12 +42032,6 @@
     },
     {
       "kind": "word",
-      "label": "冬休み",
-      "reading": "ふゆやすみ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "開閉",
       "reading": "かいへい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -41880,6 +42154,60 @@
       "kind": "word",
       "label": "リュックサック",
       "reading": "りゅっくさっく",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "まてる",
+      "reading": "まてる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "あめ",
+      "reading": "あめ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "あつい",
+      "reading": "あつい",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "はと",
+      "reading": "はと",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "もる",
+      "reading": "もる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "じす",
+      "reading": "じす",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "バナナ",
+      "reading": "ばなな",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "木の下",
+      "reading": "このした",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "もん",
+      "reading": "もん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -43636,12 +43964,6 @@
     },
     {
       "kind": "word",
-      "label": "クレジットカード",
-      "reading": "くれじっとかーど",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "分割払い",
       "reading": "ぶんかつばらい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -43680,12 +44002,6 @@
       "kind": "word",
       "label": "いらい",
       "reading": "いらい",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "いむ",
-      "reading": "いむ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -43780,18 +44096,6 @@
     },
     {
       "kind": "word",
-      "label": "せんしゅう",
-      "reading": "せんしゅう",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "せんする",
-      "reading": "せんする",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "復",
       "reading": "ふく",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -43830,18 +44134,6 @@
       "kind": "word",
       "label": "運休",
       "reading": "うんきゅう",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "さいき",
-      "reading": "さいき",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "はし",
-      "reading": "はし",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -43938,6 +44230,114 @@
       "kind": "word",
       "label": "Tシャツ",
       "reading": "てぃーしゃつ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "おす",
+      "reading": "おす",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "伸ばせる",
+      "reading": "のばせる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "連",
+      "reading": "れん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "転",
+      "reading": "てん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "えむ",
+      "reading": "えむ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "はむ",
+      "reading": "はむ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "だれる",
+      "reading": "だれる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "おの",
+      "reading": "おの",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "まつ",
+      "reading": "まつ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "登れる",
+      "reading": "のぼれる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "はなす",
+      "reading": "はなす",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "反",
+      "reading": "はん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "居",
+      "reading": "きょ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "読み方",
+      "reading": "よみかた",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "兄さん",
+      "reading": "にいさん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "買い",
+      "reading": "かい",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "フォン",
+      "reading": "ふぉん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "右側",
+      "reading": "みぎがわ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -44848,12 +45248,6 @@
     },
     {
       "kind": "word",
-      "label": "はなす",
-      "reading": "はなす",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "試算",
       "reading": "しさん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -45208,12 +45602,6 @@
     },
     {
       "kind": "word",
-      "label": "読み方",
-      "reading": "よみかた",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "軽々",
       "reading": "けいけい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -45394,12 +45782,6 @@
     },
     {
       "kind": "word",
-      "label": "宛先",
-      "reading": "あてさき",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "差し入れ",
       "reading": "さしいれ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -45442,12 +45824,6 @@
     },
     {
       "kind": "word",
-      "label": "土日",
-      "reading": "どにち",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "常連",
       "reading": "じょうれん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -45468,12 +45844,6 @@
       "kind": "word",
       "label": "本校",
       "reading": "ほんこう",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "北山",
-      "reading": "きたやま",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -45544,12 +45914,6 @@
     },
     {
       "kind": "word",
-      "label": "はえる",
-      "reading": "はえる",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "うえる",
       "reading": "うえる",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -45558,12 +45922,6 @@
       "kind": "word",
       "label": "ちょき",
       "reading": "ちょき",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "あつい",
-      "reading": "あつい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -45618,12 +45976,6 @@
       "kind": "word",
       "label": "ナポリ",
       "reading": "なぽり",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "出口",
-      "reading": "いでぐち",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -45706,14 +46058,80 @@
     },
     {
       "kind": "word",
-      "label": "躍進",
-      "reading": "やくしん",
+      "label": "いそ",
+      "reading": "いそ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
       "kind": "word",
-      "label": "託す",
-      "reading": "たくす",
+      "label": "こうじる",
+      "reading": "こうじる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "駅員",
+      "reading": "えきいん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "定",
+      "reading": "じょう",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "かぐ",
+      "reading": "かぐ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "南口",
+      "reading": "みなみぐち",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "シングル",
+      "reading": "しんぐる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "にんじん",
+      "reading": "にんじん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "歩ける",
+      "reading": "あるける",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "むし",
+      "reading": "むし",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "ぞう",
+      "reading": "ぞう",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "置ける",
+      "reading": "おける",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "躍進",
+      "reading": "やくしん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -46834,12 +47252,6 @@
     },
     {
       "kind": "word",
-      "label": "反",
-      "reading": "はん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "西村",
       "reading": "にしむら",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -46908,12 +47320,6 @@
       "kind": "word",
       "label": "山道",
       "reading": "さんどう",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "バス停",
-      "reading": "ばすてい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -47104,12 +47510,6 @@
     },
     {
       "kind": "word",
-      "label": "ぞう",
-      "reading": "ぞう",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "愛らしい",
       "reading": "あいらしい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -47130,12 +47530,6 @@
       "kind": "word",
       "label": "ダッシュ",
       "reading": "だっしゅ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "歩ける",
-      "reading": "あるける",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -47212,12 +47606,6 @@
     },
     {
       "kind": "word",
-      "label": "あめ",
-      "reading": "あめ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "半数",
       "reading": "はんすう",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -47284,20 +47672,8 @@
     },
     {
       "kind": "word",
-      "label": "バナナ",
-      "reading": "ばなな",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "北村",
       "reading": "きたむら",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "ごろ",
-      "reading": "ごろ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -47394,6 +47770,48 @@
       "kind": "word",
       "label": "戻り",
       "reading": "もどり",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "完",
+      "reading": "かん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "たてる",
+      "reading": "たてる",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "せいさん",
+      "reading": "せいさん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "メロン",
+      "reading": "めろん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "富士山",
+      "reading": "ふじさん",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "南側",
+      "reading": "みなみがわ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "人参",
+      "reading": "にんじん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -47632,12 +48050,6 @@
     },
     {
       "kind": "word",
-      "label": "登れる",
-      "reading": "のぼれる",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "徒",
       "reading": "と",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -47676,12 +48088,6 @@
       "kind": "word",
       "label": "人文",
       "reading": "じんぶん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "たてる",
-      "reading": "たてる",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -48358,18 +48764,6 @@
     },
     {
       "kind": "word",
-      "label": "じす",
-      "reading": "じす",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "うい",
-      "reading": "うい",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "評す",
       "reading": "ひょうす",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -48396,12 +48790,6 @@
       "kind": "word",
       "label": "免",
       "reading": "めん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "ひろう",
-      "reading": "ひろう",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -48652,12 +49040,6 @@
     },
     {
       "kind": "word",
-      "label": "定",
-      "reading": "じょう",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "考察",
       "reading": "こうさつ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -48868,18 +49250,6 @@
     },
     {
       "kind": "word",
-      "label": "にんじん",
-      "reading": "にんじん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "こうえん",
-      "reading": "こうえん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "わし",
       "reading": "わし",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -48888,12 +49258,6 @@
       "kind": "word",
       "label": "ちょうと",
       "reading": "ちょうと",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "てん",
-      "reading": "てん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -49858,12 +50222,6 @@
     },
     {
       "kind": "word",
-      "label": "メロン",
-      "reading": "めろん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "トマトケチャップ",
       "reading": "とまとけちゃっぷ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -49890,12 +50248,6 @@
       "kind": "word",
       "label": "ゆだる",
       "reading": "ゆだる",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "こうじる",
-      "reading": "こうじる",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -50190,12 +50542,6 @@
       "kind": "word",
       "label": "卒論",
       "reading": "そつろん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "ぼうし",
-      "reading": "ぼうし",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -51088,12 +51434,6 @@
     },
     {
       "kind": "word",
-      "label": "はむ",
-      "reading": "はむ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "文才",
       "reading": "ぶんさい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -51102,12 +51442,6 @@
       "kind": "word",
       "label": "何役",
       "reading": "なんやく",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "並べ方",
-      "reading": "ならべかた",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -51306,18 +51640,6 @@
       "kind": "word",
       "label": "ずけずけ",
       "reading": "ずけずけ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "おす",
-      "reading": "おす",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "接待",
-      "reading": "せったい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -51634,12 +51956,6 @@
     },
     {
       "kind": "word",
-      "label": "ヨーグルト",
-      "reading": "よーぐると",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "突起",
       "reading": "とっき",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -51682,12 +51998,6 @@
     },
     {
       "kind": "word",
-      "label": "きが",
-      "reading": "きが",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "在",
       "reading": "ざい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -51702,12 +52012,6 @@
       "kind": "word",
       "label": "好物",
       "reading": "こうぶつ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "ピアニスト",
-      "reading": "ぴあにすと",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -52624,12 +52928,6 @@
     },
     {
       "kind": "word",
-      "label": "西山",
-      "reading": "にしやま",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "立ち入り",
       "reading": "たちいり",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -52726,12 +53024,6 @@
     },
     {
       "kind": "word",
-      "label": "完",
-      "reading": "かん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "さんする",
       "reading": "さんする",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -52746,12 +53038,6 @@
       "kind": "word",
       "label": "敬",
       "reading": "けい",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "連",
-      "reading": "れん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -52966,12 +53252,6 @@
     },
     {
       "kind": "word",
-      "label": "居",
-      "reading": "きょ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "画像",
       "reading": "がぞう",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -53086,12 +53366,6 @@
     },
     {
       "kind": "word",
-      "label": "ごみ箱",
-      "reading": "ごみばこ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "新曲",
       "reading": "しんきょく",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -53116,20 +53390,8 @@
     },
     {
       "kind": "word",
-      "label": "警察官",
-      "reading": "けいさつかん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "坂道",
       "reading": "さかみち",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "羊",
-      "reading": "ひつじ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -53178,12 +53440,6 @@
       "kind": "word",
       "label": "北口",
       "reading": "きたぐち",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "南口",
-      "reading": "みなみぐち",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -54262,12 +54518,6 @@
     },
     {
       "kind": "word",
-      "label": "だれる",
-      "reading": "だれる",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "ためし",
       "reading": "ためし",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -54300,12 +54550,6 @@
       "kind": "word",
       "label": "間近",
       "reading": "まぢか",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "マリア",
-      "reading": "まりあ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -54432,12 +54676,6 @@
       "kind": "word",
       "label": "みよし",
       "reading": "みよし",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "駅員",
-      "reading": "えきいん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -54940,12 +55178,6 @@
     },
     {
       "kind": "word",
-      "label": "フォン",
-      "reading": "ふぉん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "挙げ句",
       "reading": "あげく",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -55282,12 +55514,6 @@
     },
     {
       "kind": "word",
-      "label": "いるか",
-      "reading": "いるか",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "尊大",
       "reading": "そんだい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -55594,12 +55820,6 @@
     },
     {
       "kind": "word",
-      "label": "ぱい",
-      "reading": "ぱい",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "結う",
       "reading": "ゆう",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -55662,12 +55882,6 @@
       "kind": "word",
       "label": "かびる",
       "reading": "かびる",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "すいか",
-      "reading": "すいか",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -55908,12 +56122,6 @@
       "kind": "word",
       "label": "腹痛",
       "reading": "はらいた",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "菜",
-      "reading": "さい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -56290,12 +56498,6 @@
     },
     {
       "kind": "word",
-      "label": "富士山",
-      "reading": "ふじさん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "訪日",
       "reading": "ほうにち",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -56640,12 +56842,6 @@
       "kind": "word",
       "label": "一目瞭然",
       "reading": "いちもくりょうぜん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "えむ",
-      "reading": "えむ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -57190,12 +57386,6 @@
     },
     {
       "kind": "word",
-      "label": "右側",
-      "reading": "みぎがわ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "昼過ぎ",
       "reading": "ひるすぎ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -57286,18 +57476,6 @@
     },
     {
       "kind": "word",
-      "label": "おして",
-      "reading": "おして",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "みち",
-      "reading": "みち",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "同席",
       "reading": "どうせき",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -57306,12 +57484,6 @@
       "kind": "word",
       "label": "東側",
       "reading": "ひがしがわ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "南側",
-      "reading": "みなみがわ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -58108,12 +58280,6 @@
     },
     {
       "kind": "word",
-      "label": "置ける",
-      "reading": "おける",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "サー",
       "reading": "さー",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -58194,12 +58360,6 @@
       "kind": "word",
       "label": "最寄り",
       "reading": "もより",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "シングル",
-      "reading": "しんぐる",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -58320,12 +58480,6 @@
       "kind": "word",
       "label": "水戸黄門",
       "reading": "みとこうもん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "もん",
-      "reading": "もん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -58510,6 +58664,24 @@
     },
     {
       "kind": "word",
+      "label": "きまって",
+      "reading": "きまって",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "匠",
+      "reading": "たくみ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "むら",
+      "reading": "むら",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
       "label": "豪快",
       "reading": "ごうかい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -58602,12 +58774,6 @@
       "kind": "word",
       "label": "ありあり",
       "reading": "ありあり",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "渋る",
-      "reading": "しぶる",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -59500,12 +59666,6 @@
     },
     {
       "kind": "word",
-      "label": "せいさん",
-      "reading": "せいさん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "算",
       "reading": "さん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -59790,12 +59950,6 @@
       "kind": "word",
       "label": "インターン",
       "reading": "いんたーん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "むら",
-      "reading": "むら",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -60682,12 +60836,6 @@
     },
     {
       "kind": "word",
-      "label": "もる",
-      "reading": "もる",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "とんと",
       "reading": "とんと",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -60754,12 +60902,6 @@
     },
     {
       "kind": "word",
-      "label": "かぐ",
-      "reading": "かぐ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "投げ捨てる",
       "reading": "なげすてる",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -60790,12 +60932,6 @@
     },
     {
       "kind": "word",
-      "label": "にる",
-      "reading": "にる",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "例文",
       "reading": "れいぶん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -60816,12 +60952,6 @@
       "kind": "word",
       "label": "ノルウェー",
       "reading": "のるうぇー",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "兄さん",
-      "reading": "にいさん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -61152,12 +61282,6 @@
       "kind": "word",
       "label": "可視",
       "reading": "かし",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "匠",
-      "reading": "たくみ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -61642,12 +61766,6 @@
     },
     {
       "kind": "word",
-      "label": "いふ",
-      "reading": "いふ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "戦",
       "reading": "せん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -61864,20 +61982,8 @@
     },
     {
       "kind": "word",
-      "label": "おにぎり",
-      "reading": "おにぎり",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "玉ねぎ",
       "reading": "たまねぎ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "人参",
-      "reading": "にんじん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -61962,12 +62068,6 @@
       "kind": "word",
       "label": "ちくじ",
       "reading": "ちくじ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "むし",
-      "reading": "むし",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -62770,12 +62870,6 @@
     },
     {
       "kind": "word",
-      "label": "いそ",
-      "reading": "いそ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "こころづく",
       "reading": "こころづく",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -63286,12 +63380,6 @@
     },
     {
       "kind": "word",
-      "label": "転",
-      "reading": "てん",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "おそらくは",
       "reading": "おそらくは",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -63390,12 +63478,6 @@
       "kind": "word",
       "label": "ばれる",
       "reading": "ばれる",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "伸ばせる",
-      "reading": "のばせる",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -63712,12 +63794,6 @@
     },
     {
       "kind": "word",
-      "label": "しゃする",
-      "reading": "しゃする",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "取締役",
       "reading": "とりしまりやく",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -63774,12 +63850,6 @@
       "kind": "word",
       "label": "客層",
       "reading": "きゃくそう",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "まてる",
-      "reading": "まてる",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -64180,12 +64250,6 @@
     },
     {
       "kind": "word",
-      "label": "木の下",
-      "reading": "このした",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "落とせる",
       "reading": "おとせる",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -64242,6 +64306,12 @@
       "kind": "word",
       "label": "降り続く",
       "reading": "ふりつづく",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
+      "kind": "word",
+      "label": "せいご",
+      "reading": "せいご",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -65376,12 +65446,6 @@
       "kind": "word",
       "label": "各所",
       "reading": "かくしょ",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "買い",
-      "reading": "かい",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -67246,12 +67310,6 @@
     },
     {
       "kind": "word",
-      "label": "スーパーマーケット",
-      "reading": "すーぱーまーけっと",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
       "label": "ガロン",
       "reading": "がろん",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
@@ -67590,12 +67648,6 @@
       "kind": "word",
       "label": "解き方",
       "reading": "ときかた",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "きまって",
-      "reading": "きまって",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -68022,12 +68074,6 @@
       "kind": "word",
       "label": "ぜっきょう",
       "reading": "ぜっきょう",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "せいご",
-      "reading": "せいご",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -68673,6 +68719,12 @@
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
+      "kind": "word",
+      "label": "つぐ",
+      "reading": "つぐ",
+      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
+    },
+    {
       "kind": "grammar",
       "label": "ないではいられない",
       "reading": "ないではいられない",
@@ -68682,12 +68734,6 @@
       "kind": "word",
       "label": "バタバタ",
       "reading": "ばたばた",
-      "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
-    },
-    {
-      "kind": "word",
-      "label": "つぐ",
-      "reading": "つぐ",
       "reason": "No verified whole-word/reading reference or reviewed whole-expression estimate; paper level and component-word grades are not used."
     },
     {
@@ -68753,11 +68799,11 @@
   ],
   "totals": {
     "word": {
-      "total": 14072,
-      "before": 5683,
-      "addedSourced": 1096,
+      "total": 14097,
+      "before": 5704,
+      "addedSourced": 1097,
       "addedEstimates": 273,
-      "after": 7052
+      "after": 7074
     },
     "grammar": {
       "total": 222,

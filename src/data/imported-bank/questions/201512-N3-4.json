@@ -16,22 +16,22 @@
         {
           "id": "A",
           "label": "1",
-          "text": "选项 1（以音频为准）"
+          "text": "1"
         },
         {
           "id": "B",
           "label": "2",
-          "text": "选项 2（以音频为准）"
+          "text": "2"
         },
         {
           "id": "C",
           "label": "3",
-          "text": "选项 3（以音频为准）"
+          "text": "3"
         },
         {
           "id": "D",
           "label": "4",
-          "text": "选项 4（以音频为准）"
+          "text": "4"
         }
       ],
       "correctOptionId": "D",
@@ -41,7 +41,9 @@
       "sourceQuestionNumber": 75,
       "sourceId": 8059,
       "media": {
-        "images": [],
+        "images": [
+          "pic/320151275.jpg"
+        ],
         "audio": "audio/201512n3/1.mp3"
       }
     },
@@ -241,7 +243,9 @@
       "sourceQuestionNumber": 80,
       "sourceId": 8064,
       "media": {
-        "images": [],
+        "images": [
+          "pic/320151280.jpg"
+        ],
         "audio": "audio/201512n3/6.mp3"
       }
     },
@@ -636,7 +640,9 @@
       "sourceQuestionNumber": 90,
       "sourceId": 8074,
       "media": {
-        "images": [],
+        "images": [
+          "pic/320151290.jpg"
+        ],
         "audio": "audio/201512n3/16.mp3"
       }
     },
@@ -671,7 +677,9 @@
       "sourceQuestionNumber": 91,
       "sourceId": 8075,
       "media": {
-        "images": [],
+        "images": [
+          "pic/320151291.jpg"
+        ],
         "audio": "audio/201512n3/17.mp3"
       }
     },
@@ -706,7 +714,9 @@
       "sourceQuestionNumber": 92,
       "sourceId": 8076,
       "media": {
-        "images": [],
+        "images": [
+          "pic/320151292.jpg"
+        ],
         "audio": "audio/201512n3/18.mp3"
       }
     },
@@ -741,7 +751,9 @@
       "sourceQuestionNumber": 93,
       "sourceId": 8077,
       "media": {
-        "images": [],
+        "images": [
+          "pic/320151293.jpg"
+        ],
         "audio": "audio/201512n3/19.mp3"
       }
     },

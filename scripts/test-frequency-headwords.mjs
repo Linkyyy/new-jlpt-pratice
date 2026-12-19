@@ -5,6 +5,7 @@ import {createRequire} from 'node:module';
 import vm from 'node:vm';
 import ts from 'typescript';
 import test from 'node:test';
+import {assertProductionQuestions} from './frequency-test-data.mjs';
 import {preferFrequencyHeadwords, frequencySourceHeadwords} from '../src/lib/frequency-headwords.mjs';
 import {mergeFrequencyDuplicateWords} from '../src/lib/frequency-duplicates.mjs';
 import {annotateFrequencyLevels} from '../src/lib/frequency-levels.mjs';
@@ -59,13 +60,19 @@ test('joining a kana row to an existing kanji row preserves both published grade
 test('the rebuilt corpus contains every reviewed kanji preference and keeps all prior kana entry points searchable',()=>{
   const c=JSON.parse(gunzipSync(fs.readFileSync(new URL('../src/data/bank-frequency/corpus.json.gz',import.meta.url))));
   const quality=JSON.parse(fs.readFileSync(new URL('../src/data/bank-frequency/quality-report.json',import.meta.url)));
-  assert.equal(quality.headwords.changedHeadwords,reviewed.length);assert.ok(quality.headwords.changedHeadwords>300);
+  assert.equal(quality.headwords.changedHeadwords,quality.headwords.changes.length);
+  assert.ok(quality.headwords.changedHeadwords>300);
   const find=semanticResolver();
-  for(const change of quality.headwords.changes){
-    for(const pos of change.partsOfSpeech){
-      const id=find(c,{kind:'word',label:change.prior,reading:change.reading,pos});
-      assert.ok(id>=0,`${change.prior}/${pos}`);assert.equal(c.terms[id][0],change.label);
-      assert.ok(c.aliases[id].includes(change.prior));assert.ok(frequencySourceHeadwords(c,id).includes(change.prior));
+  // 叶える and 果敢 already have a kanji row when spelling variants merge.
+  // Check every reviewed form, including those resolved before display preferences.
+  for(const {canonical,forms,reading,pos} of reviewed){
+    for(const prior of forms) for(const part of pos){
+      const changed=quality.headwords.changes.some(row=>row.prior===prior&&row.label===canonical&&row.reading===reading&&row.partsOfSpeech.includes(part));
+      const merged=quality.variants.groups.some(row=>row.aliases.includes(prior)&&row.label===canonical&&row.reading===reading&&row.pos===part);
+      assert.ok(changed||merged,`${prior}/${part} provenance`);
+      const id=find(c,{kind:'word',label:prior,reading,pos:part});
+      assert.ok(id>=0,`${prior}/${part}`);assert.equal(c.terms[id][0],canonical);
+      assert.ok(c.aliases[id].includes(prior));assert.ok(frequencySourceHeadwords(c,id).includes(prior));
     }
   }
   for(const label of ['しっかり','きっかけ','ジム','テンポ','リネン']) assert.ok(c.terms.some(term=>term[0]===label),label);
@@ -74,5 +81,5 @@ test('the rebuilt corpus contains every reviewed kanji preference and keeps all 
   }
   const katakana=queryFrequency(c,{...defaultFrequencyFilters,q:'イス',pos:'片假名词'});
   assert.ok(katakana.rows.some(row=>row.label==='椅子'));
-  assert.equal(c.sourceHeadwords.length,c.terms.length);assert.equal(c.questions.length,8759);
+  assert.equal(c.sourceHeadwords.length,c.terms.length);assertProductionQuestions(c);
 });

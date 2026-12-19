@@ -1,0 +1,1309 @@
+{
+  "version": 1,
+  "sourceFile": "N5_2013年7月_fzTGEGyoJz.json",
+  "period": "201307",
+  "level": "N5",
+  "type": "listening",
+  "questions": [
+    {
+      "id": "imported:201307:N5:4:66742197995529:68",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 68 题：请听音频后选择答案。",
+      "instruction": "問題1 では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　１から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "ホテル"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "こうえん"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "がっこう"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "えき"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,420\" data-endtime=\"00:00:15,160\">\t教室で先生が話しています。学生はあしたの朝、どこで先生に会いますか。</p><p class=\"moji-content\" data-starttime=\"00:00:17,000\" data-endtime=\"00:00:31,900\">\t男：みなさん、あしたは古い町を見に行きます。9時の電車に乗りますよ。町には日本で一番古いホテルがあります。きれいな公園もあります。</p><p class=\"moji-content\" data-starttime=\"00:00:32,740\" data-endtime=\"00:00:36,060\">\t女：あしたは学校に来てから行きますか。</p><p class=\"moji-content\" data-starttime=\"00:00:36,440\" data-endtime=\"00:00:41,900\">\t男：いいえ、駅に来てください。8時半に待っています。</p><p class=\"moji-content\" data-starttime=\"00:00:47,620\" data-endtime=\"00:00:55,000\">\t学生はあしたの朝、どこで先生に会いますか。</p><p>听力译文</p><p class=\"moj-trans\">教室里老师在说话。学生明天早上，要在哪里和老师见面？</p><p class=\"moj-trans\">男：各位同学，明天我们要去参观古镇。要在9点钟搭电车。镇上有全日本历史最悠久的旅店，还有一个漂亮的公园。</p><p class=\"moj-trans\">女：明天是先来学校再去吗？</p><p class=\"moj-trans\">男：不是，请来到车站这里。我8点半会在这等大家。</p><p class=\"moj-trans\">学生明天早上，要在哪里和老师见面？</p>"
+      ],
+      "sourceQuestionNumber": 68,
+      "sourceId": 66742197995529,
+      "media": {
+        "audio": "audio/201307n5/1.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:230065830495639:69",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 69 题：请听音频后选择答案。",
+      "instruction": "問題1 では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　１から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "4"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,200\" data-endtime=\"00:00:17,500\">\t学校で男の学生と女の先生が話しています。男の学生はいすをどこに置きますか。</p><p class=\"moji-content\" data-starttime=\"00:00:19,220\" data-endtime=\"00:00:23,200\">\t男：先生、このいすはどこに置きますか。</p><p class=\"moji-content\" data-starttime=\"00:00:23,940\" data-endtime=\"00:00:27,020\">\t女：机の左側に置いてください。</p><p class=\"moji-content\" data-starttime=\"00:00:27,420\" data-endtime=\"00:00:30,120\">\t男：はい、窓のそばですね。</p><p class=\"moji-content\" data-starttime=\"00:00:30,480\" data-endtime=\"00:00:33,640\">\t女：そうです。どうもありがとう。</p><p class=\"moji-content\" data-starttime=\"00:00:39,100\" data-endtime=\"00:00:44,880\">\t男の学生はいすをどこに置きますか。</p><p>听力译文</p><p class=\"moj-trans\">学校里，男学生和女老师在说话。男学生要把椅子放在哪里？</p><p class=\"moj-trans\">男：老师，这把椅子要放在哪里？</p><p class=\"moj-trans\">女：放在桌子左边吧。</p><p class=\"moj-trans\">男：好的，是窗户旁边吗？</p><p class=\"moj-trans\">女：是的。谢谢你了。</p><p class=\"moj-trans\">男学生要把椅子放在哪里？</p>"
+      ],
+      "sourceQuestionNumber": 69,
+      "sourceId": 230065830495639,
+      "media": {
+        "audio": "audio/201307n5/2.mp3",
+        "images": [
+          "pic/520130769.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:87316762897990:70",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 70 题：请听音频后选择答案。",
+      "instruction": "問題1 では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　１から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2&nbsp;"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "4"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,180\" data-endtime=\"00:00:16,680\">\t教室で女の先生と男の学生が話しています。男の学生はどの本を持ってきますか。</p><p class=\"moji-content\" data-starttime=\"00:00:18,380\" data-endtime=\"00:00:24,620\">\t女：すみません。あそこの机の上の本を持ってきてください。</p><p class=\"moji-content\" data-starttime=\"00:00:25,000\" data-endtime=\"00:00:30,880\">\t男：はい。先生、どの本ですか。黒い本ですか。</p><p class=\"moji-content\" data-starttime=\"00:00:31,180\" data-endtime=\"00:00:33,800\">\t女：いいえ、白い本です。</p><p class=\"moji-content\" data-starttime=\"00:00:34,280\" data-endtime=\"00:00:35,960\">\t男：厚い本ですか。</p><p class=\"moji-content\" data-starttime=\"00:00:36,380\" data-endtime=\"00:00:39,220\">\t女：いいえ、薄い本です。</p><p class=\"moji-content\" data-starttime=\"00:00:39,360\" data-endtime=\"00:00:40,660\">\t男：わかりました。</p><p class=\"moji-content\" data-starttime=\"00:00:46,220\" data-endtime=\"00:00:51,360\">\t男の学生はどの本を持ってきますか。</p><p>听力译文</p><p class=\"moj-trans\">教室里，女老师和男学生在说话。男学生要拿哪一本书过来？</p><p class=\"moj-trans\">女：不好意思，请把那边桌子上的书拿过来。</p><p class=\"moj-trans\">男：好的。老师，要拿哪一本书？是黑色的书吗？</p><p class=\"moj-trans\">女：不是，是白色的书。</p><p class=\"moj-trans\">男：是厚的书吗？</p><p class=\"moj-trans\">女：不是，是薄的书。</p><p class=\"moj-trans\">男：我知道了。</p><p class=\"moj-trans\">男学生要拿哪一本书过来？</p>"
+      ],
+      "sourceQuestionNumber": 70,
+      "sourceId": 87316762897990,
+      "media": {
+        "audio": "audio/201307n5/3.mp3",
+        "images": [
+          "pic/520130770.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:109773509499544:71",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 71 题：请听音频后选择答案。",
+      "instruction": "問題1 では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　１から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1&nbsp;"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "4"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,320\" data-endtime=\"00:00:13,200\">\t女の人が男の人に道を聞いています。さくらビルはどこですか。</p><p class=\"moji-content\" data-starttime=\"00:00:14,980\" data-endtime=\"00:00:24,100\">\t女：すみません、あのう、さくらビルへ行きたいです。さくらビルはどこですか。</p><p class=\"moji-content\" data-starttime=\"00:00:24,840\" data-endtime=\"00:00:37,660\">\t男：さくらビルですね。この道をまっすぐ行ってください。あそこに大きいデパートがありますね。その向こうです。</p><p class=\"moji-content\" data-starttime=\"00:00:38,320\" data-endtime=\"00:00:43,520\">\t女：この道の右側ですね。ありがとうございます。</p><p class=\"moji-content\" data-starttime=\"00:00:49,300\" data-endtime=\"00:00:53,620\">\tさくらビルはどこですか。</p><p>听力译文</p><p class=\"moj-trans\">女人在向男人问路。樱花大厦在哪里？</p><p class=\"moj-trans\">女：不好意思，那个，我想去樱花大厦。请问樱花大厦是在哪里？</p><p class=\"moj-trans\">男：樱花大厦是吧。沿着这条路一直走。那里不是有一栋很大的百货商店嘛，樱花大厦就在前面。</p><p class=\"moj-trans\">女：是在这条路的右边对吧。谢谢。</p><p class=\"moj-trans\">樱花大厦在哪里？</p>"
+      ],
+      "sourceQuestionNumber": 71,
+      "sourceId": 109773509499544,
+      "media": {
+        "audio": "audio/201307n5/4.mp3",
+        "images": [
+          "pic/520130771.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:202327179295112:72",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 72 题：请听音频后选择答案。",
+      "instruction": "問題1 では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　１から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "4"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,100\" data-endtime=\"00:00:15,180\">\t花屋で店の人と男の人が話しています。店の人は花をどうしますか。</p><p class=\"moji-content\" data-starttime=\"00:00:16,620\" data-endtime=\"00:00:18,000\">\t女：いらっしゃいませ。</p><p class=\"moji-content\" data-starttime=\"00:00:18,500\" data-endtime=\"00:00:22,260\">\t男：すみません、この花を二本ください。</p><p class=\"moji-content\" data-starttime=\"00:00:22,540\" data-endtime=\"00:00:26,660\">\t女：はい、これですね。プレゼントですか。</p><p class=\"moji-content\" data-starttime=\"00:00:26,940\" data-endtime=\"00:00:32,300\">\t男：はい。あっ、すみません。もう一本お願いします。</p><p class=\"moji-content\" data-starttime=\"00:00:32,680\" data-endtime=\"00:00:36,340\">\t女：はい、リボンはどうしますか。</p><p class=\"moji-content\" data-starttime=\"00:00:36,760\" data-endtime=\"00:00:40,120\">\t男：リボンですか。要りません。</p><p class=\"moji-content\" data-starttime=\"00:00:40,880\" data-endtime=\"00:00:41,960\">\t女：わかりました。</p><p class=\"moji-content\" data-starttime=\"00:00:47,660\" data-endtime=\"00:00:51,800\">\t店の人は花をどうしますか。</p><p>听力译文</p><p class=\"moj-trans\">花店店员在和男人说话。店员要怎么摆花？</p><p class=\"moj-trans\">女：欢迎光临。</p><p class=\"moj-trans\">男：不好意思，这种花请给我两株。</p><p class=\"moj-trans\">女：好的，是这种对吧。是要送礼吗？</p><p class=\"moj-trans\">男：是的。啊，不好意思，请再给我一株吧。</p><p class=\"moj-trans\">女：好的。请问丝带要怎么绑？</p><p class=\"moj-trans\">男：丝带吗？不需要了。</p><p class=\"moj-trans\">女：我知道了。</p><p class=\"moj-trans\">店员要怎么摆花？</p>"
+      ],
+      "sourceQuestionNumber": 72,
+      "sourceId": 202327179295112,
+      "media": {
+        "audio": "audio/201307n5/5.mp3",
+        "images": [
+          "pic/520130772.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:228669161638102:73",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 73 题：请听音频后选择答案。",
+      "instruction": "問題1 では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　１から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "4"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,200\" data-endtime=\"00:00:13,875\">\t男の人と女の人が話しています。女の人は何を持っていきますか。</p><p class=\"moji-content\" data-starttime=\"00:00:15,725\" data-endtime=\"00:00:29,625\">\t男：山田さん、来週の日曜日、みどり公園の掃除をします。近くに住んでいる人がたくさん来ますよ。山田さんも来てください。</p><p class=\"moji-content\" data-starttime=\"00:00:30,375\" data-endtime=\"00:00:34,300\">\t女：わかりました。何を持っていきますか。</p><p class=\"moji-content\" data-starttime=\"00:00:34,950\" data-endtime=\"00:00:50,800\">\t男：暑いですから、帽子をわすれないでください。それからみなさんのお茶はわたしが持っていきますから、カップを持ってきてください。よろしくお願いします。</p><p class=\"moji-content\" data-starttime=\"00:00:51,275\" data-endtime=\"00:00:51,925\">\t女：はい。</p><p class=\"moji-content\" data-starttime=\"00:00:57,625\" data-endtime=\"00:01:01,250\">\t女の人は何を持っていきますか。</p><p>听力译文</p><p class=\"moj-trans\">男人和女人在说话。女人要带什么去？</p><p class=\"moj-trans\">男：山田，下周日要去绿色公园打扫。会有很多附近居民要来哦，山田你也来吧。</p><p class=\"moj-trans\">女：我知道了。我要带什么去？</p><p class=\"moj-trans\">男：天气比较热，不要忘了带上帽子。另外，我会带茶过去给大家喝，你把杯子带来吧。麻烦你了。</p><p class=\"moj-trans\">女：好的。</p><p class=\"moj-trans\">女人要带什么去？</p>"
+      ],
+      "sourceQuestionNumber": 73,
+      "sourceId": 228669161638102,
+      "media": {
+        "audio": "audio/201307n5/6.mp3",
+        "images": [
+          "pic/520130773.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:253585775756596:74",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 74 题：请听音频后选择答案。",
+      "instruction": "問題1 では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　１から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1 ばん"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2 ばん"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3 ばん"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "4 ばん"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,100\" data-endtime=\"00:00:14,950\">\t女の人がバス会社の人と話しています。女の人はどのバスに乗りますか。</p><p class=\"moji-content\" data-starttime=\"00:00:16,675\" data-endtime=\"00:00:22,125\">\t女：すみません、1番のバスは山川駅へ行きますか。</p><p class=\"moji-content\" data-starttime=\"00:00:22,675\" data-endtime=\"00:00:36,775\">\t男：いいえ、山川駅は2番と3番と4番のバスですよ。でも、4番は土曜日と日曜日のバスですから、今日はありません。</p><p class=\"moji-content\" data-starttime=\"00:00:37,375\" data-endtime=\"00:00:42,075\">\t女：あっ、3番のバスが来ました。あれに乗ります。</p><p class=\"moji-content\" data-starttime=\"00:00:42,575\" data-endtime=\"00:00:52,600\">\t男：あ、すぐ2番のバスが来ますよ。3番はバス停がたくさんありますから、2番のほうが早いですよ。</p><p class=\"moji-content\" data-starttime=\"00:00:53,075\" data-endtime=\"00:00:59,275\">\t女：わかりました。じゃ、少し待ちます。ありがとうございます。</p><p class=\"moji-content\" data-starttime=\"00:01:05,075\" data-endtime=\"00:01:08,700\">\t女の人はどのバスに乗りますか。</p><p>听力译文</p><p class=\"moj-trans\">女人在和公交公司的员工说话。女人要乘哪一辆公交？</p><p class=\"moj-trans\">女：不好意思，1号公交去山川站吗？</p><p class=\"moj-trans\">男：不去的，去山川站要乘2号、3号和4号公交。不过4号公交在周六和周日才发车，今天不发车。</p><p class=\"moj-trans\">女：啊，3号公交到了，我去坐那一辆。</p><p class=\"moj-trans\">男：啊，2号公交马上要到了哦，3号停的站比较多，2号会更快一点。</p><p class=\"moj-trans\">女：我知道了。那我再等等吧。谢谢。</p><p class=\"moj-trans\">女人要乘哪一辆公交？</p>"
+      ],
+      "sourceQuestionNumber": 74,
+      "sourceId": 253585775756596,
+      "media": {
+        "audio": "audio/201307n5/7.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:69700904865405:75",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 75 题：请听音频后选择答案。",
+      "instruction": "問題2 では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　 １から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "おにいさん"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "おねえさん"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "おとうさん"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "おかあさん"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,275\" data-endtime=\"00:00:16,825\">\t男の学生と女の学生が話しています。男の学生は帽子を誰にもらいましたか。帽子です。</p><p class=\"moji-content\" data-starttime=\"00:00:18,525\" data-endtime=\"00:00:19,475\">\t男：おはよう。</p><p class=\"moji-content\" data-starttime=\"00:00:19,875\" data-endtime=\"00:00:24,675\">\t女：おはよう、リンさん。きれいな色のセーターですね。</p><p class=\"moji-content\" data-starttime=\"00:00:25,025\" data-endtime=\"00:00:33,075\">\t男：誕生日に兄と姉にもらいました。この帽子もプレゼントです。父がくれました。</p><p class=\"moji-content\" data-starttime=\"00:00:33,650\" data-endtime=\"00:00:34,925\">\t女：いいですね。</p><p class=\"moji-content\" data-starttime=\"00:00:40,650\" data-endtime=\"00:00:45,450\">\t男の学生は帽子を誰にもらいましたか。</p><p>听力译文</p><p class=\"moj-trans\">男学生和女学生在说话。男学生的帽子是谁送的？注意是帽子。</p><p class=\"moj-trans\">男：早上好。</p><p class=\"moj-trans\">女：早上好，小林。你毛衣的颜色真好看啊。</p><p class=\"moj-trans\">男：男：是我过生日时哥哥姐姐送的。这顶帽子也是礼物，爸爸给我的。</p><p class=\"moj-trans\">女：真好啊。</p><p class=\"moj-trans\">男学生的帽子是谁送的？</p>"
+      ],
+      "sourceQuestionNumber": 75,
+      "sourceId": 69700904865405,
+      "media": {
+        "audio": "audio/201307n5/8.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:126701866770578:76",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 76 题：请听音频后选择答案。",
+      "instruction": "問題2 では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　 １から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "げつようび"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "かようび"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "すいようび"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "もくようび"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,325\" data-endtime=\"00:00:15,150\">\tダンス教室で山田先生が話しています。山田先生のクラスは何曜日ですか。</p><p class=\"moji-content\" data-starttime=\"00:00:16,825\" data-endtime=\"00:00:23,675\">\t女：みなさん、はじめまして。山田です。どうぞよろしくお願いします。</p><p class=\"moji-content\" data-starttime=\"00:00:24,825\" data-endtime=\"00:00:32,100\">\t今日からダンスのクラスが始まります。わたしは月曜日に教えます。</p><p class=\"moji-content\" data-starttime=\"00:00:33,275\" data-endtime=\"00:00:42,500\">\t木曜と金曜はほかの先生が教えます。火曜と水曜はクラスはありません。</p><p class=\"moji-content\" data-starttime=\"00:00:48,100\" data-endtime=\"00:00:52,375\">\t山田先生のクラスは何曜日ですか。</p><p>听力译文</p><p class=\"moj-trans\">舞蹈班里，山田老师在讲话。山田老师的课是在星期几？</p><p class=\"moj-trans\">女：大家好，初次见面。我叫山田，请各位多多关照。</p><p class=\"moj-trans\">舞蹈课程今天就要开始了。我会在星期一给大家上课。</p><p class=\"moj-trans\">星期四和星期五由其他的老师上课。星期二和星期三没有课。</p><p class=\"moj-trans\">山田老师的课是在星期几？</p>"
+      ],
+      "sourceQuestionNumber": 76,
+      "sourceId": 126701866770578,
+      "media": {
+        "audio": "audio/201307n5/9.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:64471845806250:77",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 77 题：请听音频后选择答案。",
+      "instruction": "問題2 では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　 １から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "げんかん"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "だいどころ"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "トイレ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "にわ"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,525\" data-endtime=\"00:00:17,175\">\t家で女の人と男の人が話しています。男の人はどこを掃除しますか。男の人です。</p><p class=\"moji-content\" data-starttime=\"00:00:18,950\" data-endtime=\"00:00:22,400\">\t女：あしたは家でパーティーだね。</p><p class=\"moji-content\" data-starttime=\"00:00:22,425\" data-endtime=\"00:00:23,075\">\t男：うん。</p><p class=\"moji-content\" data-starttime=\"00:00:23,600\" data-endtime=\"00:00:31,650\">\t女：わたしは玄関を掃除してから、台所を掃除するね。トイレの掃除をお願い。</p><p class=\"moji-content\" data-starttime=\"00:00:32,175\" data-endtime=\"00:00:38,650\">\t男：トイレはもう掃除をしたよ。じゃ、庭の掃除をしてから、買い物に行くね。</p><p class=\"moji-content\" data-starttime=\"00:00:44,375\" data-endtime=\"00:00:47,975\">\t男の人はどこを掃除しますか。</p><p>听力译文</p><p class=\"moj-trans\">在家里，女人和男人在说话。男人要打扫哪里？注意是男人。</p><p class=\"moj-trans\">女：明天家里有派对是吧。</p><p class=\"moj-trans\">男：嗯。</p><p class=\"moj-trans\">女：我去打扫家门口，之后就去打扫厨房。你去打扫一下厕所吧。</p><p class=\"moj-trans\">男：厕所我已经打扫过了哦。那我去打扫庭院，然后去买东西吧。</p><p class=\"moj-trans\">男人要打扫哪里？</p>"
+      ],
+      "sourceQuestionNumber": 77,
+      "sourceId": 64471845806250,
+      "media": {
+        "audio": "audio/201307n5/10.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:240555320445423:78",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 78 题：请听音频后选择答案。",
+      "instruction": "問題2 では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　 １から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1かい"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2かい"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "8かい"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "10かい"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,725\" data-endtime=\"00:00:14,500\">\tホテルで先生が学生に話しています。学生の部屋は何階ですか。</p><p class=\"moji-content\" data-starttime=\"00:00:16,200\" data-endtime=\"00:00:22,850\">\t女：ええ、みなさん。このホテルは1階と2階にレストランがあります。</p><p class=\"moji-content\" data-starttime=\"00:00:23,700\" data-endtime=\"00:00:31,400\">\tお風呂は一番上の10階にあります。みなさんの部屋は8階です。</p><p class=\"moji-content\" data-starttime=\"00:00:32,100\" data-endtime=\"00:00:41,850\">\tええ、今から部屋に行って、自分の荷物を置いてください。それから、2階のレストランに来てください。</p><p class=\"moji-content\" data-starttime=\"00:00:47,575\" data-endtime=\"00:00:50,675\">\t学生の部屋は何階ですか。</p><p>听力译文</p><p class=\"moj-trans\">酒店里，老师在对学生说话。学生的房间在几楼？</p><p class=\"moj-trans\">女：各位，这家酒店的1楼和2楼有餐厅。</p><p class=\"moj-trans\">浴室在最顶层10楼。大家的房间在8楼。</p><p class=\"moj-trans\">嗯，现在请大家去房间里，把自己的行李放一下，之后请到2楼的餐厅。</p><p class=\"moj-trans\">学生的房间在几楼？</p>"
+      ],
+      "sourceQuestionNumber": 78,
+      "sourceId": 240555320445423,
+      "media": {
+        "audio": "audio/201307n5/11.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:31125056698455:79",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 79 题：请听音频后选择答案。",
+      "instruction": "問題2 では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　 １から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "4"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,625\" data-endtime=\"00:00:16,350\">\t女の人と男の人が話しています。男の人は昨日何をしましたか。男の人です。</p><p class=\"moji-content\" data-starttime=\"00:00:18,175\" data-endtime=\"00:00:23,875\">\t女：昨日の日曜日、風が強くて、寒かったですね。</p><p class=\"moji-content\" data-starttime=\"00:00:24,475\" data-endtime=\"00:00:36,525\">\t男：ええ、毎週日曜日は友達とテニスをしていますが、昨日は家で本を読みました。買い物も行きませんでした。</p><p class=\"moji-content\" data-starttime=\"00:00:37,150\" data-endtime=\"00:00:43,200\">\t女：わたしも昨日は家でテレビを見たり本を読んだりしました。</p><p class=\"moji-content\" data-starttime=\"00:00:48,950\" data-endtime=\"00:00:52,775\">\t男の人は昨日何をしましたか。</p><p>听力译文</p><p class=\"moj-trans\">女人和男人在说话。男人昨天做了什么？注意是男人。</p><p class=\"moj-trans\">女：昨天周日风很大，好冷啊。</p><p class=\"moj-trans\">男：是啊，我每周日都会和朋友去打网球，但是昨天我就在家里看书了。也没有去买东西。</p><p class=\"moj-trans\">女：我昨天也是在家里看看电视，看看书什么的。</p><p class=\"moj-trans\">男人昨天做了什么？</p>"
+      ],
+      "sourceQuestionNumber": 79,
+      "sourceId": 31125056698455,
+      "media": {
+        "audio": "audio/201307n5/12.mp3",
+        "images": [
+          "pic/520130779.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:250383089096860:80",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 80 题：请听音频后选择答案。",
+      "instruction": "問題2 では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　 １から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "7:20&nbsp;"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "7:55&nbsp;"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "8:05&nbsp;"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "8:20&nbsp;"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "解析：\n女方最初提议 8:20 集合，但男方提醒商场 8点关门，因此该方案被否定。\n随后女方改口说「8時5分前」，意思是 8点前5分钟，即 7:55。\n所以两人最终在 7:55 于出口前会合，正确答案是 ② 7:55。\n「8時5分前」不是“8点5分”，而是“距离8点还有5分钟”。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,825\" data-endtime=\"00:00:16,925\">\tデパートで女の人と男の人が話しています。二人は何時に出口の前で会いますか。</p><p class=\"moji-content\" data-starttime=\"00:00:18,600\" data-endtime=\"00:00:24,275\">\t女：田中さん、この後、私はスカートを見たいです。</p><p class=\"moji-content\" data-starttime=\"00:00:25,125\" data-endtime=\"00:00:29,725\">\t男：そうですか。じゃ、私は本を見に行きます。</p><p class=\"moji-content\" data-starttime=\"00:00:30,300\" data-endtime=\"00:00:48,700\">\t女：今から1時間ぐらい自分が好きなものを見て、それからデパートの出口の前で会いましょう。今7時20分ですから、8時20分に出口の前で会いませんか。</p><p class=\"moji-content\" data-starttime=\"00:00:49,250\" data-endtime=\"00:00:53,450\">\t男：でも、このデパートは8時に閉まりますよ。</p><p class=\"moji-content\" data-starttime=\"00:00:53,825\" data-endtime=\"00:01:00,600\">\t女：あっ、そうですか。それじゃ、8時5分前に会いましょう。</p><p class=\"moji-content\" data-starttime=\"00:01:06,275\" data-endtime=\"00:01:10,750\">\t二人は何時に出口の前で会いますか。</p><p>听力译文</p><p class=\"moj-trans\">百货商店里，女人和男人在说话。两人几点在出口前面会合？</p><p class=\"moj-trans\">女：田中，待会我想去看裙子。</p><p class=\"moj-trans\">男：这样啊。那我想去看看书。</p><p class=\"moj-trans\">女：那从现在算起一小时左右，就各自去看喜欢的东西，之后我们就在百货的出口前面会合吧。现在是7点20分，那就8点20分在出口前会合怎么样？</p><p class=\"moj-trans\">男：但是这家百货商店8点就打烊了哦。</p><p class=\"moj-trans\">女：啊，这样啊。那就在7点55分（关门时间8点的前5分钟）会合吧。</p><p class=\"moj-trans\">两人几点在出口前面会合？</p>"
+      ],
+      "sourceQuestionNumber": 80,
+      "sourceId": 250383089096860,
+      "media": {
+        "audio": "audio/201307n5/13.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:188782835756789:81",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 81 题：请听音频后选择答案。",
+      "instruction": "問題3 では、えを　みながら　しつもんを　きいて　ください。→ (やじるし) 　の　 ひとは　なんと　いいますか。１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,575\" data-endtime=\"00:00:10,375\">\t今から寝ます。家族に何と言いますか。</p><p class=\"moji-content\" data-starttime=\"00:00:12,200\" data-endtime=\"00:00:14,825\">\t1. お休みなさい。</p><p class=\"moji-content\" data-starttime=\"00:00:16,650\" data-endtime=\"00:00:18,900\">\t2. こんばんは。</p><p class=\"moji-content\" data-starttime=\"00:00:20,725\" data-endtime=\"00:00:23,125\">\t3. さようなら。</p><p>听力译文</p><p class=\"moj-trans\">现在去睡觉了，要对家人说什么？</p><p class=\"moj-trans\">1.晚安。</p><p class=\"moj-trans\">2.晚上好。</p><p class=\"moj-trans\">3.再见。</p>"
+      ],
+      "sourceQuestionNumber": 81,
+      "sourceId": 188782835756789,
+      "media": {
+        "audio": "audio/201307n5/14.mp3",
+        "images": [
+          "pic/520130781.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:1536737755101:82",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 82 题：请听音频后选择答案。",
+      "instruction": "問題3 では、えを　みながら　しつもんを　きいて　ください。→ (やじるし) 　の　 ひとは　なんと　いいますか。１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,475\" data-endtime=\"00:00:12,650\">\t時計がありません。時間が知りたいです。何と言いますか。</p><p class=\"moji-content\" data-starttime=\"00:00:14,325\" data-endtime=\"00:00:18,175\">\t1. あのう、いくらですか。</p><p class=\"moji-content\" data-starttime=\"00:00:19,975\" data-endtime=\"00:00:23,775\">\t2. あのう、どのぐらいですか。</p><p class=\"moji-content\" data-starttime=\"00:00:25,650\" data-endtime=\"00:00:29,825\">\t3. あのう、今何時ですか。</p><p>听力译文</p><p class=\"moj-trans\">没有时钟。想知道时间，要说什么？</p><p class=\"moj-trans\">1.请问多少钱？</p><p class=\"moj-trans\">2.请问大概有多少？</p><p class=\"moj-trans\">3.请问现在几点？</p>"
+      ],
+      "sourceQuestionNumber": 82,
+      "sourceId": 1536737755101,
+      "media": {
+        "audio": "audio/201307n5/15.mp3",
+        "images": [
+          "pic/520130782.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:278030249141583:83",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 83 题：请听音频后选择答案。",
+      "instruction": "問題3 では、えを　みながら　しつもんを　きいて　ください。→ (やじるし) 　の　 ひとは　なんと　いいますか。１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,575\" data-endtime=\"00:00:12,050\">\t昼ごはんを食べます。座りたいです。何と言いますか。</p><p class=\"moji-content\" data-starttime=\"00:00:13,725\" data-endtime=\"00:00:17,050\">\t1. 座りませんでしたか。</p><p class=\"moji-content\" data-starttime=\"00:00:18,825\" data-endtime=\"00:00:21,550\">\t2. どのいすですか。</p><p class=\"moji-content\" data-starttime=\"00:00:23,325\" data-endtime=\"00:00:26,500\">\t3. ここ、いいですか。</p><p>听力译文</p><p class=\"moj-trans\">要吃午饭，想在这坐下，要说什么？</p><p class=\"moj-trans\">1.没有坐下吗？</p><p class=\"moj-trans\">2.是哪个椅子？</p><p class=\"moj-trans\">3.我可以坐在这里吗？</p>"
+      ],
+      "sourceQuestionNumber": 83,
+      "sourceId": 278030249141583,
+      "media": {
+        "audio": "audio/201307n5/16.mp3",
+        "images": [
+          "pic/520130783.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:178559650691808:84",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 84 题：请听音频后选择答案。",
+      "instruction": "問題3 では、えを　みながら　しつもんを　きいて　ください。→ (やじるし) 　の　 ひとは　なんと　いいますか。１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,575\" data-endtime=\"00:00:10,225\">\tお菓子をあげたいです。何と言いますか。</p><p class=\"moji-content\" data-starttime=\"00:00:11,950\" data-endtime=\"00:00:15,225\">\t1. これ、なんですか。</p><p class=\"moji-content\" data-starttime=\"00:00:17,050\" data-endtime=\"00:00:20,150\">\t2. これ、いかがですか。</p><p class=\"moji-content\" data-starttime=\"00:00:22,000\" data-endtime=\"00:00:25,525\">\t3. これ、どうしてですか。</p><p>听力译文</p><p class=\"moj-trans\">想给别人点心，该说什么？</p><p class=\"moj-trans\">1.这是什么？</p><p class=\"moj-trans\">2.要吃点这个吗？</p><p class=\"moj-trans\">3.这是为什么？</p>"
+      ],
+      "sourceQuestionNumber": 84,
+      "sourceId": 178559650691808,
+      "media": {
+        "audio": "audio/201307n5/17.mp3",
+        "images": [
+          "pic/520130784.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:227316627968163:85",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 85 题：请听音频后选择答案。",
+      "instruction": "問題3 では、えを　みながら　しつもんを　きいて　ください。→ (やじるし) 　の　 ひとは　なんと　いいますか。１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,550\" data-endtime=\"00:00:11,100\">\tカメラを見たいです。店の人に何と言いますか。</p><p class=\"moji-content\" data-starttime=\"00:00:12,875\" data-endtime=\"00:00:16,725\">\t1. このカメラを見せたいです。</p><p class=\"moji-content\" data-starttime=\"00:00:18,675\" data-endtime=\"00:00:22,525\">\t2. このカメラを見せますか。</p><p class=\"moji-content\" data-starttime=\"00:00:24,300\" data-endtime=\"00:00:28,525\">\t3. このカメラを見せてください。</p><p>听力译文</p><p class=\"moj-trans\">想看看相机，要对店员说什么？</p><p class=\"moj-trans\">1.我想给你看看这台相机。</p><p class=\"moj-trans\">2.要给你看看这台相机吗？</p><p class=\"moj-trans\">3.请给我看看这台相机。</p>"
+      ],
+      "sourceQuestionNumber": 85,
+      "sourceId": 227316627968163,
+      "media": {
+        "audio": "audio/201307n5/18.mp3",
+        "images": [
+          "pic/520130785.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:37751892278738:86",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 86 题：请听音频后选择答案。",
+      "instruction": "問題4 は、えなどが　ありません。ぶんを 　きいて、１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,425\" data-endtime=\"00:00:08,250\">\t学校まで何で来ますか。</p><p class=\"moji-content\" data-starttime=\"00:00:09,925\" data-endtime=\"00:00:12,625\">\t1. 一人で来ます。</p><p class=\"moji-content\" data-starttime=\"00:00:14,425\" data-endtime=\"00:00:17,025\">\t2. 9時に来ます。</p><p class=\"moji-content\" data-starttime=\"00:00:18,975\" data-endtime=\"00:00:21,775\">\t3. 自転車で来ます。</p><p>听力译文</p><p class=\"moj-trans\">你是怎么来学校的？</p><p class=\"moj-trans\">1.一个人来的。</p><p class=\"moj-trans\">2.9点来的。</p><p class=\"moj-trans\">3.骑自行车来的。</p>"
+      ],
+      "sourceQuestionNumber": 86,
+      "sourceId": 37751892278738,
+      "media": {
+        "audio": "audio/201307n5/19.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:210287491276399:87",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 87 题：请听音频后选择答案。",
+      "instruction": "問題4 は、えなどが　ありません。ぶんを 　きいて、１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,175\" data-endtime=\"00:00:08,375\">\tこの雑誌、誰のですか。</p><p class=\"moji-content\" data-starttime=\"00:00:10,025\" data-endtime=\"00:00:12,700\">\t1. 日本語のです。</p><p class=\"moji-content\" data-starttime=\"00:00:14,650\" data-endtime=\"00:00:16,825\">\t2. 五冊です。</p><p class=\"moji-content\" data-starttime=\"00:00:18,825\" data-endtime=\"00:00:21,175\">\t3. わたしのです。</p><p>听力译文</p><p class=\"moj-trans\">这本杂志是谁的？</p><p class=\"moj-trans\">1.是日语的。</p><p class=\"moj-trans\">2.有五本。</p><p class=\"moj-trans\">3.是我的。</p>"
+      ],
+      "sourceQuestionNumber": 87,
+      "sourceId": 210287491276399,
+      "media": {
+        "audio": "audio/201307n5/20.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:244813864165346:88",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 88 题：请听音频后选择答案。",
+      "instruction": "問題4 は、えなどが　ありません。ぶんを 　きいて、１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,450\" data-endtime=\"00:00:09,725\">\t鈴木先生、机はいくつ並べますか。</p><p class=\"moji-content\" data-starttime=\"00:00:11,500\" data-endtime=\"00:00:13,850\">\t1. 三つです。</p><p class=\"moji-content\" data-starttime=\"00:00:15,775\" data-endtime=\"00:00:19,175\">\t2. ええ、並べましょう。</p><p class=\"moji-content\" data-starttime=\"00:00:21,025\" data-endtime=\"00:00:23,550\">\t3. 教室です。</p><p>听力译文</p><p class=\"moj-trans\">铃木老师，桌子要摆几张？</p><p class=\"moj-trans\">1.三张。</p><p class=\"moj-trans\">2.嗯，摆一下吧。</p><p class=\"moj-trans\">3.是教室。</p>"
+      ],
+      "sourceQuestionNumber": 88,
+      "sourceId": 244813864165346,
+      "media": {
+        "audio": "audio/201307n5/21.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:139326282135896:89",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 89 题：请听音频后选择答案。",
+      "instruction": "問題4 は、えなどが　ありません。ぶんを 　きいて、１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,550\" data-endtime=\"00:00:09,625\">\tあそこにいる髪が長い人はだれですか</p><p class=\"moji-content\" data-starttime=\"00:00:11,425\" data-endtime=\"00:00:14,225\">\t1. とても長いです。</p><p class=\"moji-content\" data-starttime=\"00:00:16,125\" data-endtime=\"00:00:19,375\">\t2. ドアの近くにいます。</p><p class=\"moji-content\" data-starttime=\"00:00:21,325\" data-endtime=\"00:00:24,575\">\t3. わたしの妹です。</p><p>听力译文</p><p class=\"moj-trans\">那边那个头发很长的人是谁？</p><p class=\"moj-trans\">1.很长。</p><p class=\"moj-trans\">2.在门旁边。</p><p class=\"moj-trans\">3.是我的妹妹。</p>"
+      ],
+      "sourceQuestionNumber": 89,
+      "sourceId": 139326282135896,
+      "media": {
+        "audio": "audio/201307n5/22.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:194848235762643:90",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 90 题：请听音频后选择答案。",
+      "instruction": "問題4 は、えなどが　ありません。ぶんを 　きいて、１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,375\" data-endtime=\"00:00:10,025\">\t来週の日曜日、どこかへ行きますか。</p><p class=\"moji-content\" data-starttime=\"00:00:11,675\" data-endtime=\"00:00:14,500\">\t1. そうですか。</p><p class=\"moji-content\" data-starttime=\"00:00:16,125\" data-endtime=\"00:00:18,875\">\t2. 山に登ります。</p><p class=\"moji-content\" data-starttime=\"00:00:20,900\" data-endtime=\"00:00:23,575\">\t3. 電車で行きます。</p><p>听力译文</p><p class=\"moj-trans\">下周日你要去什么地方吗？</p><p class=\"moj-trans\">1.这样啊。</p><p class=\"moj-trans\">2.我去登山。</p><p class=\"moj-trans\">3.我搭电车去。</p>"
+      ],
+      "sourceQuestionNumber": 90,
+      "sourceId": 194848235762643,
+      "media": {
+        "audio": "audio/201307n5/23.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:201307:N5:4:68769997081078:91",
+      "level": "N5",
+      "category": "听力",
+      "prompt": "听力第 91 题：请听音频后选择答案。",
+      "instruction": "問題4 は、えなどが　ありません。ぶんを 　きいて、１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,475\" data-endtime=\"00:00:11,375\">\t田中さんは子供のとき、よく本を読みましたか。</p><p class=\"moji-content\" data-starttime=\"00:00:13,175\" data-endtime=\"00:00:16,900\">\t1. 毎週図書館に行きます。</p><p class=\"moji-content\" data-starttime=\"00:00:18,850\" data-endtime=\"00:00:22,050\">\t2. あまり読みませんでした。</p><p class=\"moji-content\" data-starttime=\"00:00:23,875\" data-endtime=\"00:00:27,625\">\t3. ときどき本を読みます。</p><p>听力译文</p><p class=\"moj-trans\">田中，你小时候经常看书吗？</p><p class=\"moj-trans\">1.（现在）每周我都去图书馆。</p><p class=\"moj-trans\">2.没怎么看过。</p><p class=\"moj-trans\">3.（现在）有时会看书。</p>"
+      ],
+      "sourceQuestionNumber": 91,
+      "sourceId": 68769997081078,
+      "media": {
+        "audio": "audio/201307n5/24.mp3",
+        "images": []
+      }
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "c518ae84ca3add50cf6dea3200aa98f34593c0c60a9317b10fa881f28174a92c",
+    "examId": "fzTGEGyoJz",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:201307:N5:4:66742197995529:68",
+        "objectId": "44vCzarEe2",
+        "identity": "201307N5020416068*01*1番",
+        "globalQuestionNumber": 68,
+        "sectionId": "FvMz0qDJqE",
+        "questionType": 41,
+        "parentObjectId": "IDF1242ZzX",
+        "originalInstruction": "では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　１から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/1.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:230065830495639:69",
+        "objectId": "2q2eGqXwit",
+        "identity": "201307N5020416069*02*2番",
+        "globalQuestionNumber": 69,
+        "sectionId": "FvMz0qDJqE",
+        "questionType": 41,
+        "parentObjectId": "u1vwSrh6z8",
+        "originalInstruction": "では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　１から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/2.mp3",
+        "images": [
+          "pic/520130769.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:87316762897990:70",
+        "objectId": "galElXn1na",
+        "identity": "201307N5020416070*03*3番",
+        "globalQuestionNumber": 70,
+        "sectionId": "FvMz0qDJqE",
+        "questionType": 41,
+        "parentObjectId": "YP1jUfXSO1",
+        "originalInstruction": "では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　１から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/3.mp3",
+        "images": [
+          "pic/520130770.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:109773509499544:71",
+        "objectId": "3Mxl4p53EL",
+        "identity": "201307N5020416071*04*4番",
+        "globalQuestionNumber": 71,
+        "sectionId": "FvMz0qDJqE",
+        "questionType": 41,
+        "parentObjectId": "FEPya2nOLE",
+        "originalInstruction": "では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　１から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/4.mp3",
+        "images": [
+          "pic/520130771.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:202327179295112:72",
+        "objectId": "SXqUDb82ZB",
+        "identity": "201307N5020416072*05*5番",
+        "globalQuestionNumber": 72,
+        "sectionId": "FvMz0qDJqE",
+        "questionType": 41,
+        "parentObjectId": "MzoZLTFVzd",
+        "originalInstruction": "では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　１から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/5.mp3",
+        "images": [
+          "pic/520130772.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:228669161638102:73",
+        "objectId": "280mX9z2ut",
+        "identity": "201307N5020416073*06*6番",
+        "globalQuestionNumber": 73,
+        "sectionId": "FvMz0qDJqE",
+        "questionType": 41,
+        "parentObjectId": "lnenTQe2yP",
+        "originalInstruction": "では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　１から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/6.mp3",
+        "images": [
+          "pic/520130773.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:253585775756596:74",
+        "objectId": "T5D58FAock",
+        "identity": "201307N5020416074*07*7番",
+        "globalQuestionNumber": 74,
+        "sectionId": "FvMz0qDJqE",
+        "questionType": 41,
+        "parentObjectId": "nkmGuEcdoR",
+        "originalInstruction": "では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　１から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/7.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:69700904865405:75",
+        "objectId": "iK9EFzzmYA",
+        "identity": "201307N5020417075*01*1番",
+        "globalQuestionNumber": 75,
+        "sectionId": "SRmNc06uFx",
+        "questionType": 42,
+        "parentObjectId": "7qdDzmrZmk",
+        "originalInstruction": "では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　 １から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/8.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:126701866770578:76",
+        "objectId": "OgPnDhQCot",
+        "identity": "201307N5020417076*02*2番",
+        "globalQuestionNumber": 76,
+        "sectionId": "SRmNc06uFx",
+        "questionType": 42,
+        "parentObjectId": "HIfTYvjW9n",
+        "originalInstruction": "では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　 １から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/9.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:64471845806250:77",
+        "objectId": "pYMDOA4iRW",
+        "identity": "201307N5020417077*03*3番",
+        "globalQuestionNumber": 77,
+        "sectionId": "SRmNc06uFx",
+        "questionType": 42,
+        "parentObjectId": "8U6KzIFBWP",
+        "originalInstruction": "では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　 １から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/10.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:240555320445423:78",
+        "objectId": "DJWHRVcvdH",
+        "identity": "201307N5020417078*04*4番",
+        "globalQuestionNumber": 78,
+        "sectionId": "SRmNc06uFx",
+        "questionType": 42,
+        "parentObjectId": "NQy5JtMBzn",
+        "originalInstruction": "では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　 １から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/11.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:31125056698455:79",
+        "objectId": "vGG4qTlWFB",
+        "identity": "201307N5020417079*05*5番",
+        "globalQuestionNumber": 79,
+        "sectionId": "SRmNc06uFx",
+        "questionType": 42,
+        "parentObjectId": "gKinNA14Hk",
+        "originalInstruction": "では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　 １から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/12.mp3",
+        "images": [
+          "pic/520130779.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:250383089096860:80",
+        "objectId": "nP2K8UEBhD",
+        "identity": "201307N5020417080*06*6番",
+        "globalQuestionNumber": 80,
+        "sectionId": "SRmNc06uFx",
+        "questionType": 42,
+        "parentObjectId": "BApCYOiucm",
+        "originalInstruction": "では、はじめに　しつもんを　きいて　ください。それから　はなしを　きいて、もんだいようしの　 １から　４の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/13.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:188782835756789:81",
+        "objectId": "AoROZWBEG1",
+        "identity": "201307N5020419081*01*1番",
+        "globalQuestionNumber": 81,
+        "sectionId": "IBWGWzgwQs",
+        "questionType": 44,
+        "parentObjectId": "QngmgfEY1C",
+        "originalInstruction": "では、えを　みながら　しつもんを　きいて　ください。→ (やじるし) 　の　 ひとは　なんと　いいますか。１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんでください。",
+        "audio": "audio/201307n5/14.mp3",
+        "images": [
+          "pic/520130781.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:1536737755101:82",
+        "objectId": "hYxZ3RBddM",
+        "identity": "201307N5020419082*02*2番",
+        "globalQuestionNumber": 82,
+        "sectionId": "IBWGWzgwQs",
+        "questionType": 44,
+        "parentObjectId": "vcgC8Uqpyy",
+        "originalInstruction": "では、えを　みながら　しつもんを　きいて　ください。→ (やじるし) 　の　 ひとは　なんと　いいますか。１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんでください。",
+        "audio": "audio/201307n5/15.mp3",
+        "images": [
+          "pic/520130782.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:278030249141583:83",
+        "objectId": "8rSjAeUrGd",
+        "identity": "201307N5020419083*03*3番",
+        "globalQuestionNumber": 83,
+        "sectionId": "IBWGWzgwQs",
+        "questionType": 44,
+        "parentObjectId": "ZvdogsLX37",
+        "originalInstruction": "では、えを　みながら　しつもんを　きいて　ください。→ (やじるし) 　の　 ひとは　なんと　いいますか。１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんでください。",
+        "audio": "audio/201307n5/16.mp3",
+        "images": [
+          "pic/520130783.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:178559650691808:84",
+        "objectId": "eh06rJ5PfM",
+        "identity": "201307N5020419084*04*4番",
+        "globalQuestionNumber": 84,
+        "sectionId": "IBWGWzgwQs",
+        "questionType": 44,
+        "parentObjectId": "42Bjj5Eyu5",
+        "originalInstruction": "では、えを　みながら　しつもんを　きいて　ください。→ (やじるし) 　の　 ひとは　なんと　いいますか。１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんでください。",
+        "audio": "audio/201307n5/17.mp3",
+        "images": [
+          "pic/520130784.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:227316627968163:85",
+        "objectId": "kpiogviWi7",
+        "identity": "201307N5020419085*05*5番",
+        "globalQuestionNumber": 85,
+        "sectionId": "IBWGWzgwQs",
+        "questionType": 44,
+        "parentObjectId": "DRvaYNZKgh",
+        "originalInstruction": "では、えを　みながら　しつもんを　きいて　ください。→ (やじるし) 　の　 ひとは　なんと　いいますか。１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんでください。",
+        "audio": "audio/201307n5/18.mp3",
+        "images": [
+          "pic/520130785.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:37751892278738:86",
+        "objectId": "evHTGkdcDW",
+        "identity": "201307N5020420086*01*1番",
+        "globalQuestionNumber": 86,
+        "sectionId": "Ikq2t7qBOG",
+        "questionType": 45,
+        "parentObjectId": "No0YH2s0R4",
+        "originalInstruction": "は、えなどが　ありません。ぶんを 　きいて、１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/19.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:210287491276399:87",
+        "objectId": "bgg7y9HNVw",
+        "identity": "201307N5020420087*02*2番",
+        "globalQuestionNumber": 87,
+        "sectionId": "Ikq2t7qBOG",
+        "questionType": 45,
+        "parentObjectId": "FDiHZLNZiK",
+        "originalInstruction": "は、えなどが　ありません。ぶんを 　きいて、１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/20.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:244813864165346:88",
+        "objectId": "IEPfJoUxBE",
+        "identity": "201307N5020420088*03*3番",
+        "globalQuestionNumber": 88,
+        "sectionId": "Ikq2t7qBOG",
+        "questionType": 45,
+        "parentObjectId": "MUH9v30pR5",
+        "originalInstruction": "は、えなどが　ありません。ぶんを 　きいて、１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/21.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:139326282135896:89",
+        "objectId": "0xI2oqVjzt",
+        "identity": "201307N5020420089*04*4番",
+        "globalQuestionNumber": 89,
+        "sectionId": "Ikq2t7qBOG",
+        "questionType": 45,
+        "parentObjectId": "u3CS6r3z4t",
+        "originalInstruction": "は、えなどが　ありません。ぶんを 　きいて、１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/22.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:194848235762643:90",
+        "objectId": "OtrqVUlVra",
+        "identity": "201307N5020420090*05*5番",
+        "globalQuestionNumber": 90,
+        "sectionId": "Ikq2t7qBOG",
+        "questionType": 45,
+        "parentObjectId": "4uBcAjz4iJ",
+        "originalInstruction": "は、えなどが　ありません。ぶんを 　きいて、１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/23.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:201307:N5:4:68769997081078:91",
+        "objectId": "EFIzJJwL3W",
+        "identity": "201307N5020420091*06*6番",
+        "globalQuestionNumber": 91,
+        "sectionId": "Ikq2t7qBOG",
+        "questionType": 45,
+        "parentObjectId": "ZVbcU4LV6j",
+        "originalInstruction": "は、えなどが　ありません。ぶんを 　きいて、１から　３の　なかから、いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "audio": "audio/201307n5/24.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 48,
+    "containers": 24
+  }
+}

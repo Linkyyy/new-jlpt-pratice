@@ -16,7 +16,7 @@ interface TranscriptProps {
 // Avoid repeating Japanese segmentation on every update of the progress bar.
 const CueText = memo(function CueText({ cue, currentAsk }: { cue: ListeningCue; currentAsk: boolean }) {
   const { t, locale } = useI18n();
-  const english = locale === "en";
+  const english = locale === "en" ? cue.en : undefined;
   const voice = cue.speakerLabel.match(/^([男女])(\d*)$/u);
   const label = voice ? t(voice[1]) + voice[2] : t(cue.speakerLabel);
   const title = cue.speakerLabel === "Q" ? t("题目播报")
@@ -28,7 +28,7 @@ const CueText = memo(function CueText({ cue, currentAsk }: { cue: ListeningCue; 
     <span className="question-text min-w-0 flex-1 break-words">
       <span lang="ja" data-ja-lookup=""><JapaneseWordText text={cue.text} /></span>
       {currentAsk && <span className="ml-2 rounded bg-indigo-100 px-1.5 py-0.5 text-xs font-semibold text-indigo-800">{t("本题提问")}</span>}
-      <TranslationToggle bySentence lang={english ? "en" : "zh-CN"} entry={{ translation: english ? cue.en : cue.zh }} />
+      <TranslationToggle bySentence lang={english ? "en" : "zh-CN"} entry={{ translation: english ?? cue.zh }} />
     </span>
   </>;
 });

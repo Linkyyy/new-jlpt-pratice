@@ -62,6 +62,15 @@ test('the paper compiler keeps pronunciation options, reading texts and listenin
   assert.ok([...texts].some(text => text.includes('主観') && text.includes('直観')));
   assert.ok(papers.get('202607-N2').readings.size > 0);
   assert.ok(papers.get('202512-N3').readings.size > 0);
+  // These instructions say 「ひらがなで どう かきますか」 and 「どう よみますか」.
+  for (const [paper, choices, translatedParagraph] of [
+    ['201007-N4', ['じぷん', 'じぶん', 'じいぷん', 'じいぶん'], 'さくらデパートのヨウさんから電話がありました。'],
+    ['201212-N5', ['すい', 'ずい', 'みず', 'みす'], '電車の　きっぷを　買ってきました。'],
+  ]) {
+    const { texts, readings } = papers.get(paper);
+    assert.ok(texts.has(translatedParagraph), paper);
+    for (const choice of choices) assert.ok(readings.has(choice) && texts.has(choice), `${paper} ${choice}`);
+  }
 });
 
 test('range offsets are UTF-16 indices into the exact source across lines and emoji', () => {

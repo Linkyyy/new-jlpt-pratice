@@ -1,0 +1,1511 @@
+{
+  "version": 1,
+  "sourceFile": "N4_2024年12月_HBTysGfAkA.json",
+  "period": "202412",
+  "level": "N4",
+  "type": "listening",
+  "questions": [
+    {
+      "id": "imported:202412:N4:4:19837761960971:58",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 58 题：请听音频后选择答案。",
+      "instruction": "問題1 では、まず質問を聞いてください。それから話を聞いて、用紙の１から４の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "500円"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "700円"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "1000円"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "1200円"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "一般票原价1200日元，文化节当天是1000日元。女士持有护照，又符合外国游客优惠条件，实际付②700日元。500日元是优惠金额。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:03,200\" data-endtime=\"00:00:11,760\">美術館のチケット売り場で、外国人の女の人と係の人が話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:13,260\" data-endtime=\"00:00:15,760\">女の人はいくら払いますか。</p><p class=\"moji-content\" data-starttime=\"00:00:17,660\" data-endtime=\"00:00:25,200\">女：あのう、今日は文化の日なので、チケットが安くなると聞いたんですが、本当ですか。</p><p class=\"moji-content\" data-starttime=\"00:00:25,740\" data-endtime=\"00:00:26,160\">男：はい。</p><p class=\"moji-content\" data-starttime=\"00:00:26,740\" data-endtime=\"00:00:31,740\">男：いつもは、お1 人1200 円ですが、今日は1000 円です。</p><p class=\"moji-content\" data-starttime=\"00:00:32,560\" data-endtime=\"00:00:35,760\">男：失礼ですが、日本へはご旅行ですか。</p><p class=\"moji-content\" data-starttime=\"00:00:36,140\" data-endtime=\"00:00:36,720\">女：そうです。</p><p class=\"moji-content\" data-starttime=\"00:00:37,340\" data-endtime=\"00:00:43,320\">男：外国から旅行で来ている方は、パスポートがあればいつでも700 円になりますよ。</p><p class=\"moji-content\" data-starttime=\"00:00:43,740\" data-endtime=\"00:00:44,040\">女：え？</p><p class=\"moji-content\" data-starttime=\"00:00:44,640\" data-endtime=\"00:00:48,860\">女：1200 円のチケットが500 円も安くなるんですか。</p><p class=\"moji-content\" data-starttime=\"00:00:49,080\" data-endtime=\"00:00:49,600\">男：はい。</p><p class=\"moji-content\" data-starttime=\"00:00:50,080\" data-endtime=\"00:00:52,460\">女：あ、パスポートあります。</p><p class=\"moji-content\" data-starttime=\"00:00:53,000\" data-endtime=\"00:00:53,980\">女：1 枚ください。</p><p class=\"moji-content\" data-starttime=\"00:00:59,800\" data-endtime=\"00:01:02,500\">女の人はいくら払いますか。</p><p>听力译文</p><p class=\"moji-trans\">在美术馆的售票处，一位外国女士正在和工作人员说话。</p><p class=\"moji-trans\">这位女士要付多少钱？</p><p class=\"moji-trans\">那个，我听说今天是文化日，门票会便宜一些，是真的吗？</p><p class=\"moji-trans\">是的。</p><p class=\"moji-trans\">平时每位是1200日元，今天只要1000日元。</p><p class=\"moji-trans\">不好意思，请问您是来日本旅游的吗？</p><p class=\"moji-trans\">是的。</p><p class=\"moji-trans\">从国外来旅游的客人，只要有护照，什么时候都可以按700日元算哦。</p><p class=\"moji-trans\">诶？</p><p class=\"moji-trans\">1200日元的票能便宜500日元那么多吗？</p><p class=\"moji-trans\">是的。</p><p class=\"moji-trans\">啊，我带着护照。</p><p class=\"moji-trans\">请给我一张。</p><p class=\"moji-trans\">这位女士要付多少钱？</p>"
+      ],
+      "sourceQuestionNumber": 58,
+      "sourceId": 19837761960971,
+      "media": {
+        "audio": "audio/202412n4/1.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:110528493713288:59",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 59 题：请听音频后选择答案。",
+      "instruction": "問題1 では、まず質問を聞いてください。それから話を聞いて、用紙の１から４の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "④"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "妈妈请儿子带太郎出去散步，对应①遛狗。晚饭由妈妈做，菜由爸爸买，衣服已经收进屋了。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:03,540\" data-endtime=\"00:00:08,960\">電話でお母さんと息子が話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:10,420\" data-endtime=\"00:00:13,340\">息子はこの後何をしますか。</p><p class=\"moji-content\" data-starttime=\"00:00:15,080\" data-endtime=\"00:00:16,020\">女：もしもし。</p><p class=\"moji-content\" data-starttime=\"00:00:16,440\" data-endtime=\"00:00:16,880\">男：うん。</p><p class=\"moji-content\" data-starttime=\"00:00:17,340\" data-endtime=\"00:00:20,180\">女：ああ、太郎の声が聞こえた。</p><p class=\"moji-content\" data-starttime=\"00:00:20,700\" data-endtime=\"00:00:22,380\">女：散歩に連れて行ってあげた？</p><p class=\"moji-content\" data-starttime=\"00:00:22,600\" data-endtime=\"00:00:23,480\">男：ううん。</p><p class=\"moji-content\" data-starttime=\"00:00:23,800\" data-endtime=\"00:00:25,660\">女：じゃあ、連れて行ってあげて。</p><p class=\"moji-content\" data-starttime=\"00:00:26,240\" data-endtime=\"00:00:29,060\">女：今から帰ってすぐ夕飯作るね。</p><p class=\"moji-content\" data-starttime=\"00:00:29,740\" data-endtime=\"00:00:30,160\">男：うん。</p><p class=\"moji-content\" data-starttime=\"00:00:31,000\" data-endtime=\"00:00:33,360\">男：晩御飯の買い物もしておこうか。</p><p class=\"moji-content\" data-starttime=\"00:00:33,780\" data-endtime=\"00:00:37,560\">女：お父さんが帰りにスーパーに寄ってくれるから大丈夫。</p><p class=\"moji-content\" data-starttime=\"00:00:38,280\" data-endtime=\"00:00:40,000\">女：もうすぐ帰ると思うよ。</p><p class=\"moji-content\" data-starttime=\"00:00:40,860\" data-endtime=\"00:00:43,780\">女：洗濯物は家の中に入れてくれた？</p><p class=\"moji-content\" data-starttime=\"00:00:44,260\" data-endtime=\"00:00:44,700\">男：うん。</p><p class=\"moji-content\" data-starttime=\"00:00:45,000\" data-endtime=\"00:00:45,820\">女：ありがとう。</p><p class=\"moji-content\" data-starttime=\"00:00:46,160\" data-endtime=\"00:00:47,600\">女：じゃ、頼んだよ。</p><p class=\"moji-content\" data-starttime=\"00:00:53,350\" data-endtime=\"00:00:56,680\">息子はこの後何をしますか。</p><p>听力译文</p><p class=\"moji-trans\">妈妈和儿子在打电话。</p><p class=\"moji-trans\">儿子接下来要做什么？</p><p class=\"moji-trans\">喂。</p><p class=\"moji-trans\">嗯。</p><p class=\"moji-trans\">啊，我听到太郎的声音了。</p><p class=\"moji-trans\">你带它去散步了吗？</p><p class=\"moji-trans\">还没呢。</p><p class=\"moji-trans\">那你带它去散步吧。</p><p class=\"moji-trans\">我现在就回去，马上做晚饭。</p><p class=\"moji-trans\">嗯。</p><p class=\"moji-trans\">晚饭的东西要不要我也先买好？</p><p class=\"moji-trans\">你爸回来的时候会顺路去超市，没问题的。</p><p class=\"moji-trans\">他应该马上就回来了。</p><p class=\"moji-trans\">洗好的衣服你收进屋里了吗？</p><p class=\"moji-trans\">收了。</p><p class=\"moji-trans\">谢谢。</p><p class=\"moji-trans\">那就拜托你了。</p><p class=\"moji-trans\">儿子接下来要做什么？</p>"
+      ],
+      "sourceQuestionNumber": 59,
+      "sourceId": 110528493713288,
+      "media": {
+        "audio": "audio/202412n4/2.mp3",
+        "images": [
+          "pic/420241259.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:234784732437290:60",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 60 题：请听音频后选择答案。",
+      "instruction": "問題1 では、まず質問を聞いてください。それから話を聞いて、用紙の１から４の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "④"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "学校准备彩纸，学生只需带剪刀和胶水，对应③。①少了胶水，②④都包含不用自带的纸。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:03,640\" data-endtime=\"00:00:08,800\">日本語のクラスで先生が話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:09,960\" data-endtime=\"00:00:14,300\">学生は明日何を持ってこなければなりませんか。</p><p class=\"moji-content\" data-starttime=\"00:00:16,160\" data-endtime=\"00:00:20,580\">先生：来週このクラスに小学生が遊びに来ます。</p><p class=\"moji-content\" data-starttime=\"00:00:21,340\" data-endtime=\"00:00:26,080\">明日、子供たちにプレゼントするものを作りたいと思います。</p><p class=\"moji-content\" data-starttime=\"00:00:27,100\" data-endtime=\"00:00:32,980\">綺麗な色の紙を使って、子供たちが好きそうな動物を作ります。</p><p class=\"moji-content\" data-starttime=\"00:00:34,060\" data-endtime=\"00:00:38,380\">紙は学校で準備しますから持ってこなくてもいいです。</p><p class=\"moji-content\" data-starttime=\"00:00:39,220\" data-endtime=\"00:00:42,420\">皆さんはハサミを持ってきてください。</p><p class=\"moji-content\" data-starttime=\"00:00:43,100\" data-endtime=\"00:00:46,740\">あ、のりもいりますから、忘れないでください。</p><p class=\"moji-content\" data-starttime=\"00:00:52,580\" data-endtime=\"00:00:57,000\">学生は明日、何を持ってこなければなりませんか。</p><p>听力译文</p><p class=\"moji-trans\">日语课上，老师正在讲话。</p><p class=\"moji-trans\">学生明天必须带什么来？</p><p class=\"moji-trans\">下周会有小学生来我们班玩。</p><p class=\"moji-trans\">明天我想做点送给孩子们的礼物。</p><p class=\"moji-trans\">用颜色漂亮的纸，做一些孩子们会喜欢的动物。</p><p class=\"moji-trans\">纸学校会准备，所以不用带来。</p><p class=\"moji-trans\">请大家带剪刀来。</p><p class=\"moji-trans\">啊，还要用胶水，别忘了。</p><p class=\"moji-trans\">学生明天必须带什么来？</p>"
+      ],
+      "sourceQuestionNumber": 60,
+      "sourceId": 234784732437290,
+      "media": {
+        "audio": "audio/202412n4/3.mp3",
+        "images": [
+          "pic/420241260.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:17814383092497:61",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 61 题：请听音频后选择答案。",
+      "instruction": "問題1 では、まず質問を聞いてください。それから話を聞いて、用紙の１から４の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "④"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "女士先请男士收拾会议室的电脑，自己收咖啡杯。搬包裹是在那之后做的，所以第一件事是③收电脑。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:03,620\" data-endtime=\"00:00:09,080\">会社で男の人と女の人が話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:10,200\" data-endtime=\"00:00:13,800\">男の人は最初に何をしますか。</p><p class=\"moji-content\" data-starttime=\"00:00:14,840\" data-endtime=\"00:00:16,020\">男の人です。</p><p class=\"moji-content\" data-starttime=\"00:00:17,960\" data-endtime=\"00:00:20,760\">男：田中さん、仕事終わりましたか。</p><p class=\"moji-content\" data-starttime=\"00:00:21,280\" data-endtime=\"00:00:22,560\">女：いいえ、まだです。</p><p class=\"moji-content\" data-starttime=\"00:00:23,260\" data-endtime=\"00:00:25,020\">男：じゃあ手伝いましょうか。</p><p class=\"moji-content\" data-starttime=\"00:00:25,240\" data-endtime=\"00:00:26,580\">女：ありがとうございます。</p><p class=\"moji-content\" data-starttime=\"00:00:26,920\" data-endtime=\"00:00:28,520\">男：何が残ってるんですか。</p><p class=\"moji-content\" data-starttime=\"00:00:29,100\" data-endtime=\"00:00:30,860\">女：資料をコピーしたり、</p><p class=\"moji-content\" data-starttime=\"00:00:31,380\" data-endtime=\"00:00:35,180\">小包みを2 階に持って行ったりしなければならないし、</p><p class=\"moji-content\" data-starttime=\"00:00:35,720\" data-endtime=\"00:00:40,460\">会議室のパソコンやコーヒーカップも片付けないといけないんです。</p><p class=\"moji-content\" data-starttime=\"00:00:41,060\" data-endtime=\"00:00:42,020\">男：そうですか。</p><p class=\"moji-content\" data-starttime=\"00:00:43,100\" data-endtime=\"00:00:48,540\">女：うーん、じゃあ、会議室のパソコンを片付けてもらえませんか。</p><p class=\"moji-content\" data-starttime=\"00:00:49,060\" data-endtime=\"00:00:51,840\">私はコーヒーカップを片付けます。</p><p class=\"moji-content\" data-starttime=\"00:00:52,280\" data-endtime=\"00:00:53,100\">男：いいですよ。</p><p class=\"moji-content\" data-starttime=\"00:00:53,620\" data-endtime=\"00:00:57,340\">女：その後、小包も持って行ってもらえますか。</p><p class=\"moji-content\" data-starttime=\"00:00:57,600\" data-endtime=\"00:00:58,460\">男：わかりました。</p><p class=\"moji-content\" data-starttime=\"00:01:04,240\" data-endtime=\"00:01:07,880\">男の人は最初に何をしますか。</p><p>听力译文</p><p class=\"moji-trans\">男士和女士在公司里说话。</p><p class=\"moji-trans\">男士最先要做什么？</p><p class=\"moji-trans\">是这位男士。</p><p class=\"moji-trans\">田中，工作做完了吗？</p><p class=\"moji-trans\">没有，还没完。</p><p class=\"moji-trans\">那我来帮你吧？</p><p class=\"moji-trans\">谢谢。</p><p class=\"moji-trans\">还剩下些什么？</p><p class=\"moji-trans\">要复印资料，</p><p class=\"moji-trans\">还得把包裹搬到二楼去，</p><p class=\"moji-trans\">会议室的电脑和咖啡杯也得收拾。</p><p class=\"moji-trans\">这样啊。</p><p class=\"moji-trans\">嗯——那，会议室的电脑能麻烦你收拾一下吗？</p><p class=\"moji-trans\">咖啡杯我来收拾。</p><p class=\"moji-trans\">好啊。</p><p class=\"moji-trans\">那之后，包裹也能麻烦你搬过去吗？</p><p class=\"moji-trans\">明白了。</p><p class=\"moji-trans\">男士最先要做什么？</p>"
+      ],
+      "sourceQuestionNumber": 61,
+      "sourceId": 17814383092497,
+      "media": {
+        "audio": "audio/202412n4/4.mp3",
+        "images": [
+          "pic/420241261.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:169774971417859:62",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 62 题：请听音频后选择答案。",
+      "instruction": "問題1 では、まず質問を聞いてください。それから話を聞いて、用紙の１から４の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "④"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "弟弟也会来，所以蛋糕要分成四份。先从中间一切为二，再把两半分别斜切成三角形，只有④符合这个切法。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:03,580\" data-endtime=\"00:00:09,740\">パーティーで男の人と女の人が話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:11,520\" data-endtime=\"00:00:15,420\">女の人はケーキをどう切りますか。</p><p class=\"moji-content\" data-starttime=\"00:00:17,340\" data-endtime=\"00:00:18,920\">男：ケーキを持ってきたよ。</p><p class=\"moji-content\" data-starttime=\"00:00:19,380\" data-endtime=\"00:00:20,360\">女：ありがとう。</p><p class=\"moji-content\" data-starttime=\"00:00:21,140\" data-endtime=\"00:00:22,760\">じゃあ私が切る。</p><p class=\"moji-content\" data-starttime=\"00:00:23,940\" data-endtime=\"00:00:26,600\">3 人だから3 つにするね。</p><p class=\"moji-content\" data-starttime=\"00:00:27,160\" data-endtime=\"00:00:30,760\">男：後で僕の弟も来るから4 つにして。</p><p class=\"moji-content\" data-starttime=\"00:00:31,200\" data-endtime=\"00:00:34,100\">女：あ、ごめん忘れていた。</p><p class=\"moji-content\" data-starttime=\"00:00:35,120\" data-endtime=\"00:00:35,800\">どう切る？</p><p class=\"moji-content\" data-starttime=\"00:00:36,440\" data-endtime=\"00:00:44,280\">男：んー、真ん中で1 回切って2 つにして、それから両方3 角に切る？</p><p class=\"moji-content\" data-starttime=\"00:00:44,620\" data-endtime=\"00:00:48,360\">女：ああ、その方が切りやすいかもしれない。</p><p class=\"moji-content\" data-starttime=\"00:00:48,900\" data-endtime=\"00:00:49,660\">やってみる。</p><p class=\"moji-content\" data-starttime=\"00:00:55,390\" data-endtime=\"00:00:59,400\">女の人はケーキをどう切りますか。</p><p>听力译文</p><p class=\"moji-trans\">派对上，男士和女士在说话。</p><p class=\"moji-trans\">女士要怎么切蛋糕？</p><p class=\"moji-trans\">我把蛋糕带来了。</p><p class=\"moji-trans\">谢谢。</p><p class=\"moji-trans\">那我来切吧。</p><p class=\"moji-trans\">三个人，就分成三块吧。</p><p class=\"moji-trans\">一会儿我弟弟也来，分成四块吧。</p><p class=\"moji-trans\">啊，抱歉，我都忘了。</p><p class=\"moji-trans\">怎么切呢？</p><p class=\"moji-trans\">嗯——先从中间切一刀分成两半，然后把两半都切成三角形？</p><p class=\"moji-trans\">啊，那样可能更好切。</p><p class=\"moji-trans\">我试试看。</p><p class=\"moji-trans\">女士要怎么切蛋糕？</p>"
+      ],
+      "sourceQuestionNumber": 62,
+      "sourceId": 169774971417859,
+      "media": {
+        "audio": "audio/202412n4/5.mp3",
+        "images": [
+          "pic/420241262.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:16172267570399:63",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 63 题：请听音频后选择答案。",
+      "instruction": "問題1 では、まず質問を聞いてください。それから話を聞いて、用紙の１から４の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "たいいくかん行き"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "どうぶつえん行き"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "びょういん前行き"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "中山こうえん行き"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "问的是首先要坐哪辆车。她先上②开往动物园的车，到第三站“医院前”换乘开往中山公园的车。体育馆是最终目的地。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:03,560\" data-endtime=\"00:00:09,620\">バス停で、女の人と男の人が話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:11,180\" data-endtime=\"00:00:16,300\">女の人はこの後、まずどのバスに乗りますか。</p><p class=\"moji-content\" data-starttime=\"00:00:20,080\" data-endtime=\"00:00:21,840\">女：あのう、すみません。</p><p class=\"moji-content\" data-starttime=\"00:00:22,540\" data-endtime=\"00:00:26,240\">中山体育館へ行くバスはここから乗れますか。</p><p class=\"moji-content\" data-starttime=\"00:00:27,040\" data-endtime=\"00:00:32,080\">男：ああ、ここからは体育館まで行くバスは出ていないんですよ。</p><p class=\"moji-content\" data-starttime=\"00:00:32,800\" data-endtime=\"00:00:37,980\">ええと、このバス停から動物園行きというバスに乗って、</p><p class=\"moji-content\" data-starttime=\"00:00:38,500\" data-endtime=\"00:00:42,380\">3 つ目の病院前というバス停で乗り換えるんです。</p><p class=\"moji-content\" data-starttime=\"00:00:42,960\" data-endtime=\"00:00:45,800\">女：どこ行きのバスに乗り換えるんですか。</p><p class=\"moji-content\" data-starttime=\"00:00:46,240\" data-endtime=\"00:00:49,040\">男：ええと、中山公園行きです。</p><p class=\"moji-content\" data-starttime=\"00:00:49,620\" data-endtime=\"00:00:51,160\">女：ありがとうございました。</p><p class=\"moji-content\" data-starttime=\"00:00:59,040\" data-endtime=\"00:01:04,260\">女の人はこの後、まずどのバスに乗りますか。</p><p>听力译文</p><p class=\"moji-trans\">在公交车站，女士和男士在说话。</p><p class=\"moji-trans\">女士接下来首先要坐哪路公交车？</p><p class=\"moji-trans\">那个，不好意思。</p><p class=\"moji-trans\">去中山体育馆的公交车能在这里坐吗？</p><p class=\"moji-trans\">啊，这里没有直达体育馆的公交车哦。</p><p class=\"moji-trans\">嗯，您从这个公交站坐开往动物园的车，</p><p class=\"moji-trans\">在第三站的医院前公交站换乘。</p><p class=\"moji-trans\">换乘开往哪里的公交车呢？</p><p class=\"moji-trans\">嗯，开往中山公园的。</p><p class=\"moji-trans\">谢谢您。</p><p class=\"moji-trans\">女士接下来首先要坐哪路公交车？</p>"
+      ],
+      "sourceQuestionNumber": 63,
+      "sourceId": 16172267570399,
+      "media": {
+        "audio": "audio/202412n4/6.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:91661347504795:64",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 64 题：请听音频后选择答案。",
+      "instruction": "問題1 では、まず質問を聞いてください。それから話を聞いて、用紙の１から４の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "さとう"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "レモン"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "しお"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "あぶら"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "妻子明确说只需再加一点砂糖，其他材料都够了。丈夫只是猜测柠檬不够，并询问要不要加盐。油已经放过，故选①。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:03,600\" data-endtime=\"00:00:08,840\">夫と妻が料理をしながら話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:10,240\" data-endtime=\"00:00:14,360\">夫はこの後、ドレッシングに何を入れますか。</p><p class=\"moji-content\" data-starttime=\"00:00:16,220\" data-endtime=\"00:00:20,300\">男：サラダのドレッシングができたんだけど、味を見てくれる？</p><p class=\"moji-content\" data-starttime=\"00:00:20,780\" data-endtime=\"00:00:22,400\">少し薄いかもしれない。</p><p class=\"moji-content\" data-starttime=\"00:00:24,360\" data-endtime=\"00:00:26,640\">女：ううん、そうだね。</p><p class=\"moji-content\" data-starttime=\"00:00:27,400\" data-endtime=\"00:00:29,980\">もう少し砂糖を足してみて。</p><p class=\"moji-content\" data-starttime=\"00:00:30,400\" data-endtime=\"00:00:31,760\">味が濃くなるよ。</p><p class=\"moji-content\" data-starttime=\"00:00:32,540\" data-endtime=\"00:00:36,320\">男：そうか、レモンが足りないんだと思ってたよ。</p><p class=\"moji-content\" data-starttime=\"00:00:37,140\" data-endtime=\"00:00:38,980\">塩も足した方がいい？</p><p class=\"moji-content\" data-starttime=\"00:00:39,520\" data-endtime=\"00:00:43,240\">女：砂糖以外は十分だからもう入れないで。</p><p class=\"moji-content\" data-starttime=\"00:00:44,940\" data-endtime=\"00:00:48,720\">このドレッシングはもう油が入っているけど、</p><p class=\"moji-content\" data-starttime=\"00:00:49,080\" data-endtime=\"00:00:54,060\">次からは油を入れる前に味をチェックした方がいいよ。</p><p class=\"moji-content\" data-starttime=\"00:00:54,420\" data-endtime=\"00:00:55,940\">男：あ、そうか。</p><p class=\"moji-content\" data-starttime=\"00:00:56,640\" data-endtime=\"00:00:57,320\">ありがとう。</p><p class=\"moji-content\" data-starttime=\"00:01:03,100\" data-endtime=\"00:01:07,340\">夫はこの後、ドレッシングに何を入れますか。</p><p>听力译文</p><p class=\"moji-trans\">丈夫和妻子一边做饭一边说话。</p><p class=\"moji-trans\">丈夫接下来要在沙拉酱里加什么？</p><p class=\"moji-trans\">沙拉酱做好了，你帮我尝尝味道？</p><p class=\"moji-trans\">好像有点淡。</p><p class=\"moji-trans\">嗯，是啊。</p><p class=\"moji-trans\">再加点糖试试。</p><p class=\"moji-trans\">味道会变浓的。</p><p class=\"moji-trans\">这样啊，我还以为是柠檬不够呢。</p><p class=\"moji-trans\">盐也要加点吗？</p><p class=\"moji-trans\">除了糖，别的都够了，别再往里放了。</p><p class=\"moji-trans\">这个沙拉酱里已经放油了，</p><p class=\"moji-trans\">下次最好在放油之前先尝一下味道。</p><p class=\"moji-trans\">啊，是这样啊。</p><p class=\"moji-trans\">谢谢。</p><p class=\"moji-trans\">丈夫接下来要在沙拉酱里加什么？</p>"
+      ],
+      "sourceQuestionNumber": 64,
+      "sourceId": 91661347504795,
+      "media": {
+        "audio": "audio/202412n4/7.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:242376693620237:65",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 65 题：请听音频后选择答案。",
+      "instruction": "問題1 では、まず質問を聞いてください。それから話を聞いて、用紙の１から４の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "えき"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "デパート"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ほんや"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "カラオケの　店"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "女士已离开百货商店，正在车站前的书店买杂志。她说会在「ここ」等男士，因此选③书店。隔壁的卡拉OK店只是指路标志。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:03,600\" data-endtime=\"00:00:09,280\">電話で男の人と女の人が話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:10,340\" data-endtime=\"00:00:14,800\">男の人はこの後どこで女の人と会いますか。</p><p class=\"moji-content\" data-starttime=\"00:00:16,860\" data-endtime=\"00:00:20,980\">男：もしもし、林さん、もう桜駅に着いた？</p><p class=\"moji-content\" data-starttime=\"00:00:21,480\" data-endtime=\"00:00:28,120\">女：うん、今日は早く来て駅の近くのデパートで買い物をしていたんだ。</p><p class=\"moji-content\" data-starttime=\"00:00:28,860\" data-endtime=\"00:00:35,200\">少し前にデパートを出て、今雑誌を買いに駅前の本屋に来たところ。</p><p class=\"moji-content\" data-starttime=\"00:00:35,300\" data-endtime=\"00:00:36,360\">男：そう。</p><p class=\"moji-content\" data-starttime=\"00:00:36,900\" data-endtime=\"00:00:40,740\">僕、今タクシーで桜駅に向かっているんだけど、</p><p class=\"moji-content\" data-starttime=\"00:00:41,120\" data-endtime=\"00:00:44,420\">道が混んでいて二十分ぐらい遅れそうなんだ。</p><p class=\"moji-content\" data-starttime=\"00:00:44,860\" data-endtime=\"00:00:45,460\">ごめん。</p><p class=\"moji-content\" data-starttime=\"00:00:45,580\" data-endtime=\"00:00:50,020\">女：じゃあここで待っているから駅に着いたら来て。</p><p class=\"moji-content\" data-starttime=\"00:00:50,340\" data-endtime=\"00:00:50,980\">男：分かった。</p><p class=\"moji-content\" data-starttime=\"00:00:51,740\" data-endtime=\"00:00:56,660\">女：隣に大きなカラオケの店があるからすぐわかると思うよ。</p><p class=\"moji-content\" data-starttime=\"00:00:57,180\" data-endtime=\"00:00:57,520\">男：うん。</p><p class=\"moji-content\" data-starttime=\"00:00:58,060\" data-endtime=\"00:00:58,720\">ごめんね。</p><p class=\"moji-content\" data-starttime=\"00:01:04,640\" data-endtime=\"00:01:09,600\">男の人はこの後どこで女の人と会いますか。</p><p>听力译文</p><p class=\"moji-trans\">男士和女士在打电话。</p><p class=\"moji-trans\">男士接下来要和女士在哪里见面？</p><p class=\"moji-trans\">喂，林，你已经到樱站了吗？</p><p class=\"moji-trans\">嗯，今天我来得早，在车站附近的百货商场逛了逛。</p><p class=\"moji-trans\">我刚从商场出来没多久，现在刚到站前的书店买杂志。</p><p class=\"moji-trans\">这样啊。</p><p class=\"moji-trans\">我现在正坐出租车往樱站赶，</p><p class=\"moji-trans\">路上堵车，可能会晚二十分钟左右。</p><p class=\"moji-trans\">抱歉。</p><p class=\"moji-trans\">那我就在这儿等你，你到了车站就过来吧。</p><p class=\"moji-trans\">知道了。</p><p class=\"moji-trans\">旁边有家很大的卡拉OK店，你应该一下就能找到。</p><p class=\"moji-trans\">嗯。</p><p class=\"moji-trans\">抱歉啊。</p><p class=\"moji-trans\">男士接下来要和女士在哪里见面？</p>"
+      ],
+      "sourceQuestionNumber": 65,
+      "sourceId": 242376693620237,
+      "media": {
+        "audio": "audio/202412n4/8.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:61313709266917:66",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 66 题：请听音频后选择答案。",
+      "instruction": "問題2 では、まず質問を聞いてください。そのあと、用紙のせんたくしを読んでください。読む時間があります。それから話を聞いて用紙の１から４の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "月ようびと　金ようび"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "月ようびと　土ようび"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "金ようびと　土ようび"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "月ようびと　金ようびと　土ようび"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "平时固定周一上班，这一班仍保留。店方希望她下周五、周六也来，但她周五有课，只能加周六，故选②周一和周六。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:03,100\" data-endtime=\"00:00:08,380\">女の学生と店の人が話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:09,940\" data-endtime=\"00:00:15,020\">女の学生は来週何曜日にアルバイトに来ますか。</p><p class=\"moji-content\" data-starttime=\"00:00:38,780\" data-endtime=\"00:00:40,420\">女：お先に失礼します。</p><p class=\"moji-content\" data-starttime=\"00:00:40,840\" data-endtime=\"00:00:42,280\">男：あ、中山さん。</p><p class=\"moji-content\" data-starttime=\"00:00:43,440\" data-endtime=\"00:00:49,060\">中山さんがアルバイトに来ているのは週に1 回月曜日ですね。</p><p class=\"moji-content\" data-starttime=\"00:00:49,500\" data-endtime=\"00:00:49,980\">女：はい。</p><p class=\"moji-content\" data-starttime=\"00:00:50,860\" data-endtime=\"00:00:55,200\">男：来週だけ金曜日と土曜日にも来られませんか。</p><p class=\"moji-content\" data-starttime=\"00:00:55,920\" data-endtime=\"00:00:58,880\">週3 回、ちょっと忙しいから。</p><p class=\"moji-content\" data-starttime=\"00:00:59,680\" data-endtime=\"00:01:00,800\">女：え―と。</p><p class=\"moji-content\" data-starttime=\"00:01:00,830\" data-endtime=\"00:01:03,420\">男：3 回がダメなら2 回でもいいですが。</p><p class=\"moji-content\" data-starttime=\"00:01:04,320\" data-endtime=\"00:01:05,300\">女：そうですか。</p><p class=\"moji-content\" data-starttime=\"00:01:05,940\" data-endtime=\"00:01:13,080\">じゃあ、金曜日は授業があるので来られないんですが、土曜日は大丈夫です。</p><p class=\"moji-content\" data-starttime=\"00:01:13,540\" data-endtime=\"00:01:15,000\">男：じゃあ、お願いします。</p><p class=\"moji-content\" data-starttime=\"00:01:20,860\" data-endtime=\"00:01:26,360\">女の学生は来週何曜日にアルバイトに行きますか。</p><p>听力译文</p><p class=\"moji-trans\">女学生和店里的人在说话。</p><p class=\"moji-trans\">女学生下周星期几来打工？</p><p class=\"moji-trans\">我先走了。</p><p class=\"moji-trans\">啊，中山。</p><p class=\"moji-trans\">中山来打工是每周一次，星期一，对吧。</p><p class=\"moji-trans\">是的。</p><p class=\"moji-trans\">只有下周，星期五和星期六也能来吗？</p><p class=\"moji-trans\">一周三次的话，有点忙。</p><p class=\"moji-trans\">嗯……</p><p class=\"moji-trans\">三次不行的话，两次也可以。</p><p class=\"moji-trans\">是吗。</p><p class=\"moji-trans\">那星期五有课来不了，星期六可以。</p><p class=\"moji-trans\">那就麻烦你了。</p><p class=\"moji-trans\">女学生下周星期几去打工？</p>"
+      ],
+      "sourceQuestionNumber": 66,
+      "sourceId": 61313709266917,
+      "media": {
+        "audio": "audio/202412n4/9.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:133910872118176:67",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 67 题：请听音频后选择答案。",
+      "instruction": "問題2 では、まず質問を聞いてください。そのあと、用紙のせんたくしを読んでください。読む時間があります。それから話を聞いて用紙の１から４の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "きびしい人で、しごとが　できる"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "きびしい人で、しごとが　できない"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "やさしい人で、しごとが　できる"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "やさしい人で、しごとが　できない"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "男士同意新课长很严格，接着用「でも仕事はすごくできる」肯定他的工作能力。符合两点的是①。温和、容易说话的是前任课长。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:03,540\" data-endtime=\"00:00:07,960\">女の人と男の人が話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:09,160\" data-endtime=\"00:00:14,200\">男の人は新しい課長はどんな人だと言っていますか。</p><p class=\"moji-content\" data-starttime=\"00:00:38,060\" data-endtime=\"00:00:41,580\">女：今度うちの課に来た山田課長、厳しくない?</p><p class=\"moji-content\" data-starttime=\"00:00:42,200\" data-endtime=\"00:00:43,600\">男：うん、確かにね。</p><p class=\"moji-content\" data-starttime=\"00:00:44,100\" data-endtime=\"00:00:46,360\">でも仕事はすごくできるよ。</p><p class=\"moji-content\" data-starttime=\"00:00:47,000\" data-endtime=\"00:00:53,300\">女：前の課長は優しくて話しやすかったのに、山田課長は全然違うね。</p><p class=\"moji-content\" data-starttime=\"00:00:54,360\" data-endtime=\"00:00:57,240\">私、優しい人の方がいいなあ。</p><p class=\"moji-content\" data-starttime=\"00:00:57,520\" data-endtime=\"00:01:00,540\">男：でも会社には厳しい人も必要だよ。</p><p class=\"moji-content\" data-starttime=\"00:01:01,160\" data-endtime=\"00:01:01,760\">大丈夫。</p><p class=\"moji-content\" data-starttime=\"00:01:01,920\" data-endtime=\"00:01:02,900\">すぐ慣れるよ。</p><p class=\"moji-content\" data-starttime=\"00:01:08,740\" data-endtime=\"00:01:13,880\">男の人は新しい課長はどんな人だと言っていますか。</p><p>听力译文</p><p class=\"moji-trans\">女人和男人在说话。</p><p class=\"moji-trans\">男人说新科长是个什么样的人？</p><p class=\"moji-trans\">这次来我们科的山田科长，是不是很严厉？</p><p class=\"moji-trans\">嗯，确实。</p><p class=\"moji-trans\">不过他工作能力很强。</p><p class=\"moji-trans\">以前的科长又温柔又好说话，山田科长却完全不一样。</p><p class=\"moji-trans\">我还是喜欢温柔的人。</p><p class=\"moji-trans\">不过公司也需要严厉的人。</p><p class=\"moji-trans\">没事的。</p><p class=\"moji-trans\">很快就会习惯的。</p><p class=\"moji-trans\">男人说新科长是个什么样的人？</p>"
+      ],
+      "sourceQuestionNumber": 67,
+      "sourceId": 133910872118176,
+      "media": {
+        "audio": "audio/202412n4/10.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:230059712019774:68",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 68 题：请听音频后选择答案。",
+      "instruction": "問題2 では、まず質問を聞いてください。そのあと、用紙のせんたくしを読んでください。読む時間があります。それから話を聞いて用紙の１から４の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "雨の　おとが　すきだから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "新しい　かさを　つかいたいから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "店で　コーヒーが　ただに　なるから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "店が　すいて　いるから"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "女生说刚买了新伞，很想早点用上，故选②。喜欢雨声的是男生。雨天免费送咖啡、店里客人少都是随后谈到的事。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,220\" data-endtime=\"00:00:10,120\">レストランで女の学生と男の学生が話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:11,460\" data-endtime=\"00:00:16,740\">女の学生はどうして雨が降って嬉しいと言っていますか。</p><p class=\"moji-content\" data-starttime=\"00:00:17,720\" data-endtime=\"00:00:19,100\">女の学生です。</p><p class=\"moji-content\" data-starttime=\"00:00:45,180\" data-endtime=\"00:00:46,660\">女：あ、外見て。</p><p class=\"moji-content\" data-starttime=\"00:00:47,220\" data-endtime=\"00:00:48,380\">雨が降っている。</p><p class=\"moji-content\" data-starttime=\"00:00:48,820\" data-endtime=\"00:00:49,780\">嬉しいな。</p><p class=\"moji-content\" data-starttime=\"00:00:50,040\" data-endtime=\"00:00:52,680\">男：え、木村さんも雨が好き？</p><p class=\"moji-content\" data-starttime=\"00:00:53,160\" data-endtime=\"00:00:54,700\">僕も雨が好きだよ。</p><p class=\"moji-content\" data-starttime=\"00:00:55,220\" data-endtime=\"00:00:56,820\">雨の音が好きなんだ。</p><p class=\"moji-content\" data-starttime=\"00:00:57,260\" data-endtime=\"00:00:58,120\">女：そう。</p><p class=\"moji-content\" data-starttime=\"00:00:58,760\" data-endtime=\"00:01:03,320\">私は新しい傘を買ったから早く使いたくて。</p><p class=\"moji-content\" data-starttime=\"00:01:03,620\" data-endtime=\"00:01:05,040\">今日持ってきたんだ。</p><p class=\"moji-content\" data-starttime=\"00:01:05,320\" data-endtime=\"00:01:08,580\">男：ああ、今日は朝から降りそうだったからね。</p><p class=\"moji-content\" data-starttime=\"00:01:08,900\" data-endtime=\"00:01:09,380\">女：うん。</p><p class=\"moji-content\" data-starttime=\"00:01:09,940\" data-endtime=\"00:01:14,000\">男：この店ね、雨の日はコーヒーが1 杯ただになるんだよ。</p><p class=\"moji-content\" data-starttime=\"00:01:14,500\" data-endtime=\"00:01:16,520\">女：そう、いいサービスだね。</p><p class=\"moji-content\" data-starttime=\"00:01:17,380\" data-endtime=\"00:01:19,320\">雨の日は、お客さんが少ないから。</p><p class=\"moji-content\" data-starttime=\"00:01:19,350\" data-endtime=\"00:01:22,240\">お店もいろいろ考えてるんだね。</p><p class=\"moji-content\" data-starttime=\"00:01:30,140\" data-endtime=\"00:01:35,560\">女の学生はどうして雨が降って嬉しいと言っていますか。</p><p>听力译文</p><p class=\"moji-trans\">在餐厅里，女学生和男学生在说话。</p><p class=\"moji-trans\">女学生为什么说下雨很高兴？</p><p class=\"moji-trans\">是女学生。</p><p class=\"moji-trans\">啊，你看外面。</p><p class=\"moji-trans\">下雨了。</p><p class=\"moji-trans\">真开心。</p><p class=\"moji-trans\">咦，木村你也喜欢雨？</p><p class=\"moji-trans\">我也喜欢雨。</p><p class=\"moji-trans\">我喜欢雨的声音。</p><p class=\"moji-trans\">这样啊。</p><p class=\"moji-trans\">我是因为买了新伞，想快点用。</p><p class=\"moji-trans\">今天就带来了。</p><p class=\"moji-trans\">啊，因为今天早上看起来就要下雨嘛。</p><p class=\"moji-trans\">嗯。</p><p class=\"moji-trans\">这家店啊，下雨天咖啡一杯免费。</p><p class=\"moji-trans\">是吗，服务真好。</p><p class=\"moji-trans\">下雨天客人少。</p><p class=\"moji-trans\">所以店里也想了各种办法呢。</p><p class=\"moji-trans\">女学生为什么说下雨很高兴？</p>"
+      ],
+      "sourceQuestionNumber": 68,
+      "sourceId": 230059712019774,
+      "media": {
+        "audio": "audio/202412n4/11.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:50288611294510:69",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 69 题：请听音频后选择答案。",
+      "instruction": "問題2 では、まず質問を聞いてください。そのあと、用紙のせんたくしを読んでください。読む時間があります。それから話を聞いて用紙の１から４の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "先生に　しつもんする"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "インターネットで　しらべる"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "友だちに　しつもんする"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "としょかんの　本で　しらべる"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "两人约好先用图书馆里的语法书查，查了仍不懂才去问老师，所以选&#9315;。男生已经上网查过了，朋友只负责推荐书。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:03,540\" data-endtime=\"00:00:11,200\">日本語の学校で、男の学生と女の学生が話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:12,480\" data-endtime=\"00:00:15,580\">2 人はまず何をしますか。</p><p class=\"moji-content\" data-starttime=\"00:00:39,370\" data-endtime=\"00:00:43,700\">男：今日習った文法、難しくてよくわからなかったよ。</p><p class=\"moji-content\" data-starttime=\"00:00:44,000\" data-endtime=\"00:00:49,420\">女：私も、後で先生のところに質問に行くかもしれない。</p><p class=\"moji-content\" data-starttime=\"00:00:49,900\" data-endtime=\"00:00:51,220\">男：僕も一緒に行く。</p><p class=\"moji-content\" data-starttime=\"00:00:52,060\" data-endtime=\"00:00:56,400\">休み時間にインターネットで調べてみたけど、わからなかった。</p><p class=\"moji-content\" data-starttime=\"00:00:56,740\" data-endtime=\"00:00:57,180\">女：うん。</p><p class=\"moji-content\" data-starttime=\"00:00:57,880\" data-endtime=\"00:01:04,420\">でも先生に聞く前に、自分で文法の本で調べてみようと思うんだ。</p><p class=\"moji-content\" data-starttime=\"00:01:05,060\" data-endtime=\"00:01:11,600\">友達が教えてくれた文法の本が図書館にあって、前に読んだ時、</p><p class=\"moji-content\" data-starttime=\"00:01:11,630\" data-endtime=\"00:01:13,340\">すごくわかりやすかったんだ。</p><p class=\"moji-content\" data-starttime=\"00:01:13,960\" data-endtime=\"00:01:15,420\">男：僕も1 緒にいい?</p><p class=\"moji-content\" data-starttime=\"00:01:15,740\" data-endtime=\"00:01:16,140\">女：うん。</p><p class=\"moji-content\" data-starttime=\"00:01:16,940\" data-endtime=\"00:01:20,900\">本を見てもわからなかったら先生のところへ行こう。</p><p class=\"moji-content\" data-starttime=\"00:01:26,720\" data-endtime=\"00:01:30,160\">2 人はまず何をしますか。</p><p>听力译文</p><p class=\"moji-trans\">在日语学校，男学生和女学生在说话。</p><p class=\"moji-trans\">两个人首先做什么？</p><p class=\"moji-trans\">今天学的语法太难了，没怎么听懂。</p><p class=\"moji-trans\">我之后可能也要去老师那里问问题。</p><p class=\"moji-trans\">我也一起去。</p><p class=\"moji-trans\">休息时间我在网上查了，还是不明白。</p><p class=\"moji-trans\">嗯。</p><p class=\"moji-trans\">不过在问老师之前，我想自己先查查语法书。</p><p class=\"moji-trans\">朋友告诉我的那本语法书图书馆里有，以前看的时候，</p><p class=\"moji-trans\">特别容易懂。</p><p class=\"moji-trans\">我也一起去可以吗？</p><p class=\"moji-trans\">嗯。</p><p class=\"moji-trans\">看了书也不懂的话，就去老师那里吧。</p><p class=\"moji-trans\">两个人首先做什么？</p>"
+      ],
+      "sourceQuestionNumber": 69,
+      "sourceId": 50288611294510,
+      "media": {
+        "audio": "audio/202412n4/12.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:131968181238466:70",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 70 题：请听音频后选择答案。",
+      "instruction": "問題2 では、まず質問を聞いてください。そのあと、用紙のせんたくしを読んでください。読む時間があります。それから話を聞いて用紙の１から４の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "メニューが　読めなかったこと"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "店の　人の　せつめいが　分からなかったこと"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "すきな　りょうりが　なかったこと"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "りょうりの　たのみかたが　分からなかったこと"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "菜单几乎全用汉字写，女生读不懂，因而不知道是什么菜，选①。她没有问店员，后来也顺利点到了好吃的鱼。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:03,560\" data-endtime=\"00:00:09,220\">女の留学生と男の学生が話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:10,280\" data-endtime=\"00:00:15,840\">女の留学生がレストランで困ったのはどんなことですか。</p><p class=\"moji-content\" data-starttime=\"00:00:39,600\" data-endtime=\"00:00:42,220\">女：昨日レストランに行ったんだけど、</p><p class=\"moji-content\" data-starttime=\"00:00:42,520\" data-endtime=\"00:00:46,280\">メニューがほとんど漢字で書いてあるから読めなくて、</p><p class=\"moji-content\" data-starttime=\"00:00:46,640\" data-endtime=\"00:00:49,440\">どんな料理か全然わからなかったよ。</p><p class=\"moji-content\" data-starttime=\"00:00:49,860\" data-endtime=\"00:00:51,580\">男：店の人に聞いてみた？</p><p class=\"moji-content\" data-starttime=\"00:00:52,020\" data-endtime=\"00:00:52,820\">女：ううん。</p><p class=\"moji-content\" data-starttime=\"00:00:53,640\" data-endtime=\"00:00:58,060\">どんな料理か1 つずつ聞くのは悪いから聞かなかった。</p><p class=\"moji-content\" data-starttime=\"00:00:58,860\" data-endtime=\"00:01:04,240\">でも初めは困ったけど、自分の好きな数字が七だから、</p><p class=\"moji-content\" data-starttime=\"00:01:04,700\" data-endtime=\"00:01:07,960\">メニューの上から七番目のものを頼んだら、</p><p class=\"moji-content\" data-starttime=\"00:01:08,520\" data-endtime=\"00:01:11,360\">魚の料理ですごく美味しかったよ。</p><p class=\"moji-content\" data-starttime=\"00:01:11,760\" data-endtime=\"00:01:13,060\">男：それはよかったね。</p><p class=\"moji-content\" data-starttime=\"00:01:18,900\" data-endtime=\"00:01:24,920\">女の留学生がレストランで困ったのはどんなことですか。</p><p>听力译文</p><p class=\"moji-trans\">女留学生和男学生在说话。</p><p class=\"moji-trans\">女留学生在餐厅遇到困难的是什么事？</p><p class=\"moji-trans\">昨天我去了餐厅，</p><p class=\"moji-trans\">菜单几乎都是用汉字写的，我读不懂，</p><p class=\"moji-trans\">完全不知道是什么菜。</p><p class=\"moji-trans\">你问店里的人了吗？</p><p class=\"moji-trans\">没有。</p><p class=\"moji-trans\">一个一个问是什么菜不太好，就没问。</p><p class=\"moji-trans\">不过一开始虽然为难，因为我喜欢的数字是七，</p><p class=\"moji-trans\">就点了菜单上从上数第七个，</p><p class=\"moji-trans\">是鱼料理，非常好吃。</p><p class=\"moji-trans\">那太好了。</p><p class=\"moji-trans\">女留学生在餐厅遇到困难的是什么事？</p>"
+      ],
+      "sourceQuestionNumber": 70,
+      "sourceId": 131968181238466,
+      "media": {
+        "audio": "audio/202412n4/13.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:139907854877944:71",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 71 题：请听音频后选择答案。",
+      "instruction": "問題2 では、まず質問を聞いてください。そのあと、用紙のせんたくしを読んでください。読む時間があります。それから話を聞いて用紙の１から４の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "16日の　あさ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "16日の　ゆうがた"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "18日の　あさ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "18日の　ゆうがた"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "男士为了留出更多时间准备资料，决定选较晚的周三，即18日。女士当天上午请假，只有傍晚有空，故选&#9315;。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,140\" data-endtime=\"00:00:09,400\">会社で男の人と女の人が話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:10,840\" data-endtime=\"00:00:13,400\">会議はいつになりましたか。</p><p class=\"moji-content\" data-starttime=\"00:00:37,170\" data-endtime=\"00:00:41,020\">男：小川さん、部長との会議の日を決めたいんだけど、</p><p class=\"moji-content\" data-starttime=\"00:00:41,780\" data-endtime=\"00:00:50,440\">部長は来週月曜の16 日か水曜の18 日で朝か夕方が都合がいいそうだよ。</p><p class=\"moji-content\" data-starttime=\"00:00:51,500\" data-endtime=\"00:00:53,280\">小川さんの都合はどう？</p><p class=\"moji-content\" data-starttime=\"00:00:53,760\" data-endtime=\"00:00:56,820\">女：16 日は何時でもいいですよ。</p><p class=\"moji-content\" data-starttime=\"00:00:57,720\" data-endtime=\"00:01:03,640\">18 日は夕方なら大丈夫ですけど、午前中は休みを取る予定です。</p><p class=\"moji-content\" data-starttime=\"00:01:04,320\" data-endtime=\"00:01:06,340\">男：それなら水曜にしよう。</p><p class=\"moji-content\" data-starttime=\"00:01:07,260\" data-endtime=\"00:01:11,580\">会議が遅ければ、資料を作る時間が多く持てるから。</p><p class=\"moji-content\" data-starttime=\"00:01:12,060\" data-endtime=\"00:01:12,920\">女：そうですね。</p><p class=\"moji-content\" data-starttime=\"00:01:18,700\" data-endtime=\"00:01:21,460\">会議はいつになりましたか。</p><p>听力译文</p><p class=\"moji-trans\">在公司，男人和女人在说话。</p><p class=\"moji-trans\">会议定在什么时候了？</p><p class=\"moji-trans\">小川，我想定下和部长开会的日子，</p><p class=\"moji-trans\">听说部长下周星期一16号或星期三18号，早上或傍晚比较方便。</p><p class=\"moji-trans\">小川你方便吗？</p><p class=\"moji-trans\">16号几点都行。</p><p class=\"moji-trans\">18号傍晚的话没问题，不过上午我打算请假。</p><p class=\"moji-trans\">那就星期三吧。</p><p class=\"moji-trans\">会议晚一点的话，做资料的时间就能多一些。</p><p class=\"moji-trans\">是啊。</p><p class=\"moji-trans\">会议定在什么时候了？</p>"
+      ],
+      "sourceQuestionNumber": 71,
+      "sourceId": 139907854877944,
+      "media": {
+        "audio": "audio/202412n4/14.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:149947118180542:72",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 72 题：请听音频后选择答案。",
+      "instruction": "問題2 では、まず質問を聞いてください。そのあと、用紙のせんたくしを読んでください。読む時間があります。それから話を聞いて用紙の１から４の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "べんきょう"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ギター"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "うた"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "りょうり"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "「たかし君は…僕に勉強を教えてくれました」表明隆辅导过男士学习，故选①。教吉他的人是男士，会唱歌、擅长做饭都是隆的本领。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:03,560\" data-endtime=\"00:00:10,660\">男の人が友達のたかし君の結婚式で話しています。</p><p class=\"moji-content\" data-starttime=\"00:00:11,940\" data-endtime=\"00:00:16,920\">男の人はたかし君に何を教えてもらいましたか。</p><p class=\"moji-content\" data-starttime=\"00:00:40,730\" data-endtime=\"00:00:45,180\">男：たかし君、ようこさん、ご結婚おめでとうございます。</p><p class=\"moji-content\" data-starttime=\"00:00:46,920\" data-endtime=\"00:00:50,200\">僕とたかし君は高校の時からの友達です。</p><p class=\"moji-content\" data-starttime=\"00:00:51,140\" data-endtime=\"00:00:57,440\">たかし君はクラスで1 番頭が良くて、よく僕に勉強を教えてくれました。</p><p class=\"moji-content\" data-starttime=\"00:00:58,840\" data-endtime=\"00:01:01,600\">僕はギターの弾き方を教えたんですが、</p><p class=\"moji-content\" data-starttime=\"00:01:02,040\" data-endtime=\"00:01:04,640\">たかし君はすぐ僕より上手くなって、</p><p class=\"moji-content\" data-starttime=\"00:01:05,380\" data-endtime=\"00:01:07,980\">ギターを弾きながら歌も歌っていました。</p><p class=\"moji-content\" data-starttime=\"00:01:09,360\" data-endtime=\"00:01:11,840\">それだけじゃなくて料理も上手です。</p><p class=\"moji-content\" data-starttime=\"00:01:13,260\" data-endtime=\"00:01:21,200\">たかし君、ようこさんにぜひ料理教えて、いえ、おいしい料理を作ってあげてください。</p><p class=\"moji-content\" data-starttime=\"00:01:27,040\" data-endtime=\"00:01:32,320\">男の人はたかし君に何を教えてもらいましたか。</p><p>听力译文</p><p class=\"moji-trans\">男人在朋友隆的婚礼上讲话。</p><p class=\"moji-trans\">隆教了男人什么？</p><p class=\"moji-trans\">隆，洋子，恭喜你们结婚。</p><p class=\"moji-trans\">我和隆是从高中起的朋友。</p><p class=\"moji-trans\">隆在班里最聪明，经常教我学习。</p><p class=\"moji-trans\">我教了他怎么弹吉他，</p><p class=\"moji-trans\">隆很快就弹得比我好了，</p><p class=\"moji-trans\">还一边弹吉他一边唱歌。</p><p class=\"moji-trans\">不只这样，他做菜也很拿手。</p><p class=\"moji-trans\">隆，请你一定要教洋子做菜，不，请你给她做好吃的菜。</p><p class=\"moji-trans\">隆教了男人什么？</p>"
+      ],
+      "sourceQuestionNumber": 72,
+      "sourceId": 149947118180542,
+      "media": {
+        "audio": "audio/202412n4/15.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:243004651128601:73",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 73 题：请听音频后选择答案。",
+      "instruction": "問題3 では、えを　見ながら　しつもんを　聞いて　ください。➡（やじるし）の　人は　何と　言いますか。1から3の　中から、いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "图中箭头指向刚要进会议室的女士。她有事要向正在开会的部长转达，打断会议先说②「会議中失礼します」。①问时间是否合适，③是向别人说明自己正在开会。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:04,630\" data-endtime=\"00:00:08,680\">今、会議をしている部長に伝えたいことがあります。</p><p class=\"moji-content\" data-starttime=\"00:00:10,040\" data-endtime=\"00:00:11,520\">会議室に入ります。</p><p class=\"moji-content\" data-starttime=\"00:00:12,640\" data-endtime=\"00:00:13,860\">なんと言いますか。</p><p class=\"moji-content\" data-starttime=\"00:00:15,820\" data-endtime=\"00:00:19,960\">1 あの会議の時がいいですか。</p><p class=\"moji-content\" data-starttime=\"00:00:21,820\" data-endtime=\"00:00:25,020\">2 会議中失礼します。</p><p class=\"moji-content\" data-starttime=\"00:00:27,060\" data-endtime=\"00:00:31,680\">3 すみませんが、今会議をしています。</p><p>听力译文</p><p class=\"moji-trans\">现在有件事想告诉正在开会的部长。</p><p class=\"moji-trans\">要进会议室。</p><p class=\"moji-trans\">要怎么说？</p><p class=\"moji-trans\">1 那个，会议的时候可以吗？</p><p class=\"moji-trans\">2 不好意思，会议中打扰了。</p><p class=\"moji-trans\">3 不好意思，现在正在开会。</p>"
+      ],
+      "sourceQuestionNumber": 73,
+      "sourceId": 243004651128601,
+      "media": {
+        "audio": "audio/202412n4/16.mp3",
+        "images": [
+          "pic/420241273.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:49372491715041:74",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 74 题：请听音频后选择答案。",
+      "instruction": "問題3 では、えを　見ながら　しつもんを　聞いて　ください。➡（やじるし）の　人は　何と　言いますか。1から3の　中から、いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "把捡到的钱包交给警察时，用②说明钱包掉在路上。①讲的是过去有过捡钱包的经历，③说的是自己把东西弄丢了。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,060\" data-endtime=\"00:00:09,900\">道で財布を拾ったので、交番に持ってきました。</p><p class=\"moji-content\" data-starttime=\"00:00:10,640\" data-endtime=\"00:00:11,820\">なんと言いますか。</p><p class=\"moji-content\" data-starttime=\"00:00:13,640\" data-endtime=\"00:00:17,100\">1 財布を拾ったことがあります。</p><p class=\"moji-content\" data-starttime=\"00:00:19,080\" data-endtime=\"00:00:22,420\">2 道に財布が落ちていました。</p><p class=\"moji-content\" data-starttime=\"00:00:24,400\" data-endtime=\"00:00:28,100\">3 これを道で落としてしまいました。</p><p>听力译文</p><p class=\"moji-trans\">在路上捡到一个钱包，所以送到派出所来了。</p><p class=\"moji-trans\">要怎么说？</p><p class=\"moji-trans\">1 我捡过钱包。</p><p class=\"moji-trans\">2 路上掉着一个钱包。</p><p class=\"moji-trans\">3 这个我在路上弄丢了。</p>"
+      ],
+      "sourceQuestionNumber": 74,
+      "sourceId": 49372491715041,
+      "media": {
+        "audio": "audio/202412n4/17.mp3",
+        "images": [
+          "pic/420241274.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:224417513809168:75",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 75 题：请听音频后选择答案。",
+      "instruction": "問題3 では、えを　見ながら　しつもんを　聞いて　ください。➡（やじるし）の　人は　何と　言いますか。1から3の　中から、いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "箭头指向送行的人。对即将出国旅行的朋友说③「楽しんできて」，就是祝他玩得开心。①用于欢迎归来的人，②是出发的人说的。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,170\" data-endtime=\"00:00:08,580\">友達が外国へ旅行に行きます。</p><p class=\"moji-content\" data-starttime=\"00:00:09,840\" data-endtime=\"00:00:12,300\">\t友達に何と言いますか。</p><p class=\"moji-content\" data-starttime=\"00:00:14,100\" data-endtime=\"00:00:16,340\">\t1 お帰り。</p><p class=\"moji-content\" data-starttime=\"00:00:18,220\" data-endtime=\"00:00:20,900\">\t2 じゃあ行ってくるね。</p><p class=\"moji-content\" data-starttime=\"00:00:22,820\" data-endtime=\"00:00:25,200\">\t3 楽しんできて。</p><p>听力译文</p><p class=\"moji-trans\">朋友要去外国旅行。</p><p class=\"moji-trans\">要对朋友说什么？</p><p class=\"moji-trans\">1 你回来啦。</p><p class=\"moji-trans\">2 那我走了哦。</p><p class=\"moji-trans\">3 玩得开心点。</p>"
+      ],
+      "sourceQuestionNumber": 75,
+      "sourceId": 224417513809168,
+      "media": {
+        "audio": "audio/202412n4/18.mp3",
+        "images": [
+          "pic/420241275.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:12403649806921:76",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 76 题：请听音频后选择答案。",
+      "instruction": "問題3 では、えを　見ながら　しつもんを　聞いて　ください。➡（やじるし）の　人は　何と　言いますか。1から3の　中から、いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "顾客想确认可否刷卡，用②「カードで払えますか」。①是请对方出示卡片，③是在问可不可以不用卡。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,180\" data-endtime=\"00:00:06,400\">服を買います。</p><p class=\"moji-content\" data-starttime=\"00:00:07,540\" data-endtime=\"00:00:09,680\">\tクレジットカードを使いたいです。</p><p class=\"moji-content\" data-starttime=\"00:00:10,760\" data-endtime=\"00:00:12,100\">\t何と言いますか。</p><p class=\"moji-content\" data-starttime=\"00:00:13,900\" data-endtime=\"00:00:16,940\">\t1 カードを出してください。</p><p class=\"moji-content\" data-starttime=\"00:00:18,800\" data-endtime=\"00:00:21,880\">\t2 カードで払えますか。</p><p class=\"moji-content\" data-starttime=\"00:00:23,720\" data-endtime=\"00:00:27,620\">\t3 カードを使わなくてもいいですか。</p><p>听力译文</p><p class=\"moji-trans\">要买衣服。</p><p class=\"moji-trans\">想用信用卡。</p><p class=\"moji-trans\">要怎么说？</p><p class=\"moji-trans\">1 请把卡拿出来。</p><p class=\"moji-trans\">2 可以刷卡付吗？</p><p class=\"moji-trans\">3 不用卡也可以吗？</p>"
+      ],
+      "sourceQuestionNumber": 76,
+      "sourceId": 12403649806921,
+      "media": {
+        "audio": "audio/202412n4/19.mp3",
+        "images": [
+          "pic/420241276.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:94554465426799:77",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 77 题：请听音频后选择答案。",
+      "instruction": "問題3 では、えを　見ながら　しつもんを　聞いて　ください。➡（やじるし）の　人は　何と　言いますか。1から3の　中から、いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "箭头所指的人正搬桌子，想请对方搭把手。①「そっち側を持ってくれる？」明确请求对方抬另一边。②提议用那张桌子，③是自己主动帮对方。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,110\" data-endtime=\"00:00:07,440\">\t会議室から机を運びます。</p><p class=\"moji-content\" data-starttime=\"00:00:08,520\" data-endtime=\"00:00:10,360\">\t一緒に持ってもらいたいです。</p><p class=\"moji-content\" data-starttime=\"00:00:11,560\" data-endtime=\"00:00:12,840\">\tなんと言いますか。</p><p class=\"moji-content\" data-starttime=\"00:00:14,800\" data-endtime=\"00:00:17,940\">\t1 そっち側を持ってくれる?</p><p class=\"moji-content\" data-starttime=\"00:00:19,660\" data-endtime=\"00:00:22,960\">\t2 その机で一緒にやる?</p><p class=\"moji-content\" data-starttime=\"00:00:24,860\" data-endtime=\"00:00:28,280\">\t3 それは重いから手伝うよ。</p><p>听力译文</p><p class=\"moji-trans\">要把桌子从会议室搬出去。</p><p class=\"moji-trans\">想请对方一起抬。</p><p class=\"moji-trans\">要怎么说？</p><p class=\"moji-trans\">1 你抬那边行吗？</p><p class=\"moji-trans\">2 用那张桌子一起做吗？</p><p class=\"moji-trans\">3 那个很重，我来帮你。</p>"
+      ],
+      "sourceQuestionNumber": 77,
+      "sourceId": 94554465426799,
+      "media": {
+        "audio": "audio/202412n4/20.mp3",
+        "images": [
+          "pic/420241277.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:138857051612860:78",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 78 题：请听音频后选择答案。",
+      "instruction": "問題4 では、用紙に何も印刷されていません。まず文を聞いてください。それから、それに対する返事を聞いて、１から３の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "「お大事に」是祝病人早日康复，受关心的人回答③「ありがとうございます」。①通常用于表示托对方的福，②表示“我才是”。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:04,960\" data-endtime=\"00:00:06,000\">\tかぜですか。</p><p class=\"moji-content\" data-starttime=\"00:00:06,540\" data-endtime=\"00:00:07,880\">\tどうぞお大事に。</p><p class=\"moji-content\" data-starttime=\"00:00:09,720\" data-endtime=\"00:00:12,140\">\t1 おかげさまで。</p><p class=\"moji-content\" data-starttime=\"00:00:13,940\" data-endtime=\"00:00:16,140\">\t2 こちらこそ。</p><p class=\"moji-content\" data-starttime=\"00:00:18,040\" data-endtime=\"00:00:20,560\">\t3 ありがとうございます。</p><p>听力译文</p><p class=\"moji-trans\">是感冒了吗？</p><p class=\"moji-trans\">请多保重。</p><p class=\"moji-trans\">1 托您的福。</p><p class=\"moji-trans\">2 我才要谢谢您。</p><p class=\"moji-trans\">3 谢谢您。</p>"
+      ],
+      "sourceQuestionNumber": 78,
+      "sourceId": 138857051612860,
+      "media": {
+        "audio": "audio/202412n4/21.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:240901689827907:79",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 79 题：请听音频后选择答案。",
+      "instruction": "問題4 では、用紙に何も印刷されていません。まず文を聞いてください。それから、それに対する返事を聞いて、１から３の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "「登ったことがありますか」问是否有登山经历，①既作肯定答复，又说明第一次是在去年。②反问游玩感受，③转述交通方式。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,050\" data-endtime=\"00:00:10,220\">アンさん、アンさんは、日本の山に登ったことがありますか。</p><p class=\"moji-content\" data-starttime=\"00:00:12,060\" data-endtime=\"00:00:16,640\">1 ええ。去年初めて登りました。</p><p class=\"moji-content\" data-starttime=\"00:00:18,470\" data-endtime=\"00:00:21,820\">2 山は楽しかったですか。</p><p class=\"moji-content\" data-starttime=\"00:00:23,610\" data-endtime=\"00:00:26,960\">3 バスで行ったと聞きました。</p><p>听力译文</p><p class=\"moji-trans\">小安，你爬过日本的山吗？</p><p class=\"moji-trans\">1 嗯。去年第一次爬的。</p><p class=\"moji-trans\">2 山好玩吗？</p><p class=\"moji-trans\">3 我听说你是坐巴士去的。</p>"
+      ],
+      "sourceQuestionNumber": 79,
+      "sourceId": 240901689827907,
+      "media": {
+        "audio": "audio/202412n4/22.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:115894515109838:80",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 80 题：请听音频后选择答案。",
+      "instruction": "問題4 では、用紙に何も印刷されていません。まず文を聞いてください。それから、それに対する返事を聞いて、１から３の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "问的是小时候的梦想，①用「歌手になりたかった」表达过去的愿望。②说的是健康状况，③把「夢」理解成睡觉做的梦。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,170\" data-endtime=\"00:00:07,740\">\t子供の頃の夢はなんでしたか。</p><p class=\"moji-content\" data-starttime=\"00:00:09,560\" data-endtime=\"00:00:12,820\">\t1 歌手になりたかったです。</p><p class=\"moji-content\" data-starttime=\"00:00:14,730\" data-endtime=\"00:00:17,540\">\t2 とても元気でした。</p><p class=\"moji-content\" data-starttime=\"00:00:19,350\" data-endtime=\"00:00:22,240\">\t3 時々見ています。</p><p>听力译文</p><p class=\"moji-trans\">你小时候的梦想是什么？</p><p class=\"moji-trans\">1 我想当歌手。</p><p class=\"moji-trans\">2 那时很有精神。</p><p class=\"moji-trans\">3 有时候还会看。</p>"
+      ],
+      "sourceQuestionNumber": 80,
+      "sourceId": 115894515109838,
+      "media": {
+        "audio": "audio/202412n4/23.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:74068680274571:81",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 81 题：请听音频后选择答案。",
+      "instruction": "問題4 では、用紙に何も印刷されていません。まず文を聞いてください。それから、それに対する返事を聞いて、１から３の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "说话人想把约定从六点改为七点，②「7時でも大丈夫」直接同意。①仍确认六点，③重新询问对方已经提出的两个时间。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:04,900\" data-endtime=\"00:00:09,900\">ねえ、明日の6 時に会う約束を7 時に変えてもいい?</p><p class=\"moji-content\" data-starttime=\"00:00:11,740\" data-endtime=\"00:00:15,100\">1. 6 時だね、わかった。</p><p class=\"moji-content\" data-starttime=\"00:00:16,890\" data-endtime=\"00:00:20,080\">2.  7 時でも大丈夫だよ。</p><p class=\"moji-content\" data-starttime=\"00:00:21,910\" data-endtime=\"00:00:25,860\">3.  6 時と7 時、どっちがいい?</p><p>听力译文</p><p class=\"moji-trans\">喂，明天6点见面的约定改成7点，可以吗？</p><p class=\"moji-trans\">1 是6点吧，知道了。</p><p class=\"moji-trans\">2 7点也没问题哦。</p><p class=\"moji-trans\">3 6点和7点，哪个好？</p>"
+      ],
+      "sourceQuestionNumber": 81,
+      "sourceId": 74068680274571,
+      "media": {
+        "audio": "audio/202412n4/24.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:180954877870204:82",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 82 题：请听音频后选择答案。",
+      "instruction": "問題4 では、用紙に何も印刷されていません。まず文を聞いてください。それから、それに対する返事を聞いて、１から３の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "对方称赞鞋看上去好走路，③说穿着脚一点也不累，回应的是舒适度。①谈价格，②谈想走路。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,130\" data-endtime=\"00:00:09,420\">松田さん、松田さんの靴、歩きやすそうだね。</p><p class=\"moji-content\" data-starttime=\"00:00:11,230\" data-endtime=\"00:00:14,470\">\t1 本当に安いよ。</p><p class=\"moji-content\" data-starttime=\"00:00:16,280\" data-endtime=\"00:00:19,470\">\t2 でも、歩きたいよ。</p><p class=\"moji-content\" data-starttime=\"00:00:21,290\" data-endtime=\"00:00:25,860\">\t3 うん。足が全然疲れないよ。</p><p>听力译文</p><p class=\"moji-trans\">松田，你的鞋子看起来很好走路呢。</p><p class=\"moji-trans\">1 真的很便宜哦。</p><p class=\"moji-trans\">2 但是，我想走路哦。</p><p class=\"moji-trans\">3 嗯。脚完全不累哦。</p>"
+      ],
+      "sourceQuestionNumber": 82,
+      "sourceId": 180954877870204,
+      "media": {
+        "audio": "audio/202412n4/25.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:149402422341403:83",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 83 题：请听音频后选择答案。",
+      "instruction": "問題4 では、用紙に何も印刷されていません。まず文を聞いてください。それから、それに対する返事を聞いて、１から３の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "「どうやって」问记汉字的方法，①说反复书写来记忆。②回答数量，③回答学习的原因。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,210\" data-endtime=\"00:00:09,020\">マリアさんは、いつもどうやって漢字を覚えるんですか。</p><p class=\"moji-content\" data-starttime=\"00:00:10,880\" data-endtime=\"00:00:14,480\">\t1 たくさん書いて覚えています。</p><p class=\"moji-content\" data-starttime=\"00:00:16,420\" data-endtime=\"00:00:20,520\">\t2 たぶん300 字ぐらいだと思います。</p><p class=\"moji-content\" data-starttime=\"00:00:22,540\" data-endtime=\"00:00:26,680\">\t3 新聞を読むとき必要ですから。</p><p>听力译文</p><p class=\"moji-trans\">玛丽亚，你平时是怎么记汉字的？</p><p class=\"moji-trans\">1 多写几遍来记。</p><p class=\"moji-trans\">2 我觉得大概300字左右。</p><p class=\"moji-trans\">3 因为读报纸的时候需要。</p>"
+      ],
+      "sourceQuestionNumber": 83,
+      "sourceId": 149402422341403,
+      "media": {
+        "audio": "audio/202412n4/26.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:181397827383846:84",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 84 题：请听音频后选择答案。",
+      "instruction": "問題4 では、用紙に何も印刷されていません。まず文を聞いてください。それから、それに対する返事を聞いて、１から３の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "「降ってもおかしくない」表示今晚下雪也不奇怪，②根据眼前的天空回应“看起来快下了”。①认定已经在下，③追问是否真的不会下。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,160\" data-endtime=\"00:00:06,260\">空を見て。</p><p class=\"moji-content\" data-starttime=\"00:00:06,960\" data-endtime=\"00:00:10,080\">今夜は雪が降ってもおかしくないね。</p><p class=\"moji-content\" data-starttime=\"00:00:12,400\" data-endtime=\"00:00:15,620\">1 いつから降っている?</p><p class=\"moji-content\" data-starttime=\"00:00:17,380\" data-endtime=\"00:00:21,260\">2 ああ、降りそうだね。</p><p class=\"moji-content\" data-starttime=\"00:00:23,010\" data-endtime=\"00:00:25,920\">3 本当に降らない?</p><p>听力译文</p><p class=\"moji-trans\">你看天上。</p><p class=\"moji-trans\">今晚就算下雪也不奇怪呢。</p><p class=\"moji-trans\">1 从什么时候开始下的？</p><p class=\"moji-trans\">2 啊，好像要下了呢。</p><p class=\"moji-trans\">3 真的不下吗？</p>"
+      ],
+      "sourceQuestionNumber": 84,
+      "sourceId": 181397827383846,
+      "media": {
+        "audio": "audio/202412n4/27.mp3",
+        "images": []
+      }
+    },
+    {
+      "id": "imported:202412:N4:4:255559911593264:85",
+      "level": "N4",
+      "category": "听力",
+      "prompt": "听力第 85 题：请听音频后选择答案。",
+      "instruction": "問題4 では、用紙に何も印刷されていません。まず文を聞いてください。それから、それに対する返事を聞いて、１から３の中から、最もよいものを一つ選んでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "对方担心可能忘了关办公室窗户。③提议一起去看看，可以确认窗户是否开着。①提议开窗，②直接认定已经关好。",
+        "<p>听力原文</p><p class=\"moji-content\" data-starttime=\"00:00:05,190\" data-endtime=\"00:00:09,180\">あ、事務所の窓を開けたままかもしれない。</p><p class=\"moji-content\" data-starttime=\"00:00:11,060\" data-endtime=\"00:00:15,110\">1 じゃあ、窓を開けに行こうか?</p><p class=\"moji-content\" data-starttime=\"00:00:17,010\" data-endtime=\"00:00:20,550\">2 閉めてきたんだね。良かった。</p><p class=\"moji-content\" data-starttime=\"00:00:22,390\" data-endtime=\"00:00:25,530\">3 一緒に見に行ってみる?</p><p>听力译文</p><p class=\"moji-trans\">啊，办公室的窗户可能还开着。</p><p class=\"moji-trans\">1 那，去把窗户打开吧？</p><p class=\"moji-trans\">2 你已经去关了啊。太好了。</p><p class=\"moji-trans\">3 要不要一起去看一下？</p>"
+      ],
+      "sourceQuestionNumber": 85,
+      "sourceId": 255559911593264,
+      "media": {
+        "audio": "audio/202412n4/28.mp3",
+        "images": []
+      }
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "f92748c8b665a030e3159c83db31ac1e9946503ef052e884e010dd749b6f412c",
+    "examId": "HBTysGfAkA",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:202412:N4:4:19837761960971:58",
+        "objectId": "DgEALcTJjp",
+        "identity": "202412N4020416058*01*1番",
+        "globalQuestionNumber": 58,
+        "sectionId": "0hw7YAq6it",
+        "questionType": 41,
+        "parentObjectId": "ipAY7nXpSw",
+        "audio": "audio/202412n4/1.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:110528493713288:59",
+        "objectId": "S7Kx4lV7XP",
+        "identity": "202412N4020416059*02*2番",
+        "globalQuestionNumber": 59,
+        "sectionId": "0hw7YAq6it",
+        "questionType": 41,
+        "parentObjectId": "V8j9i6lUGb",
+        "audio": "audio/202412n4/2.mp3",
+        "images": [
+          "pic/420241259.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:234784732437290:60",
+        "objectId": "CdHl35U1ij",
+        "identity": "202412N4020416060*03*3番",
+        "globalQuestionNumber": 60,
+        "sectionId": "0hw7YAq6it",
+        "questionType": 41,
+        "parentObjectId": "7GpFkWzhJZ",
+        "audio": "audio/202412n4/3.mp3",
+        "images": [
+          "pic/420241260.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:17814383092497:61",
+        "objectId": "PQBpZTaBQD",
+        "identity": "202412N4020416061*04*4番",
+        "globalQuestionNumber": 61,
+        "sectionId": "0hw7YAq6it",
+        "questionType": 41,
+        "parentObjectId": "QqFP0b8u4C",
+        "audio": "audio/202412n4/4.mp3",
+        "images": [
+          "pic/420241261.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:169774971417859:62",
+        "objectId": "7o2FGNp0HY",
+        "identity": "202412N4020416062*05*5番",
+        "globalQuestionNumber": 62,
+        "sectionId": "0hw7YAq6it",
+        "questionType": 41,
+        "parentObjectId": "BlQoGDGBf2",
+        "audio": "audio/202412n4/5.mp3",
+        "images": [
+          "pic/420241262.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:16172267570399:63",
+        "objectId": "yZN46xKcsJ",
+        "identity": "202412N4020416063*06*6番",
+        "globalQuestionNumber": 63,
+        "sectionId": "0hw7YAq6it",
+        "questionType": 41,
+        "parentObjectId": "guXInZ09Dz",
+        "audio": "audio/202412n4/6.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:91661347504795:64",
+        "objectId": "uhRwDmEBrV",
+        "identity": "202412N4020416064*07*7番",
+        "globalQuestionNumber": 64,
+        "sectionId": "0hw7YAq6it",
+        "questionType": 41,
+        "parentObjectId": "k2YHQDnvmd",
+        "audio": "audio/202412n4/7.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:242376693620237:65",
+        "objectId": "S36z7OPI0Y",
+        "identity": "202412N4020416065*08*8番",
+        "globalQuestionNumber": 65,
+        "sectionId": "0hw7YAq6it",
+        "questionType": 41,
+        "parentObjectId": "I0UL95FSW8",
+        "audio": "audio/202412n4/8.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:61313709266917:66",
+        "objectId": "EuWWZJJ2QH",
+        "identity": "202412N4020417066*01*1番",
+        "globalQuestionNumber": 66,
+        "sectionId": "yBSUoB4RNv",
+        "questionType": 42,
+        "parentObjectId": "PNMlsX7KfW",
+        "audio": "audio/202412n4/9.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:133910872118176:67",
+        "objectId": "CRITqHoOg5",
+        "identity": "202412N4020417067*02*2番",
+        "globalQuestionNumber": 67,
+        "sectionId": "yBSUoB4RNv",
+        "questionType": 42,
+        "parentObjectId": "DWiDA7FeAK",
+        "audio": "audio/202412n4/10.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:230059712019774:68",
+        "objectId": "DS3Dz0pMDb",
+        "identity": "202412N4020417068*03*3番",
+        "globalQuestionNumber": 68,
+        "sectionId": "yBSUoB4RNv",
+        "questionType": 42,
+        "parentObjectId": "sAv4M73YQc",
+        "audio": "audio/202412n4/11.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:50288611294510:69",
+        "objectId": "zvK6qufC28",
+        "identity": "202412N4020417069*04*4番",
+        "globalQuestionNumber": 69,
+        "sectionId": "yBSUoB4RNv",
+        "questionType": 42,
+        "parentObjectId": "d7ImWGVpPv",
+        "audio": "audio/202412n4/12.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:131968181238466:70",
+        "objectId": "Dmt3ySBWsv",
+        "identity": "202412N4020417070*05*5番",
+        "globalQuestionNumber": 70,
+        "sectionId": "yBSUoB4RNv",
+        "questionType": 42,
+        "parentObjectId": "Aozrq5ymRB",
+        "audio": "audio/202412n4/13.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:139907854877944:71",
+        "objectId": "gq4EXups4m",
+        "identity": "202412N4020417071*06*6番",
+        "globalQuestionNumber": 71,
+        "sectionId": "yBSUoB4RNv",
+        "questionType": 42,
+        "parentObjectId": "EZtF8CV9V3",
+        "audio": "audio/202412n4/14.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:149947118180542:72",
+        "objectId": "wSvDEVfrFu",
+        "identity": "202412N4020417072*07*7番",
+        "globalQuestionNumber": 72,
+        "sectionId": "yBSUoB4RNv",
+        "questionType": 42,
+        "parentObjectId": "txBKAcAu0l",
+        "audio": "audio/202412n4/15.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:243004651128601:73",
+        "objectId": "9v1ofMrxog",
+        "identity": "202412N4020419073*01*1番",
+        "globalQuestionNumber": 73,
+        "sectionId": "CgF2orioLz",
+        "questionType": 44,
+        "parentObjectId": "VrhO4BxH9p",
+        "originalInstruction": "もんだい3では、えを　見ながら　しつもんを　聞いて　ください。➡（やじるし）の　人は　何と　言いますか。1から3の　中から、いちばん　いい　ものを　一つ　えらんで　ください。",
+        "audio": "audio/202412n4/16.mp3",
+        "images": [
+          "pic/420241273.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:49372491715041:74",
+        "objectId": "B4fz5zYnCr",
+        "identity": "202412N4020419074*02*2番",
+        "globalQuestionNumber": 74,
+        "sectionId": "CgF2orioLz",
+        "questionType": 44,
+        "parentObjectId": "wLUkwAO4b7",
+        "originalInstruction": "もんだい3では、えを　見ながら　しつもんを　聞いて　ください。➡（やじるし）の　人は　何と　言いますか。1から3の　中から、いちばん　いい　ものを　一つ　えらんで　ください。",
+        "audio": "audio/202412n4/17.mp3",
+        "images": [
+          "pic/420241274.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:224417513809168:75",
+        "objectId": "v7BE7HQkjY",
+        "identity": "202412N4020419075*03*3番",
+        "globalQuestionNumber": 75,
+        "sectionId": "CgF2orioLz",
+        "questionType": 44,
+        "parentObjectId": "ldgKfxPeDI",
+        "originalInstruction": "もんだい3では、えを　見ながら　しつもんを　聞いて　ください。➡（やじるし）の　人は　何と　言いますか。1から3の　中から、いちばん　いい　ものを　一つ　えらんで　ください。",
+        "audio": "audio/202412n4/18.mp3",
+        "images": [
+          "pic/420241275.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:12403649806921:76",
+        "objectId": "UUOeCbv5AD",
+        "identity": "202412N4020419076*04*4番",
+        "globalQuestionNumber": 76,
+        "sectionId": "CgF2orioLz",
+        "questionType": 44,
+        "parentObjectId": "QRVEGIPWHR",
+        "originalInstruction": "もんだい3では、えを　見ながら　しつもんを　聞いて　ください。➡（やじるし）の　人は　何と　言いますか。1から3の　中から、いちばん　いい　ものを　一つ　えらんで　ください。",
+        "audio": "audio/202412n4/19.mp3",
+        "images": [
+          "pic/420241276.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:94554465426799:77",
+        "objectId": "ylYRJcneVR",
+        "identity": "202412N4020419077*05*5番",
+        "globalQuestionNumber": 77,
+        "sectionId": "CgF2orioLz",
+        "questionType": 44,
+        "parentObjectId": "diJhVATUNi",
+        "originalInstruction": "もんだい3では、えを　見ながら　しつもんを　聞いて　ください。➡（やじるし）の　人は　何と　言いますか。1から3の　中から、いちばん　いい　ものを　一つ　えらんで　ください。",
+        "audio": "audio/202412n4/20.mp3",
+        "images": [
+          "pic/420241277.jpg"
+        ],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:138857051612860:78",
+        "objectId": "jwyjRJJ938",
+        "identity": "202412N4020420078*01*1番",
+        "globalQuestionNumber": 78,
+        "sectionId": "yFBRMqHKlk",
+        "questionType": 45,
+        "parentObjectId": "TIHSYN5LyE",
+        "audio": "audio/202412n4/21.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:240901689827907:79",
+        "objectId": "A8JfClAltL",
+        "identity": "202412N4020420079*02*2番",
+        "globalQuestionNumber": 79,
+        "sectionId": "yFBRMqHKlk",
+        "questionType": 45,
+        "parentObjectId": "0q9HDiSSXX",
+        "audio": "audio/202412n4/22.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:115894515109838:80",
+        "objectId": "UqfNGiYir5",
+        "identity": "202412N4020420080*03*3番",
+        "globalQuestionNumber": 80,
+        "sectionId": "yFBRMqHKlk",
+        "questionType": 45,
+        "parentObjectId": "VgMcfJjdxB",
+        "audio": "audio/202412n4/23.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:74068680274571:81",
+        "objectId": "CgniPgH3f0",
+        "identity": "202412N4020420081*04*4番",
+        "globalQuestionNumber": 81,
+        "sectionId": "yFBRMqHKlk",
+        "questionType": 45,
+        "parentObjectId": "oLhD89XMZy",
+        "audio": "audio/202412n4/24.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:180954877870204:82",
+        "objectId": "u0lj55XjCF",
+        "identity": "202412N4020420082*05*5番",
+        "globalQuestionNumber": 82,
+        "sectionId": "yFBRMqHKlk",
+        "questionType": 45,
+        "parentObjectId": "Cg9k91NJbM",
+        "audio": "audio/202412n4/25.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:149402422341403:83",
+        "objectId": "QZDHfU5uUJ",
+        "identity": "202412N4020420083*06*6番",
+        "globalQuestionNumber": 83,
+        "sectionId": "yFBRMqHKlk",
+        "questionType": 45,
+        "parentObjectId": "hoYMHlHKGb",
+        "audio": "audio/202412n4/26.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:181397827383846:84",
+        "objectId": "40HOeCEWE0",
+        "identity": "202412N4020420084*07*7番",
+        "globalQuestionNumber": 84,
+        "sectionId": "yFBRMqHKlk",
+        "questionType": 45,
+        "parentObjectId": "v5rzAvQpbP",
+        "audio": "audio/202412n4/27.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      },
+      {
+        "id": "imported:202412:N4:4:255559911593264:85",
+        "objectId": "M2lR6OdtgL",
+        "identity": "202412N4020420085*08*8番",
+        "globalQuestionNumber": 85,
+        "sectionId": "yFBRMqHKlk",
+        "questionType": 45,
+        "parentObjectId": "6atdCAWYu7",
+        "audio": "audio/202412n4/28.mp3",
+        "images": [],
+        "audioMapping": "parent-order-convention",
+        "answerStatus": "source"
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 56,
+    "containers": 28
+  }
+}

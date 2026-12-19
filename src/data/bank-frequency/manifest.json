@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "revision": "39cceb8a3b2e3f3b65b3d59cb65feb388d31870691ae5bbb1d648df03a4247e3",
+  "revision": "befa52c4ad3cea52663d900e8dfab29df7fdd21f29b4c8923d90361b3400a47e",
   "summary": {
-    "questions": 9552,
-    "papers": 102,
-    "units": 41482,
-    "terms": 14478,
-    "listeningQuestions": 2870,
-    "transcripts": 2869,
-    "excludedFragments": 2567,
+    "questions": 10804,
+    "papers": 116,
+    "units": 46783,
+    "terms": 14503,
+    "listeningQuestions": 3237,
+    "transcripts": 3236,
+    "excludedFragments": 2955,
     "grammarExpressions": 238,
     "idiomExpressions": 262
   },
   "definitionSummary": {
-    "matched": 14274,
-    "missing": 204,
-    "total": 14478
+    "matched": 14278,
+    "missing": 225,
+    "total": 14503
   },
   "referenceSource": {
     "name": "Jonathan Waller / Tanos · Stephen Kraus (yomitan-jlpt-vocab)",
@@ -76,10 +76,10 @@
     "reviewRevision": "2026-10-22-whole-word-pos-and-orthography"
   },
   "qualitySummary": {
-    "excludedTerms": 2283,
+    "excludedTerms": 2554,
     "reasons": {
-      "personal_or_organization_name": 420,
-      "unverified_word_or_spelling": 1855,
+      "personal_or_organization_name": 421,
+      "unverified_word_or_spelling": 2125,
       "symbol_or_placeholder": 8
     }
   },
@@ -356,11 +356,6 @@
         "N1",
         "N2"
       ]
-    },
-    {
-      "id": "listening-other",
-      "category": "listening",
-      "label": "听力（未分类）"
     },
     {
       "id": "vocabulary-other",

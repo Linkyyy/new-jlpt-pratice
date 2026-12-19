@@ -13,7 +13,7 @@ interface SubtitlePaper {
     audio_file: string;
     section_no: number;
     subquestion_no: number;
-    duration_ms: number;
+    duration_ms?: number;
     review?: "revised";
     monologue_speakers?: string[];
     incomplete?: boolean;
@@ -24,7 +24,7 @@ interface SubtitlePaper {
     end_ms: number;
     text: string;
     text_zh: string;
-    text_en: string;
+    text_en?: string;
     type: string;
     speaker: string;
     voice: string;
@@ -37,7 +37,7 @@ export interface ListeningCue {
   readonly end: number;
   readonly text: string;
   readonly zh: string;
-  readonly en: string;
+  readonly en?: string;
   readonly speaker: string;
   /** Q for exam narration, a voice for dialogue, or a role for a solo speaker. */
   readonly speakerLabel: string;
@@ -129,7 +129,10 @@ export async function loadListeningTrack(source: ListeningSource): Promise<Liste
   }));
   if (!cues.length) throw new Error("Missing listening subtitles");
   return { cues, section: recording.section_no, number: recording.subquestion_no,
-    duration: recording.duration_ms / 1000, ask: source.ask,
+    // Bilingual exports end at the last subtitle, with no MP3 metadata.
+    // The player uses the actual media duration as soon as it is available.
+    duration: recording.duration_ms == null ? cues[cues.length - 1].end : recording.duration_ms / 1000,
+    ask: source.ask,
     draft: exam.status === "machine_draft" && recording.review !== "revised", incomplete: Boolean(recording.incomplete) };
 }
 

@@ -18,10 +18,14 @@ export async function collectPapers() {
 
   const { groups } = await read('imported-bank/index.json');
   for (const { period, level, file } of groups) {
-    const { questions } = await read(`imported-bank/questions/${file}`);
+    const { questions, sourceMetadata } = await read(`imported-bank/questions/${file}`);
     if (!questions.length) continue;
+    // Section 11 is the pronunciation task even when the prompt only says
+    // 「ひらがなで どう かきますか」. Older banks lack section metadata.
+    const types = new Map(sourceMetadata?.questions?.map(row => [row.id, row.questionType]));
     const { texts, readings } = paper(`${period}-${level}`);
     for (const { id, category, instruction, prompt, options, passage, richText } of questions) {
+      const pronunciation = category === '词汇' && (types.has(id) ? types.get(id) === 11 : /読み方|よみかた/u.test(instruction));
       const article = passage ? lookupBlocks(passage, richText) : [];
       const title = lookupBlocks(prompt, richText);
       // QuestionBody replaces a repeated passage with a localized instruction.
@@ -32,7 +36,7 @@ export async function collectPapers() {
         for (const block of lookupBlocks(option.text, richText)) {
           if (placeholder.test(block)) continue;
           texts.add(block);
-          if (category === '词汇' && /読み方|よみかた/u.test(instruction) && /^[ぁ-ゖーァ-ヶ]+$/u.test(block.trim())) {
+          if (pronunciation && /^[ぁ-ゖーァ-ヶ]+$/u.test(block.trim())) {
             readings.add(block.trim());
           }
         }
@@ -58,7 +62,7 @@ export async function collectPapers() {
   }
 
   // The translation reader also displays transcribed images and plain paragraph text.
-  for (const level of ['n1', 'n2', 'n3']) {
+  for (const level of ['n1', 'n2', 'n3', 'n4', 'n5']) {
     const index = await read(`passage-translations/${level}-index.json`);
     const passages = await read(`passage-translations/${level}.zh.json`);
     for (const [id, position] of Object.entries(index)) {

@@ -1,0 +1,1163 @@
+{
+  "version": 1,
+  "sourceFile": "N4_2013年12月_QwZHBEBawd.json",
+  "period": "201312",
+  "level": "N4",
+  "type": "grammar",
+  "questions": [
+    {
+      "id": "imported:201312:N4:2:18006634603480:1",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "ここから駅まで、車なら10分（　）行けます。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "が"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "に"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "で"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "を"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3\n解析:句意：从这里开车去车站，10分钟就能到。\n考察で表示限定的用法，で常用于限定一个地点或时间范围，表示在此范围内。"
+      ],
+      "sourceQuestionNumber": 1,
+      "sourceId": 18006634603480
+    },
+    {
+      "id": "imported:201312:N4:2:129366487066035:2",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "（電話で）「では、また後で電話する（　）伝えてください。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "と"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "は"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "を"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "に"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1   解析:句意：（电话中）“那么请帮忙转告他我之后还会打电话过来。”\n说话者希望听话者向另一个人传达某些内容，考察と表示引出具体传达内容的用法。"
+      ],
+      "sourceQuestionNumber": 2,
+      "sourceId": 129366487066035
+    },
+    {
+      "id": "imported:201312:N4:2:8702777785180:3",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "私は、さとう（　）ミルク（　）入れないでコーヒーを飲みます。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "は/は"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "に/に"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "で/で"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "も/も"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4   解析:句意：我喝咖啡不加糖也不加奶。\n考察~も～も～ない表示“两者都不”的用法。"
+      ],
+      "sourceQuestionNumber": 3,
+      "sourceId": 8702777785180
+    },
+    {
+      "id": "imported:201312:N4:2:45739839483379:4",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "A「今からサッカーをしませんか。」\n　　B「すみません、ともだち（　）待たせているので、また今度さそってください。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "を"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "の"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "へ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "で"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1  解析:句意：\nA：“我们现在去踢球吧？”\nB：“不好意思，我让朋友等着我了，我们下次再约吧。”\n考察使役句的基本句型，一般他动词的使役态需用助词に，但待つ比较特殊，在忽略等待的内容的时候，也可以当做中性态自动词来看待，使役态一般用助词を。"
+      ],
+      "sourceQuestionNumber": 4,
+      "sourceId": 45739839483379
+    },
+    {
+      "id": "imported:201312:N4:2:206052662834984:5",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "A「アルバイトは、毎日していますか。」\n　　B「いいえ、月曜日（　）です。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "も"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "しか"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "の"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "だけ"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4   解析:句意：\nA：”你每天都在打工吗？”\nB：“不，我只在星期一打工。”\n句意要表达“只在周一”之意。だけ和しか都可表示限定，但后者需与否定表达呼应使用，故选择前者。"
+      ],
+      "sourceQuestionNumber": 5,
+      "sourceId": 206052662834984
+    },
+    {
+      "id": "imported:201312:N4:2:220077292677491:6",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "大阪に来た（　）今日が初めてです。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "を"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "は"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "のを"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "のは"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4   解析:句意：今天是我第一次来大阪。\nは用于提示句子主题，当主题内容为用言或句子时，需要在它们后面加上形式体言の或こと。のは前多为具体内容，ことは前多为抽象内容。"
+      ],
+      "sourceQuestionNumber": 6,
+      "sourceId": 220077292677491
+    },
+    {
+      "id": "imported:201312:N4:2:171218643174663:7",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "レポートは、今週（　）出してください。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "の間"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "中に"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "とき"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "の前に"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2   解析:句意：请在本周内提交报告。\n1間：表示在某时候，后通常接某种持续性动作或状态\n2中に：表示在某一时间段内\n3とき：表示在某时候，接名词时前面需加の\n4の前に：表示在某时间前"
+      ],
+      "sourceQuestionNumber": 7,
+      "sourceId": 171218643174663
+    },
+    {
+      "id": "imported:201312:N4:2:81186630248074:8",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "今、じゅぎょうで町のれきし（　）調べています。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "のことが"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "によって"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "のほうが"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "について"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4   解析:句意：现在，请大家在课上查一查关于城市历史的内容。\n1のことが：此处应用のことを\n2によって：根据...,通过...\n3のほうが：...更...\n4について：关于...,就..."
+      ],
+      "sourceQuestionNumber": 8,
+      "sourceId": 81186630248074
+    },
+    {
+      "id": "imported:201312:N4:2:127707174409940:9",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "A「きのうはどうして来なかったんですか（　）待っていたんですよ。」\n　　B「すみません。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "よく"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ずっと"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "いつか"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "かならず"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2   解析:句意：\nA：“你昨天为什么没有来？我一直在等你。”\nB：“对不起。”\n1よく：屡次，经常\n2ずっと：一直，始终\n3いつか：以前，曾经\n4かならず：一定，肯定"
+      ],
+      "sourceQuestionNumber": 9,
+      "sourceId": 127707174409940
+    },
+    {
+      "id": "imported:201312:N4:2:195510293063831:10",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "A「先週いっしょに行ったレストランに今夜行きませんか。」\n　　B「駅前の（　）店ですか。いいですね。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "こんな"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "あの"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "そんな"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "どの"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2   解析:句意：\nA：“我们今晚去上周一起去过的那家餐厅如何？”\nB：“车站前的那家店吗？好啊。”\n1こんな：这样的\n2あの：那个，指代都知道的内容\n3そんな：那样的\n4どの：哪个"
+      ],
+      "sourceQuestionNumber": 10,
+      "sourceId": 195510293063831
+    },
+    {
+      "id": "imported:201312:N4:2:267032192119222:11",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "私は、ピアノとギターを（　）ができる。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "ひく"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ひける"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ひくこと"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ひけること"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3  解析:句意：我会弹钢琴和吉他。\n考察句型~ことができる，前接动词基本形，表示“会，能，可以”之意。"
+      ],
+      "sourceQuestionNumber": 11,
+      "sourceId": 267032192119222
+    },
+    {
+      "id": "imported:201312:N4:2:68702290265758:12",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "A「地下鉄の駅はここから遠いですか。」\n　　B「いいえ、近いですよ。だいたい5分（　）。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "ごろです"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ぐらいです"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "遠いです"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "着きます"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "A:\"地铁站离这里远吗？\"\nB:“不，离这里很近，过去差不多只要5分钟。”\n易错选项：「ごろです」用于表示具体的时间点，比如「5時ごろ」，不能用于表示时间段。"
+      ],
+      "sourceQuestionNumber": 12,
+      "sourceId": 68702290265758
+    },
+    {
+      "id": "imported:201312:N4:2:86973116236568:13",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "妻「こどもの名前は、女の子が（　）【えり】で、男の子が（　）【けん】はどう？」\n　　夫「いいね。ぼくは女の子がいいなあ。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "生まれたら/生まれたら"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "生まれても/生まれても"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "生まれるけど/生まれるけど"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "生まれたから/生まれたから"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：妻子：“孩子的名字，如果是女孩就叫‘绘里，如果是男孩就叫‘健’，行吗？”\n丈夫：“好啊。如果是个女孩就好了。”\n根据丈夫的答语可知，此处妻子在对未实现的事情进行假设，考察たら表示假定条件的用法。"
+      ],
+      "sourceQuestionNumber": 13,
+      "sourceId": 86973116236568
+    },
+    {
+      "id": "imported:201312:N4:2:154240180651842:14",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "（タクシーで）\n「新幹線の出発までもう時間（　）。運転手さん、急いでください。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "があります"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "になります"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "がありません"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "になりません"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3   解析:句意：（出租车上）”新干线马上就要发车了，麻烦司机你开快一点。“\n時間がある表示“还有时间”，時間になる表示“到了某一时间”，选择前者。\n根据后半句内容可知说话者在催促司机，可推测时间快来不及了，需用否定表达。"
+      ],
+      "sourceQuestionNumber": 14,
+      "sourceId": 154240180651842
+    },
+    {
+      "id": "imported:201312:N4:2:142070781858432:15",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "このページには何も（　）。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "書いてはいけません"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "書いたほうがいいです"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "書かなければなりません"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "書いてください"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1  解析:句意：这一页上什么都不能写。\n考察疑问词+も＋否定表达，表示全面否定的用法。\n1ではいけない：不能...,不准...\n2ほうがいい：还是...更好\n3なければならない：必须...\n4てください：请..."
+      ],
+      "sourceQuestionNumber": 15,
+      "sourceId": 142070781858432
+    },
+    {
+      "id": "imported:201312:N4:2:77155653421492:16",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "ABC大学の図書館と__ 　__ 　<u>★</u> 　__ できます。",
+      "instruction": "問題2 ★  に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "食堂は"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "でも"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "利用"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "どなた"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2　　排序：1-4-2-3\n解析:正确语序：ABC大学の　図書館と　食堂は　どなた　でも　利用　できます。（任何人都能使用ABC大学的图书馆和食堂）\n~でも　和疑问词连用时，表示无论什么条件下都成立"
+      ],
+      "sourceQuestionNumber": 16,
+      "sourceId": 77155653421492
+    },
+    {
+      "id": "imported:201312:N4:2:161947147219609:17",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "<u></u>田中「ケンさん、日本に来て1か月ですね。」\n　　ケン「はい。やっと日本の__ 　__ 　<u>★</u>　 __です。」",
+      "instruction": "問題2 ★  に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "なれた"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ところ"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "に"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "生活"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1　　排序：4-3-1-2\n解析:正确语序：はい。やっと　日本の　生活　に　なれた　ところ　です。（是的，我现在才刚适应在日本的生活。）\n～になれる　表示习惯...,适应..."
+      ],
+      "sourceQuestionNumber": 17,
+      "sourceId": 161947147219609
+    },
+    {
+      "id": "imported:201312:N4:2:8560528001429:18",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "A「あ、しゅくだいがない。」\n　　B「え、忘れたんですか。」\n　　A「はい。がんばってしゅくだいを__ 　__ 　<u>★</u> 　__きてしまいました。」",
+      "instruction": "問題2 ★  に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "のに"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "忘れて"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "家に"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "やった"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3　　排序：4-1-3-2\n解析:正确语序：はい。がんばって　しゅくだいを　やった　のに　家に　忘れて　きて　しまいました。（是的。好不容易把作业做完了，却把它忘在家里了。）\n~のに　表示发生了意料之外的事情，意为“...却...”"
+      ],
+      "sourceQuestionNumber": 18,
+      "sourceId": 8560528001429
+    },
+    {
+      "id": "imported:201312:N4:2:203713238825890:19",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "この道は雨の日はすべり__ 　__　 <u>★&nbsp;</u>　__ください。",
+      "instruction": "問題2 ★  に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "通って"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "やすくて"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "気をつけて"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "あぶないから"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3　　排序：2-4-3-1\n解析:正确语序：この　道は、雨の　日は　すべり　やすくて　あぶないから　気を　つけて　通ってください。\n（下雨的时候走这条路很容易滑倒，很危险，请一定要注意。）\n気をつける　表示注意自己的某种行为举止"
+      ],
+      "sourceQuestionNumber": 19,
+      "sourceId": 203713238825890
+    },
+    {
+      "id": "imported:201312:N4:2:53170170569350:20",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "今日は、一年で__ 　__ 　<u>★</u> 　__です。",
+      "instruction": "問題2 ★  に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "日"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "が"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "夜"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "最も長い"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4　　排序：3-2-4-1\n解析:正确语序：今日は、一年で　夜　が　最も　長い　日　です。（今天是一年之中夜晚最长的一天。）\n最も　表示最高级，意为“最...”"
+      ],
+      "sourceQuestionNumber": 20,
+      "sourceId": 53170170569350
+    },
+    {
+      "id": "imported:201312:N4:2:178110651643525:21",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 21 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（１）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">留学生のトムさんがともだちの森さんに送ったメール</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森さん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　こんにちは。もうすぐ5月ですね。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　来週の休みは何か予定がありますか。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　5月3日金曜日から三日間、Gデパートに私の写真が（　21　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　冬にとった空の写真です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　毎年5月、Ｇデパートには私が入っている写真クラブの写真が何枚かかざられるのですが、今年は私のが選ばれたのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　（　22　）、森さんにもぜひ見てもらいたいのですが、ご都合はいかがですか。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　お返事を待っています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">トム</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（２）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森さんがトムさんに送った返事のメール</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">トムさん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　メールをありがとうございます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　トムさんの写真が  （　23　） 。すごいですね。おめでとうございます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　トムさん （　24　）とった写真はまだ見たことがないので、見てみたいです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　5月4日の午後、Ｇデパートに見に （　25　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　楽しみにしています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森</p>",
+      "instruction": "問題3 ２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "かざられました"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "かざられたでしょう"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "かざられることでした"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "かざられることになりました"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "59.正解：4  解析：从邮件第一句可知现在还没有到5月，此处汤姆告知对方自己的画要被展出了，展出时间是5月3日至6日，画还未被展出，只是已经确定要被展出了。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（1）</p><p class=\"moj-trans\">留学生汤姆发给朋友小森的邮件</p><p class=\"moj-trans\">小森</p><p class=\"moj-trans\">你好。五月快到了。</p><p class=\"moj-trans\">你下周的假期有什么安排吗？</p><p class=\"moj-trans\">我的照片会在G百货商店外展出三天，从5月3日周五开始。</p><p class=\"moj-trans\">这是我在冬天时拍的天空的照片。</p><p class=\"moj-trans\">每年5月，G百货商店都会对外展出几张照片，今年我的照片被选出。</p><p class=\"moj-trans\">因此，我希望小森也务必看一下这些照片，不知你是否方便？</p><p class=\"moj-trans\">等待你的回复。</p><p class=\"moj-trans\">汤姆</p><p class=\"moj-trans\">（2）</p><p class=\"moj-trans\">小森回复汤姆的邮件</p><p class=\"moj-trans\">汤姆</p><p class=\"moj-trans\">谢谢你发来邮件。</p><p class=\"moj-trans\">汤姆的照片被选上，好厉害啊。恭喜。</p><p class=\"moj-trans\">汤姆拍摄的照片我还没看过，想看一下。</p><p class=\"moj-trans\">5月4日下午，我会去G百货公司看一下。</p><p class=\"moj-trans\">我很期待。</p><p class=\"moj-trans\">小森</p>"
+      ],
+      "sourceQuestionNumber": 21,
+      "sourceId": 178110651643525
+    },
+    {
+      "id": "imported:201312:N4:2:223800691280771:22",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 22 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（１）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">留学生のトムさんがともだちの森さんに送ったメール</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森さん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　こんにちは。もうすぐ5月ですね。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　来週の休みは何か予定がありますか。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　5月3日金曜日から三日間、Gデパートに私の写真が（　21　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　冬にとった空の写真です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　毎年5月、Ｇデパートには私が入っている写真クラブの写真が何枚かかざられるのですが、今年は私のが選ばれたのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　（　22　）、森さんにもぜひ見てもらいたいのですが、ご都合はいかがですか。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　お返事を待っています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">トム</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（２）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森さんがトムさんに送った返事のメール</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">トムさん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　メールをありがとうございます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　トムさんの写真が  （　23　） 。すごいですね。おめでとうございます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　トムさん （　24　）とった写真はまだ見たことがないので、見てみたいです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　5月4日の午後、Ｇデパートに見に （　25　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　楽しみにしています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森</p>",
+      "instruction": "問題3 ２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "それで"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "しかし"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "それから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "たとえば"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "59.正解：1  解析：前文讲述自己的画要被展出，后文邀请对方来看展览，前后存在因果关系。\n1それで：因此，所以\n2しかし：但是，然而\n3それから：然后\n4たとえば：例如",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（1）</p><p class=\"moj-trans\">留学生汤姆发给朋友小森的邮件</p><p class=\"moj-trans\">小森</p><p class=\"moj-trans\">你好。五月快到了。</p><p class=\"moj-trans\">你下周的假期有什么安排吗？</p><p class=\"moj-trans\">我的照片会在G百货商店外展出三天，从5月3日周五开始。</p><p class=\"moj-trans\">这是我在冬天时拍的天空的照片。</p><p class=\"moj-trans\">每年5月，G百货商店都会对外展出几张照片，今年我的照片被选出。</p><p class=\"moj-trans\">因此，我希望小森也务必看一下这些照片，不知你是否方便？</p><p class=\"moj-trans\">等待你的回复。</p><p class=\"moj-trans\">汤姆</p><p class=\"moj-trans\">（2）</p><p class=\"moj-trans\">小森回复汤姆的邮件</p><p class=\"moj-trans\">汤姆</p><p class=\"moj-trans\">谢谢你发来邮件。</p><p class=\"moj-trans\">汤姆的照片被选上，好厉害啊。恭喜。</p><p class=\"moj-trans\">汤姆拍摄的照片我还没看过，想看一下。</p><p class=\"moj-trans\">5月4日下午，我会去G百货公司看一下。</p><p class=\"moj-trans\">我很期待。</p><p class=\"moj-trans\">小森</p>"
+      ],
+      "sourceQuestionNumber": 22,
+      "sourceId": 223800691280771
+    },
+    {
+      "id": "imported:201312:N4:2:56936578527321:23",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 23 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（１）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">留学生のトムさんがともだちの森さんに送ったメール</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森さん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　こんにちは。もうすぐ5月ですね。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　来週の休みは何か予定がありますか。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　5月3日金曜日から三日間、Gデパートに私の写真が（　21　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　冬にとった空の写真です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　毎年5月、Ｇデパートには私が入っている写真クラブの写真が何枚かかざられるのですが、今年は私のが選ばれたのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　（　22　）、森さんにもぜひ見てもらいたいのですが、ご都合はいかがですか。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　お返事を待っています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">トム</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（２）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森さんがトムさんに送った返事のメール</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">トムさん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　メールをありがとうございます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　トムさんの写真が  （　23　） 。すごいですね。おめでとうございます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　トムさん （　24　）とった写真はまだ見たことがないので、見てみたいです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　5月4日の午後、Ｇデパートに見に （　25　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　楽しみにしています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森</p>",
+      "instruction": "問題3 ２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "選ばれたんですか"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "選ばれたからですか"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "選ばれたそうですよ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "選ばれたようですよ"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "59.正解：1  解析：作者此处在复述对方的话，表示出自己的赞赏。\n1のですか：...吗？\n2からだ：是因为...\n3そうだ：听说...\n4ようだ：好像...",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（1）</p><p class=\"moj-trans\">留学生汤姆发给朋友小森的邮件</p><p class=\"moj-trans\">小森</p><p class=\"moj-trans\">你好。五月快到了。</p><p class=\"moj-trans\">你下周的假期有什么安排吗？</p><p class=\"moj-trans\">我的照片会在G百货商店外展出三天，从5月3日周五开始。</p><p class=\"moj-trans\">这是我在冬天时拍的天空的照片。</p><p class=\"moj-trans\">每年5月，G百货商店都会对外展出几张照片，今年我的照片被选出。</p><p class=\"moj-trans\">因此，我希望小森也务必看一下这些照片，不知你是否方便？</p><p class=\"moj-trans\">等待你的回复。</p><p class=\"moj-trans\">汤姆</p><p class=\"moj-trans\">（2）</p><p class=\"moj-trans\">小森回复汤姆的邮件</p><p class=\"moj-trans\">汤姆</p><p class=\"moj-trans\">谢谢你发来邮件。</p><p class=\"moj-trans\">汤姆的照片被选上，好厉害啊。恭喜。</p><p class=\"moj-trans\">汤姆拍摄的照片我还没看过，想看一下。</p><p class=\"moj-trans\">5月4日下午，我会去G百货公司看一下。</p><p class=\"moj-trans\">我很期待。</p><p class=\"moj-trans\">小森</p>"
+      ],
+      "sourceQuestionNumber": 23,
+      "sourceId": 56936578527321
+    },
+    {
+      "id": "imported:201312:N4:2:126236585169977:24",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 24 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（１）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">留学生のトムさんがともだちの森さんに送ったメール</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森さん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　こんにちは。もうすぐ5月ですね。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　来週の休みは何か予定がありますか。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　5月3日金曜日から三日間、Gデパートに私の写真が（　21　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　冬にとった空の写真です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　毎年5月、Ｇデパートには私が入っている写真クラブの写真が何枚かかざられるのですが、今年は私のが選ばれたのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　（　22　）、森さんにもぜひ見てもらいたいのですが、ご都合はいかがですか。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　お返事を待っています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">トム</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（２）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森さんがトムさんに送った返事のメール</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">トムさん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　メールをありがとうございます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　トムさんの写真が  （　23　） 。すごいですね。おめでとうございます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　トムさん （　24　）とった写真はまだ見たことがないので、見てみたいです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　5月4日の午後、Ｇデパートに見に （　25　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　楽しみにしています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森</p>",
+      "instruction": "問題3 ２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "に"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "を"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "が"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "は"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "59.正解：3  解析：此处指的是汤姆拍的照片，空后的动词撮る提示此句使用了主动语态，考察が提示主语的用法。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（1）</p><p class=\"moj-trans\">留学生汤姆发给朋友小森的邮件</p><p class=\"moj-trans\">小森</p><p class=\"moj-trans\">你好。五月快到了。</p><p class=\"moj-trans\">你下周的假期有什么安排吗？</p><p class=\"moj-trans\">我的照片会在G百货商店外展出三天，从5月3日周五开始。</p><p class=\"moj-trans\">这是我在冬天时拍的天空的照片。</p><p class=\"moj-trans\">每年5月，G百货商店都会对外展出几张照片，今年我的照片被选出。</p><p class=\"moj-trans\">因此，我希望小森也务必看一下这些照片，不知你是否方便？</p><p class=\"moj-trans\">等待你的回复。</p><p class=\"moj-trans\">汤姆</p><p class=\"moj-trans\">（2）</p><p class=\"moj-trans\">小森回复汤姆的邮件</p><p class=\"moj-trans\">汤姆</p><p class=\"moj-trans\">谢谢你发来邮件。</p><p class=\"moj-trans\">汤姆的照片被选上，好厉害啊。恭喜。</p><p class=\"moj-trans\">汤姆拍摄的照片我还没看过，想看一下。</p><p class=\"moj-trans\">5月4日下午，我会去G百货公司看一下。</p><p class=\"moj-trans\">我很期待。</p><p class=\"moj-trans\">小森</p>"
+      ],
+      "sourceQuestionNumber": 24,
+      "sourceId": 126236585169977
+    },
+    {
+      "id": "imported:201312:N4:2:176560058957681:25",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 25 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（１）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">留学生のトムさんがともだちの森さんに送ったメール</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森さん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　こんにちは。もうすぐ5月ですね。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　来週の休みは何か予定がありますか。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　5月3日金曜日から三日間、Gデパートに私の写真が（　21　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　冬にとった空の写真です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　毎年5月、Ｇデパートには私が入っている写真クラブの写真が何枚かかざられるのですが、今年は私のが選ばれたのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　（　22　）、森さんにもぜひ見てもらいたいのですが、ご都合はいかがですか。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　お返事を待っています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">トム</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（２）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森さんがトムさんに送った返事のメール</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">トムさん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　メールをありがとうございます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　トムさんの写真が  （　23　） 。すごいですね。おめでとうございます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　トムさん （　24　）とった写真はまだ見たことがないので、見てみたいです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　5月4日の午後、Ｇデパートに見に （　25　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　楽しみにしています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森</p>",
+      "instruction": "問題3 ２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "行ってください"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "行こうと思います"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "来てください"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "来ようと思います"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "59.正解：2  解析：此处为小森做的决定，他准备5月4日下午去看展览，此处应用意志形。表示去看展览应用“行く”，故此处填入“行こうと　思います”最为合适。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（1）</p><p class=\"moj-trans\">留学生汤姆发给朋友小森的邮件</p><p class=\"moj-trans\">小森</p><p class=\"moj-trans\">你好。五月快到了。</p><p class=\"moj-trans\">你下周的假期有什么安排吗？</p><p class=\"moj-trans\">我的照片会在G百货商店外展出三天，从5月3日周五开始。</p><p class=\"moj-trans\">这是我在冬天时拍的天空的照片。</p><p class=\"moj-trans\">每年5月，G百货商店都会对外展出几张照片，今年我的照片被选出。</p><p class=\"moj-trans\">因此，我希望小森也务必看一下这些照片，不知你是否方便？</p><p class=\"moj-trans\">等待你的回复。</p><p class=\"moj-trans\">汤姆</p><p class=\"moj-trans\">（2）</p><p class=\"moj-trans\">小森回复汤姆的邮件</p><p class=\"moj-trans\">汤姆</p><p class=\"moj-trans\">谢谢你发来邮件。</p><p class=\"moj-trans\">汤姆的照片被选上，好厉害啊。恭喜。</p><p class=\"moj-trans\">汤姆拍摄的照片我还没看过，想看一下。</p><p class=\"moj-trans\">5月4日下午，我会去G百货公司看一下。</p><p class=\"moj-trans\">我很期待。</p><p class=\"moj-trans\">小森</p>"
+      ],
+      "sourceQuestionNumber": 25,
+      "sourceId": 176560058957681
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "d868f6f89bc60d44fa6aa257695adce646662ac87977650de0ab8f06e28c3044",
+    "examId": "QwZHBEBawd",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:201312:N4:2:18006634603480:1",
+        "objectId": "QEhtslXf6X",
+        "identity": "201312N4010207036*01",
+        "globalQuestionNumber": 36,
+        "sectionId": "w4AcxJ46Yg",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:129366487066035:2",
+        "objectId": "n2INIBoqjl",
+        "identity": "201312N4010207037*02",
+        "globalQuestionNumber": 37,
+        "sectionId": "w4AcxJ46Yg",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:8702777785180:3",
+        "objectId": "pIVZsgu70z",
+        "identity": "201312N4010207038*03",
+        "globalQuestionNumber": 38,
+        "sectionId": "w4AcxJ46Yg",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:45739839483379:4",
+        "objectId": "Be0Lk4JsHX",
+        "identity": "201312N4010207039*04",
+        "globalQuestionNumber": 39,
+        "sectionId": "w4AcxJ46Yg",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:206052662834984:5",
+        "objectId": "lCg1EYNwgC",
+        "identity": "201312N4010207040*05",
+        "globalQuestionNumber": 40,
+        "sectionId": "w4AcxJ46Yg",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:220077292677491:6",
+        "objectId": "k1nu6SukoC",
+        "identity": "201312N4010207041*06",
+        "globalQuestionNumber": 41,
+        "sectionId": "w4AcxJ46Yg",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:171218643174663:7",
+        "objectId": "YLrycnJFML",
+        "identity": "201312N4010207042*07",
+        "globalQuestionNumber": 42,
+        "sectionId": "w4AcxJ46Yg",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:81186630248074:8",
+        "objectId": "bg4z0f7Z61",
+        "identity": "201312N4010207043*08",
+        "globalQuestionNumber": 43,
+        "sectionId": "w4AcxJ46Yg",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:127707174409940:9",
+        "objectId": "FMhUVKttqf",
+        "identity": "201312N4010207044*09",
+        "globalQuestionNumber": 44,
+        "sectionId": "w4AcxJ46Yg",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:195510293063831:10",
+        "objectId": "AIcj4n6LR0",
+        "identity": "201312N4010207045*10",
+        "globalQuestionNumber": 45,
+        "sectionId": "w4AcxJ46Yg",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:267032192119222:11",
+        "objectId": "g4aBSh3FNz",
+        "identity": "201312N4010207046*11",
+        "globalQuestionNumber": 46,
+        "sectionId": "w4AcxJ46Yg",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:68702290265758:12",
+        "objectId": "6mtGTQnZh0",
+        "identity": "201312N4010207047*12",
+        "globalQuestionNumber": 47,
+        "sectionId": "w4AcxJ46Yg",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:86973116236568:13",
+        "objectId": "p95wvFp9Xe",
+        "identity": "201312N4010207048*13",
+        "globalQuestionNumber": 48,
+        "sectionId": "w4AcxJ46Yg",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:154240180651842:14",
+        "objectId": "jS9kYAVRA9",
+        "identity": "201312N4010207049*14",
+        "globalQuestionNumber": 49,
+        "sectionId": "w4AcxJ46Yg",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:142070781858432:15",
+        "objectId": "ECanwpMPaR",
+        "identity": "201312N4010207050*15",
+        "globalQuestionNumber": 50,
+        "sectionId": "w4AcxJ46Yg",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:77155653421492:16",
+        "objectId": "ZrOM2IkdOG",
+        "identity": "201312N4010208051*16",
+        "globalQuestionNumber": 51,
+        "sectionId": "EqUjFDFcuq",
+        "questionType": 22,
+        "originalInstruction": "★  に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:161947147219609:17",
+        "objectId": "mp8tSOehnE",
+        "identity": "201312N4010208052*17",
+        "globalQuestionNumber": 52,
+        "sectionId": "EqUjFDFcuq",
+        "questionType": 22,
+        "originalInstruction": "★  に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:8560528001429:18",
+        "objectId": "EZUH6S4G36",
+        "identity": "201312N4010208053*18",
+        "globalQuestionNumber": 53,
+        "sectionId": "EqUjFDFcuq",
+        "questionType": 22,
+        "originalInstruction": "★  に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:203713238825890:19",
+        "objectId": "13cYa56vHb",
+        "identity": "201312N4010208054*19",
+        "globalQuestionNumber": 54,
+        "sectionId": "EqUjFDFcuq",
+        "questionType": 22,
+        "originalInstruction": "★  に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:53170170569350:20",
+        "objectId": "H96oAHOHcZ",
+        "identity": "201312N4010208055*20",
+        "globalQuestionNumber": 55,
+        "sectionId": "EqUjFDFcuq",
+        "questionType": 22,
+        "originalInstruction": "★  に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:178110651643525:21",
+        "objectId": "kOa7KVpTc8",
+        "identity": "201312N4010209056*21",
+        "globalQuestionNumber": 56,
+        "sectionId": "E8515u08Gj",
+        "questionType": 23,
+        "parentObjectId": "vaNUgkdkts",
+        "originalInstruction": "２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:223800691280771:22",
+        "objectId": "HiM0pF6uIc",
+        "identity": "201312N4010209057*22",
+        "globalQuestionNumber": 57,
+        "sectionId": "E8515u08Gj",
+        "questionType": 23,
+        "parentObjectId": "vaNUgkdkts",
+        "originalInstruction": "２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:56936578527321:23",
+        "objectId": "xqxutcup61",
+        "identity": "201312N4010209058*23",
+        "globalQuestionNumber": 58,
+        "sectionId": "E8515u08Gj",
+        "questionType": 23,
+        "parentObjectId": "vaNUgkdkts",
+        "originalInstruction": "２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:126236585169977:24",
+        "objectId": "K6OL6OABWq",
+        "identity": "201312N4010209059*24",
+        "globalQuestionNumber": 59,
+        "sectionId": "E8515u08Gj",
+        "questionType": 23,
+        "parentObjectId": "vaNUgkdkts",
+        "originalInstruction": "２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:2:176560058957681:25",
+        "objectId": "eMPcqmUmI5",
+        "identity": "201312N4010209060*25",
+        "globalQuestionNumber": 60,
+        "sectionId": "E8515u08Gj",
+        "questionType": 23,
+        "parentObjectId": "vaNUgkdkts",
+        "originalInstruction": "２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 26,
+    "containers": 1
+  }
+}

@@ -3752,14 +3752,574 @@
       "availableCount": 30,
       "unavailableCount": 0,
       "totalCount": 30
+    },
+    {
+      "level": "N4",
+      "period": "201007",
+      "type": "vocabulary",
+      "file": "201007-N4-1.json",
+      "sourceFile": "N4_2010年7月_WAQATJ0E60.json",
+      "availableCount": 35,
+      "unavailableCount": 0,
+      "totalCount": 35
+    },
+    {
+      "level": "N4",
+      "period": "201007",
+      "type": "grammar",
+      "file": "201007-N4-2.json",
+      "sourceFile": "N4_2010年7月_WAQATJ0E60.json",
+      "availableCount": 25,
+      "unavailableCount": 0,
+      "totalCount": 25
+    },
+    {
+      "level": "N4",
+      "period": "201007",
+      "type": "reading",
+      "file": "201007-N4-3.json",
+      "sourceFile": "N4_2010年7月_WAQATJ0E60.json",
+      "availableCount": 10,
+      "unavailableCount": 0,
+      "totalCount": 10
+    },
+    {
+      "level": "N4",
+      "period": "201007",
+      "type": "listening",
+      "file": "201007-N4-4.json",
+      "sourceFile": "N4_2010年7月_WAQATJ0E60.json",
+      "availableCount": 27,
+      "unavailableCount": 0,
+      "totalCount": 27
+    },
+    {
+      "level": "N4",
+      "period": "201207",
+      "type": "vocabulary",
+      "file": "201207-N4-1.json",
+      "sourceFile": "N4_2012年7月_4pYqBu9FGZ.json",
+      "availableCount": 34,
+      "unavailableCount": 0,
+      "totalCount": 34
+    },
+    {
+      "level": "N4",
+      "period": "201207",
+      "type": "grammar",
+      "file": "201207-N4-2.json",
+      "sourceFile": "N4_2012年7月_4pYqBu9FGZ.json",
+      "availableCount": 25,
+      "unavailableCount": 0,
+      "totalCount": 25
+    },
+    {
+      "level": "N4",
+      "period": "201207",
+      "type": "reading",
+      "file": "201207-N4-3.json",
+      "sourceFile": "N4_2012年7月_4pYqBu9FGZ.json",
+      "availableCount": 10,
+      "unavailableCount": 0,
+      "totalCount": 10
+    },
+    {
+      "level": "N4",
+      "period": "201207",
+      "type": "listening",
+      "file": "201207-N4-4.json",
+      "sourceFile": "N4_2012年7月_4pYqBu9FGZ.json",
+      "availableCount": 28,
+      "unavailableCount": 0,
+      "totalCount": 28
+    },
+    {
+      "level": "N4",
+      "period": "201312",
+      "type": "vocabulary",
+      "file": "201312-N4-1.json",
+      "sourceFile": "N4_2013年12月_QwZHBEBawd.json",
+      "availableCount": 35,
+      "unavailableCount": 0,
+      "totalCount": 35
+    },
+    {
+      "level": "N4",
+      "period": "201312",
+      "type": "grammar",
+      "file": "201312-N4-2.json",
+      "sourceFile": "N4_2013年12月_QwZHBEBawd.json",
+      "availableCount": 25,
+      "unavailableCount": 0,
+      "totalCount": 25
+    },
+    {
+      "level": "N4",
+      "period": "201312",
+      "type": "reading",
+      "file": "201312-N4-3.json",
+      "sourceFile": "N4_2013年12月_QwZHBEBawd.json",
+      "availableCount": 10,
+      "unavailableCount": 0,
+      "totalCount": 10
+    },
+    {
+      "level": "N4",
+      "period": "201312",
+      "type": "listening",
+      "file": "201312-N4-4.json",
+      "sourceFile": "N4_2013年12月_QwZHBEBawd.json",
+      "availableCount": 28,
+      "unavailableCount": 0,
+      "totalCount": 28
+    },
+    {
+      "level": "N4",
+      "period": "201307",
+      "type": "vocabulary",
+      "file": "201307-N4-1.json",
+      "sourceFile": "N4_2013年7月_bNZN2m5k2C.json",
+      "availableCount": 35,
+      "unavailableCount": 0,
+      "totalCount": 35
+    },
+    {
+      "level": "N4",
+      "period": "201307",
+      "type": "grammar",
+      "file": "201307-N4-2.json",
+      "sourceFile": "N4_2013年7月_bNZN2m5k2C.json",
+      "availableCount": 25,
+      "unavailableCount": 0,
+      "totalCount": 25
+    },
+    {
+      "level": "N4",
+      "period": "201307",
+      "type": "reading",
+      "file": "201307-N4-3.json",
+      "sourceFile": "N4_2013年7月_bNZN2m5k2C.json",
+      "availableCount": 10,
+      "unavailableCount": 0,
+      "totalCount": 10
+    },
+    {
+      "level": "N4",
+      "period": "201307",
+      "type": "listening",
+      "file": "201307-N4-4.json",
+      "sourceFile": "N4_2013年7月_bNZN2m5k2C.json",
+      "availableCount": 28,
+      "unavailableCount": 0,
+      "totalCount": 28
+    },
+    {
+      "level": "N4",
+      "period": "201407",
+      "type": "vocabulary",
+      "file": "201407-N4-1.json",
+      "sourceFile": "N4_2014年7月_h8mah0Aebp.json",
+      "availableCount": 35,
+      "unavailableCount": 0,
+      "totalCount": 35
+    },
+    {
+      "level": "N4",
+      "period": "201407",
+      "type": "grammar",
+      "file": "201407-N4-2.json",
+      "sourceFile": "N4_2014年7月_h8mah0Aebp.json",
+      "availableCount": 25,
+      "unavailableCount": 0,
+      "totalCount": 25
+    },
+    {
+      "level": "N4",
+      "period": "201407",
+      "type": "reading",
+      "file": "201407-N4-3.json",
+      "sourceFile": "N4_2014年7月_h8mah0Aebp.json",
+      "availableCount": 10,
+      "unavailableCount": 0,
+      "totalCount": 10
+    },
+    {
+      "level": "N4",
+      "period": "201407",
+      "type": "listening",
+      "file": "201407-N4-4.json",
+      "sourceFile": "N4_2014年7月_h8mah0Aebp.json",
+      "availableCount": 28,
+      "unavailableCount": 0,
+      "totalCount": 28
+    },
+    {
+      "level": "N4",
+      "period": "201807",
+      "type": "vocabulary",
+      "file": "201807-N4-1.json",
+      "sourceFile": "N4_2018年7月_yxeDN6rPmR.json",
+      "availableCount": 35,
+      "unavailableCount": 0,
+      "totalCount": 35
+    },
+    {
+      "level": "N4",
+      "period": "201807",
+      "type": "grammar",
+      "file": "201807-N4-2.json",
+      "sourceFile": "N4_2018年7月_yxeDN6rPmR.json",
+      "availableCount": 25,
+      "unavailableCount": 0,
+      "totalCount": 25
+    },
+    {
+      "level": "N4",
+      "period": "201807",
+      "type": "reading",
+      "file": "201807-N4-3.json",
+      "sourceFile": "N4_2018年7月_yxeDN6rPmR.json",
+      "availableCount": 10,
+      "unavailableCount": 0,
+      "totalCount": 10
+    },
+    {
+      "level": "N4",
+      "period": "201807",
+      "type": "listening",
+      "file": "201807-N4-4.json",
+      "sourceFile": "N4_2018年7月_yxeDN6rPmR.json",
+      "availableCount": 28,
+      "unavailableCount": 0,
+      "totalCount": 28
+    },
+    {
+      "level": "N4",
+      "period": "202112",
+      "type": "vocabulary",
+      "file": "202112-N4-1.json",
+      "sourceFile": "N4_2021年12月_0gErIFnzad.json",
+      "availableCount": 28,
+      "unavailableCount": 0,
+      "totalCount": 28
+    },
+    {
+      "level": "N4",
+      "period": "202112",
+      "type": "grammar",
+      "file": "202112-N4-2.json",
+      "sourceFile": "N4_2021年12月_0gErIFnzad.json",
+      "availableCount": 21,
+      "unavailableCount": 0,
+      "totalCount": 21
+    },
+    {
+      "level": "N4",
+      "period": "202112",
+      "type": "reading",
+      "file": "202112-N4-3.json",
+      "sourceFile": "N4_2021年12月_0gErIFnzad.json",
+      "availableCount": 8,
+      "unavailableCount": 0,
+      "totalCount": 8
+    },
+    {
+      "level": "N4",
+      "period": "202112",
+      "type": "listening",
+      "file": "202112-N4-4.json",
+      "sourceFile": "N4_2021年12月_0gErIFnzad.json",
+      "availableCount": 28,
+      "unavailableCount": 0,
+      "totalCount": 28
+    },
+    {
+      "level": "N4",
+      "period": "202412",
+      "type": "vocabulary",
+      "file": "202412-N4-1.json",
+      "sourceFile": "N4_2024年12月_HBTysGfAkA.json",
+      "availableCount": 28,
+      "unavailableCount": 0,
+      "totalCount": 28
+    },
+    {
+      "level": "N4",
+      "period": "202412",
+      "type": "grammar",
+      "file": "202412-N4-2.json",
+      "sourceFile": "N4_2024年12月_HBTysGfAkA.json",
+      "availableCount": 21,
+      "unavailableCount": 0,
+      "totalCount": 21
+    },
+    {
+      "level": "N4",
+      "period": "202412",
+      "type": "reading",
+      "file": "202412-N4-3.json",
+      "sourceFile": "N4_2024年12月_HBTysGfAkA.json",
+      "availableCount": 8,
+      "unavailableCount": 0,
+      "totalCount": 8
+    },
+    {
+      "level": "N4",
+      "period": "202412",
+      "type": "listening",
+      "file": "202412-N4-4.json",
+      "sourceFile": "N4_2024年12月_HBTysGfAkA.json",
+      "availableCount": 28,
+      "unavailableCount": 0,
+      "totalCount": 28
+    },
+    {
+      "level": "N5",
+      "period": "201007",
+      "type": "vocabulary",
+      "file": "201007-N5-1.json",
+      "sourceFile": "N5_2010年7月_DSqUdYPgEA.json",
+      "availableCount": 33,
+      "unavailableCount": 0,
+      "totalCount": 33
+    },
+    {
+      "level": "N5",
+      "period": "201007",
+      "type": "grammar",
+      "file": "201007-N5-2.json",
+      "sourceFile": "N5_2010年7月_DSqUdYPgEA.json",
+      "availableCount": 26,
+      "unavailableCount": 0,
+      "totalCount": 26
+    },
+    {
+      "level": "N5",
+      "period": "201007",
+      "type": "reading",
+      "file": "201007-N5-3.json",
+      "sourceFile": "N5_2010年7月_DSqUdYPgEA.json",
+      "availableCount": 6,
+      "unavailableCount": 0,
+      "totalCount": 6
+    },
+    {
+      "level": "N5",
+      "period": "201007",
+      "type": "listening",
+      "file": "201007-N5-4.json",
+      "sourceFile": "N5_2010年7月_DSqUdYPgEA.json",
+      "availableCount": 24,
+      "unavailableCount": 0,
+      "totalCount": 24
+    },
+    {
+      "level": "N5",
+      "period": "201212",
+      "type": "vocabulary",
+      "file": "201212-N5-1.json",
+      "sourceFile": "N5_2012年12月_uxVTybAUwd.json",
+      "availableCount": 35,
+      "unavailableCount": 0,
+      "totalCount": 35
+    },
+    {
+      "level": "N5",
+      "period": "201212",
+      "type": "grammar",
+      "file": "201212-N5-2.json",
+      "sourceFile": "N5_2012年12月_uxVTybAUwd.json",
+      "availableCount": 26,
+      "unavailableCount": 0,
+      "totalCount": 26
+    },
+    {
+      "level": "N5",
+      "period": "201212",
+      "type": "reading",
+      "file": "201212-N5-3.json",
+      "sourceFile": "N5_2012年12月_uxVTybAUwd.json",
+      "availableCount": 6,
+      "unavailableCount": 0,
+      "totalCount": 6
+    },
+    {
+      "level": "N5",
+      "period": "201212",
+      "type": "listening",
+      "file": "201212-N5-4.json",
+      "sourceFile": "N5_2012年12月_uxVTybAUwd.json",
+      "availableCount": 24,
+      "unavailableCount": 0,
+      "totalCount": 24
+    },
+    {
+      "level": "N5",
+      "period": "201307",
+      "type": "vocabulary",
+      "file": "201307-N5-1.json",
+      "sourceFile": "N5_2013年7月_fzTGEGyoJz.json",
+      "availableCount": 35,
+      "unavailableCount": 0,
+      "totalCount": 35
+    },
+    {
+      "level": "N5",
+      "period": "201307",
+      "type": "grammar",
+      "file": "201307-N5-2.json",
+      "sourceFile": "N5_2013年7月_fzTGEGyoJz.json",
+      "availableCount": 26,
+      "unavailableCount": 0,
+      "totalCount": 26
+    },
+    {
+      "level": "N5",
+      "period": "201307",
+      "type": "reading",
+      "file": "201307-N5-3.json",
+      "sourceFile": "N5_2013年7月_fzTGEGyoJz.json",
+      "availableCount": 6,
+      "unavailableCount": 0,
+      "totalCount": 6
+    },
+    {
+      "level": "N5",
+      "period": "201307",
+      "type": "listening",
+      "file": "201307-N5-4.json",
+      "sourceFile": "N5_2013年7月_fzTGEGyoJz.json",
+      "availableCount": 24,
+      "unavailableCount": 0,
+      "totalCount": 24
+    },
+    {
+      "level": "N5",
+      "period": "201807",
+      "type": "vocabulary",
+      "file": "201807-N5-1.json",
+      "sourceFile": "N5_2018年7月_KDXBNKaPMJ.json",
+      "availableCount": 35,
+      "unavailableCount": 0,
+      "totalCount": 35
+    },
+    {
+      "level": "N5",
+      "period": "201807",
+      "type": "grammar",
+      "file": "201807-N5-2.json",
+      "sourceFile": "N5_2018年7月_KDXBNKaPMJ.json",
+      "availableCount": 26,
+      "unavailableCount": 0,
+      "totalCount": 26
+    },
+    {
+      "level": "N5",
+      "period": "201807",
+      "type": "reading",
+      "file": "201807-N5-3.json",
+      "sourceFile": "N5_2018年7月_KDXBNKaPMJ.json",
+      "availableCount": 6,
+      "unavailableCount": 0,
+      "totalCount": 6
+    },
+    {
+      "level": "N5",
+      "period": "201807",
+      "type": "listening",
+      "file": "201807-N5-4.json",
+      "sourceFile": "N5_2018年7月_KDXBNKaPMJ.json",
+      "availableCount": 24,
+      "unavailableCount": 0,
+      "totalCount": 24
+    },
+    {
+      "level": "N5",
+      "period": "202407",
+      "type": "vocabulary",
+      "file": "202407-N5-1.json",
+      "sourceFile": "N5_2024年7月_p7PjM7kmLn.json",
+      "availableCount": 21,
+      "unavailableCount": 0,
+      "totalCount": 21
+    },
+    {
+      "level": "N5",
+      "period": "202407",
+      "type": "grammar",
+      "file": "202407-N5-2.json",
+      "sourceFile": "N5_2024年7月_p7PjM7kmLn.json",
+      "availableCount": 17,
+      "unavailableCount": 0,
+      "totalCount": 17
+    },
+    {
+      "level": "N5",
+      "period": "202407",
+      "type": "reading",
+      "file": "202407-N5-3.json",
+      "sourceFile": "N5_2024年7月_p7PjM7kmLn.json",
+      "availableCount": 5,
+      "unavailableCount": 0,
+      "totalCount": 5
+    },
+    {
+      "level": "N5",
+      "period": "202407",
+      "type": "listening",
+      "file": "202407-N5-4.json",
+      "sourceFile": "N5_2024年7月_p7PjM7kmLn.json",
+      "availableCount": 24,
+      "unavailableCount": 0,
+      "totalCount": 24
+    },
+    {
+      "level": "N5",
+      "period": "202512",
+      "type": "vocabulary",
+      "file": "202512-N5-1.json",
+      "sourceFile": "N5_2025年12月_c0EQHFNLo8.json",
+      "availableCount": 21,
+      "unavailableCount": 0,
+      "totalCount": 21
+    },
+    {
+      "level": "N5",
+      "period": "202512",
+      "type": "grammar",
+      "file": "202512-N5-2.json",
+      "sourceFile": "N5_2025年12月_c0EQHFNLo8.json",
+      "availableCount": 17,
+      "unavailableCount": 0,
+      "totalCount": 17
+    },
+    {
+      "level": "N5",
+      "period": "202512",
+      "type": "reading",
+      "file": "202512-N5-3.json",
+      "sourceFile": "N5_2025年12月_c0EQHFNLo8.json",
+      "availableCount": 5,
+      "unavailableCount": 0,
+      "totalCount": 5
+    },
+    {
+      "level": "N5",
+      "period": "202512",
+      "type": "listening",
+      "file": "202512-N5-4.json",
+      "sourceFile": "N5_2025年12月_c0EQHFNLo8.json",
+      "availableCount": 24,
+      "unavailableCount": 0,
+      "totalCount": 24
     }
   ],
   "report": {
-    "files": 375,
-    "sourceRecords": 10420,
-    "containers": 958,
-    "questions": 9462,
-    "available": 9462,
+    "files": 431,
+    "sourceRecords": 12124,
+    "containers": 1410,
+    "questions": 10714,
+    "available": 10714,
     "unavailable": 0,
     "inheritedMetadata": 632,
     "reasons": {},

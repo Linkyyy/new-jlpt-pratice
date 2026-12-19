@@ -86,7 +86,12 @@ test('review import merges idempotently and invalid text cannot overwrite review
 });
 
 test('the checklist includes all unique bank images, links shared children and keeps own pictures separate',async()=>{
-  const checklist=await collectImageChecklist();assert.equal(checklist.images.length,158);
+  const checklist=await collectImageChecklist();
+  assert.equal(new Set(checklist.images.map(i=>i.uploadPath)).size,checklist.images.length);
+  assert.equal(checklist.images.filter(i=>i.questions.some(q=>/:N[123]:/.test(q.id))).length,269);
+  const skiing=checklist.images.find(i=>i.uploadPath==='pic/320231272.jpg');
+  assert.deepEqual(skiing.questions.map(q=>q.id.split(':').at(-1)),['72','73']);
+  assert.deepEqual(checklist.images.find(i=>i.uploadPath==='pic/320231274.jpg').questions,[{id:'imported:202312:N3:4:6637:74',field:'prompt'}]);
   const shared=checklist.images.find(i=>i.uploadPath==='pic/120250765.jpg'),own=checklist.images.find(i=>i.uploadPath==='pic/120250765-1.jpg');
   assert.equal(shared.questions.length,2);assert.equal(own.questions.length,1);assert.equal(shared.questions[0].field,'passage');assert.equal(own.questions[0].field,'prompt');
   assert.ok(checklist.images.some(i=>i.questions.some(q=>q.id.includes(':4:'))));

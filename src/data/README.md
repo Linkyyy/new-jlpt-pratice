@@ -56,9 +56,25 @@ npm run check:bank
 npm run test:exam-bank
 ```
 
-导入器展开阅读／文章语法的 `items`，继承完整文章、题型说明和文章译文，把从 0 开始的 `rightAnswer` 映射到 A–D。N3 优先保留 identity 中的实际印刷题号，不使用整卷累计编号替代。原 objectId、identity、图片路径和源文件校验值保存在每组的 `sourceMetadata`；运行时仍使用原有题目格式和数字 ID，兼容收藏、云备份、纠错和学习记录。
+导入器展开阅读／文章语法的 `items`，继承完整文章、题型说明和文章译文，把从 0 开始的 `rightAnswer` 映射到 A–D。N3 至 N5 笔试保留 identity 中的卷面题号。听力按全卷累计题号定位，避免每个大题重新计数时重号。原 objectId、identity、图片路径和源文件校验值保存在每组的 `sourceMetadata`；运行时仍使用原有题目格式和数字 ID，兼容收藏、云备份、纠错和学习记录。
 
-当前不开放该格式的听力作答，也不猜测音频文件名；有日文原文的内容可用 `npm run import:listening-transcripts -- --source "整卷 JSON 目录"` 单独加入[统计来源](frequency-listening/README.md)，保持作答题库不变。图片只有路径而没有文件或可验证地址的题目保存在 `unavailable`，不参与作答、题数或评分。导入会校对展开后的子题数量和卷面声明，数量不符时终止；原文件仅因把大题当作一条记录而标为 `partial` 的情况，在展开后重新核对。
+默认只导入笔试。缺少配图的题目保存在 `unavailable`，不参与答题和计分。若只有听力原文，可用 `npm run import:listening-transcripts -- --source "整卷 JSON 目录"` 将其加入[统计来源](frequency-listening/README.md)。整卷导出文件的 `partial` 标记可能源于按大题计数，导入时会按小题逐节校验数量。
+
+#### N4、N5 含媒体整卷
+
+已确认整批音频和图片按下列规则上传后，在项目根目录运行以下命令。参数 `--uploaded-media` 表示上传者已确认此批资源，导入器不会向 R2 发起网络请求。重新导入这批试卷时保留该参数。
+
+```sh
+npm run import:exam-bank -- --source "N4-N5解压目录" --uploaded-media
+python3 scripts/import-n45-subtitles.py "N4-N5解压目录"
+node scripts/check-question-bank.mjs --require-answers
+npm run check:resources
+npm run build
+```
+
+- 每份卷子的听力按父题顺序从 1 编号。N5 2025 年 12 月原题 46 是第 3 段录音，使用 `audio/202512n5/3.mp3` 和 `pic/520251246.jpg`。
+- 词汇题单图沿用卷面题号。例如 N5 2010 年 7 月词汇第 28 题使用 `pic/520100728.jpg`，阅读第 28 题的独立附图使用 `pic/520100728-1.jpg`。
+- 字幕由听力父题的 `subtitle` 与 `translation` 配对生成。没有时间戳的题目仍保留整段音频和解析，后续音频序号不变。排序题的完整句与译文、文章翻译索引单独保存在 `sentence-ordering-explanations.zh.json` 和 `passage-translations/`。
 
 新版阅读图片使用 `pic/等级数字＋YYYYMM＋卷面原题号.jpg` 命名；文章图使用同组第一题的卷面题号，小题附图加 `-1`、`-2` 等后缀。原外部文件名仍保存在 `sourceMetadata.questions[].images`，实际上传路径在 `uploadImages` 和 `unavailable` 图片引用中。N3 图片名与页面原题号一致，例如卷面第24题使用 `320251224.jpg`；累计编号仍保留在来源元数据中用于核对，不用于新版图片名。使用 `--image-report <文件路径>` 可生成原始引用与 R2 上传路径的对应清单，详见[图片上传清单](../../docs/reading-image-upload.md)。重命名引用不会自动开放缺图题，已有旧题库图片引用保持不变。
 

@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "sourceFile": "N5_2013年7月_fzTGEGyoJz.json",
+  "period": "201307",
+  "level": "N5",
+  "type": "reading",
+  "questions": [
+    {
+      "id": "imported:201307:N5:3:70151222238169:27",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "リンさんに　おかしを　いつ、どこで　買いますか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（1） </p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これは　リンさんが　ヨウさんに　書いた　メールです。 </p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">ヨウさん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　あさって　春山こうえんに　持っていく　おかしは　もう　買いましたか。 </p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしは　あした　妹と　スーパーの　近くに　ある　おかし屋へ買いに　行きます。 </p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　いっしょに　行きませんか。 </p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">リン </p>",
+      "instruction": "問題4 つぎの　（1）　から　（3）　の　ぶんしょうを　読んで、しつもんに　こたえて　ください。こたえは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "あした　スーパーで"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "あした　おかし屋で"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "あさって　スーパーで"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "あさって　おかし屋で"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "小林要在什么时候去哪里买点心? \n关键内容在邮件的第二段。小林说自己明天要和妹妹一起去超市旁边的点心店买点心。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（1）</p><p class=\"moj-trans\">这是小林写给小杨的一封邮件。</p><p class=\"moj-trans\">小杨</p><p class=\"moj-trans\">后天带去春山公园的零食已经买了吗？</p><p class=\"moj-trans\">我明天会和妹妹去超市附近的一家零食店里买。</p><p class=\"moj-trans\">你要一起去吗？</p><p class=\"moj-trans\">小林</p>"
+      ],
+      "sourceQuestionNumber": 27,
+      "sourceId": 70151222238169
+    },
+    {
+      "id": "imported:201307:N5:3:239115628629592:28",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "男の　学生は　どこで　歌の　れんしゅうを　しますか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（2） </p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">アリさんは　パーティーで　歌う　人に　この　紙を　わたしました。 </p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　　　8月24日（土）の　パーティーで　歌う　人へ </p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　21日（水）の4時から　6時まで　歌の　れんしゅうを　します。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　男の　学生は　1ばん　きょうしつに　来て　ください。女の　学生は　3ばん　きょうしつに　来て　ください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　5時からは　3ばん　きょうしつで　いっしょに　れんしゅうします。 </p>",
+      "instruction": "問題4 つぎの　（1）　から　（3）　の　ぶんしょうを　読んで、しつもんに　こたえて　ください。こたえは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "4時から　6時まで　1ばん　きょうしつ&nbsp;"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "4時から　6時まで　3ばん　きょうしつ&nbsp;"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "4時からは　1ばん　きょうしつ、5時からは　3ばん　きょうしつ&nbsp;"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "4時からは　3ばん　きょうしつ、5時からは　1ばん　きょうしつ&nbsp;"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "男同学要去哪里练歌? \n根据通知可知，练习时间为4点到6点，5点前男生们要在1号教室练习，5点钟后男生们要到3号教室集合，和女生们一起练习。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（2）</p><p class=\"moj-trans\">阿里把这张纸递给了要在晚会上唱歌的人。</p><p class=\"moj-trans\">写给在8月24日（周六）的晚会上唱歌的人：</p><p class=\"moj-trans\">21日（周三）的4点到6点，我们要练习唱歌。</p><p class=\"moj-trans\">男学生请到1号教室，女学生请到3号教室。</p><p class=\"moj-trans\">5点之后，我们会在3号教室一起练习。</p>"
+      ],
+      "sourceQuestionNumber": 28,
+      "sourceId": 239115628629592
+    },
+    {
+      "id": "imported:201307:N5:3:233227140415559:29",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "レナさんが　もう　持って　いる　ものは　何ですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（3）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　レナさんは　来週から　日本語学校に　行きます。学校で　使う　テキストは　きのう　買いました。じしょは　お兄さんに　もらいました。 </p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　ノートと　えんぴつは　今日の　午後　買いに　行きます。 </p>",
+      "instruction": "問題4 つぎの　（1）　から　（3）　の　ぶんしょうを　読んで、しつもんに　こたえて　ください。こたえは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "テキストと　じしょ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ノートと　えんぴつ"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "テキストと　ノートと　えんぴつ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "じしょと　ノートと　えんぴつ"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "玲奈已经有哪些东西了? \n根据文章可知，玲奈自己买了课本，哥哥给了她辞典，她会在今天下午去买笔记本和铅笔。所以她现在只有课本和辞典。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（3）</p><p class=\"moj-trans\">蕾娜下周开始要去日语学校。她昨天买了上学用的教材，她哥哥给了她一本辞典。</p><p class=\"moj-trans\">今天下午要去买笔记本和铅笔。</p>"
+      ],
+      "sourceQuestionNumber": 29,
+      "sourceId": 233227140415559
+    },
+    {
+      "id": "imported:201307:N5:3:203181612038560:30",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "<u></u>①<u>きのう</u>　森さんと「わたし」は　どこで　ケーキを　食べましたか。&nbsp;",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　先月、駅の　前に　ある　ホテルの　きっさてん「リボン」で、森さんと　ケーキを　食べました。「リボン」の　ケーキは　とても　おいしかったですから、わたしたちは「また　食べたいですね。」と言いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　①<u>きのう</u>　森さんが　あそびに　来ました。わたしは　森さんが　来る　前に、「リボン」に　ケーキを　買いに　行って、ばんごはんの　あとで、いっしょに　食べました。でも、先月　「リボン」で　食べた　ケーキの　ほうが　おいしかったです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしは「同じ　ケーキですが、先月の　ほうが　おいしかったですね。」と　言いました。森さんも「そうですね。静かな　ホテルの　きっさてんで　きれいな　おんがくを　聞きながら　食べたからですよ。」と　言いました。わたしたちは　②<u>「また『リボン』に　行きましょう。」</u>と言って　わらいました。</p>",
+      "instruction": "問題5 つぎの　ぶんしょうを　読んで、しつもんに　こたえて　ください。こたえは、１・２・３・４ から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "駅の　きっさてん"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ホテルの　きっさてん"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "「わたし」の　うち"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "森さんの　うち"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "①处“昨天”小森和“我”去哪里吃了蛋糕? \n关键句是\"きのう森さんがあそびに 来ました。わたしは 森さんが来る前に、「リボン」にケーキを買いに行って、ばんごはんのあとで、いっしょに食べました。”，根据第二段前两个句可知，昨天小森来\"我\"家玩，“我”买了蛋糕回家，然后在吃完饭后一起吃了蛋糕。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">上个月，我和小森在车站前一家旅馆的咖啡店“丝带”里吃了蛋糕。“丝带”的蛋糕很好吃，所以我们说道：“下次再来吃吧”。</p><p class=\"moji-trans\">昨天小森来玩了。我在小森来之前，去“丝带”那买了蛋糕，晚饭之后和小森一起吃了。但是，我感觉上个月在“丝带”那吃的蛋糕更好吃。</p><p class=\"moji-trans\">我说：“虽然是同一款蛋糕，但是上个月的那个更好吃呢”。小森也说：“是啊。这是因为，那时是在安静的旅馆咖啡店里，一边听着好听的音乐一边吃的蛋糕啊。“我们说着”下次再去‘丝带’那里吧“，笑了起来。</p>"
+      ],
+      "sourceQuestionNumber": 30,
+      "sourceId": 203181612038560
+    },
+    {
+      "id": "imported:201307:N5:3:27813538933708:31",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "<u></u>どうして②<u>「また『リボン』に　行きましょう。」</u>と　言いましたか。&nbsp;",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　先月、駅の　前に　ある　ホテルの　きっさてん「リボン」で、森さんと　ケーキを　食べました。「リボン」の　ケーキは　とても　おいしかったですから、わたしたちは「また　食べたいですね。」と言いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　①<u>きのう</u>　森さんが　あそびに　来ました。わたしは　森さんが　来る　前に、「リボン」に　ケーキを　買いに　行って、ばんごはんの　あとで、いっしょに　食べました。でも、先月　「リボン」で　食べた　ケーキの　ほうが　おいしかったです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしは「同じ　ケーキですが、先月の　ほうが　おいしかったですね。」と　言いました。森さんも「そうですね。静かな　ホテルの　きっさてんで　きれいな　おんがくを　聞きながら　食べたからですよ。」と　言いました。わたしたちは　②<u>「また『リボン』に　行きましょう。」</u>と言って　わらいました。</p>",
+      "instruction": "問題5 つぎの　ぶんしょうを　読んで、しつもんに　こたえて　ください。こたえは、１・２・３・４ から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "うちで　作った　ケーキは　おいしくないから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "また「リボン」の　ケーキを　買いたいから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "友だちと　いっしょに　食べる　ケーキの　ほうが　おいしいから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "「リボン」の店の　中で食べる　ケーキの　ほうが　おいしいから"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "②处为什么要说“我们下次再去リボン那家店吧”? \n关键句是“同じケーキですが、先月のほうがおいしかったですね”和“静かなホテルのきっさてんできれいなおんがくを聞きなから食べたからですよ。”，根据最后一段两人的交谈内容可知，虽然蛋糕是一样的，但他们觉得没了店里的那种氛围，蛋糕就没那么好吃了。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">上个月，我和小森在车站前一家旅馆的咖啡店“丝带”里吃了蛋糕。“丝带”的蛋糕很好吃，所以我们说道：“下次再来吃吧”。</p><p class=\"moji-trans\">昨天小森来玩了。我在小森来之前，去“丝带”那买了蛋糕，晚饭之后和小森一起吃了。但是，我感觉上个月在“丝带”那吃的蛋糕更好吃。</p><p class=\"moji-trans\">我说：“虽然是同一款蛋糕，但是上个月的那个更好吃呢”。小森也说：“是啊。这是因为，那时是在安静的旅馆咖啡店里，一边听着好听的音乐一边吃的蛋糕啊。“我们说着”下次再去‘丝带’那里吧“，笑了起来。</p>"
+      ],
+      "sourceQuestionNumber": 31,
+      "sourceId": 27813538933708
+    },
+    {
+      "id": "imported:201307:N5:3:216240433049465:32",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "フォンさんの　休みは　二日間です。休みに　海へ　行きたいです。どの　旅行に　行きますか。",
+      "instruction": "問題6 右の　ページの　「夏の　旅行」を　見て、下の　しつもんに　こたえて　ください。こたえは、１・２・３・４ から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "①"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "②"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "③"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "④"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "冯先生有两天假期，想去海边。他应该选择哪一个? \n根据宣传单可知，①②两项是去山里旅行，③④两项是去海边旅行。③的时间为8月21日至24日，为期四天；④的时间为8月21日至22日，为期两天。因为他只休息两天，故④符合他的需求。"
+      ],
+      "sourceQuestionNumber": 32,
+      "sourceId": 216240433049465,
+      "media": {
+        "images": [
+          "pic/520130732.jpg"
+        ]
+      }
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "c518ae84ca3add50cf6dea3200aa98f34593c0c60a9317b10fa881f28174a92c",
+    "examId": "fzTGEGyoJz",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:201307:N5:3:70151222238169:27",
+        "objectId": "XlUjbHCqwm",
+        "identity": "201307N5010310062*27",
+        "globalQuestionNumber": 62,
+        "sectionId": "2iHV2B9Kpp",
+        "questionType": 31,
+        "parentObjectId": "BGwC6V9T5d",
+        "originalInstruction": "つぎの　（1）　から　（3）　の　ぶんしょうを　読んで、しつもんに　こたえて　ください。こたえは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201307:N5:3:239115628629592:28",
+        "objectId": "kCtgefHetT",
+        "identity": "201307N5010310063*28",
+        "globalQuestionNumber": 63,
+        "sectionId": "2iHV2B9Kpp",
+        "questionType": 31,
+        "parentObjectId": "l5Jm1dXHK8",
+        "originalInstruction": "つぎの　（1）　から　（3）　の　ぶんしょうを　読んで、しつもんに　こたえて　ください。こたえは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201307:N5:3:233227140415559:29",
+        "objectId": "wn9MRxNmhn",
+        "identity": "201307N5010310064*29",
+        "globalQuestionNumber": 64,
+        "sectionId": "2iHV2B9Kpp",
+        "questionType": 31,
+        "parentObjectId": "NPFES58JJP",
+        "originalInstruction": "つぎの　（1）　から　（3）　の　ぶんしょうを　読んで、しつもんに　こたえて　ください。こたえは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201307:N5:3:203181612038560:30",
+        "objectId": "V2TQegIAwm",
+        "identity": "201307N5010311065*30",
+        "globalQuestionNumber": 65,
+        "sectionId": "nl8Wc9sDZ7",
+        "questionType": 32,
+        "parentObjectId": "AujwH1vs1b",
+        "originalInstruction": "つぎの　ぶんしょうを　読んで、しつもんに　こたえて　ください。こたえは、１・２・３・４ から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201307:N5:3:27813538933708:31",
+        "objectId": "TD0wdymgNp",
+        "identity": "201307N5010311066*31",
+        "globalQuestionNumber": 66,
+        "sectionId": "nl8Wc9sDZ7",
+        "questionType": 32,
+        "parentObjectId": "AujwH1vs1b",
+        "originalInstruction": "つぎの　ぶんしょうを　読んで、しつもんに　こたえて　ください。こたえは、１・２・３・４ から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201307:N5:3:216240433049465:32",
+        "objectId": "Iykm7hJV9D",
+        "identity": "201307N5010315067*32",
+        "globalQuestionNumber": 67,
+        "sectionId": "6jSpidQGAl",
+        "questionType": 36,
+        "parentObjectId": "jPT5Xf62AR",
+        "originalInstruction": "右の　ページの　「夏の　旅行」を　見て、下の　しつもんに　こたえて　ください。こたえは、１・２・３・４ から　いちばん　いい　ものを　一つ　えらんで　ください。",
+        "images": {
+          "passage": "mojitest/exams/picture/c286e8ff-e18d-474b-b70b-f485d3c8e3e5.jpg",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/520130732.jpg",
+          "question": ""
+        }
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 11,
+    "containers": 5
+  }
+}

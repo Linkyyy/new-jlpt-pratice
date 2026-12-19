@@ -1,0 +1,525 @@
+{
+  "version": 1,
+  "sourceFile": "N4_2018年7月_yxeDN6rPmR.json",
+  "period": "201807",
+  "level": "N4",
+  "type": "reading",
+  "questions": [
+    {
+      "id": "imported:201807:N4:3:198373617379738:26",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "試験中の日間に忘れ物を取りに行きたい人は、どうしなければなりませんか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（１）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">このお知らせが日本語学校の教室にあります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　忘れ物がありました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　忘れた人は、先生たちの部屋へ取りに来てください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　①辞書（１０３教室にありました）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　②帽子（食堂にありました）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　12月5日（月）から7日（水）までは、試験中ですから、先生たちの部屋には入れません。教室でクラスの先生に言ってください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　2006年12月1日（木）大西日本語学校</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "忘れ物があった場所へ取りに行きます"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "教室で、自分のクラスの先生に話します。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "試験が終わるまで待ちます。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "先生たちの部屋へ取りに行きます。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2  解析：想在考试期间取失物的人，必须怎样做？\n2关键内容是正文方框内的两句话。12月5日至7日要进行考试，在此期间不能去教师办公室，想要取失物的人可以告诉教室内的老师。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（１）</p><p class=\"moj-trans\">这是日语学校的一份通知。</p><p class=\"moj-trans\">有人落了东西</p><p class=\"moj-trans\">落了东西的同学请到教师办公室来取。</p><p class=\"moj-trans\">①辞典（在103教室）</p><p class=\"moj-trans\">②帽子（在食堂）</p><p class=\"moj-trans\">12月5日（星期一）到7日（星期三）是考试时间，不能进教师办公室。请在教室里请班里的老师代为领取。</p><p class=\"moj-trans\">2006年12月1日（星期四）大西日语学校</p>"
+      ],
+      "sourceQuestionNumber": 26,
+      "sourceId": 198373617379738
+    },
+    {
+      "id": "imported:201807:N4:3:160955325015551:27",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "私の楽しみは何ですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（２）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　アイスクリームは、夏に食べるととてもおいしいですが、私は寒い冬でも時々食べます。夏は毎日食べるので安いものしか買いませんが、冬は高いものを買います。暖かい部屋でいいアイスクリームを食べるのが、私の楽しみなのです。</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "夏にアイスクリームを食べること"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "夏に毎日アイスクリームを食べること"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "冬に暖かい部屋で毎日アイスクリームを食べること"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "冬に暖かい部屋で高いアイスクリームを食べること"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4  解析：“我的兴趣”是什么？\n4关键内容是文章的最后两句话。作者会在冬天买价格相对较高的冰淇淋，然后在温暖的房间内吃冰淇淋，这便是他的兴趣所在。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（２）</p><p class=\"moj-trans\">夏天吃冰淇淋会觉得非常美味，但我有时在寒冷的冬天也会吃。夏天每天都在吃所以只能买便宜的，冬天我会买贵价冰淇淋。在温暖的房间吃贵价冰淇淋是我的乐趣。</p>"
+      ],
+      "sourceQuestionNumber": 27,
+      "sourceId": 160955325015551
+    },
+    {
+      "id": "imported:201807:N4:3:15548151259032:28",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "このメモを読んで、高田先生は林さんに何を知らせなければなりませんか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（３）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（日本語学校で）高田先生の机の上に、このメモがあります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">高田先生</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　みそ工場の林さんから電話がありました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　1月に工場見学ができるのは、19日（木）14時、15時だそうです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　見学の日と時間が決まったら、電話がほしいと言っていました。行く人の数も教えてもらいたいそうです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">１２月１日　１０：２０　</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">ヒマル</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "工場見学に行く日と時間が、いつごろ決まるか"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "工場見学に行く日と時間と、行く人の数"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "工場見学に行く日と時間だけ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "工場見学に行く人の数だけ"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2 解析：读了这则留言后，高田先生必须通知林先生什么？\n2关键内容是文章的最后一段。留言中提到，高田先生需要告知对方去参观学习的日期和具体时间，还要告诉对方参加参观学习的总人数。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（３）</p><p class=\"moj-trans\">（在日语学校）高田老师的桌上放着这张纸条。</p><p class=\"moj-trans\">高田老师</p><p class=\"moj-trans\">味增工厂的林先生打来了电话。</p><p class=\"moj-trans\">1月可以参观工厂的时间是19日（星期四）14点、15点。</p><p class=\"moj-trans\">他说希望你在参观日期和时间定下来后给他打个电话，并告诉他去参观的人数。</p><p class=\"moj-trans\">12月1日10:20</p><p class=\"moj-trans\">日丸</p>"
+      ],
+      "sourceQuestionNumber": 28,
+      "sourceId": 15548151259032
+    },
+    {
+      "id": "imported:201807:N4:3:253442544143391:29",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "「私」はどうして黒い消しゴムを買いましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（４）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　昨日初めて黒い消しゴムを買いました。レジの人が「白いのは、使うと消しゴムが黒く汚れて嫌いだと言う人が多いから、黒いのを作ったそうですよ。」と教えてくれました。私は色がかっこいいから買ったので、理由を聞いて面白いなと思いました。</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "黒い消しゴムは、色がかっこいいと思ったから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "黒い消しゴムは、使った後で消しゴムが黒く汚れないから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "黒い消しゴムのほうが字をきれいに消せるから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "黒い消しゴムを買う人が多いと店の人に聞いたから"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解：1  解析：“我”为什么买了黑色的橡皮擦？\n1关键内容是文章的最后一句话。“我”买了黑色的橡皮擦只是觉得它的颜色好看。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（４）</p><p class=\"moj-trans\">我昨天第一次购买了黑色的橡皮。收银员告诉我：“据说是因为很多人说白色橡皮使用后会变黑，这点很烦人，所以才出现了黑色橡皮哦”。我是因为颜色很酷才买的，听到原因后感到很有趣。</p>"
+      ],
+      "sourceQuestionNumber": 29,
+      "sourceId": 253442544143391
+    },
+    {
+      "id": "imported:201807:N4:3:23506990867412:30",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "<u></u>なぜ①<u>「どうしよう」</u>と思いましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これはケイティさんが書いた作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">東京駅で会った人</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">ケイティ　ワン</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　先週、私は友達の家に遊びに行きました。行くときに、東京駅で電車を乗り換えなければならなかったのですが、東京駅は広すぎて、乗り換える電車の場所がわかりませんでした。それで、メモを持って駅の中を行ったり来たりしていました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　①<u>「どうしよう」</u>と思って困っていたとき、山田さんという女の人が声をかけてくれました。山田さんは駅の中にある喫茶店でお茶を飲みながら、私が行ったり来たりしているのを見ていたそうです。「どうしたんですか。」と聞かれたので、「電車の場所がわからないんです。」と答えました。山田さんは私が乗る電車のところまで一緒に行ってくれました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　山田さんは仕事で東京に来ていて、今から京都に帰ると言いました。私は「時間は大丈夫ですか。」と聞きました。山田さんは「京都に行く新幹線はたくさんあるから、次のでも大丈夫です。私も。外国に住んでいたとき、いろいろな人に親切にしてもらいましたから。」と言いました。私は「本当にありがとうございます。」と②<u>お礼を言いました</u>。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　電車に乗って、一人になった私は、山田さんの言葉を思い出して、心が温かくなりました。そして、私も山田さんみたいに（　）と思いました。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "知らない女の人に声をかけられたから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "間違えて東京駅で電車を降りてしまったから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "友達が見つからないから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "乗りたい電車の場所がわからないから"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4  解析：①处为什么想着“该怎么办呢”？\n4关键句是第一段中的“東京駅は広すぎて、乗り換える電車の場所がわかりませんでした。”作者要在东京站进行换乘，但他不知道该去哪里换乘，因此不知所措。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">这是凯蒂写的作文。</p><p class=\"moj-trans\">在东京站见到的人</p><p class=\"moj-trans\">凯蒂·王</p><p class=\"moj-trans\">我上周去朋友家玩了。去她家必须在东京站换乘电车，可东京站太大了，我不知道在哪里换乘。所以当时我拿着备忘录在车站里转来转去。</p><p class=\"moj-trans\">我一筹莫展，想着“这该如何是好”，就在这时，一位姓山田的女士跟我搭话了。山田女士似乎是在车站里的咖啡厅喝茶时，看到我在那转来转去。她问我：“你怎么了？”我回答说：“我不知道在哪里坐电车。”山田女士送我去了乘电车的地方。</p><p class=\"moj-trans\">山田女士说她是来东京工作的，今天就要回京都了。我问道：“那你还赶得上车吗？”山田女士回答说：“去京都的新干线有很多趟，我搭下一班也没关系的。因为我住在国外的时候，也得到过许多人的热心帮助。”我向她②表达了感谢：“真的非常感谢你。”</p><p class=\"moj-trans\">坐上电车只剩我一个人时，我想起山田女士的话，感觉心里很温暖。我打算今后像山田女士一样积极帮助有困难的人。</p>"
+      ],
+      "sourceQuestionNumber": 30,
+      "sourceId": 23506990867412
+    },
+    {
+      "id": "imported:201807:N4:3:10492975096449:31",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "なぜ山田さんは「私」に声をかけましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これはケイティさんが書いた作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">東京駅で会った人</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">ケイティ　ワン</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　先週、私は友達の家に遊びに行きました。行くときに、東京駅で電車を乗り換えなければならなかったのですが、東京駅は広すぎて、乗り換える電車の場所がわかりませんでした。それで、メモを持って駅の中を行ったり来たりしていました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　①<u>「どうしよう」</u>と思って困っていたとき、山田さんという女の人が声をかけてくれました。山田さんは駅の中にある喫茶店でお茶を飲みながら、私が行ったり来たりしているのを見ていたそうです。「どうしたんですか。」と聞かれたので、「電車の場所がわからないんです。」と答えました。山田さんは私が乗る電車のところまで一緒に行ってくれました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　山田さんは仕事で東京に来ていて、今から京都に帰ると言いました。私は「時間は大丈夫ですか。」と聞きました。山田さんは「京都に行く新幹線はたくさんあるから、次のでも大丈夫です。私も。外国に住んでいたとき、いろいろな人に親切にしてもらいましたから。」と言いました。私は「本当にありがとうございます。」と②<u>お礼を言いました</u>。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　電車に乗って、一人になった私は、山田さんの言葉を思い出して、心が温かくなりました。そして、私も山田さんみたいに（　）と思いました。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "「私」が落としたメモを拾ったから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "「私」が行ったり来たりしているのを見たから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "「私」を山田さんの友達と間違えたから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "「私」と一緒にお茶を飲みたいと思ったから"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2  解析：山田小姐为什么和“我”打招呼？\n2关键句是“山田さんは駅の中にある喫茶店でお茶を飲みながら、私が行ったり来たりしているのを見ていたそうです。”她在咖啡店喝茶的时候看到了“我”来来往往的样子，于是向“我”搭话了。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">这是凯蒂写的作文。</p><p class=\"moj-trans\">在东京站见到的人</p><p class=\"moj-trans\">凯蒂·王</p><p class=\"moj-trans\">我上周去朋友家玩了。去她家必须在东京站换乘电车，可东京站太大了，我不知道在哪里换乘。所以当时我拿着备忘录在车站里转来转去。</p><p class=\"moj-trans\">我一筹莫展，想着“这该如何是好”，就在这时，一位姓山田的女士跟我搭话了。山田女士似乎是在车站里的咖啡厅喝茶时，看到我在那转来转去。她问我：“你怎么了？”我回答说：“我不知道在哪里坐电车。”山田女士送我去了乘电车的地方。</p><p class=\"moj-trans\">山田女士说她是来东京工作的，今天就要回京都了。我问道：“那你还赶得上车吗？”山田女士回答说：“去京都的新干线有很多趟，我搭下一班也没关系的。因为我住在国外的时候，也得到过许多人的热心帮助。”我向她②表达了感谢：“真的非常感谢你。”</p><p class=\"moj-trans\">坐上电车只剩我一个人时，我想起山田女士的话，感觉心里很温暖。我打算今后像山田女士一样积极帮助有困难的人。</p>"
+      ],
+      "sourceQuestionNumber": 31,
+      "sourceId": 10492975096449
+    },
+    {
+      "id": "imported:201807:N4:3:121258695769194:32",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "なぜ②<u>お礼を言いました</u>か。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これはケイティさんが書いた作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">東京駅で会った人</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">ケイティ　ワン</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　先週、私は友達の家に遊びに行きました。行くときに、東京駅で電車を乗り換えなければならなかったのですが、東京駅は広すぎて、乗り換える電車の場所がわかりませんでした。それで、メモを持って駅の中を行ったり来たりしていました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　①<u>「どうしよう」</u>と思って困っていたとき、山田さんという女の人が声をかけてくれました。山田さんは駅の中にある喫茶店でお茶を飲みながら、私が行ったり来たりしているのを見ていたそうです。「どうしたんですか。」と聞かれたので、「電車の場所がわからないんです。」と答えました。山田さんは私が乗る電車のところまで一緒に行ってくれました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　山田さんは仕事で東京に来ていて、今から京都に帰ると言いました。私は「時間は大丈夫ですか。」と聞きました。山田さんは「京都に行く新幹線はたくさんあるから、次のでも大丈夫です。私も。外国に住んでいたとき、いろいろな人に親切にしてもらいましたから。」と言いました。私は「本当にありがとうございます。」と②<u>お礼を言いました</u>。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　電車に乗って、一人になった私は、山田さんの言葉を思い出して、心が温かくなりました。そして、私も山田さんみたいに（　）と思いました。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "山田さんが、京都に行く新幹線がたくさんあると「私」に教えてくれたから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "山田さんが、帰りが遅くなるかもしれないのに、「私」を案内してくれたから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "山田さんが、「私」の国のいろいろな人に親切にしてくれたと聞いたから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "山田さんが、「私」が乗る予定の電車の時間のことを心配してくれたから"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2  解析：②处为什么要“道谢”？\n2从文章第三段可知，山田小姐不顾自己的事情，带着作者去往坐车的地方。她说去京都的车有很多所以她不着急，还表示自己过去在国外也受到了当地人的很多帮助，所以也想帮助别人。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">这是凯蒂写的作文。</p><p class=\"moj-trans\">在东京站见到的人</p><p class=\"moj-trans\">凯蒂·王</p><p class=\"moj-trans\">我上周去朋友家玩了。去她家必须在东京站换乘电车，可东京站太大了，我不知道在哪里换乘。所以当时我拿着备忘录在车站里转来转去。</p><p class=\"moj-trans\">我一筹莫展，想着“这该如何是好”，就在这时，一位姓山田的女士跟我搭话了。山田女士似乎是在车站里的咖啡厅喝茶时，看到我在那转来转去。她问我：“你怎么了？”我回答说：“我不知道在哪里坐电车。”山田女士送我去了乘电车的地方。</p><p class=\"moj-trans\">山田女士说她是来东京工作的，今天就要回京都了。我问道：“那你还赶得上车吗？”山田女士回答说：“去京都的新干线有很多趟，我搭下一班也没关系的。因为我住在国外的时候，也得到过许多人的热心帮助。”我向她②表达了感谢：“真的非常感谢你。”</p><p class=\"moj-trans\">坐上电车只剩我一个人时，我想起山田女士的话，感觉心里很温暖。我打算今后像山田女士一样积极帮助有困难的人。</p>"
+      ],
+      "sourceQuestionNumber": 32,
+      "sourceId": 121258695769194
+    },
+    {
+      "id": "imported:201807:N4:3:10565673290165:33",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "（　）に入れるのに、いちばんいい文はどれですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これはケイティさんが書いた作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">東京駅で会った人</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">ケイティ　ワン</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　先週、私は友達の家に遊びに行きました。行くときに、東京駅で電車を乗り換えなければならなかったのですが、東京駅は広すぎて、乗り換える電車の場所がわかりませんでした。それで、メモを持って駅の中を行ったり来たりしていました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　①<u>「どうしよう」</u>と思って困っていたとき、山田さんという女の人が声をかけてくれました。山田さんは駅の中にある喫茶店でお茶を飲みながら、私が行ったり来たりしているのを見ていたそうです。「どうしたんですか。」と聞かれたので、「電車の場所がわからないんです。」と答えました。山田さんは私が乗る電車のところまで一緒に行ってくれました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　山田さんは仕事で東京に来ていて、今から京都に帰ると言いました。私は「時間は大丈夫ですか。」と聞きました。山田さんは「京都に行く新幹線はたくさんあるから、次のでも大丈夫です。私も。外国に住んでいたとき、いろいろな人に親切にしてもらいましたから。」と言いました。私は「本当にありがとうございます。」と②<u>お礼を言いました</u>。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　電車に乗って、一人になった私は、山田さんの言葉を思い出して、心が温かくなりました。そして、私も山田さんみたいに（　）と思いました。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "困っている人に親切にしよう"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "外国に住んでみたい"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "仕事を頑張ろう"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "東京駅のことをよく知りたい"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解：1 解析：下列哪一项最适合填入括号中？\n1作者在山田小姐的帮助下坐上了车。回顾这段经历，作者心中感到十分温暖，并暗自下定决心，要向山田小姐学习。要学习的当然就是热心帮助他人这一点。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">这是凯蒂写的作文。</p><p class=\"moj-trans\">在东京站见到的人</p><p class=\"moj-trans\">凯蒂·王</p><p class=\"moj-trans\">我上周去朋友家玩了。去她家必须在东京站换乘电车，可东京站太大了，我不知道在哪里换乘。所以当时我拿着备忘录在车站里转来转去。</p><p class=\"moj-trans\">我一筹莫展，想着“这该如何是好”，就在这时，一位姓山田的女士跟我搭话了。山田女士似乎是在车站里的咖啡厅喝茶时，看到我在那转来转去。她问我：“你怎么了？”我回答说：“我不知道在哪里坐电车。”山田女士送我去了乘电车的地方。</p><p class=\"moj-trans\">山田女士说她是来东京工作的，今天就要回京都了。我问道：“那你还赶得上车吗？”山田女士回答说：“去京都的新干线有很多趟，我搭下一班也没关系的。因为我住在国外的时候，也得到过许多人的热心帮助。”我向她②表达了感谢：“真的非常感谢你。”</p><p class=\"moj-trans\">坐上电车只剩我一个人时，我想起山田女士的话，感觉心里很温暖。我打算今后像山田女士一样积极帮助有困难的人。</p>"
+      ],
+      "sourceQuestionNumber": 33,
+      "sourceId": 10565673290165
+    },
+    {
+      "id": "imported:201807:N4:3:93273845193946:34",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "ハメスさんとマリアさんは、「春を楽しもう」に行きたいと思っています。4月に行われるもので、お店の中で音楽を聞きながら、お昼に食事ができるものがいいです。ハメスさんたちが選べるのは、どれですか。",
+      "instruction": "問題6 次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "②"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "③"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "⑤"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "⑥"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4  解析：哈梅斯和玛丽亚想参加“享受春天”活动。想在4月份去，希望能在店内听着音乐吃午饭，他们应该选择哪一个？\n4首先可通过时间（4月）排除②，因为②在三月份。③和⑤虽然都提到了音乐，但未提及是否能用餐，且两者的时间都在下午5点之后，均不符合要求。"
+      ],
+      "sourceQuestionNumber": 34,
+      "sourceId": 93273845193946,
+      "media": {
+        "images": [
+          "pic/420180734.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201807:N4:3:30015826108158:35",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "ジーナさんは、「春を楽しもう」に行こうと思っています。土曜日に行きたいですが、集まる時間が13時より早いものには行けません。料金は１０００円以下がいいです。ジーナさんが選べるのは、どれですか。",
+      "instruction": "問題6 次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "２と３"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "２と３と４"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "２と３と５"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "３と５"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解：1  解析：吉娜想参加“享受春天”活动。想参加周六的活动，希望集合时间不早于下午一点，且费用不超过1000日元。她应该选择哪一个？\n1提取题干中的时间信息，活动需在周六，集合时间需在下午一点之后，符合这两点的有②和③，②的费用为800日元，③的费用为950日元，均符合她的要求。"
+      ],
+      "sourceQuestionNumber": 35,
+      "sourceId": 30015826108158,
+      "media": {
+        "images": [
+          "pic/420180734.jpg"
+        ]
+      }
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "d07bd55597eb35b9f0ecc9f7bef2b90b4bea4fc25f9812d5b5a753506fc6ded9",
+    "examId": "yxeDN6rPmR",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:201807:N4:3:198373617379738:26",
+        "objectId": "3bD0D1w5Gz",
+        "identity": "201807N4010310061*26",
+        "globalQuestionNumber": 61,
+        "sectionId": "KBlFdXnQnY",
+        "questionType": 31,
+        "parentObjectId": "GTXbVKM2MP",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:3:160955325015551:27",
+        "objectId": "W9eOK7Uvdt",
+        "identity": "201807N4010310062*27",
+        "globalQuestionNumber": 62,
+        "sectionId": "KBlFdXnQnY",
+        "questionType": 31,
+        "parentObjectId": "fR4UZKjXNy",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:3:15548151259032:28",
+        "objectId": "OZTr4Y7QBc",
+        "identity": "201807N4010310063*28",
+        "globalQuestionNumber": 63,
+        "sectionId": "KBlFdXnQnY",
+        "questionType": 31,
+        "parentObjectId": "XCzBwXukNH",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:3:253442544143391:29",
+        "objectId": "1XvNPnr4de",
+        "identity": "201807N4010310064*29",
+        "globalQuestionNumber": 64,
+        "sectionId": "KBlFdXnQnY",
+        "questionType": 31,
+        "parentObjectId": "mLPOv4oBHE",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:3:23506990867412:30",
+        "objectId": "2I52XKRtRk",
+        "identity": "201807N4010311065*30",
+        "globalQuestionNumber": 65,
+        "sectionId": "pVykU6r0DE",
+        "questionType": 32,
+        "parentObjectId": "CSdhpXgFbf",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:3:10492975096449:31",
+        "objectId": "GlKhKiuVX7",
+        "identity": "201807N4010311066*31",
+        "globalQuestionNumber": 66,
+        "sectionId": "pVykU6r0DE",
+        "questionType": 32,
+        "parentObjectId": "CSdhpXgFbf",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:3:121258695769194:32",
+        "objectId": "GG0nhhdqvf",
+        "identity": "201807N4010311067*32",
+        "globalQuestionNumber": 67,
+        "sectionId": "pVykU6r0DE",
+        "questionType": 32,
+        "parentObjectId": "CSdhpXgFbf",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:3:10565673290165:33",
+        "objectId": "qPJv0UpTNc",
+        "identity": "201807N4010311068*33",
+        "globalQuestionNumber": 68,
+        "sectionId": "pVykU6r0DE",
+        "questionType": 32,
+        "parentObjectId": "CSdhpXgFbf",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:3:93273845193946:34",
+        "objectId": "3m3q1YBtFr",
+        "identity": "201807N4010315069*34",
+        "globalQuestionNumber": 69,
+        "sectionId": "OXyotjPCXH",
+        "questionType": 36,
+        "parentObjectId": "awtT5ZSnSO",
+        "originalInstruction": "次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+        "images": {
+          "passage": "mojitest/exams/picture/acb85a40-f80b-4056-8ed1-a4f45fccf690.jpg",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/420180734.jpg",
+          "question": ""
+        }
+      },
+      {
+        "id": "imported:201807:N4:3:30015826108158:35",
+        "objectId": "9yODLY8fz9",
+        "identity": "201807N4010315070*35",
+        "globalQuestionNumber": 70,
+        "sectionId": "OXyotjPCXH",
+        "questionType": 36,
+        "parentObjectId": "awtT5ZSnSO",
+        "originalInstruction": "次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+        "images": {
+          "passage": "mojitest/exams/picture/acb85a40-f80b-4056-8ed1-a4f45fccf690.jpg",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/420180734.jpg",
+          "question": ""
+        }
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 16,
+    "containers": 6
+  }
+}

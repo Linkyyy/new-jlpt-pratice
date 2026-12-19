@@ -1,0 +1,1163 @@
+{
+  "version": 1,
+  "sourceFile": "N4_2010年7月_WAQATJ0E60.json",
+  "period": "201007",
+  "level": "N4",
+  "type": "grammar",
+  "questions": [
+    {
+      "id": "imported:201007:N4:2:9791901839672:1",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "チーズはぎゅうにゅう（　）つくられます。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "から"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "が"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "に"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "まで"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1  解析:句意：奶酪是由牛奶做的\n考察から表示原料、材料的用法，意为“由...构成或组成”。"
+      ],
+      "sourceQuestionNumber": 1,
+      "sourceId": 9791901839672
+    },
+    {
+      "id": "imported:201007:N4:2:24971221524298:2",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "この料理は電子レンジを使えば（　）できます。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "５、６分"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "５、６分で"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "５、６分に"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "５、６分も"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2 解析:句意：这道菜用微波炉五六分钟就能做好。\n考察で表示期限、限定的用法。"
+      ],
+      "sourceQuestionNumber": 2,
+      "sourceId": 24971221524298
+    },
+    {
+      "id": "imported:201007:N4:2:41054392237282:3",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "「駅はどこですか。」と外国人（　）聞かれたので、駅までいっしょに行きました。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "を"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "へ"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "に"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "か"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3   解析:句意：有位外国人问我车站在哪里，于是我陪他一起去了车站。"
+      ],
+      "sourceQuestionNumber": 3,
+      "sourceId": 41054392237282
+    },
+    {
+      "id": "imported:201007:N4:2:275162567506940:4",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "わたしの兄は、パソコンのことなら（　）わかります。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "なんで"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "なにで"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "なんでも"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "なにも"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3  解析:句意：我哥哥对电脑方面了如指掌。\n1なんで：为什么\n3なんでも：疑问词+でも+肯定，表示全面肯定，表示“什么都......”；与も连用构成...も何も，表示“全都”。\n4なにも：疑问词+も+否定，表示全面否定，表示“什么都不......”"
+      ],
+      "sourceQuestionNumber": 4,
+      "sourceId": 275162567506940
+    },
+    {
+      "id": "imported:201007:N4:2:7652855220086:5",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "A：「２時から会議だから、（　　）行きましょうか。」\n　　B：「そうですね。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "そろそろ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "だいたい"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "だんだん"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "なかなか"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1  解析:句意：A：\"会议2点开始，我们现在该走了吧”\nB：“是的。”\n1そろそろ：该，就要\n2だいたい：大体，基本上\n3だんだん：逐渐，渐渐\n4なかなか：很，非常"
+      ],
+      "sourceQuestionNumber": 5,
+      "sourceId": 7652855220086
+    },
+    {
+      "id": "imported:201007:N4:2:243935674444133:6",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "A：「草色　というのは　どんないろ　ですか。」\n　　B：「今　わたしが　着ているシャツのような、（　）色です。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "あんな"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "こんな"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "どの"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "その"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2  解析:句意：\nA：”草绿色指的是什么颜色呀？”\nB：”和我身上这件衬衫一样的颜色。\n”\n1あんな：那样的（说话人和听话人都知道的人或事）\n2こんな：这样的（离说话人“近”）\n3どの：哪一个（不特指具体哪一个）\n4その：那个（空间上和心理上离听话人“近”）"
+      ],
+      "sourceQuestionNumber": 6,
+      "sourceId": 243935674444133
+    },
+    {
+      "id": "imported:201007:N4:2:107227639703699:7",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "今日のじゅぎょうは休みだとだれかが（　）を聞きました。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "言っている"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "言っているの"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "言っていること"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "言っているもの"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "意思：听到有人说“今天不上课”。\n\n原因：「～のを聞く」表示直接听到某个正在发生的动作或声音；这里强调“听到有人正在说”，所以用「の」。\n\n其他选项：\n\n言っている → 「言っているを聞く」不成立\n言っていること → 「ことを聞く」语法上可以，但通常表示“听说、得知某件事”，不是这里直接听到说话的意思\n言っているもの → 不自然\n\n一句话：本句强调直接听到“有人正在说话”，所以选「言っているの」。"
+      ],
+      "sourceQuestionNumber": 7,
+      "sourceId": 107227639703699
+    },
+    {
+      "id": "imported:201007:N4:2:29107159354062:8",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "その日の天気を見て、ぼうしをかぶるか（　）決めています。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "かぶらない"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "かぶらなくて"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "かぶらないか"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "かぶらないが"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3   解析:句意：根据那天的天气情况来决定是否要戴帽子。\n考查~か～か表示选择的用法，意为“是...还是...”。"
+      ],
+      "sourceQuestionNumber": 8,
+      "sourceId": 29107159354062
+    },
+    {
+      "id": "imported:201007:N4:2:120861196834068:9",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "教室に試験の時間割がはって（　）。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "あります"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "います"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "おきます"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "みます"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1   解析:句意：教室里张贴着考试时间表。\n考察てある的用法，てある用于表示某人的行为留下的状态，起说明解释情景的作用，但不出现其人本身。"
+      ],
+      "sourceQuestionNumber": 9,
+      "sourceId": 120861196834068
+    },
+    {
+      "id": "imported:201007:N4:2:20564419582766:10",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "最近、いろんなしゅるいのガムがスーパーマーケットで（　）。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "売ります"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "売っていきます"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "売らせます"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "売られています"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4   解析:句意：最近超市里售有各种各样的口香糖。\n考察被动态。売る是他动词，主语口香糖与“卖”这个动作之间存在被动关系，所以要用被动态。"
+      ],
+      "sourceQuestionNumber": 10,
+      "sourceId": 20564419582766
+    },
+    {
+      "id": "imported:201007:N4:2:244353876590856:11",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "学生「先生、作文で間違えたところをなおしました。」\n　　先生「はい。では、見せてください。」\n　　学生「お願いします…（　）。」\n　　先生「ええ。よくなりましたね。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "どうしますか"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "どうしましょうか"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "どうでしょうか"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "どうしましたか"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3  解析:句意：\n学生：“老师，我把作文中的错误改过来了。”\n老师：“是嘛，那我看看。”\n学生：“拜托您了。（您觉得）怎么样啊？”\n老师：“挺不错哦。”\n1どうしますか：怎么做呢\n2どうしましょうか：怎么做呢（语气更加委婉）\n3どうでしょうか：...怎么样呢\n4どうしましたか：发生什么事了吗"
+      ],
+      "sourceQuestionNumber": 11,
+      "sourceId": 244353876590856
+    },
+    {
+      "id": "imported:201007:N4:2:265901007274655:12",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "A：「何回も電話（　）、どうして出てくれなかったんですか。」\n　　B：「すみません。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "すれば"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "したら"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "したので"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "したのに"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4   解析:句意：\nA：”给你打了好几次电话，你为什么没接呢？”\nB：”不好意思啊。”\n考察のに的逆接用法，表示其前后所述的两项内容是相反的，矛盾的，往往带有出乎意料、感到不满等语气，意为“...却...,...反而...”。"
+      ],
+      "sourceQuestionNumber": 12,
+      "sourceId": 265901007274655
+    },
+    {
+      "id": "imported:201007:N4:2:111913235802399:13",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "田中「山川さん、今日の夕食は何にするんですか。」\n　　山川「これから買い物に行ってカレーを（　）と思います。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "作ろう"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "作ります"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "作っています"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "作った"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1  解析:句意：田中：“山川先生，你晚饭准备吃什么？”\n山川：“我想去买材料做咖喱。”\n考察动词意志形（う／よう）+思っている表示做事的决心或意志的用法。"
+      ],
+      "sourceQuestionNumber": 13,
+      "sourceId": 111913235802399
+    },
+    {
+      "id": "imported:201007:N4:2:80699719857708:14",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "わたしのジュースを弟にぜんぶ（　）。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "飲みそうです"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "飲むでしょう"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "飲まれてしまいました"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "飲んでみました"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3  解析:句意：我的果汁被弟弟喝光了。\n考察被动态的用法。果汁是被弟弟喝掉的，に表示被动句中的施动者。\n考察句型~てしまう、てしまう表示动作或作用全部结束，有时表示彻底完结，无可挽回，感到遗憾的心情。"
+      ],
+      "sourceQuestionNumber": 14,
+      "sourceId": 80699719857708
+    },
+    {
+      "id": "imported:201007:N4:2:101394985704683:15",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "A：「すみません。このファクスの使い方を教えてください。」\n　　B：「ええと、ちょっと今いそがしいので、ほかの人に（　）。」\n　　A：「分かりました。では、そうします。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "聞いてみたのですが"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "聞きたいんですが"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "聞こうと思いますか"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "聞いてもらえますか"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4  解析:句意：A：”不好意思，能麻烦您教我怎么用这台传真机吗？”\nB：“那个，我现在有点忙，你问一下别人吧。”\nA：“好的，那我问下别人。”\n考察授受动词，てもらう表示说话人（或说话人一方）接受他人为自己做某动作、行为。Ｂ说自己很忙，让A去问别人，ほかの人に聞いてもらえますか意为“能问别人吗”。"
+      ],
+      "sourceQuestionNumber": 15,
+      "sourceId": 101394985704683
+    },
+    {
+      "id": "imported:201007:N4:2:207077211980264:16",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "<u></u>このパーティーは__　 __　<u>★</u> 　__入れません。",
+      "instruction": "問題2 ★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "を"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "しか"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "チケット"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "買った人"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4　　排序：3-1-4-2\n解析:正确语序：この　パーティーは　チケット　を　買った人　しか　入れません。\n（只有买了票人才能参加派对。）\n\n～しか～ない　表示限定，只，仅。"
+      ],
+      "sourceQuestionNumber": 16,
+      "sourceId": 207077211980264
+    },
+    {
+      "id": "imported:201007:N4:2:116859953970406:17",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "<u></u>あしたは会議があるので__ 　__ 　<u>★</u> 　__に行きます。",
+      "instruction": "問題2 ★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "早く"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "いつも"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "会社"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "より"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1　　排序：2-4-1-3\n解析:正确语序：あしたは　会議が　あるので　いつも　より　早く　会社　に　行きます。\n（明天要开会，所以比平时提早去公司。）\n\nより 前接比较基准，意为“...比...”"
+      ],
+      "sourceQuestionNumber": 17,
+      "sourceId": 116859953970406
+    },
+    {
+      "id": "imported:201007:N4:2:70406328424152:18",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "<u></u>「すみません。日曜日は図書館は何時まで__ 　__ 　<u>★</u> 　__。」",
+      "instruction": "問題2 ★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "開いて"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "教えて"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "くださいませんか"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "いるか"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2　　排序：1-4-2-3\n解析:正确语序：A：「すみません。日曜日は　図書館は　何時まで　開いて　いるか　教えて　くださいませんか。」\n（A：”不好意思，能麻烦您告诉我星期天图书馆营业到几点吗？”\nB：“星期天营业到下午五点。”）\n\n～か　接在表示疑问的小短句后引出对提及内容的陈述，表示不确定的内容"
+      ],
+      "sourceQuestionNumber": 18,
+      "sourceId": 70406328424152
+    },
+    {
+      "id": "imported:201007:N4:2:87815511018902:19",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "<u></u>（ろうかで）\n学生「さようなら。」\n先生「さようなら。教室には、もう__ 　__ 　<u>★&nbsp;</u>　__。」\n学生「いいえ。田中さんがべんきょうしています。」",
+      "instruction": "問題2 ★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "も"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "か"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "いません"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "だれ"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3　　排序：4-1-3-2\n解析:正确语序：先生「さようなら。教室には、もう　だれ　も　いません　か。」\n（学生：“老师再见。”老师：“再见。教室里一个人都没有了吧？学生：“不，田中还在教室里学习。“）\n\nも用在不定称后面表示全部肯定或否定"
+      ],
+      "sourceQuestionNumber": 19,
+      "sourceId": 87815511018902
+    },
+    {
+      "id": "imported:201007:N4:2:162810873924594:20",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "わたしはこの音楽__ 　__ 　<u>★</u> 　__ねむくなります。",
+      "instruction": "問題2 ★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "かならず"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "を"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "聞く"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "と"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4　　排序：2-3-4-1\n解析:正确语序：わたしは　この　音楽　を　聞く　と　かならず　ねむく　なります。\n（我一听这种音乐就想睡觉。）\n\nと接终止形后，表示两个事项相继进行，用于假定、叙述时间经过和习惯性事项等。"
+      ],
+      "sourceQuestionNumber": 20,
+      "sourceId": 162810873924594
+    },
+    {
+      "id": "imported:201007:N4:2:207958786056205:21",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 21 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　これは「料理とわたし」についての作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私は料理をするのが好きです。しかし、日本に来る、前は、あまり料理をしませんでした。国にいる母（　21　）いつも作ってくれたからです。日本に来てから、料理を（　22　）。最近は、いろいろな料理を作っています。自分の国の料理を作るときは母にメールで聞いたり、電話で聞いたりします。日本の料理はまだよくわからないので、ときどき日本人の友だちに（　23　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　日本の料理は、わたしの国の料理と味がぜんぜんちがいます。（　24　）、最初はびっくりしておいしくないと思いました。しかし、今はとてもおいしいと思います。国に帰ったら、家族に日本の料理を作ってあげようと（　25　）。</p>",
+      "instruction": "問題3 ２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "は"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "が"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "に"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "と"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2 解析：本句的句意为“（在我来日本前，）妈妈经常给我做饭。”前一句说的是“我”来日本前不怎么做饭，所以这句话侧重点在做饭的人是妈妈。用が来提示主语，强调给“我”做饭的是“妈妈”。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">下文是一篇名为“我与料理”的作文。</p><p class=\"moj-trans\">我喜欢做菜。但是，来日本之前，我是不怎么做菜的。因为在家时总是母亲给我做。来日本之后，才开始自己做菜。最近在做各种各样的菜。做本国料理的时候，我会发邮件或是打电话问妈妈。因为我对日本料理了解不多，所以有时会请日本朋友教我做。</p><p class=\"moj-trans\">日本料理和我家乡的料理味道完全不同。所以，一开始我吓了一跳，觉得并不好吃。但是现在我觉得非常好吃。回国后，我想给家人做日本菜。</p>"
+      ],
+      "sourceQuestionNumber": 21,
+      "sourceId": 207958786056205
+    },
+    {
+      "id": "imported:201007:N4:2:94419635664526:22",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 22 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　これは「料理とわたし」についての作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私は料理をするのが好きです。しかし、日本に来る、前は、あまり料理をしませんでした。国にいる母（　21　）いつも作ってくれたからです。日本に来てから、料理を（　22　）。最近は、いろいろな料理を作っています。自分の国の料理を作るときは母にメールで聞いたり、電話で聞いたりします。日本の料理はまだよくわからないので、ときどき日本人の友だちに（　23　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　日本の料理は、わたしの国の料理と味がぜんぜんちがいます。（　24　）、最初はびっくりしておいしくないと思いました。しかし、今はとてもおいしいと思います。国に帰ったら、家族に日本の料理を作ってあげようと（　25　）。</p>",
+      "instruction": "問題3 ２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "しなくなります"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "しなくなりました"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "するようになります"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "するようになりました"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4 解析：根据后面的“最近在做各种各样的料理”，可知“我”来日本之后开始做饭。动词辞書形+ようになる表示动作的变化，意为“变得...，逐渐能...”。这句话强调的是已经开始做饭，所以要用过去时态。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">下文是一篇名为“我与料理”的作文。</p><p class=\"moj-trans\">我喜欢做菜。但是，来日本之前，我是不怎么做菜的。因为在家时总是母亲给我做。来日本之后，才开始自己做菜。最近在做各种各样的菜。做本国料理的时候，我会发邮件或是打电话问妈妈。因为我对日本料理了解不多，所以有时会请日本朋友教我做。</p><p class=\"moj-trans\">日本料理和我家乡的料理味道完全不同。所以，一开始我吓了一跳，觉得并不好吃。但是现在我觉得非常好吃。回国后，我想给家人做日本菜。</p>"
+      ],
+      "sourceQuestionNumber": 22,
+      "sourceId": 94419635664526
+    },
+    {
+      "id": "imported:201007:N4:2:59465136252516:23",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 23 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　これは「料理とわたし」についての作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私は料理をするのが好きです。しかし、日本に来る、前は、あまり料理をしませんでした。国にいる母（　21　）いつも作ってくれたからです。日本に来てから、料理を（　22　）。最近は、いろいろな料理を作っています。自分の国の料理を作るときは母にメールで聞いたり、電話で聞いたりします。日本の料理はまだよくわからないので、ときどき日本人の友だちに（　23　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　日本の料理は、わたしの国の料理と味がぜんぜんちがいます。（　24　）、最初はびっくりしておいしくないと思いました。しかし、今はとてもおいしいと思います。国に帰ったら、家族に日本の料理を作ってあげようと（　25　）。</p>",
+      "instruction": "問題3 ２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "教えてもらいます"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "教えてくれます"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "習ってもらいます"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "習ってくれます"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "59.正解：1 解析：本句的句意为“我还不太清楚日本料理的做法，所以请日本朋友教我怎么做。”教える意为“教，教授”，習う意为“向...学习”，应选用前者。てもらう表示说话人（说话人一方）接受他人为自己进行某动作、行为。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">下文是一篇名为“我与料理”的作文。</p><p class=\"moj-trans\">我喜欢做菜。但是，来日本之前，我是不怎么做菜的。因为在家时总是母亲给我做。来日本之后，才开始自己做菜。最近在做各种各样的菜。做本国料理的时候，我会发邮件或是打电话问妈妈。因为我对日本料理了解不多，所以有时会请日本朋友教我做。</p><p class=\"moj-trans\">日本料理和我家乡的料理味道完全不同。所以，一开始我吓了一跳，觉得并不好吃。但是现在我觉得非常好吃。回国后，我想给家人做日本菜。</p>"
+      ],
+      "sourceQuestionNumber": 23,
+      "sourceId": 59465136252516
+    },
+    {
+      "id": "imported:201007:N4:2:125311067446109:24",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 24 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　これは「料理とわたし」についての作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私は料理をするのが好きです。しかし、日本に来る、前は、あまり料理をしませんでした。国にいる母（　21　）いつも作ってくれたからです。日本に来てから、料理を（　22　）。最近は、いろいろな料理を作っています。自分の国の料理を作るときは母にメールで聞いたり、電話で聞いたりします。日本の料理はまだよくわからないので、ときどき日本人の友だちに（　23　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　日本の料理は、わたしの国の料理と味がぜんぜんちがいます。（　24　）、最初はびっくりしておいしくないと思いました。しかし、今はとてもおいしいと思います。国に帰ったら、家族に日本の料理を作ってあげようと（　25　）。</p>",
+      "instruction": "問題3 ２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "でも"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "それでは"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ですから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "すると"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解：3  解析：前一句说的是日本料理和本国料理的味道完全不一样，这句说的是刚开始觉得日本料理不好吃。两句话之间存在因果关系。\n１でも：即使，尽管\n２それでは：那样的话\n３ですから：所以，因此\n４すると：于是",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">下文是一篇名为“我与料理”的作文。</p><p class=\"moj-trans\">我喜欢做菜。但是，来日本之前，我是不怎么做菜的。因为在家时总是母亲给我做。来日本之后，才开始自己做菜。最近在做各种各样的菜。做本国料理的时候，我会发邮件或是打电话问妈妈。因为我对日本料理了解不多，所以有时会请日本朋友教我做。</p><p class=\"moj-trans\">日本料理和我家乡的料理味道完全不同。所以，一开始我吓了一跳，觉得并不好吃。但是现在我觉得非常好吃。回国后，我想给家人做日本菜。</p>"
+      ],
+      "sourceQuestionNumber": 24,
+      "sourceId": 125311067446109
+    },
+    {
+      "id": "imported:201007:N4:2:31420315346992:25",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 25 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　これは「料理とわたし」についての作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私は料理をするのが好きです。しかし、日本に来る、前は、あまり料理をしませんでした。国にいる母（　21　）いつも作ってくれたからです。日本に来てから、料理を（　22　）。最近は、いろいろな料理を作っています。自分の国の料理を作るときは母にメールで聞いたり、電話で聞いたりします。日本の料理はまだよくわからないので、ときどき日本人の友だちに（　23　）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　日本の料理は、わたしの国の料理と味がぜんぜんちがいます。（　24　）、最初はびっくりしておいしくないと思いました。しかし、今はとてもおいしいと思います。国に帰ったら、家族に日本の料理を作ってあげようと（　25　）。</p>",
+      "instruction": "問題3 ２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "思うようです"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "思っています"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "思ったそうです"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "思っていました"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2  解析：本句的句意为：“回国后，我想做日本料理给家人品尝”。动词意志形（う＋よう）＋と思っている表示做事的决心或意志。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">下文是一篇名为“我与料理”的作文。</p><p class=\"moj-trans\">我喜欢做菜。但是，来日本之前，我是不怎么做菜的。因为在家时总是母亲给我做。来日本之后，才开始自己做菜。最近在做各种各样的菜。做本国料理的时候，我会发邮件或是打电话问妈妈。因为我对日本料理了解不多，所以有时会请日本朋友教我做。</p><p class=\"moj-trans\">日本料理和我家乡的料理味道完全不同。所以，一开始我吓了一跳，觉得并不好吃。但是现在我觉得非常好吃。回国后，我想给家人做日本菜。</p>"
+      ],
+      "sourceQuestionNumber": 25,
+      "sourceId": 31420315346992
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "529c1481649efde579b9caa430bbfff16a38e8fc466bd89d203bc06064b4b0cd",
+    "examId": "WAQATJ0E60",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:201007:N4:2:9791901839672:1",
+        "objectId": "M2jwoGp73R",
+        "identity": "201007N4010207036*01",
+        "globalQuestionNumber": 36,
+        "sectionId": "6sAc6DM5Ai",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:24971221524298:2",
+        "objectId": "HAfXfJ1eZC",
+        "identity": "201007N4010207037*02",
+        "globalQuestionNumber": 37,
+        "sectionId": "6sAc6DM5Ai",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:41054392237282:3",
+        "objectId": "uCGoF8Gizo",
+        "identity": "201007N4010207038*03",
+        "globalQuestionNumber": 38,
+        "sectionId": "6sAc6DM5Ai",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:275162567506940:4",
+        "objectId": "6ejIxe3fRb",
+        "identity": "201007N4010207039*04",
+        "globalQuestionNumber": 39,
+        "sectionId": "6sAc6DM5Ai",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:7652855220086:5",
+        "objectId": "qW2KwOgTUw",
+        "identity": "201007N4010207040*05",
+        "globalQuestionNumber": 40,
+        "sectionId": "6sAc6DM5Ai",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:243935674444133:6",
+        "objectId": "uib6D5F3Rj",
+        "identity": "201007N4010207041*06",
+        "globalQuestionNumber": 41,
+        "sectionId": "6sAc6DM5Ai",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:107227639703699:7",
+        "objectId": "N5ABgRG692",
+        "identity": "201007N4010207042*07",
+        "globalQuestionNumber": 42,
+        "sectionId": "6sAc6DM5Ai",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:29107159354062:8",
+        "objectId": "xQczaBpq2e",
+        "identity": "201007N4010207043*08",
+        "globalQuestionNumber": 43,
+        "sectionId": "6sAc6DM5Ai",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:120861196834068:9",
+        "objectId": "cdwDD9scOp",
+        "identity": "201007N4010207044*09",
+        "globalQuestionNumber": 44,
+        "sectionId": "6sAc6DM5Ai",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:20564419582766:10",
+        "objectId": "HKvNZvwpYp",
+        "identity": "201007N4010207045*10",
+        "globalQuestionNumber": 45,
+        "sectionId": "6sAc6DM5Ai",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:244353876590856:11",
+        "objectId": "rCAz5Ir8ma",
+        "identity": "201007N4010207046*11",
+        "globalQuestionNumber": 46,
+        "sectionId": "6sAc6DM5Ai",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:265901007274655:12",
+        "objectId": "64JxVzjIij",
+        "identity": "201007N4010207047*12",
+        "globalQuestionNumber": 47,
+        "sectionId": "6sAc6DM5Ai",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:111913235802399:13",
+        "objectId": "eBUVxWX5xa",
+        "identity": "201007N4010207048*13",
+        "globalQuestionNumber": 48,
+        "sectionId": "6sAc6DM5Ai",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:80699719857708:14",
+        "objectId": "hBnJL1sbwa",
+        "identity": "201007N4010207049*14",
+        "globalQuestionNumber": 49,
+        "sectionId": "6sAc6DM5Ai",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:101394985704683:15",
+        "objectId": "umWCrKM8d3",
+        "identity": "201007N4010207050*15",
+        "globalQuestionNumber": 50,
+        "sectionId": "6sAc6DM5Ai",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:207077211980264:16",
+        "objectId": "DgTsh1R4ao",
+        "identity": "201007N4010208051*16",
+        "globalQuestionNumber": 51,
+        "sectionId": "3y1Y362Opy",
+        "questionType": 22,
+        "originalInstruction": "★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:116859953970406:17",
+        "objectId": "TK804cVvYC",
+        "identity": "201007N4010208052*17",
+        "globalQuestionNumber": 52,
+        "sectionId": "3y1Y362Opy",
+        "questionType": 22,
+        "originalInstruction": "★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:70406328424152:18",
+        "objectId": "B6NSYIi5L1",
+        "identity": "201007N4010208053*18",
+        "globalQuestionNumber": 53,
+        "sectionId": "3y1Y362Opy",
+        "questionType": 22,
+        "originalInstruction": "★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:87815511018902:19",
+        "objectId": "67lVSRcpni",
+        "identity": "201007N4010208054*19",
+        "globalQuestionNumber": 54,
+        "sectionId": "3y1Y362Opy",
+        "questionType": 22,
+        "originalInstruction": "★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:162810873924594:20",
+        "objectId": "n6JBiwzNcI",
+        "identity": "201007N4010208055*20",
+        "globalQuestionNumber": 55,
+        "sectionId": "3y1Y362Opy",
+        "questionType": 22,
+        "originalInstruction": "★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:207958786056205:21",
+        "objectId": "02eRZmlvYS",
+        "identity": "201007N4010209056*21",
+        "globalQuestionNumber": 56,
+        "sectionId": "k8zx6Aonvi",
+        "questionType": 23,
+        "parentObjectId": "OZGUDhoq0w",
+        "originalInstruction": "２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:94419635664526:22",
+        "objectId": "OkMR8TtQkc",
+        "identity": "201007N4010209057*22",
+        "globalQuestionNumber": 57,
+        "sectionId": "k8zx6Aonvi",
+        "questionType": 23,
+        "parentObjectId": "OZGUDhoq0w",
+        "originalInstruction": "２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:59465136252516:23",
+        "objectId": "mekTjEkG6X",
+        "identity": "201007N4010209058*23",
+        "globalQuestionNumber": 58,
+        "sectionId": "k8zx6Aonvi",
+        "questionType": 23,
+        "parentObjectId": "OZGUDhoq0w",
+        "originalInstruction": "２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:125311067446109:24",
+        "objectId": "RS9MXzF7Ay",
+        "identity": "201007N4010209059*24",
+        "globalQuestionNumber": 59,
+        "sectionId": "k8zx6Aonvi",
+        "questionType": 23,
+        "parentObjectId": "OZGUDhoq0w",
+        "originalInstruction": "２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201007:N4:2:31420315346992:25",
+        "objectId": "mtzdL651WV",
+        "identity": "201007N4010209060*25",
+        "globalQuestionNumber": 60,
+        "sectionId": "k8zx6Aonvi",
+        "questionType": 23,
+        "parentObjectId": "OZGUDhoq0w",
+        "originalInstruction": "２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 26,
+    "containers": 1
+  }
+}

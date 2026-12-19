@@ -25,6 +25,8 @@ export const officialFrequencySubtypes = [
 ].map(([id, category, label, levels]) => ({id, category, label, levels}));
 const official = new Map(officialFrequencySubtypes.map(item => [item.id, item]));
 const numbers = {
+  // In beginner papers both 問題1 and 問題3 can simply ask 「何を入れますか」.
+  grammar: { N4: ['choice','order','passage'], N5: ['choice','order','passage'] },
   vocabulary: { N1: ['reading','context','synonym','usage'], N2: ['reading','writing','formation','context','synonym','usage'], N3: ['reading','writing','context','synonym','usage'], N4: ['reading','writing','context','synonym','usage'], N5: ['reading','writing','context','synonym'] },
   reading: { N1: {8:'short',9:'medium',10:'long',11:'integrated',12:'thematic',13:'information'}, N2: {10:'short',11:'medium',12:'integrated',13:'thematic',14:'information'}, N3: {4:'short',5:'medium',6:'long',7:'information'}, N4: {4:'short',5:'medium',6:'information'}, N5: {4:'short',5:'medium',6:'information'} },
   listening: { N1: ['task','point','gist','response','integrated'], N2: ['task','point','gist','response','integrated'], N3: ['task','point','gist','expression','response'], N4: ['task','point','expression','response'], N5: ['task','point','expression','response'] },

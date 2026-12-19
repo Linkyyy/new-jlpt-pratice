@@ -1,0 +1,525 @@
+{
+  "version": 1,
+  "sourceFile": "N4_2013年12月_QwZHBEBawd.json",
+  "period": "201312",
+  "level": "N4",
+  "type": "reading",
+  "questions": [
+    {
+      "id": "imported:201312:N4:3:179295860705569:26",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "会議室を使う人は、使った後にどうしなければなりませんか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（１）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　このポスターが会議室にはってあります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">会議室を使う皆様へ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　１予約時間が終わる３分前までに部屋を出てください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　２使った机といすを初めにあった場所に並べます。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　３ごみは置いたままにしないで、持って帰ってください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　４エアコンと電気を消してください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　５鍵をかけて、受付に鍵を返してください。</p>",
+      "instruction": "問題4 つぎの（１）から（ 3 ）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "予約の終わりの時間になったら、３分以内に部屋を出ます。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "使った机といすを初めにあった場所に並べます。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ごみを集めて、部屋に置いてあるごみ箱に捨てます。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "受付に行って、部屋の鍵をかけてもらいます。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2.使った机といすを初めにあった場所に並べます。\n译文：在使用会议室的人在使用后必须怎样做？\n解析：\n规则第2条明确要求：「使った机といすを初めにあった場所に並べます。」（将使用过的桌子和椅子放回原来的位置。）\n其他选项与规则不符：\n选项1 规则要求预约结束前3分钟离开，而非结束后3分钟内离开。\n选项3 规则要求垃圾带走，而非丢弃在会议室内。\n选项4 规则要求使用者自行锁门并归还钥匙，而非委托前台锁门。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（１）</p><p class=\"moj-trans\">会议室里贴着一张海报。</p><p class=\"moj-trans\">致各位会议室使用者：</p><p class=\"moj-trans\">1.请在预约时间结束前三分钟离开该房间。</p><p class=\"moj-trans\">2.请把用过的桌子和椅子放在原来的位置。</p><p class=\"moj-trans\">3.请收集垃圾并带走，不可随意丢弃。</p><p class=\"moj-trans\">4.请关掉空调和电灯。</p><p class=\"moj-trans\">5.请用钥匙锁好门，将钥匙还给前台。</p>"
+      ],
+      "sourceQuestionNumber": 26,
+      "sourceId": 179295860705569
+    },
+    {
+      "id": "imported:201312:N4:3:13400914242846:27",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "<u>いつもより時間がかかって</u>とありますが、どうしてですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　（２）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしは毎朝電車で学校へ行きます。７時に駅に着いて、７時５分の電車に乗ります。でも、昨日は電車に乗るまでに<u>いつもより時間がかかって</u>、７時１５分の電車に乗ったので、遅刻してしまいました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　駅の南口にはエスカレーターがありません。昨日から南口の階段の右側にエスカレーターを作る工事が始まって、階段が狭くなっていました。朝は電車に乗る人で階段が込んでいて、時間がかかってしまったのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　でも、今日は早く家を出て、６時５５分に駅に着いたので、いつもの電車に乗れました。</p>",
+      "instruction": "問題4 つぎの（１）から（ 3 ）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "昨日から階段が狭くなっていたから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "南口にはエスカレーターがないから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "エスカレーターを使う人が多かったから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "いつも乗る電車に乗れなかったから"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解：1\n解析：文中提到“花的时间比平时多”，是为什么？\n1关键内容在文章的第二段。由于站台的南出口开始修电梯，楼梯变窄了，早上坐车的人又很多，楼梯挤满了坐电车的人，因此多花了时间。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（２）</p><p class=\"moj-trans\">我每天早上坐电车去学校。7点到车站，坐7点5分发车的电车。但是，昨天在乘坐电车之前花费的时间比平时多，乘坐了7点15分的电车，因此迟到了。</p><p class=\"moj-trans\">车站南口没有自动扶梯。昨天南口的楼梯右侧开始修建自动扶梯，楼梯变得更窄了。早上，楼梯挤满了坐电车的人，所以花了更多的时间。</p><p class=\"moj-trans\">但是我今天提前出门，6点55分到达车站，搭上了平时乘坐的那一班电车。</p>"
+      ],
+      "sourceQuestionNumber": 27,
+      "sourceId": 13400914242846
+    },
+    {
+      "id": "imported:201312:N4:3:141869102324518:28",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "「わたし」は、今日、何時の電車に乗りましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　（２）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしは毎朝電車で学校へ行きます。７時に駅に着いて、７時５分の電車に乗ります。でも、昨日は電車に乗るまでに<u>いつもより時間がかかって</u>、７時１５分の電車に乗ったので、遅刻してしまいました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　駅の南口にはエスカレーターがありません。昨日から南口の階段の右側にエスカレーターを作る工事が始まって、階段が狭くなっていました。朝は電車に乗る人で階段が込んでいて、時間がかかってしまったのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　でも、今日は早く家を出て、６時５５分に駅に着いたので、いつもの電車に乗れました。</p>",
+      "instruction": "問題4 つぎの（１）から（ 3 ）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "６時５５分"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "７時"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "７時５分"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "７時１５分"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解：3\n解析：“我”今天坐的是几点的车？\n选项3关键内容在文章的第三段。作者提到今天他提早出门，坐上了平常一直坐的那班车。即文章第一句中提到的七点过五分的那趟车。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（２）</p><p class=\"moj-trans\">我每天早上坐电车去学校。7点到车站，坐7点5分发车的电车。但是，昨天在乘坐电车之前花费的时间比平时多，乘坐了7点15分的电车，因此迟到了。</p><p class=\"moj-trans\">车站南口没有自动扶梯。昨天南口的楼梯右侧开始修建自动扶梯，楼梯变得更窄了。早上，楼梯挤满了坐电车的人，所以花了更多的时间。</p><p class=\"moj-trans\">但是我今天提前出门，6点55分到达车站，搭上了平时乘坐的那一班电车。</p>"
+      ],
+      "sourceQuestionNumber": 28,
+      "sourceId": 141869102324518
+    },
+    {
+      "id": "imported:201312:N4:3:169082261550955:29",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "このメールで、林さんが言いたいことは何ですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（３）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これは市民文化教室の林さんからマウアーさんに届いたメールです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">ジョン・マウアーさん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　昨日お電話をもらった市民文化教室の林です。マウアーさんの手帳が見つかりました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　こちらまで取りに来ることができますか。それとも、送ったほうがいいでしょうか（こちらから送るときは、必要な料金を払ってもらわなければなりません）。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　お返事、よろしくお願いします。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">市民文化教室　忘れ物係　林</p>",
+      "instruction": "問題4 つぎの（１）から（ 3 ）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "手帳が見つかりました。手帳を取りに来てください。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "手帳が見つかりました。手帳を送ります。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "手帳が見つかりました。手帳を送るので、料金を払ってください。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "手帳が見つかりました。手帳をどうするか返事をください。"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4\n解析：林先生想通过这封邮件表达什么内容？\n4林先生表示找到了对方丢失的记事本，并询问对方选择自己来拿还是由文化教室送去，也提醒了对方如果由这边送的话对方需要支付一定的费用，希望对方能做出选择，进行回复。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（３）</p><p class=\"moj-trans\">这是市民文化教室的林先生给Mauer先生的邮件。</p><p class=\"moj-trans\">John·Mauer先生</p><p class=\"moj-trans\">我是市民文化教室的小林，昨天我接到了您的电话。您的笔记本我找到了。</p><p class=\"moj-trans\">请问是由您来这边取回，还是由我们邮寄给您？（从这边邮寄则必须支付费用）。</p><p class=\"moj-trans\">期待您的回复。</p><p class=\"moj-trans\">市民文化教室 遗失物管理处 小林</p>"
+      ],
+      "sourceQuestionNumber": 29,
+      "sourceId": 169082261550955
+    },
+    {
+      "id": "imported:201312:N4:3:122208173382827:30",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "①<u>お知らせのお手紙</u>には、どんなことが書いてありましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これは秋山さんが南小学校の子どもたちに書いた手紙です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">南小学校6年のみなさんへ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　先週の金曜日は家に来てくれて、ありがとうございました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\"><u></u>　南小学校では、75歳以上の人が一人で住んでいる家を訪ねて、話をしたり、掃除をしたりすることを、もう5年も続けているそうですね。私は、①<u>お知らせのお手紙</u>をもらってから、みなさんが来るのを一か月間ずっと楽しみにしていました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私の家には、若い人たちが来ることがあまりありません。ですから、用意したお菓子や料理を、みなさんが食べてくれるかどうか、ちょっと②<u>心配でした</u>。でも、喜んでたくさん食べてくれましたね。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　楽しい話もいろいろ聞けました。最近はほとんどありませんでした。それから、掃除もしてくれました。高い所の窓は、汚れたままになっていたのですが、山下さんたちがいすに上がってきれいにしてくれたので、とても明るくなりました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私には娘がいて、娘には男の子が二人いますが、今は外国に住んでいるので、あまり会えません。みなさんが帰るときは、泣きそうになってしまってごめんなさいね。でも、本当に③<u>うれしかったのです</u>。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　また、いつか遊びに来てください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">２０１３年10月23日</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">秋山静子</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "南小学校の子どもたちが、秋山さんの家を一か月前に訪ねたこと。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "南小学校の子どもたちが、秋山さんの家を一か月後に訪ねること。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "75歳以上の人が南小学校を訪ねることが、一か月前に決まったこと。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "75歳以上の人が、南小学校を一か月後に訪ねることが決まったこと。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2\n解析：“通知信”上写了什么？\n2关键内容在信件内容的第二段，根据“南小学校では、７５歳以上の人が一人で住んでいる家を訪ねて、話をしたり、掃除をしたりすることを、もう５年も続けているそうですね。”可知是学校学生去秋山家探望她，根据“みなさんが来るのを一か月間ずっと楽しみにしていました”可知通知信是在去之前的一个月前发送给她的。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">这是秋山先生写给南方小学的孩子们的信。</p><p class=\"moj-trans\">南方小学6年级的全体同学们：</p><p class=\"moj-trans\">感谢你们在上周五来到我家。</p><p class=\"moj-trans\">我听说，南方小学正组织学生，拜访75岁以上的独居老人，跟他们聊聊天，打扫一下卫生，这个活动已经持续5年了。自从收到通知信以来，我整整一个月都在期待着你们到来。</p><p class=\"moj-trans\">我家里很少有年轻人来。所以，我有点担心大家会不会吃我准备的零食和料理。但是大家都很高兴，吃了很多。</p><p class=\"moj-trans\">我听说了很多高兴的事。最近我几乎都听不到这样的事了。随后，大家帮我打扫了房子。高处的窗户一直都很脏，山下他们站到椅子上帮我做了清洁，窗户也因此明亮了许多。</p><p class=\"moj-trans\">我有一个女儿，她有两个儿子，但他们现在住在国外，所以不常见到。你们走的时候我差点哭了，非常抱歉。但我其实真的很开心。</p><p class=\"moj-trans\">欢迎你们改天再来。</p><p class=\"moj-trans\">2013年10月23日</p><p class=\"moj-trans\">秋山静子</p>"
+      ],
+      "sourceQuestionNumber": 30,
+      "sourceId": 122208173382827
+    },
+    {
+      "id": "imported:201312:N4:3:169935752279147:31",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "②<u>心配でした</u>とありますが、心配だったのはどんなことですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これは秋山さんが南小学校の子どもたちに書いた手紙です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">南小学校6年のみなさんへ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　先週の金曜日は家に来てくれて、ありがとうございました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\"><u></u>　南小学校では、75歳以上の人が一人で住んでいる家を訪ねて、話をしたり、掃除をしたりすることを、もう5年も続けているそうですね。私は、①<u>お知らせのお手紙</u>をもらってから、みなさんが来るのを一か月間ずっと楽しみにしていました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私の家には、若い人たちが来ることがあまりありません。ですから、用意したお菓子や料理を、みなさんが食べてくれるかどうか、ちょっと②<u>心配でした</u>。でも、喜んでたくさん食べてくれましたね。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　楽しい話もいろいろ聞けました。最近はほとんどありませんでした。それから、掃除もしてくれました。高い所の窓は、汚れたままになっていたのですが、山下さんたちがいすに上がってきれいにしてくれたので、とても明るくなりました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私には娘がいて、娘には男の子が二人いますが、今は外国に住んでいるので、あまり会えません。みなさんが帰るときは、泣きそうになってしまってごめんなさいね。でも、本当に③<u>うれしかったのです</u>。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　また、いつか遊びに来てください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">２０１３年10月23日</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">秋山静子</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "自分が用意したお菓子や料理を小学生が喜んでくれるかどうか。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "若い人たちが用意したお菓子や料理を小学生が食べてくれるかどうか。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "子どもの好きなお菓子や料理を自分が食べられるかどうか。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "お菓子や料理を自分がたくさん用意できるかどうか"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解：1\n解析：文中提到“很担心”，指的是担心什么事情？\n1关键句是“ですから、用意したお菓子や料理を、みなさんが食べてくれるかどうか、ちょっと心配でした。”秋山不知道他们吃不吃得惯她准备得点心和菜，因此感到担心。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">这是秋山先生写给南方小学的孩子们的信。</p><p class=\"moj-trans\">南方小学6年级的全体同学们：</p><p class=\"moj-trans\">感谢你们在上周五来到我家。</p><p class=\"moj-trans\">我听说，南方小学正组织学生，拜访75岁以上的独居老人，跟他们聊聊天，打扫一下卫生，这个活动已经持续5年了。自从收到通知信以来，我整整一个月都在期待着你们到来。</p><p class=\"moj-trans\">我家里很少有年轻人来。所以，我有点担心大家会不会吃我准备的零食和料理。但是大家都很高兴，吃了很多。</p><p class=\"moj-trans\">我听说了很多高兴的事。最近我几乎都听不到这样的事了。随后，大家帮我打扫了房子。高处的窗户一直都很脏，山下他们站到椅子上帮我做了清洁，窗户也因此明亮了许多。</p><p class=\"moj-trans\">我有一个女儿，她有两个儿子，但他们现在住在国外，所以不常见到。你们走的时候我差点哭了，非常抱歉。但我其实真的很开心。</p><p class=\"moj-trans\">欢迎你们改天再来。</p><p class=\"moj-trans\">2013年10月23日</p><p class=\"moj-trans\">秋山静子</p>"
+      ],
+      "sourceQuestionNumber": 31,
+      "sourceId": 169935752279147
+    },
+    {
+      "id": "imported:201312:N4:3:168819930971514:32",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "③<u>うれしかったのです</u>とありますが、うれしかったのはどんなことですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これは秋山さんが南小学校の子どもたちに書いた手紙です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">南小学校6年のみなさんへ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　先週の金曜日は家に来てくれて、ありがとうございました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\"><u></u>　南小学校では、75歳以上の人が一人で住んでいる家を訪ねて、話をしたり、掃除をしたりすることを、もう5年も続けているそうですね。私は、①<u>お知らせのお手紙</u>をもらってから、みなさんが来るのを一か月間ずっと楽しみにしていました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私の家には、若い人たちが来ることがあまりありません。ですから、用意したお菓子や料理を、みなさんが食べてくれるかどうか、ちょっと②<u>心配でした</u>。でも、喜んでたくさん食べてくれましたね。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　楽しい話もいろいろ聞けました。最近はほとんどありませんでした。それから、掃除もしてくれました。高い所の窓は、汚れたままになっていたのですが、山下さんたちがいすに上がってきれいにしてくれたので、とても明るくなりました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私には娘がいて、娘には男の子が二人いますが、今は外国に住んでいるので、あまり会えません。みなさんが帰るときは、泣きそうになってしまってごめんなさいね。でも、本当に③<u>うれしかったのです</u>。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　また、いつか遊びに来てください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">２０１３年10月23日</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">秋山静子</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "子どもたちと料理を作ったり、子どもたちから楽しい話を聞いたりしたこと"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "子どもたちと話ができたり、子どもたちが掃除をしてくれたりしたこと。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "外国に住んでいる娘と二人の男の子が、家に遊びに来てくれたこと。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "子どもたちが帰るとき、泣かないで「さようなら。」と言えたこと。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2\n解析：文中提到“感到很开心”，指的是因为什么事感到开心？\n2最后一段是总结段，解题的关键内容在文章第四段，根据“楽しい話もいろいろ聞けました。””それから、掃除もしてくれました。”可知，因为有人陪着聊天，帮忙打扫，所以秋山感到很开心。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">这是秋山先生写给南方小学的孩子们的信。</p><p class=\"moj-trans\">南方小学6年级的全体同学们：</p><p class=\"moj-trans\">感谢你们在上周五来到我家。</p><p class=\"moj-trans\">我听说，南方小学正组织学生，拜访75岁以上的独居老人，跟他们聊聊天，打扫一下卫生，这个活动已经持续5年了。自从收到通知信以来，我整整一个月都在期待着你们到来。</p><p class=\"moj-trans\">我家里很少有年轻人来。所以，我有点担心大家会不会吃我准备的零食和料理。但是大家都很高兴，吃了很多。</p><p class=\"moj-trans\">我听说了很多高兴的事。最近我几乎都听不到这样的事了。随后，大家帮我打扫了房子。高处的窗户一直都很脏，山下他们站到椅子上帮我做了清洁，窗户也因此明亮了许多。</p><p class=\"moj-trans\">我有一个女儿，她有两个儿子，但他们现在住在国外，所以不常见到。你们走的时候我差点哭了，非常抱歉。但我其实真的很开心。</p><p class=\"moj-trans\">欢迎你们改天再来。</p><p class=\"moj-trans\">2013年10月23日</p><p class=\"moj-trans\">秋山静子</p>"
+      ],
+      "sourceQuestionNumber": 32,
+      "sourceId": 168819930971514
+    },
+    {
+      "id": "imported:201312:N4:3:156406829282731:33",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "秋山さんがこの手紙で一番言いたいことは何ですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これは秋山さんが南小学校の子どもたちに書いた手紙です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">南小学校6年のみなさんへ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　先週の金曜日は家に来てくれて、ありがとうございました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\"><u></u>　南小学校では、75歳以上の人が一人で住んでいる家を訪ねて、話をしたり、掃除をしたりすることを、もう5年も続けているそうですね。私は、①<u>お知らせのお手紙</u>をもらってから、みなさんが来るのを一か月間ずっと楽しみにしていました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私の家には、若い人たちが来ることがあまりありません。ですから、用意したお菓子や料理を、みなさんが食べてくれるかどうか、ちょっと②<u>心配でした</u>。でも、喜んでたくさん食べてくれましたね。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　楽しい話もいろいろ聞けました。最近はほとんどありませんでした。それから、掃除もしてくれました。高い所の窓は、汚れたままになっていたのですが、山下さんたちがいすに上がってきれいにしてくれたので、とても明るくなりました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私には娘がいて、娘には男の子が二人いますが、今は外国に住んでいるので、あまり会えません。みなさんが帰るときは、泣きそうになってしまってごめんなさいね。でも、本当に③<u>うれしかったのです</u>。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　また、いつか遊びに来てください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">２０１３年10月23日</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">秋山静子</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "みんなが帰るとき、泣きそうになってしまってごめんなさい。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "家族が近くにいないので、ぜひまた手伝いに来てください。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ぜひ一度、みんなで私の家へ遊びに来てみてください。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "家に来てくれて、本当にありがとうございました。"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4\n解析：秋山最想通过这封信表达什么？\n4关键句是文章的第一句“先週の金曜日は家に来てくれて、ありがとうございました。”秋山写这封信主要是为了表达自己的感谢之情。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">这是秋山先生写给南方小学的孩子们的信。</p><p class=\"moj-trans\">南方小学6年级的全体同学们：</p><p class=\"moj-trans\">感谢你们在上周五来到我家。</p><p class=\"moj-trans\">我听说，南方小学正组织学生，拜访75岁以上的独居老人，跟他们聊聊天，打扫一下卫生，这个活动已经持续5年了。自从收到通知信以来，我整整一个月都在期待着你们到来。</p><p class=\"moj-trans\">我家里很少有年轻人来。所以，我有点担心大家会不会吃我准备的零食和料理。但是大家都很高兴，吃了很多。</p><p class=\"moj-trans\">我听说了很多高兴的事。最近我几乎都听不到这样的事了。随后，大家帮我打扫了房子。高处的窗户一直都很脏，山下他们站到椅子上帮我做了清洁，窗户也因此明亮了许多。</p><p class=\"moj-trans\">我有一个女儿，她有两个儿子，但他们现在住在国外，所以不常见到。你们走的时候我差点哭了，非常抱歉。但我其实真的很开心。</p><p class=\"moj-trans\">欢迎你们改天再来。</p><p class=\"moj-trans\">2013年10月23日</p><p class=\"moj-trans\">秋山静子</p>"
+      ],
+      "sourceQuestionNumber": 33,
+      "sourceId": 156406829282731
+    },
+    {
+      "id": "imported:201312:N4:3:107809503005395:34",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "マイさんは今週の金曜日に、山の森ホテルに一人で泊まろうと思います。インターネットでシングルの部屋を予約したら、いくらですか。",
+      "instruction": "問題6 次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "8000円"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "8500円"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "10000円"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "10500円"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解：3\n解析：麻衣本周五想一个人在山之森酒店住，如果在网上预约单人间，需要付多少钱？\n3根据题干可知，她要进行网上预约，对应第一个表格可知，周五的单人房房价为1万日元。"
+      ],
+      "sourceQuestionNumber": 34,
+      "sourceId": 107809503005395,
+      "media": {
+        "images": [
+          "pic/420131234.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201312:N4:3:217029097068860:35",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "山の森ホテルに泊まる人が、お金を払わないでできることは、どれですか。",
+      "instruction": "問題6 次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "ツインの部屋でもう一つベッドを借りること"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ホテルの食堂で朝ご飯を食べること"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ホテルでパソコンを借りること"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ホテルのプールで泳ぐこと"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4\n解析：下列选项中，住在山之森酒店的人能免费享受哪一项？\n4关键句是“全部の部屋で、インターネットをただで利用できます。”和“ホテルにはプールがあります。ホテルに泊まっている人は、ただで利用できます。”住在酒店里的人能免费享受的只有网络和泳池。"
+      ],
+      "sourceQuestionNumber": 35,
+      "sourceId": 217029097068860,
+      "media": {
+        "images": [
+          "pic/420131234.jpg"
+        ]
+      }
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "d868f6f89bc60d44fa6aa257695adce646662ac87977650de0ab8f06e28c3044",
+    "examId": "QwZHBEBawd",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:201312:N4:3:179295860705569:26",
+        "objectId": "CTAp34Vd52",
+        "identity": "201312N4010310061*26",
+        "globalQuestionNumber": 61,
+        "sectionId": "4AME9dOh7i",
+        "questionType": 31,
+        "parentObjectId": "D1LAK7EQWl",
+        "originalInstruction": "つぎの（１）から（ 3 ）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:3:13400914242846:27",
+        "objectId": "12CYnx4yVm",
+        "identity": "201312N4010310062*27",
+        "globalQuestionNumber": 62,
+        "sectionId": "4AME9dOh7i",
+        "questionType": 31,
+        "parentObjectId": "gc2oxHK01c",
+        "originalInstruction": "つぎの（１）から（ 3 ）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:3:141869102324518:28",
+        "objectId": "tZdVR0Iy4f",
+        "identity": "201312N4010310063*28",
+        "globalQuestionNumber": 63,
+        "sectionId": "4AME9dOh7i",
+        "questionType": 31,
+        "parentObjectId": "gc2oxHK01c",
+        "originalInstruction": "つぎの（１）から（ 3 ）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:3:169082261550955:29",
+        "objectId": "NDAn7cxB0e",
+        "identity": "201312N4010310064*29",
+        "globalQuestionNumber": 64,
+        "sectionId": "4AME9dOh7i",
+        "questionType": 31,
+        "parentObjectId": "a5NzRrHGnF",
+        "originalInstruction": "つぎの（１）から（ 3 ）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:3:122208173382827:30",
+        "objectId": "AEzD50Th0J",
+        "identity": "201312N4010311065*30",
+        "globalQuestionNumber": 65,
+        "sectionId": "eDlkY2gPCk",
+        "questionType": 32,
+        "parentObjectId": "fzFQsLa4tU",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:3:169935752279147:31",
+        "objectId": "LfoYp0M9cb",
+        "identity": "201312N4010311066*31",
+        "globalQuestionNumber": 66,
+        "sectionId": "eDlkY2gPCk",
+        "questionType": 32,
+        "parentObjectId": "fzFQsLa4tU",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:3:168819930971514:32",
+        "objectId": "KmAnuo72Fy",
+        "identity": "201312N4010311067*32",
+        "globalQuestionNumber": 67,
+        "sectionId": "eDlkY2gPCk",
+        "questionType": 32,
+        "parentObjectId": "fzFQsLa4tU",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:3:156406829282731:33",
+        "objectId": "8lBU0LQ1CN",
+        "identity": "201312N4010311068*33",
+        "globalQuestionNumber": 68,
+        "sectionId": "eDlkY2gPCk",
+        "questionType": 32,
+        "parentObjectId": "fzFQsLa4tU",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201312:N4:3:107809503005395:34",
+        "objectId": "l8psJss1eK",
+        "identity": "201312N4010315069*34",
+        "globalQuestionNumber": 69,
+        "sectionId": "OokWHFpXxl",
+        "questionType": 36,
+        "parentObjectId": "TO9JdH4ypj",
+        "originalInstruction": "次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+        "images": {
+          "passage": "mojitest/exams/picture/9a3b8620-7a69-4c5d-a9bd-9e28a839fae6.png",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/420131234.jpg",
+          "question": ""
+        }
+      },
+      {
+        "id": "imported:201312:N4:3:217029097068860:35",
+        "objectId": "T5yYqpSpbQ",
+        "identity": "201312N4010315070*35",
+        "globalQuestionNumber": 70,
+        "sectionId": "OokWHFpXxl",
+        "questionType": 36,
+        "parentObjectId": "TO9JdH4ypj",
+        "originalInstruction": "次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+        "images": {
+          "passage": "mojitest/exams/picture/9a3b8620-7a69-4c5d-a9bd-9e28a839fae6.png",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/420131234.jpg",
+          "question": ""
+        }
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 15,
+    "containers": 5
+  }
+}

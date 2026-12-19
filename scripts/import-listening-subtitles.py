@@ -168,7 +168,8 @@ def main():
     updates = {path.name: path for path in args.paper}
     check(len(updates) == len(args.paper), "Duplicate paper update")
     banks = {}
-    for path in sorted((DATA / "imported-bank/questions").glob("*-4.json")):
+    # N4/N5 timestamps come from the separate bilingual exam exports.
+    for path in sorted((DATA / "imported-bank/questions").glob("*-N[1-3]-4.json")):
         bank = json.loads(path.read_text(encoding="utf-8"))
         if bank["questions"]:
             banks[bank["period"] + bank["level"].lower()] = bank["questions"]
@@ -176,7 +177,7 @@ def main():
     with ZipFile(args.archive) as archive:
         for item in archive.infolist():
             name = Path(item.filename).name
-            if not re.fullmatch(r"\d{6}n[1-5]\.json", name):
+            if not re.fullmatch(r"\d{6}n[1-3]\.json", name):
                 continue
             paper = name[:-5]
             check(paper in banks and paper not in index and item.file_size < 5_000_000, name)
@@ -190,8 +191,11 @@ def main():
                 outputs[OUTPUT / name] = content
     check(not updates, f"Unknown paper updates: {list(updates)}")
     check(banks.keys() == index.keys(), f"Missing papers: {banks.keys() - index.keys()}")
-    outputs[DATA / "listening-subtitle-index.json"] = "{\n" + ",\n".join(
-        f'  "{paper}": {compact(index[paper])}' for paper in sorted(index)) + "\n}\n"
+    index_file = DATA / "listening-subtitle-index.json"
+    saved = json.loads(index_file.read_text(encoding="utf-8")) if index_file.exists() else {}
+    catalog = {**{k: v for k, v in saved.items() if k.endswith(("n4", "n5"))}, **index}
+    outputs[index_file] = "{\n" + ",\n".join(
+        f'  "{paper}": {compact(catalog[paper])}' for paper in sorted(catalog)) + "\n}\n"
     for path, content in outputs.items():
         path.write_text(content, encoding="utf-8")
     print(f"{len(index)} papers, {sum(len(v) for p in index.values() for v in p.values())} questions, "

@@ -1,0 +1,1163 @@
+{
+  "version": 1,
+  "sourceFile": "N4_2018年7月_yxeDN6rPmR.json",
+  "period": "201807",
+  "level": "N4",
+  "type": "grammar",
+  "questions": [
+    {
+      "id": "imported:201807:N4:2:119714756134208:1",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "きのうの　しゅくだいは　少なかったので、（　）終わりました。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "20分"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "20分しか"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "20分で"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "20分を"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3  解析:句意：昨天作业很少，所以只用了20分钟就做完了\n考察で表示时间范围的用法"
+      ],
+      "sourceQuestionNumber": 1,
+      "sourceId": 119714756134208
+    },
+    {
+      "id": "imported:201807:N4:2:154106338174628:2",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "この　ロボットは　人（　）会話することが　できます。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "や"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "を"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "へ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "と"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4  解析:句意：这台机器人可以和人进行对话。\n考察と表示一起做某动作的对象的用法，意为“和”"
+      ],
+      "sourceQuestionNumber": 2,
+      "sourceId": 154106338174628
+    },
+    {
+      "id": "imported:201807:N4:2:59684500404396:3",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "弟は　小さいとき　よく　けがを　して、両親（　）心配させました。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "で"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "を"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "の"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "や"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2   解析:句意：我弟弟小时候经常受伤，让父母很担心。\n考察使役态的用法，让父母感到担心，需要用を提示使役对象"
+      ],
+      "sourceQuestionNumber": 3,
+      "sourceId": 59684500404396
+    },
+    {
+      "id": "imported:201807:N4:2:5609352397955:4",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "ホテルの　朝ご飯の　パンが　とても　おいしかったので、八つ（　）食べました。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "も"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "に"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "が"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "で"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1  解析:句意：酒店早餐中的面包非常好吃，所以我足足吃了八个。\n考察も表示数量多、程度高的用法，强调自己因为好吃吃了8个。"
+      ],
+      "sourceQuestionNumber": 4,
+      "sourceId": 5609352397955
+    },
+    {
+      "id": "imported:201807:N4:2:130130015120020:5",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "この　日本語の　じしょは、150年前に　外国人（　）作られました。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "から"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "を"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "について"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "によって"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "译文：这本日语辞典是一位外国人在150年前编写的。\n解析：该题考察によって表示“由......，根据......”的用法，说明外国人是书的作者。"
+      ],
+      "sourceQuestionNumber": 5,
+      "sourceId": 130130015120020
+    },
+    {
+      "id": "imported:201807:N4:2:278692811210955:6",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "A市の運動場は（　）使えますが、予約がひつようです。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "だれでも"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "だれを"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "だれに"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "だれが"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1   解析:句意：任何人都能使用A市的运动场，但需要提前预约。\n考察でも在肯定句中前接疑问词，表示全面肯定的用法。"
+      ],
+      "sourceQuestionNumber": 6,
+      "sourceId": 278692811210955
+    },
+    {
+      "id": "imported:201807:N4:2:261377169835478:7",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "前田「リーさん、いつも（　）国の　かぞくに　れんらくしますか。」\n　　リー「メールを　書くことが　多いです。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "どのぐらい"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "どの"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "どうやって"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "どういう"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3   解析:句意：前田：“小李，你一般怎样和国内的家人联系？”\n小李：“多数时候靠写邮件联系。”\n1どのぐらい：多少\n2どの：哪个\n3どうやって：怎样\n4どういう：什么样的"
+      ],
+      "sourceQuestionNumber": 7,
+      "sourceId": 261377169835478
+    },
+    {
+      "id": "imported:201807:N4:2:57135510030966:8",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "娘は　先月　高校を　卒業しました。（　）大学の　入学式です。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "だんだん"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "あまり"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "だいたい"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "もうすぐ"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4   解析:句意：我女儿上个月从高中毕业了，马上就要迎来大学的开学典礼\n1だんだん：渐渐\n2あまり：（不）太\n3だいたい：大体，大略\n4もうすぐ：立刻，马上"
+      ],
+      "sourceQuestionNumber": 8,
+      "sourceId": 57135510030966
+    },
+    {
+      "id": "imported:201807:N4:2:225952942039646:9",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "今朝は　駅に　行く　バスが（　）来なかったので、タクシーで　行きました。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "やっと"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "なかなか"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "きっと"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "いつか"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2   解析:句意：今早，去车站的公交一直不来，所以我坐出租车过去了。\n1やっと：终于\n2なかなか：怎么也（不）\n3きっと：一定\n4いつか：早晚，迟早"
+      ],
+      "sourceQuestionNumber": 9,
+      "sourceId": 225952942039646
+    },
+    {
+      "id": "imported:201807:N4:2:147218199368679:10",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "山下「南さん、あしたか　あさって、カラオケに　行かない？」\n　　南「あ、いいね。あしたは　都合が　悪いけど、あさって（　）だいじょうぶだよ。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "なのに"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "だから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "でも"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "なら"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4   解析:句意：山下：“小南，明天或者后天我们去卡啦OK怎么样？”\n小南：“好啊。不过我明天没空，后天没问题。”\n1なのに：表示转折\n2だから：因此，所以\n3でも：但是\n4なら：…的话"
+      ],
+      "sourceQuestionNumber": 10,
+      "sourceId": 147218199368679
+    },
+    {
+      "id": "imported:201807:N4:2:131130277641003:11",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "私は（　）間、　スーパーで　アルバイトを　して　いました。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "夏休みに"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "夏休みで"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "夏休みの"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "夏休み"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3  解析:句意：我暑假期间一直在超市打工。\n考察句型~間表示持续某种动作】状态的期间的用法，前接名词时需在名词后加の再接間。"
+      ],
+      "sourceQuestionNumber": 11,
+      "sourceId": 131130277641003
+    },
+    {
+      "id": "imported:201807:N4:2:215036156455391:12",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "先週　庭の　木の　えだを　切りました。ぜんぶ（　）2時間　かかりました。",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "切ったり"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "切るのに"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "切りに"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "切るか　どうか"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2   解析:句意：我上周给院子里的树剪了枝，总共花了2个小时。\n考察句型~のに表示目的的用法，意为“为了...，用于...”，前接动词的基本形。"
+      ],
+      "sourceQuestionNumber": 12,
+      "sourceId": 215036156455391
+    },
+    {
+      "id": "imported:201807:N4:2:196257673189725:13",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "木村「山田さん、あしたの　午後、サッカーの　練習に　行きますか。」\n　　山田「ええ、行きます。でも、午前中に　用事が　あるので、（　）。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "遅れないで　ください"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "遅れないほうが　いいです"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "遅れるかもしれません"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "遅れては　いけません"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3  解析:句意：木村：”山田先生，明天下午要去练练足球吗？ ”\n山田：“好啊。但是我上午有事，可能会迟到。”\n考察句型~かもしれない表示说话人的推测的用法，意为“也许，可能”。"
+      ],
+      "sourceQuestionNumber": 13,
+      "sourceId": 196257673189725
+    },
+    {
+      "id": "imported:201807:N4:2:9892512570038:14",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "（食堂で）\n森「空いて　いる　席が　ありませんね。」\n田中「ええ。あ、でも、あそこの　席が（　）よ。」\n森「本当ですね。空くまで、少し　待ちましょう。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "空きそうです"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "空きました"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "空いて　います"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "空いたようです"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1  解析:句意：小森：“没有空位啊。”\n田中：“嗯。啊，不过那边的位子好像马上要空出来了。”\n小森：“真的呢。那我们在空出来之前稍微等一下吧。”\n根据小森的前后两句话，可推测田中想表达可能马上就会有空位了。\n考察句型~そうだ表示说话人根据自己的所见所闻做出的一种判断的用法，意为“好像，似乎”。"
+      ],
+      "sourceQuestionNumber": 14,
+      "sourceId": 9892512570038
+    },
+    {
+      "id": "imported:201807:N4:2:230935639758159:15",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "（会議室で）\n林「上田さん、会議の　じゅんびは　終わりましたか。てつだいましょうか。」\n上田「ありがとうございます。じゃあ、いすが　1つ　足りないので、となりの　会議室から（　）。」\n林「はい、わかりました。」",
+      "instruction": "問題1 （　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "持って　こなくても　いいですか"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "持って　きて　もらえ　ますか"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "持って　こないと　いけませんか"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "持って　きて　いませんか"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2  解析:句意：（会议室中）\n小林：“上田，会议的准备工作完成了吗？需要我帮忙吗？”\n上田：“谢谢，还缺一把椅子，能帮我去隔壁会议室拿一把过来吗？”\n小林：“好的，我知道了。”\n1なくてもいいですか：不..也可以吗？\n2てもらえますか：能（帮我）...吗？\n3ないといけませんか：必须要...吗？\n4ていませんか：没有...吗？"
+      ],
+      "sourceQuestionNumber": 15,
+      "sourceId": 230935639758159
+    },
+    {
+      "id": "imported:201807:N4:2:138892940919527:16",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "先月まで　花屋が　あった__ 　__ 　<u>★</u> 　__　、おいしいです。",
+      "instruction": "問題2 ★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "できた"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "りんごの　ケーキが"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "きっさてんは"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "場所に"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3   　　排序：4-1-3-2\n解析:正确语序：先月まで　花屋が　あった　場所に　できた　きっさてんは　りんごの　ケーキが、おいしいです。\n（上个月还是花店的地方建起了一家咖啡厅，那里的苹果蛋糕很好吃。）\n在句中，は提示句子主题，が提示句子主语"
+      ],
+      "sourceQuestionNumber": 16,
+      "sourceId": 138892940919527
+    },
+    {
+      "id": "imported:201807:N4:2:248671448590388:17",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "きのうの　夜　家に　帰ってから、かぎを__ 　__ 　<u>★</u> 　__　覚えて　いません。",
+      "instruction": "問題2 ★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "どこ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "置いた"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "に"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "か"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2　　排序：1-3-2-4\n解析:正确语序：きのうの　夜　家に　帰ってから、かぎを　どこ　に　置いた　か　覚えて　いません。\n（我忘了昨天晚上回家后，把钥匙放在哪儿了。）\n〜か　接在表示疑问的小短句后引起对提及内容的陈述，表示不确定的内容"
+      ],
+      "sourceQuestionNumber": 17,
+      "sourceId": 248671448590388
+    },
+    {
+      "id": "imported:201807:N4:2:143593542774518:18",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "私は　ピアノを__ 　__ 　<u>★</u> 　__　時間が　ありません。",
+      "instruction": "問題2 ★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "ひくのが"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ひく"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "最近　いそがしくて"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "好きですが"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3   　　排序：1-4-3-2\n解析:正确语序：私は　ピアノを　ひくのが　好きですが　最近　いそがしくて　ひく　時間が　ありません。\n（我喜欢弹钢琴，但最近太忙了没时间弹。）\n此处が表示转折，意为“但是，然而”"
+      ],
+      "sourceQuestionNumber": 18,
+      "sourceId": 143593542774518
+    },
+    {
+      "id": "imported:201807:N4:2:66653682448928:19",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "私は　20さいの　たんじょうびに　そふが__ 　__ 　<u>★</u>　 __　います。",
+      "instruction": "問題2 ★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "大切に"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "くれた"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "使って"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "カメラを"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1　　排序：2-4-1-3\n解析:正确语序：私は　20さいの　たんじょうびに　そふが　くれた　カメラを　大切に　使って　います。（祖父在我20岁生日时送我的那台相机，我一直小心翼翼地在使用。）\n〜た动词的连体形可修饰名词，常见的有四种形式，即动词基本形，动词た形，动词ている和动词ていた"
+      ],
+      "sourceQuestionNumber": 19,
+      "sourceId": 66653682448928
+    },
+    {
+      "id": "imported:201807:N4:2:99160673676079:20",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "林「来週、野球の　試合を　見に　行こうと　思って　いるんですが、リーさんも　いっしょに　どうですか。」\n　　リー「えっ、野球の　試合ですか。いいですね。__ 　__ 　<u>★</u>　 __です。」",
+      "instruction": "問題2 ★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "ぜひ　行きたい"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ことが　ない"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "見に行った"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ので"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4　　排序：3-2-4-1\n解析:正确语序：えっ、野球の　試合ですか。いいですね。見に行った　ことが　ないので　ぜひ　行きたいです。（啊，棒球赛么，好啊。我还没去看过，所以我真的想去看看。）\n～ので 表示原因，意为“因为...”"
+      ],
+      "sourceQuestionNumber": 20,
+      "sourceId": 99160673676079
+    },
+    {
+      "id": "imported:201807:N4:2:6571325954086:21",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 21 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">下の文章は、留学生の作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">水泳</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">チンメイキ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私のしゅみは水泳です。毎週プールで泳いでいます。（21）、半年前では泳ぐことができませんでした。日本に来る前に　住んでいた所には海もなかったのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　半年前、夏休みに日本人のともだちと海行きました。ともだちは遠くまで泳いでいきました。けれども、私（22）泳げませんでした。ともだちがかっこよかったので、私も泳いでみたいと思いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　次の週から町のプールで泳ぐ練習を始めました。水泳の上手なともだちに泳ぎ方を（23）。難しかったですが、毎週ともだちと練習しました。それで少しずつ（24）。今は一人で練習しています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　泳ぐのはとても楽しいです。次に海に行くまでにたくさん（25）。</p>",
+      "instruction": "問題3 ２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "しかし"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "だから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "たとえば"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "それに"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解：1 解析：前文提到作者很喜欢游泳，每周都会去泳池游泳，后文却提到半年前自己还不会游泳，前后存在转折关系。\n１しかし：但是，然而\n２だから：因此，所以\n３たとえば：例如\n４それに：并且",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">下面的文章是留学生的作文。</p><p class=\"moj-trans\">游泳</p><p class=\"moj-trans\">陈明基</p><p class=\"moj-trans\">我的爱好是游泳，每周都会去游泳池。然而半年前，我却还不会游泳。来日本之前，我居住的地方连海都没有。</p><p class=\"moj-trans\">半年前的暑假，我和日本的朋友一起去了海边。当时朋友游到了很远的地方，我却不会游泳。我觉得朋友简直太厉害了，所以也想游游看了。</p><p class=\"moj-trans\">一周后，我开始在城市里的游泳池练习游泳，请擅长游泳的朋友教了我怎么游。虽然很难，但我每周都会和朋友一起去练习。渐渐地，我会游了。现在我是一个人练习。</p><p class=\"moj-trans\">游泳非常开心。我打算下次去海边之前好好练习。</p>"
+      ],
+      "sourceQuestionNumber": 21,
+      "sourceId": 6571325954086
+    },
+    {
+      "id": "imported:201807:N4:2:250792732464024:22",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 22 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">下の文章は、留学生の作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">水泳</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">チンメイキ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私のしゅみは水泳です。毎週プールで泳いでいます。（21）、半年前では泳ぐことができませんでした。日本に来る前に　住んでいた所には海もなかったのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　半年前、夏休みに日本人のともだちと海行きました。ともだちは遠くまで泳いでいきました。けれども、私（22）泳げませんでした。ともだちがかっこよかったので、私も泳いでみたいと思いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　次の週から町のプールで泳ぐ練習を始めました。水泳の上手なともだちに泳ぎ方を（23）。難しかったですが、毎週ともだちと練習しました。それで少しずつ（24）。今は一人で練習しています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　泳ぐのはとても楽しいです。次に海に行くまでにたくさん（25）。</p>",
+      "instruction": "問題3 ２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "なら"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "は"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "より"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "でも"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2 解析：朋友会游泳，而“我”不会，前后形成对比，用は提示，强调这种对比。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">下面的文章是留学生的作文。</p><p class=\"moj-trans\">游泳</p><p class=\"moj-trans\">陈明基</p><p class=\"moj-trans\">我的爱好是游泳，每周都会去游泳池。然而半年前，我却还不会游泳。来日本之前，我居住的地方连海都没有。</p><p class=\"moj-trans\">半年前的暑假，我和日本的朋友一起去了海边。当时朋友游到了很远的地方，我却不会游泳。我觉得朋友简直太厉害了，所以也想游游看了。</p><p class=\"moj-trans\">一周后，我开始在城市里的游泳池练习游泳，请擅长游泳的朋友教了我怎么游。虽然很难，但我每周都会和朋友一起去练习。渐渐地，我会游了。现在我是一个人练习。</p><p class=\"moj-trans\">游泳非常开心。我打算下次去海边之前好好练习。</p>"
+      ],
+      "sourceQuestionNumber": 22,
+      "sourceId": 250792732464024
+    },
+    {
+      "id": "imported:201807:N4:2:256060604134368:23",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 23 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">下の文章は、留学生の作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">水泳</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">チンメイキ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私のしゅみは水泳です。毎週プールで泳いでいます。（21）、半年前では泳ぐことができませんでした。日本に来る前に　住んでいた所には海もなかったのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　半年前、夏休みに日本人のともだちと海行きました。ともだちは遠くまで泳いでいきました。けれども、私（22）泳げませんでした。ともだちがかっこよかったので、私も泳いでみたいと思いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　次の週から町のプールで泳ぐ練習を始めました。水泳の上手なともだちに泳ぎ方を（23）。難しかったですが、毎週ともだちと練習しました。それで少しずつ（24）。今は一人で練習しています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　泳ぐのはとても楽しいです。次に海に行くまでにたくさん（25）。</p>",
+      "instruction": "問題3 ２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "教えて　いました"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "教えて　くれました"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "教えて　あげました"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "教えて　もらいました"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "59.正解：4  解析：朋友教“我”游泳，我是获得帮助的一方，此处に前接的是授予者，可知此处需用表示我（方）从他人处得到某事物的“もらう”。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">下面的文章是留学生的作文。</p><p class=\"moj-trans\">游泳</p><p class=\"moj-trans\">陈明基</p><p class=\"moj-trans\">我的爱好是游泳，每周都会去游泳池。然而半年前，我却还不会游泳。来日本之前，我居住的地方连海都没有。</p><p class=\"moj-trans\">半年前的暑假，我和日本的朋友一起去了海边。当时朋友游到了很远的地方，我却不会游泳。我觉得朋友简直太厉害了，所以也想游游看了。</p><p class=\"moj-trans\">一周后，我开始在城市里的游泳池练习游泳，请擅长游泳的朋友教了我怎么游。虽然很难，但我每周都会和朋友一起去练习。渐渐地，我会游了。现在我是一个人练习。</p><p class=\"moj-trans\">游泳非常开心。我打算下次去海边之前好好练习。</p>"
+      ],
+      "sourceQuestionNumber": 23,
+      "sourceId": 256060604134368
+    },
+    {
+      "id": "imported:201807:N4:2:54096279665912:24",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 24 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">下の文章は、留学生の作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">水泳</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">チンメイキ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私のしゅみは水泳です。毎週プールで泳いでいます。（21）、半年前では泳ぐことができませんでした。日本に来る前に　住んでいた所には海もなかったのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　半年前、夏休みに日本人のともだちと海行きました。ともだちは遠くまで泳いでいきました。けれども、私（22）泳げませんでした。ともだちがかっこよかったので、私も泳いでみたいと思いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　次の週から町のプールで泳ぐ練習を始めました。水泳の上手なともだちに泳ぎ方を（23）。難しかったですが、毎週ともだちと練習しました。それで少しずつ（24）。今は一人で練習しています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　泳ぐのはとても楽しいです。次に海に行くまでにたくさん（25）。</p>",
+      "instruction": "問題3 ２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "泳いで　おきました"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "泳いで　しまいました"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "泳げる　ことに　なりました"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "泳げる　ように　なりました"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4  解析：“我”通过不断练习学会了游泳，此处表示“会游泳”需用动词的能动态，“泳げる”。动词可能形+ようになる能表现出作者从不会游泳到会游泳的变化；而ことになる只表示事情变成某种状态，前接动词基本形。此处选用前者。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">下面的文章是留学生的作文。</p><p class=\"moj-trans\">游泳</p><p class=\"moj-trans\">陈明基</p><p class=\"moj-trans\">我的爱好是游泳，每周都会去游泳池。然而半年前，我却还不会游泳。来日本之前，我居住的地方连海都没有。</p><p class=\"moj-trans\">半年前的暑假，我和日本的朋友一起去了海边。当时朋友游到了很远的地方，我却不会游泳。我觉得朋友简直太厉害了，所以也想游游看了。</p><p class=\"moj-trans\">一周后，我开始在城市里的游泳池练习游泳，请擅长游泳的朋友教了我怎么游。虽然很难，但我每周都会和朋友一起去练习。渐渐地，我会游了。现在我是一个人练习。</p><p class=\"moj-trans\">游泳非常开心。我打算下次去海边之前好好练习。</p>"
+      ],
+      "sourceQuestionNumber": 24,
+      "sourceId": 54096279665912
+    },
+    {
+      "id": "imported:201807:N4:2:118094094012783:25",
+      "level": "N4",
+      "category": "语法",
+      "prompt": "请选择第 25 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">下の文章は、留学生の作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">水泳</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">チンメイキ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私のしゅみは水泳です。毎週プールで泳いでいます。（21）、半年前では泳ぐことができませんでした。日本に来る前に　住んでいた所には海もなかったのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　半年前、夏休みに日本人のともだちと海行きました。ともだちは遠くまで泳いでいきました。けれども、私（22）泳げませんでした。ともだちがかっこよかったので、私も泳いでみたいと思いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　次の週から町のプールで泳ぐ練習を始めました。水泳の上手なともだちに泳ぎ方を（23）。難しかったですが、毎週ともだちと練習しました。それで少しずつ（24）。今は一人で練習しています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　泳ぐのはとても楽しいです。次に海に行くまでにたくさん（25）。</p>",
+      "instruction": "問題3 ２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "練習したいです"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "練習するためです"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "練習したようです"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "練習するそうです"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解：1  解析：作者十分喜欢游泳，决心在下次去海边玩之前勤加练习，此处用“たい”表示个人的意志、想法。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">下面的文章是留学生的作文。</p><p class=\"moj-trans\">游泳</p><p class=\"moj-trans\">陈明基</p><p class=\"moj-trans\">我的爱好是游泳，每周都会去游泳池。然而半年前，我却还不会游泳。来日本之前，我居住的地方连海都没有。</p><p class=\"moj-trans\">半年前的暑假，我和日本的朋友一起去了海边。当时朋友游到了很远的地方，我却不会游泳。我觉得朋友简直太厉害了，所以也想游游看了。</p><p class=\"moj-trans\">一周后，我开始在城市里的游泳池练习游泳，请擅长游泳的朋友教了我怎么游。虽然很难，但我每周都会和朋友一起去练习。渐渐地，我会游了。现在我是一个人练习。</p><p class=\"moj-trans\">游泳非常开心。我打算下次去海边之前好好练习。</p>"
+      ],
+      "sourceQuestionNumber": 25,
+      "sourceId": 118094094012783
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "d07bd55597eb35b9f0ecc9f7bef2b90b4bea4fc25f9812d5b5a753506fc6ded9",
+    "examId": "yxeDN6rPmR",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:201807:N4:2:119714756134208:1",
+        "objectId": "N0v9S6aujW",
+        "identity": "201807N4010207036*01",
+        "globalQuestionNumber": 36,
+        "sectionId": "kvDN4e1h7h",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:154106338174628:2",
+        "objectId": "yTRRATtEGv",
+        "identity": "201807N4010207037*02",
+        "globalQuestionNumber": 37,
+        "sectionId": "kvDN4e1h7h",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:59684500404396:3",
+        "objectId": "wJ0Bxua4tu",
+        "identity": "201807N4010207038*03",
+        "globalQuestionNumber": 38,
+        "sectionId": "kvDN4e1h7h",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:5609352397955:4",
+        "objectId": "ZAYmtScFtC",
+        "identity": "201807N4010207039*04",
+        "globalQuestionNumber": 39,
+        "sectionId": "kvDN4e1h7h",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:130130015120020:5",
+        "objectId": "CjFiGBHRan",
+        "identity": "201807N4010207040*05",
+        "globalQuestionNumber": 40,
+        "sectionId": "kvDN4e1h7h",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:278692811210955:6",
+        "objectId": "DFNa8FPmm7",
+        "identity": "201807N4010207041*06",
+        "globalQuestionNumber": 41,
+        "sectionId": "kvDN4e1h7h",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:261377169835478:7",
+        "objectId": "pjtYykC75K",
+        "identity": "201807N4010207042*07",
+        "globalQuestionNumber": 42,
+        "sectionId": "kvDN4e1h7h",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:57135510030966:8",
+        "objectId": "S25Em3cQDd",
+        "identity": "201807N4010207043*08",
+        "globalQuestionNumber": 43,
+        "sectionId": "kvDN4e1h7h",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:225952942039646:9",
+        "objectId": "hTujcQ4Ecz",
+        "identity": "201807N4010207044*09",
+        "globalQuestionNumber": 44,
+        "sectionId": "kvDN4e1h7h",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:147218199368679:10",
+        "objectId": "b6YPGKsrKc",
+        "identity": "201807N4010207045*10",
+        "globalQuestionNumber": 45,
+        "sectionId": "kvDN4e1h7h",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:131130277641003:11",
+        "objectId": "KJCGdXMAdn",
+        "identity": "201807N4010207046*11",
+        "globalQuestionNumber": 46,
+        "sectionId": "kvDN4e1h7h",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:215036156455391:12",
+        "objectId": "bGEij3kNHh",
+        "identity": "201807N4010207047*12",
+        "globalQuestionNumber": 47,
+        "sectionId": "kvDN4e1h7h",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:196257673189725:13",
+        "objectId": "hizNLUVYlT",
+        "identity": "201807N4010207048*13",
+        "globalQuestionNumber": 48,
+        "sectionId": "kvDN4e1h7h",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:9892512570038:14",
+        "objectId": "Y3veYtl3gS",
+        "identity": "201807N4010207049*14",
+        "globalQuestionNumber": 49,
+        "sectionId": "kvDN4e1h7h",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:230935639758159:15",
+        "objectId": "8GJ12xsiSF",
+        "identity": "201807N4010207050*15",
+        "globalQuestionNumber": 50,
+        "sectionId": "kvDN4e1h7h",
+        "questionType": 21,
+        "originalInstruction": "（　）に　何を　入れますか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:138892940919527:16",
+        "objectId": "63nb56UKqd",
+        "identity": "201807N4010208051*16",
+        "globalQuestionNumber": 51,
+        "sectionId": "Msa49A3PHR",
+        "questionType": 22,
+        "originalInstruction": "★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:248671448590388:17",
+        "objectId": "7yeSlVd9UN",
+        "identity": "201807N4010208052*17",
+        "globalQuestionNumber": 52,
+        "sectionId": "Msa49A3PHR",
+        "questionType": 22,
+        "originalInstruction": "★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:143593542774518:18",
+        "objectId": "4WDzhWFWTQ",
+        "identity": "201807N4010208053*18",
+        "globalQuestionNumber": 53,
+        "sectionId": "Msa49A3PHR",
+        "questionType": 22,
+        "originalInstruction": "★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:66653682448928:19",
+        "objectId": "DrQn0xufam",
+        "identity": "201807N4010208054*19",
+        "globalQuestionNumber": 54,
+        "sectionId": "Msa49A3PHR",
+        "questionType": 22,
+        "originalInstruction": "★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:99160673676079:20",
+        "objectId": "9hs7Y9wxjX",
+        "identity": "201807N4010208055*20",
+        "globalQuestionNumber": 55,
+        "sectionId": "Msa49A3PHR",
+        "questionType": 22,
+        "originalInstruction": "★　に　入る　ものは　どれですか。１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:6571325954086:21",
+        "objectId": "A6CFVjLF8H",
+        "identity": "201807N4010209056*21",
+        "globalQuestionNumber": 56,
+        "sectionId": "BdFDhcuiZc",
+        "questionType": 23,
+        "parentObjectId": "jAlnqadCfE",
+        "originalInstruction": "２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:250792732464024:22",
+        "objectId": "wolwb8dKrE",
+        "identity": "201807N4010209057*22",
+        "globalQuestionNumber": 57,
+        "sectionId": "BdFDhcuiZc",
+        "questionType": 23,
+        "parentObjectId": "jAlnqadCfE",
+        "originalInstruction": "２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:256060604134368:23",
+        "objectId": "DV3X1LrzK2",
+        "identity": "201807N4010209058*23",
+        "globalQuestionNumber": 58,
+        "sectionId": "BdFDhcuiZc",
+        "questionType": 23,
+        "parentObjectId": "jAlnqadCfE",
+        "originalInstruction": "２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:54096279665912:24",
+        "objectId": "wWmQMdSJmx",
+        "identity": "201807N4010209059*24",
+        "globalQuestionNumber": 59,
+        "sectionId": "BdFDhcuiZc",
+        "questionType": 23,
+        "parentObjectId": "jAlnqadCfE",
+        "originalInstruction": "２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201807:N4:2:118094094012783:25",
+        "objectId": "ofOeYLWEcc",
+        "identity": "201807N4010209060*25",
+        "globalQuestionNumber": 60,
+        "sectionId": "BdFDhcuiZc",
+        "questionType": 23,
+        "parentObjectId": "jAlnqadCfE",
+        "originalInstruction": "２１から２５に　何を　入れますか。文章の　意味を　考えて、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 26,
+    "containers": 1
+  }
+}

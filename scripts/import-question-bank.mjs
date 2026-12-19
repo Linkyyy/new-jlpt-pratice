@@ -34,6 +34,17 @@ const allIds = new Set();
 function text(value) { return typeof value === "string" ? value.trim() : ""; }
 function visibleText(value) { return text(value).replace(/<[^>]*>/g, "").replace(/&nbsp;|\s+/g, " ").trim(); }
 
+// Older N3 picture prompts and some printed choices omit the uploaded illustration key.
+function legacyListeningPicture(period, level, number, instruction, options) {
+  if (!number || !(level === "N3" && period <= "202312" || level === "N2" && period === "202412" && number === 73)) return "";
+  const directions = visibleText(instruction).normalize("NFKC").replaceAll(/\s/g, "");
+  const printedChoices = /用紙の/.test(directions) && !/用紙に何も印刷/.test(directions)
+    && options.length === 4 && options.every(option =>
+      /^(?:[1-4]|[アイウエオ・、]+|[A-F]と[A-F]|选项[1-4]\(以音频为准\))$/.test(visibleText(option.text).normalize("NFKC").replaceAll(/\s/g, "")));
+  if (!/[絵え]を見/.test(directions) && !printedChoices) return "";
+  return `pic/${level.slice(1)}${period}${number}.jpg`;
+}
+
 async function resolveMedia(reference, kind, remoteImage = false) {
   if (!reference) return null;
   if (kind === "audio") {
@@ -129,7 +140,15 @@ for (const name of (await fs.readdir(sourceDirectory)).sort()) {
     if (options.length < 2 || !options.some((option) => option.id === answer)) reasons.push("选项或答案不完整");
 
     const questionPictureReference = parent && text(row.picture) && text(row.picture) !== text(parent.picture) ? text(row.picture) : "";
-    const pictureReference = text(parent?.picture) || (questionPictureReference ? "" : text(row.picture));
+    let pictureReference = text(parent?.picture) || (questionPictureReference ? "" : text(row.picture));
+    // The two ski-course questions share the timetable. Image 74 belongs to listening.
+    if (id === "imported:202312:N3:3:6636:73" && pictureReference === "pic/320231274.jpg") pictureReference = "pic/320231272.jpg";
+    if (type === 4 && !pictureReference && !questionPictureReference) {
+      pictureReference = legacyListeningPicture(period, level, number, instruction, options);
+      if (pictureReference) {
+        for (const option of options) if (option.text === `选项 ${option.label}（以音频为准）`) option.text = option.label;
+      }
+    }
     const audioReference = text(row.audio) || text(parent?.audio);
     const image = await resolveMedia(pictureReference, "image", type === 3 || type === 4);
     const questionImage = await resolveMedia(questionPictureReference, "image", type === 3 || type === 4);

@@ -53,7 +53,7 @@ test("July subquestion pictures do not split the shared reading group or leak in
 test("every shared listening recording uses one drawer and inherits its question-card heading", async () => {
   const manifest = JSON.parse(await fs.readFile(new URL("../src/data/imported-bank/index.json", import.meta.url)));
   let shared = 0;
-  for (const group of manifest.groups.filter(group => group.type === "listening")) {
+  for (const group of manifest.groups.filter(group => group.type === "listening" && /^N[123]$/.test(group.level))) {
     const { questions } = JSON.parse(await fs.readFile(new URL(`../src/data/imported-bank/questions/${group.file}`, import.meta.url)));
     if (questions.length < 2) continue;
     const [first, second] = questions.slice(-2);
@@ -69,14 +69,14 @@ test("every shared listening recording uses one drawer and inherits its question
     assert.equal(article.usesArticleDrawer(first, [first, { ...second, media: { ...second.media, audio: "audio/other/1.mp3" } }]), false);
     assert.notEqual(article.articleGroupKey(first), article.articleGroupKey({ ...second, id: second.id.replace(/imported:\d+:/, "imported:199901:") }));
   }
-  assert.equal(shared, 57);
+  assert.equal(shared, 64);
 });
 
-test("all 168 previously excluded reading questions are available with original image mappings", async () => {
+test("all 168 legacy reading questions use their shared passage images", async () => {
   const manifest = JSON.parse(await fs.readFile(new URL("../src/data/imported-bank/index.json", import.meta.url)));
   let opened = 0;
   const images = new Set();
-  for (const group of manifest.groups.filter(group => group.type === "reading" && group.sourceFile.startsWith("time_"))) {
+  for (const group of manifest.groups.filter(group => group.type === "reading" && /^N[123]$/.test(group.level) && group.sourceFile.startsWith("time_"))) {
     const bank = JSON.parse(await fs.readFile(new URL(`../src/data/imported-bank/questions/${group.file}`, import.meta.url)));
     const pictures = bank.questions.filter(question => question.media?.images.some(image => image.startsWith("pic/")));
     if (!bank.questions.length) continue;
@@ -87,12 +87,15 @@ test("all 168 previously excluded reading questions are available with original 
     opened += pictures.length;
   }
   assert.equal(opened, 168);
-  assert.equal(images.size, 85);
-  const exception = JSON.parse(await fs.readFile(new URL("../src/data/imported-bank/questions/202312-N3-3.json", import.meta.url)));
-  assert.deepEqual(exception.questions.slice(-2).map(q => q.media.images[0]), ["pic/320231272.jpg", "pic/320231274.jpg"]);
+  assert.equal(images.size, 84);
+  const skiing = JSON.parse(await fs.readFile(new URL("../src/data/imported-bank/questions/202312-N3-3.json", import.meta.url)));
+  const [first, second] = skiing.questions.slice(-2);
+  assert.deepEqual(first.media.images, ["pic/320231272.jpg"]);
+  assert.deepEqual(second.media.images, first.media.images);
+  assert.equal(article.articleGroup(skiing.questions, first).length, 2);
 });
 
-test("reimport keeps shared reading images playable before upload without opening unrelated missing media", async () => {
+test("reimport preserves shared reading pictures, restores missing diagrams and rejects unsafe references", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "jlpt-image-import-"));
   try {
     for (const dir of ["scripts", "src/lib", "input"]) await fs.mkdir(path.join(root, dir), { recursive: true });
@@ -100,7 +103,20 @@ test("reimport keeps shared reading images playable before upload without openin
     const options = { option1: "first", option2: "second", answer: 1 };
     const rows = [{ id: 70, picture: "pic/220241270.jpg", bigTitle: "問題14", extending: [{ id: 70, questionId: 70, littleQuestion: "question one", picture: "pic/220241270-1.jpg", ...options }, { id: 71, questionId: 71, littleQuestion: "question two", ...options }] }];
     await fs.writeFile(path.join(root, "input/time_202412_level_n2_type_3.json"), JSON.stringify(rows));
-    await fs.writeFile(path.join(root, "input/time_202412_level_n2_type_4.json"), JSON.stringify([{ id: 1, questionId: 72, picture: "pic/listening.jpg", audio: "audio/202412n2/1.mp3", ...options }]));
+    await fs.writeFile(path.join(root, "input/time_202312_level_n3_type_3.json"), JSON.stringify([
+      { id: 6635, questionId: 72, littleQuestion: "普通コース", picture: "pic/320231272.jpg", ...options },
+      { id: 6636, questionId: 73, littleQuestion: "特別コース", picture: "pic/320231274.jpg", ...options },
+    ]));
+    await fs.writeFile(path.join(root, "input/time_202412_level_n2_type_4.json"), JSON.stringify([
+      { id: 1, questionId: 72, picture: "pic/listening.jpg", audio: "audio/202412n2/1.mp3", ...options },
+      { id: 2, questionId: 73, bigTitle: "問題1 問題用紙の１から４の中から", audio: "audio/202412n2/2.mp3", option1: "アイ", option2: "アウ", option3: "イウ", option4: "アイウ", answer: 2 },
+      { id: 3, questionId: 74, picture: "pic/../invalid.jpg", audio: "audio/202412n2/3.mp3", ...options },
+    ]));
+    await fs.writeFile(path.join(root, "input/time_201412_level_n3_type_4.json"), JSON.stringify([
+      { id: 4, questionId: 75, bigTitle: "問題1 用紙の1から4の中から", audio: "audio/201412n3/1.mp3", answer: 2 },
+      { id: 5, questionId: 90, bigTitle: "問題4 絵を見ながら、1から3の中から", audio: "audio/201412n3/16.mp3", answer: 1 },
+      { id: 6, questionId: 94, bigTitle: "問題5 問題用紙に何も印刷されていません。1から3の中から", audio: "audio/201412n3/20.mp3", answer: 3 },
+    ]));
     execFileSync(process.execPath, [path.join(root, "scripts/import-question-bank.mjs"), "--source", path.join(root, "input")]);
     const bank = JSON.parse(await fs.readFile(path.join(root, "src/data/imported-bank/questions/202412-N2-3.json")));
     assert.equal(bank.questions.length, 2);
@@ -110,9 +126,15 @@ test("reimport keeps shared reading images playable before upload without openin
     assert.deepEqual(bank.questions[0].media.questionImages, ["pic/220241270-1.jpg"]);
     assert.deepEqual(bank.questions[1].media.images, bank.questions[0].media.images);
     assert.equal(bank.questions[1].media.questionImages, undefined);
+    const skiing = JSON.parse(await fs.readFile(path.join(root, "src/data/imported-bank/questions/202312-N3-3.json")));
+    assert.deepEqual(skiing.questions.map(q => q.media.images), [["pic/320231272.jpg"], ["pic/320231272.jpg"]]);
     const listening = JSON.parse(await fs.readFile(path.join(root, "src/data/imported-bank/questions/202412-N2-4.json")));
-    assert.equal(listening.questions.length, 0);
+    assert.deepEqual(listening.questions.map(q => q.media.images), [["pic/listening.jpg"], ["pic/220241273.jpg"]]);
     assert.equal(listening.unavailable.length, 1);
+    assert.equal(listening.unavailable[0].questionNumber, 74);
+    const n3 = JSON.parse(await fs.readFile(path.join(root, "src/data/imported-bank/questions/201412-N3-4.json")));
+    assert.deepEqual(n3.questions.map(q => q.media.images), [["pic/320141275.jpg"], ["pic/320141290.jpg"], []]);
+    assert.deepEqual(n3.questions[0].options.map(o => o.text), ["1", "2", "3", "4"]);
     await assert.rejects(fs.access(path.join(root, "public")));
   } finally { await fs.rm(root, { recursive: true, force: true }); }
 });

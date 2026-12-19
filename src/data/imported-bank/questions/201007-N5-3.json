@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "sourceFile": "N5_2010年7月_DSqUdYPgEA.json",
+  "period": "201007",
+  "level": "N5",
+  "type": "reading",
+  "questions": [
+    {
+      "id": "imported:201007:N5:3:217799384173349:27",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "「わたし」は今日、何をしましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　（一）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしは、今日、友だちと　買い物に　行きました。三ヶ月前に　見た　えいがの　DVDが　ほしかったからです。買った　DVDは、友だちや　姉と　いっしょに　見ます。</p>",
+      "instruction": "問題4 つぎの（一）から（三）の文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "友だちとえいがを見に行きました。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "友だちとDVDを買いに行きました。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "姉とえいがを見に行きました。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "姉とDVDを買いに行きました。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2  “我”今天做了什么？\n关键内容在文章的前两句。作者今天和朋友去购物，买了自己3个月前看过的电影的DVD碟片。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（一）</p><p class=\"moj-trans\">今天我和一个朋友去购物了，因为我想买一张DVD，是我三个月前看过的一部电影。 我想买来跟我的朋友和姐姐一起看。</p>"
+      ],
+      "sourceQuestionNumber": 27,
+      "sourceId": 217799384173349
+    },
+    {
+      "id": "imported:201007:N5:3:242318081015462:28",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "今のへやはどれですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　（二）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしの　へやには、テーブルが　一つといすが　二つと　本だなが　一つあります。本が　たくさん　ありますから、もっと　大きい　本だなが　ほしいです。</p>",
+      "instruction": "問題4 つぎの（一）から（三）の文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "4"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3  现在的房间是下列哪个？\n3通读全文可知，作者的房间里有一张桌子、两把椅子和一个书架，书架里有很多书。根据这些信息能轻松选出正确选项3。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（二）</p><p class=\"moj-trans\">在我的房间里，有一张桌子，两张椅子和一个书架。因为我有很多书，所以我想要一个更大的书架。</p>"
+      ],
+      "sourceQuestionNumber": 28,
+      "sourceId": 242318081015462,
+      "media": {
+        "images": [],
+        "questionImages": [
+          "pic/520100728-1.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201007:N5:3:182298814706221:29",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "森さんはコピーをしたあとで、本をどうしますか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（三）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森さんの　机の　上に、山口先生の　メモと　本が　あります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">森さん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　クラスで　使う　本を　中川先生に　かりました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　5ページを　25枚　コピーして　ください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　コピーは　南さんに　わたして　ください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　本は、わたしが　あした　かえしますから、わたしの　机の　上に　おいて　ください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">山口</p>",
+      "instruction": "問題4 つぎの（一）から（三）の文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "クラスで使います。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "南さんにわたします。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "中川先生にかえします。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "山口先生の机の上におきます。"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4 森先生在复印后，要怎么处理书？\n关键内容在文章的最后一句。山口先生让森先生在复印完后，把书放在他的桌上。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（三）</p><p class=\"moj-trans\">森先生的桌子上有山口先生留下的便条和书。</p><p class=\"moj-trans\">森先生</p><p class=\"moj-trans\">我向中川老师借了一本书，准备在课堂上使用。</p><p class=\"moj-trans\">请帮忙将第五页复印25份。</p><p class=\"moj-trans\">并将复印好的资料交给南先生。</p><p class=\"moj-trans\">我明天会把这本书还回去，所以请把它放在我的桌子上。</p><p class=\"moj-trans\">山口</p>"
+      ],
+      "sourceQuestionNumber": 29,
+      "sourceId": 182298814706221
+    },
+    {
+      "id": "imported:201007:N5:3:242389914166844:30",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "どうして<u>こまりました</u>か。<br>",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　きのうの　夜は　おそくまで　しごとを　しました。とても　つかれました。しごとの　あと、電車で　帰りました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　家の　近くの　駅で　電車を　おりました。外は　雨でしたが、わたしは　かさが　ありませんでした。とても　<u>こまりました</u>。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　駅の　人が　わたしを　見て、「あの　はこの　中の　かさを　使って　ください。」と　言いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしは「わかりました。ありがとうございます。」と　言って、かさを　かりて　帰りました。</p>",
+      "instruction": "問題5 つぎの文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "おそい時間に駅に着いたから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "しごとがたくさんあったから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "とてもつかれたから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "かさがなかったから"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "问题：（作者）为什么“感到困扰”？\n正解:4 因为没有伞。\n关键句是文章第二段中的“外は雨でしたが、わたしはかさがありませんでした。とてもこまりました。”，外面下雨了，但是作者没有带伞，因此十分困扰。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">昨晚工作到很晚，非常累。下班后，我乘电车回家。</p><p class=\"moj-trans\">在家附近的车站下了车。外面在下雨，但我没有带伞，非常苦恼。</p><p class=\"moj-trans\">车站的工作人员见到我，对我说“请用那个箱子里的伞吧。”</p><p class=\"moj-trans\">我回答“好的，谢谢。”然后借了伞回家了。</p>"
+      ],
+      "sourceQuestionNumber": 30,
+      "sourceId": 242389914166844
+    },
+    {
+      "id": "imported:201007:N5:3:178282401804050:31",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "「わたし」はあしたどうしますか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　きのうの　夜は　おそくまで　しごとを　しました。とても　つかれました。しごとの　あと、電車で　帰りました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　家の　近くの　駅で　電車を　おりました。外は　雨でしたが、わたしは　かさが　ありませんでした。とても　<u>こまりました</u>。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　駅の　人が　わたしを　見て、「あの　はこの　中の　かさを　使って　ください。」と　言いました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしは「わかりました。ありがとうございます。」と　言って、かさを　かりて　帰りました。</p>",
+      "instruction": "問題5 つぎの文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "お金をはこの中に入れます。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "お金を駅の人にわたします。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "かさをはこの中に入れます。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "かさを駅の人にわたします。"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正确答案：3. かさをはこの中に入れます。\n解析：\n文章中提到：駅の人が「あの箱の中のかさを使ってください」と言いました。\nわたしは傘を借りて帰った。\n借用公共场所的伞时，伞是放在箱子里（可能是伞的放置处或借伞处）。借伞后归还，一般是把伞放回箱子里。<br>",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">昨晚工作到很晚，非常累。下班后，我乘电车回家。</p><p class=\"moj-trans\">在家附近的车站下了车。外面在下雨，但我没有带伞，非常苦恼。</p><p class=\"moj-trans\">车站的工作人员见到我，对我说“请用那个箱子里的伞吧。”</p><p class=\"moj-trans\">我回答“好的，谢谢。”然后借了伞回家了。</p>"
+      ],
+      "sourceQuestionNumber": 31,
+      "sourceId": 178282401804050
+    },
+    {
+      "id": "imported:201007:N5:3:173420603618934:32",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "あらきやでトイレットペーパーとにくとやさいを同じ日に買いたいです。いつが安いですか。",
+      "instruction": "問題6 右のページを見て、下の質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "6月17日（日）と18日（月）"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "6月13日（水）と14日（木）"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "6月15日（金）と16日（土）"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "6月11日（月）と12日（火）"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "想在同一天去“あきらや”购买厕纸、肉和蔬菜。什么时候有特价？\n正解：2 根据题干提取关键信息，即“トイレットペーパー”“にく”“　やさい”。根据宣传单上半部分内容可知，厕纸在6月11日（周一）至14日（周四）做活动；根据下半部分内容可知，肉和蔬菜在周三和周四做活动。故在13日（周三）和14日（周四）两天能买到特价商品。"
+      ],
+      "sourceQuestionNumber": 32,
+      "sourceId": 173420603618934,
+      "media": {
+        "images": [
+          "pic/520100732.jpg"
+        ]
+      }
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "87dbb819f8f517d5864d53c3653694f4d531c3f29d2d9b7ff6c38e1acdc77204",
+    "examId": "DSqUdYPgEA",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:201007:N5:3:217799384173349:27",
+        "objectId": "Fb14akQ8eX",
+        "identity": "201007N5010310060*27",
+        "globalQuestionNumber": 60,
+        "sectionId": "ZqOnWxPLIs",
+        "questionType": 31,
+        "parentObjectId": "SIvGwL33dj",
+        "originalInstruction": "つぎの（一）から（三）の文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:201007:N5:3:242318081015462:28",
+        "objectId": "g4M3eu4Fjq",
+        "identity": "201007N5010310061*28",
+        "globalQuestionNumber": 61,
+        "sectionId": "ZqOnWxPLIs",
+        "questionType": 31,
+        "parentObjectId": "3y2CIJjnIj",
+        "originalInstruction": "つぎの（一）から（三）の文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+        "images": {
+          "passage": "",
+          "question": "mojitest/exams/picture/N5/2010-2011年卷/图片1.jpg"
+        },
+        "uploadImages": {
+          "passage": "",
+          "question": "pic/520100728-1.jpg"
+        }
+      },
+      {
+        "id": "imported:201007:N5:3:182298814706221:29",
+        "objectId": "PNgDMj7FDK",
+        "identity": "201007N5010310062*29",
+        "globalQuestionNumber": 62,
+        "sectionId": "ZqOnWxPLIs",
+        "questionType": 31,
+        "parentObjectId": "ia0TO1bR7Q",
+        "originalInstruction": "つぎの（一）から（三）の文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:201007:N5:3:242389914166844:30",
+        "objectId": "7piaUsvXhK",
+        "identity": "201007N5010311063*30",
+        "globalQuestionNumber": 63,
+        "sectionId": "0bTwIVDQFt",
+        "questionType": 32,
+        "parentObjectId": "W4wBK4duDw",
+        "originalInstruction": "つぎの文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:201007:N5:3:178282401804050:31",
+        "objectId": "TBR5kmJEDy",
+        "identity": "201007N5010311064*31",
+        "globalQuestionNumber": 64,
+        "sectionId": "0bTwIVDQFt",
+        "questionType": 32,
+        "parentObjectId": "W4wBK4duDw",
+        "originalInstruction": "つぎの文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:201007:N5:3:173420603618934:32",
+        "objectId": "fMdHz7em97",
+        "identity": "201007N5010315065*32",
+        "globalQuestionNumber": 65,
+        "sectionId": "gwUHGhL6IK",
+        "questionType": 36,
+        "parentObjectId": "7FbIMHNQHP",
+        "originalInstruction": "右のページを見て、下の質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+        "images": {
+          "passage": "mojitest/exams/picture/53a24cce-5afb-4bde-880d-30ca4ea2e1f8.png",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/520100732.jpg",
+          "question": ""
+        }
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 11,
+    "containers": 5
+  }
+}

@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "sourceFile": "N4_2024年12月_HBTysGfAkA.json",
+  "period": "202412",
+  "level": "N4",
+  "type": "reading",
+  "questions": [
+    {
+      "id": "imported:202412:N4:3:79292716022362:22",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "ジョンさんは　アリさんに　何を　頼みましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（1）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tこれは、大学の友だちからアリさんに届いたメールです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tアリさん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tこんばんは。風邪をひいてしまったようで、熱があります。明日の朝、病院に行ってから大学に行くので、午前中の授業は休みます。すみませんが、先生に伝えてください。それから、あとで授業のノートを貸してくれませんか。よろしくお願いします。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tジョン</p>",
+      "instruction": "問題4 次の（１）から（3）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "病気に　なったので、家に　来てほしい。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "明日の　朝、一緒に　病院に　行ってほしい。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "先生に　午前の　授業に　遅れると　伝えてほしい。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "明日の　授業の　ノートを　貸してほしい。"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：约翰拜托阿里做什么？\n邮件中「あとで授業のノートを貸してくれませんか」对应&#9315;。约翰还请阿里向老师转告自己上午请假，「休みます」是缺席，因此③的“迟到”不对。①上门探望、②陪同就医均未提到。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">（1）</p><p class=\"moji-trans\">这是阿里收到的一封大学朋友发来的邮件。</p><p class=\"moji-trans\">阿里：</p><p class=\"moji-trans\">晚上好。我好像感冒了，有点发烧。明天早上我要先去医院，再去学校，所以上午的课要请假。麻烦你跟老师说一声。另外，之后能把课堂笔记借给我吗？拜托了。</p><p class=\"moji-trans\">约翰</p>"
+      ],
+      "sourceQuestionNumber": 22,
+      "sourceId": 79292716022362
+    },
+    {
+      "id": "imported:202412:N4:3:213237772505547:23",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "<u>驚きました</u>と　ありますが、どうして　驚きましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（2）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tアルバイトを始めた高校生の息子が、もらったお金で花を買ってきてくれました。息子はギターを買うためにアルバイトを始めました。でも、初めてもらったお金では、親に何か買おうと思っていたそうです。<u>驚きました</u>が、うれしかったです。</p>",
+      "instruction": "問題4 次の（１）から（3）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "息子が　アルバイトで、たくさん　お金を　もらってきたから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "息子が　自分で　ギターを　買うために　アルバイトを　始めたから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ギターを　買いたいと　言っていた　息子が、花を　買ってきて　くれたから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ほしいと　言っていたのに、息子が　ギターを　もう　買わない　ことに　したから"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：作者为什么吃惊？\n原以为儿子打工是为了买吉他，他却用第一份工资给父母买花，这个出乎意料的举动对应③。①收入多少没有交代。②是作者原本知道的事。&#9315;把先买花理解成放弃买吉他，原文没有这个意思。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">（2）</p><p class=\"moji-trans\">上高中的儿子开始打工了，他用挣到的钱给我买了花。他原本是为了买吉他才去打工的，却说想用第一份工钱给父母买点什么。我很吃惊，也很高兴。</p>"
+      ],
+      "sourceQuestionNumber": 23,
+      "sourceId": 213237772505547
+    },
+    {
+      "id": "imported:202412:N4:3:98566666353458:24",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "このメモを読んで、中西さんは何をしなければなりませんか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（3）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（会社で）中西さんが席に戻ったとき、机の上に、このメモが置いてありました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t中西さん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t大森銀行の山田さんから電話がありました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t来週の大森銀行の会議に、私たちの会社から行く5人の名前を知りたいそうです。名札を作るために名前を正しく知りたいので、メールで教えてもらいたいと言っていました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tよろしくお願いします。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t3月12日　13:15</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tイム</p>",
+      "instruction": "問題4 次の（１）から（3）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "山田さんに電話で、会議に行く5人の名前を知らせます。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "山田さんにメールで、会議に行く5人の名前を知らせます。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "山田さんにメールで、会議に行く5人の名札を作ることを頼みます。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "山田さんからもらったメールを見て、会議に行く5人の名札を作ります。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "句意：读了便条，中西必须做什么？\n山田已经打过电话，希望中西用邮件告知五名参会者的姓名，好让银行制作名牌，故选②。①弄错了回复方式。③把邮件内容改成了委托制作名牌。&#9315;颠倒了发邮件和制作名牌的人。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">（3）</p><p class=\"moji-trans\">（在公司）中西回到座位时，发现桌上放着这张便条。</p><p class=\"moji-trans\">中西：</p><p class=\"moji-trans\">大森银行的山田来过电话。</p><p class=\"moji-trans\">他想知道我们公司下周去大森银行参加会议的五个人的姓名。为了制作名牌，他想确认姓名的准确写法，希望你用邮件告诉他。</p><p class=\"moji-trans\">麻烦了。</p><p class=\"moji-trans\">3月12日 13:15</p><p class=\"moji-trans\">伊姆</p>"
+      ],
+      "sourceQuestionNumber": 24,
+      "sourceId": 98566666353458
+    },
+    {
+      "id": "imported:202412:N4:3:42974866029119:25",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "小林さんに①<u>行かない</u>と言われたあと、「私」はどう思いましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tこれはカタリーナさんが書いた作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t京都旅行</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tカタリーナ・ゴメス</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t先週、一人で京都に旅行に行ってきました。私は日本に来る前に、テレビで庭中の木の葉が赤くなっているお寺を見て、秋に京都に行ってみたいと思っていたのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t旅行に行く前に、友達の小林さんを誘ってみましたが、秋の京都は人気があって人が多いから①<u>行かない</u>と言われました。ちょっと残念でしたが、私の気持ちは変わりませんでした。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t昼ごろ京都駅に着いて、すぐにテレビで見たお寺に行きました。しかし、人が多すぎて、お寺の庭はゆっくり見られませんでした。とても残念でした。ほかのお寺や神社にも行ってみましたが同じでした。小林さんの話は本当でした。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tでも、夜、旅館で②<u>いいこと</u>を知りました。私は旅館の人に、ずっと行きたかったお寺に行ったのに、こんでいてよく見られなかったと話しました。すると、「そのお寺には朝6時から入れますよ。」と教えてくれました。朝はあまり人がいないのだそうです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t次の朝、私は6時にお寺に行きました。今度は人が少なくて、すばらしい庭を楽しめました。ずっと見たいと思っていた景色がゆっくり見られて、うれしかったです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t秋の京都は人が多かったですが、③<u>いい旅行になりました</u>。</p>",
+      "instruction": "問題5 次の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "一人でも秋の京都に行きたい。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "やはり小林さんと秋の京都に行きたい。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "京都でなくてもいいから、小林さんと旅行に行きたい。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ほかの季節に京都に行きたい。"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：小林说不去以后，“我”是怎么想的？\n「私の気持ちは変わりませんでした」承接作者想在秋天游京都的愿望，首段又交代她独自成行，故选①。②③把与小林同行当成重点。&#9315;更换季节，与原文相反。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">这是卡塔莉娜写的作文。</p><p class=\"moji-trans\">京都之旅</p><p class=\"moji-trans\">卡塔莉娜&#183;戈梅斯</p><p class=\"moji-trans\">上周，我一个人去了趟京都。来日本之前，我在电视上看到一座寺院，满院树叶都红了，从那时起我就想在秋天去京都看看。</p><p class=\"moji-trans\">旅行前，我邀请朋友小林同行。小林说秋天的京都很受欢迎，游人多，所以不去。我有点遗憾，但自己的想法没有改变。</p><p class=\"moji-trans\">中午前后我抵达京都站，马上去了电视上看到的那座寺院。可是人太多，没法慢慢欣赏庭院，我很遗憾。我又去了其他寺院和神社，情况也一样。小林说的果然没错。</p><p class=\"moji-trans\">不过，当天晚上，我在旅馆得知了一个好消息。我对旅馆的人说，自己终于去了向往已久的寺院，却因为人多没能好好看看。对方告诉我：“那座寺院早上六点就能进去。”听说早晨人很少。</p><p class=\"moji-trans\">第二天早上六点，我去了那座寺院。这回人少，我得以好好欣赏美丽的庭院。终于能慢慢看自己一直想看的风景，我很高兴。</p><p class=\"moji-trans\">虽然秋天的京都游人很多，这仍是一次愉快的旅行。</p>"
+      ],
+      "sourceQuestionNumber": 25,
+      "sourceId": 42974866029119
+    },
+    {
+      "id": "imported:202412:N4:3:113304510476746:26",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "②<u>いいこと</u>とありますが、どんなことですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tこれはカタリーナさんが書いた作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t京都旅行</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tカタリーナ・ゴメス</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t先週、一人で京都に旅行に行ってきました。私は日本に来る前に、テレビで庭中の木の葉が赤くなっているお寺を見て、秋に京都に行ってみたいと思っていたのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t旅行に行く前に、友達の小林さんを誘ってみましたが、秋の京都は人気があって人が多いから①<u>行かない</u>と言われました。ちょっと残念でしたが、私の気持ちは変わりませんでした。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t昼ごろ京都駅に着いて、すぐにテレビで見たお寺に行きました。しかし、人が多すぎて、お寺の庭はゆっくり見られませんでした。とても残念でした。ほかのお寺や神社にも行ってみましたが同じでした。小林さんの話は本当でした。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tでも、夜、旅館で②<u>いいこと</u>を知りました。私は旅館の人に、ずっと行きたかったお寺に行ったのに、こんでいてよく見られなかったと話しました。すると、「そのお寺には朝6時から入れますよ。」と教えてくれました。朝はあまり人がいないのだそうです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t次の朝、私は6時にお寺に行きました。今度は人が少なくて、すばらしい庭を楽しめました。ずっと見たいと思っていた景色がゆっくり見られて、うれしかったです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t秋の京都は人が多かったですが、③<u>いい旅行になりました</u>。</p>",
+      "instruction": "問題5 次の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "「私」が行ったお寺より、朝早くから開いているお寺があること"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "「私」が行ったお寺より、庭がきれいで、すいているお寺があること"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "「私」が行ったお寺は、朝早くから開いていて、朝はすいていること"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "「私」が行ったお寺は、昼でもすいている日があること"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "句意：“好消息”指什么？\n旅馆的人用「そのお寺」指作者去过的那座寺院，并说那里早上六点就能进、早晨人少，两点合起来是③。①②都换成了另一座寺院。&#9315;说的是白天也有不拥挤的日子，原文只提到早晨。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">这是卡塔莉娜写的作文。</p><p class=\"moji-trans\">京都之旅</p><p class=\"moji-trans\">卡塔莉娜&#183;戈梅斯</p><p class=\"moji-trans\">上周，我一个人去了趟京都。来日本之前，我在电视上看到一座寺院，满院树叶都红了，从那时起我就想在秋天去京都看看。</p><p class=\"moji-trans\">旅行前，我邀请朋友小林同行。小林说秋天的京都很受欢迎，游人多，所以不去。我有点遗憾，但自己的想法没有改变。</p><p class=\"moji-trans\">中午前后我抵达京都站，马上去了电视上看到的那座寺院。可是人太多，没法慢慢欣赏庭院，我很遗憾。我又去了其他寺院和神社，情况也一样。小林说的果然没错。</p><p class=\"moji-trans\">不过，当天晚上，我在旅馆得知了一个好消息。我对旅馆的人说，自己终于去了向往已久的寺院，却因为人多没能好好看看。对方告诉我：“那座寺院早上六点就能进去。”听说早晨人很少。</p><p class=\"moji-trans\">第二天早上六点，我去了那座寺院。这回人少，我得以好好欣赏美丽的庭院。终于能慢慢看自己一直想看的风景，我很高兴。</p><p class=\"moji-trans\">虽然秋天的京都游人很多，这仍是一次愉快的旅行。</p>"
+      ],
+      "sourceQuestionNumber": 26,
+      "sourceId": 113304510476746
+    },
+    {
+      "id": "imported:202412:N4:3:47695679814495:27",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "③<u>いい旅行になりました</u>とありますが、どうしてですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tこれはカタリーナさんが書いた作文です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t京都旅行</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tカタリーナ・ゴメス</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t先週、一人で京都に旅行に行ってきました。私は日本に来る前に、テレビで庭中の木の葉が赤くなっているお寺を見て、秋に京都に行ってみたいと思っていたのです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t旅行に行く前に、友達の小林さんを誘ってみましたが、秋の京都は人気があって人が多いから①<u>行かない</u>と言われました。ちょっと残念でしたが、私の気持ちは変わりませんでした。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t昼ごろ京都駅に着いて、すぐにテレビで見たお寺に行きました。しかし、人が多すぎて、お寺の庭はゆっくり見られませんでした。とても残念でした。ほかのお寺や神社にも行ってみましたが同じでした。小林さんの話は本当でした。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tでも、夜、旅館で②<u>いいこと</u>を知りました。私は旅館の人に、ずっと行きたかったお寺に行ったのに、こんでいてよく見られなかったと話しました。すると、「そのお寺には朝6時から入れますよ。」と教えてくれました。朝はあまり人がいないのだそうです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t次の朝、私は6時にお寺に行きました。今度は人が少なくて、すばらしい庭を楽しめました。ずっと見たいと思っていた景色がゆっくり見られて、うれしかったです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t秋の京都は人が多かったですが、③<u>いい旅行になりました</u>。</p>",
+      "instruction": "問題5 次の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "行きたかったお寺に行って、秋の庭をゆっくり楽しめたから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "旅行の前には知らなかったお寺で、秋の庭をゆっくり楽しめたから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "すばらしい秋の庭をゆっくり楽しめる旅館に泊まれたから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "人が多くてにぎやかな朝の京都のお寺を楽しめたから"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "句意：为什么作者觉得这是一次愉快的旅行？\n第二天清晨，作者在向往已久的寺院从容欣赏了秋日庭院，实现了旅行的心愿，所以选①。②说旅行前不认识这座寺院，与电视上看过相矛盾。③把庭院的地点换成旅馆。&#9315;把清晨人少说成热闹。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">这是卡塔莉娜写的作文。</p><p class=\"moji-trans\">京都之旅</p><p class=\"moji-trans\">卡塔莉娜&#183;戈梅斯</p><p class=\"moji-trans\">上周，我一个人去了趟京都。来日本之前，我在电视上看到一座寺院，满院树叶都红了，从那时起我就想在秋天去京都看看。</p><p class=\"moji-trans\">旅行前，我邀请朋友小林同行。小林说秋天的京都很受欢迎，游人多，所以不去。我有点遗憾，但自己的想法没有改变。</p><p class=\"moji-trans\">中午前后我抵达京都站，马上去了电视上看到的那座寺院。可是人太多，没法慢慢欣赏庭院，我很遗憾。我又去了其他寺院和神社，情况也一样。小林说的果然没错。</p><p class=\"moji-trans\">不过，当天晚上，我在旅馆得知了一个好消息。我对旅馆的人说，自己终于去了向往已久的寺院，却因为人多没能好好看看。对方告诉我：“那座寺院早上六点就能进去。”听说早晨人很少。</p><p class=\"moji-trans\">第二天早上六点，我去了那座寺院。这回人少，我得以好好欣赏美丽的庭院。终于能慢慢看自己一直想看的风景，我很高兴。</p><p class=\"moji-trans\">虽然秋天的京都游人很多，这仍是一次愉快的旅行。</p>"
+      ],
+      "sourceQuestionNumber": 27,
+      "sourceId": 47695679814495
+    },
+    {
+      "id": "imported:202412:N4:3:180847855742749:28",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "ミンさんは、留学生クラブの人30人と一緒に行ける工場見学を探しています。曜日は水、木、土ならいつでもいいですが、1時間以内で見学できるところがいいです。ミンさんたちが選べる工場見学はどれですか。",
+      "instruction": "問題6 下のページの工場見学の案内を見て、下の質問に答えてください。答えは、1・2・3・4から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "AとBとC"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "BとC"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "BとCとD"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "Dだけ"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "句意：敏想和留学生俱乐部的30人一起参观工厂。周三、周四或周六均可，希望在一小时内参观完。他们能选哪些工厂？\nB不限人数，周三、周四、周六都开放，参观需30分钟。C周三、周四开放，参观正好1小时，人数上限也够。A最多25人，D约需1个半小时，因此可选B和C，选②。"
+      ],
+      "sourceQuestionNumber": 28,
+      "sourceId": 180847855742749,
+      "media": {
+        "images": [
+          "pic/420241228.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:202412:N4:3:22279630115447:29",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "ボブさんは、あさって（日曜日）の午後に工場見学に行きたいと思って、どこがいいか探しています。ボブさんが今から選べる工場見学はどれですか。",
+      "instruction": "問題6 下のページの工場見学の案内を見て、下の質問に答えてください。答えは、1・2・3・4から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "AとCとD"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "Bだけ"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "BとD"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "Dだけ"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "句意：鲍勃想在后天（星期日）下午参观工厂，现在还来得及选哪家？\nD周日开放至16时，只需最迟前一天电话预约，现在还来得及。A只在上午开放，还要提前5天预约。B周日不开放。C虽有周日下午场，但须提前一周预约。因此只剩D，选&#9315;。"
+      ],
+      "sourceQuestionNumber": 29,
+      "sourceId": 22279630115447,
+      "media": {
+        "images": [
+          "pic/420241228.jpg"
+        ]
+      }
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "f92748c8b665a030e3159c83db31ac1e9946503ef052e884e010dd749b6f412c",
+    "examId": "HBTysGfAkA",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:202412:N4:3:79292716022362:22",
+        "objectId": "h8a2QpAEAR",
+        "identity": "202412N4010310050*22",
+        "globalQuestionNumber": 50,
+        "sectionId": "nAEGlQ1J8r",
+        "questionType": 31,
+        "parentObjectId": "PfNB4BH3Hw"
+      },
+      {
+        "id": "imported:202412:N4:3:213237772505547:23",
+        "objectId": "SiRHnCidHU",
+        "identity": "202412N4010310051*23",
+        "globalQuestionNumber": 51,
+        "sectionId": "nAEGlQ1J8r",
+        "questionType": 31,
+        "parentObjectId": "BTJJel4gV9"
+      },
+      {
+        "id": "imported:202412:N4:3:98566666353458:24",
+        "objectId": "e1ocEkkDUu",
+        "identity": "202412N4010310052*24",
+        "globalQuestionNumber": 52,
+        "sectionId": "nAEGlQ1J8r",
+        "questionType": 31,
+        "parentObjectId": "D4iHbrufbe"
+      },
+      {
+        "id": "imported:202412:N4:3:42974866029119:25",
+        "objectId": "h1SDP8f69K",
+        "identity": "202412N4010311053*25",
+        "globalQuestionNumber": 53,
+        "sectionId": "nxeSF63owr",
+        "questionType": 32,
+        "parentObjectId": "CYlUboZUKM"
+      },
+      {
+        "id": "imported:202412:N4:3:113304510476746:26",
+        "objectId": "y2kCz69pRG",
+        "identity": "202412N4010311054*26",
+        "globalQuestionNumber": 54,
+        "sectionId": "nxeSF63owr",
+        "questionType": 32,
+        "parentObjectId": "CYlUboZUKM"
+      },
+      {
+        "id": "imported:202412:N4:3:47695679814495:27",
+        "objectId": "GYemwQ1aFd",
+        "identity": "202412N4010311055*27",
+        "globalQuestionNumber": 55,
+        "sectionId": "nxeSF63owr",
+        "questionType": 32,
+        "parentObjectId": "CYlUboZUKM"
+      },
+      {
+        "id": "imported:202412:N4:3:180847855742749:28",
+        "objectId": "CUFDUKXS39",
+        "identity": "202412N4010315056*28",
+        "globalQuestionNumber": 56,
+        "sectionId": "eMcUt1a1q0",
+        "questionType": 36,
+        "parentObjectId": "C4XsTtif3u",
+        "originalInstruction": "下のページの工場見学の案内を見て、下の質問に答えてください。答えは、1・2・3・4から、いちばんいいものを一つえらんでください。",
+        "images": {
+          "passage": "mojitest/exams/picture/e770f05d-4c2e-4ca6-882c-d5ed5921cc1a.png",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/420241228.jpg",
+          "question": ""
+        }
+      },
+      {
+        "id": "imported:202412:N4:3:22279630115447:29",
+        "objectId": "nKk3PmqCDg",
+        "identity": "202412N4010315057*29",
+        "globalQuestionNumber": 57,
+        "sectionId": "eMcUt1a1q0",
+        "questionType": 36,
+        "parentObjectId": "C4XsTtif3u",
+        "originalInstruction": "下のページの工場見学の案内を見て、下の質問に答えてください。答えは、1・2・3・4から、いちばんいいものを一つえらんでください。",
+        "images": {
+          "passage": "mojitest/exams/picture/e770f05d-4c2e-4ca6-882c-d5ed5921cc1a.png",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/420241228.jpg",
+          "question": ""
+        }
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 13,
+    "containers": 5
+  }
+}

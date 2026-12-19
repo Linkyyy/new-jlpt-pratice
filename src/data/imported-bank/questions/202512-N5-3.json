@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "sourceFile": "N5_2025年12月_c0EQHFNLo8.json",
+  "period": "202512",
+  "level": "N5",
+  "type": "reading",
+  "questions": [
+    {
+      "id": "imported:202512:N5:3:31292005718388:18",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "エミさんの　机の　上に　だれの　きっぷが　ありますか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（1）　（会社で）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tエミさんの　机の　上に、この　メモと　電車の　きっぷが　あります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t【メモ】</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tエミさん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t電車の　きっぷを　買って　きました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t1　枚は　エミさんのです。もう　1　枚は、高木さんに　わたして　ください。アリさんには、わたしが　わたします。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tよろしく　おねがいします。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t大西</p>",
+      "instruction": "問題4 つぎの（一）から（二）の文章を読んで、しつもんに答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "エミさんと　高木さんと　アリさんと　大西さん"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "エミさんと　高木さんと　アリさん"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "エミさんと　高木さん"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "エミさんと　アリさん"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "题意：エミ的桌上有谁的车票？关键句：「1枚はエミさんのです。もう1枚は、高木さんにわたしてください。」\n桌上的两张票，一张是エミ的，另一张要转交给高木，所以选3。アリ的票由大西亲自交给他，并没有放在エミ的桌上；文中也没有说桌上有大西自己的票。含アリ或大西的选项均可排除。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">（1）　（在公司）</p><p class=\"moji-trans\">エミ的桌上放着这张便条和电车票。</p><p class=\"moji-trans\">【便条】</p><p class=\"moji-trans\">エミ：</p><p class=\"moji-trans\">我已经把电车票买回来了。</p><p class=\"moji-trans\">一张是给你的，另一张请交给高木。アリ的票由我来交给他。</p><p class=\"moji-trans\">拜托了。</p><p class=\"moji-trans\">大西</p>"
+      ],
+      "sourceQuestionNumber": 18,
+      "sourceId": 31292005718388
+    },
+    {
+      "id": "imported:202512:N5:3:159668896674718:19",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "どうして　<u>うれしかったです</u>か。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t（2）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t今日、大学の　テストが　ぜんぶ　おわりました。<u>うれしかったです</u>　から、私は　テストの　あと、きっさてんに　行って、いつもより　高い　コーヒーを　飲みました。おいしかったです。</p>",
+      "instruction": "問題4 つぎの（一）から（二）の文章を読んで、しつもんに答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "大学の　テストが　ぜんぶ　おわったから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "行きたかった　きっさてんに　行ったから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "いつもより　高い　コーヒーを　飲んだから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "きっさてんの　コーヒーが　おいしかったから"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "题意：为什么感到高兴？关键句：「今日、大学のテストがぜんぶおわりました。」\n高兴的原因是大学的考试全部结束了，所以选1。之后去咖啡店、喝比平时贵的咖啡，是因为高兴而做的事；咖啡好喝也是后续感受，都不是文中最初感到高兴的原因。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">（2）</p><p class=\"moji-trans\">今天，大学的考试全部结束了。我很高兴，所以考完试后去了咖啡店，喝了比平时更贵的咖啡。咖啡很好喝。</p>"
+      ],
+      "sourceQuestionNumber": 19,
+      "sourceId": 159668896674718
+    },
+    {
+      "id": "imported:202512:N5:3:58750978094228:20",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "そぼの　うちで　「私」は　よく　何を　しましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tこれは　アリスさんが　書いた　さくぶんです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私と　そぼ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tアリス・ヤーパー</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私の　そぼは　りょうりが　とても　じょうずです。国で　私は　りょうしんと、よく　そぼの　うちに　あそびに　行きました。りょうりが　好きな　私と　そぼは、二人で　いろいろな　りょうりを　作りました。父と　母は、私たちの　りょうりを　いつも　「おいしいです。」と　言いながら　食べました。とても　うれしかったです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私は　今、日本で　日本人の　友だちと　住んで　います。私は　ときどき　そぼに　習った　国の　りょうりを　つくります。友だちも　ときどき　日本の　りょうりを　つくります。私たちは　りょうりを　教えたり、習ったり　して　います。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t来年、私は　国へ　帰ります。私は　今、<u>日本の　りょうりの　作り方が　少し　わかります</u>から、帰ってから、そぼに　教えたいです。また　そぼと　いっしょに　りょうりを　したいです。</p>",
+      "instruction": "問題5 つぎの文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "一人で　りょうりを　しました。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "そぼと　いっしょに　りょうりを　しました。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "そぼと　りょうしんと　いっしょに　りょうりを　しました。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "りょうしんが　作った　りょうりを　食べました。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "题意：“我”在祖母家经常做什么？关键句：「りょうりが好きな私とそぼは、二人でいろいろなりょうりを作りました。」\n「私とそぼ」「二人で」明确说明是“我”和祖母两个人一起做饭，所以选2。父母是吃饭并称赞的人，不是一起做饭的人；也不是“我”独自做饭，或吃父母做的饭。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">这是爱丽丝写的作文。</p><p class=\"moji-trans\">我与祖母</p><p class=\"moji-trans\">爱丽丝&#183;雅帕</p><p class=\"moji-trans\">我的祖母非常擅长做饭。在自己国家时，我常和父母一起去祖母家玩。祖母和我都喜欢做饭，我们两个人一起做了各种菜。爸爸妈妈吃我们做的菜时，总是说“真好吃”。我感到非常高兴。</p><p class=\"moji-trans\">现在，我在日本和日本朋友住在一起。我有时会做从祖母那里学来的自己国家的菜，朋友有时也会做日本菜。我们互相教、互相学做饭。</p><p class=\"moji-trans\">明年，我要回国了。现在我已经会做一些日本菜，所以回国后想教给祖母。我还想再和祖母一起做饭。</p>"
+      ],
+      "sourceQuestionNumber": 20,
+      "sourceId": 58750978094228
+    },
+    {
+      "id": "imported:202512:N5:3:72479969262391:21",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "どうして　「私」は　<u>日本の　りょうりの　作り方が　少し　わかります</u>か。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tこれは　アリスさんが　書いた　さくぶんです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私と　そぼ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\tアリス・ヤーパー</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私の　そぼは　りょうりが　とても　じょうずです。国で　私は　りょうしんと、よく　そぼの　うちに　あそびに　行きました。りょうりが　好きな　私と　そぼは、二人で　いろいろな　りょうりを　作りました。父と　母は、私たちの　りょうりを　いつも　「おいしいです。」と　言いながら　食べました。とても　うれしかったです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t私は　今、日本で　日本人の　友だちと　住んで　います。私は　ときどき　そぼに　習った　国の　りょうりを　つくります。友だちも　ときどき　日本の　りょうりを　つくります。私たちは　りょうりを　教えたり、習ったり　して　います。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">\t来年、私は　国へ　帰ります。私は　今、<u>日本の　りょうりの　作り方が　少し　わかります</u>から、帰ってから、そぼに　教えたいです。また　そぼと　いっしょに　りょうりを　したいです。</p>",
+      "instruction": "問題5 つぎの文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "国で　そぼに　習ったから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "国で　日本人の　友だちに　習ったから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "日本で　そぼに　習ったから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "日本で　日本人の　友だちに　習ったから"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "题意：为什么“我”懂得一些日本菜的做法？依据：第二段说“我”现在在日本与日本朋友同住，朋友有时做日本菜，两人互相教、互相学做饭。\n因此，“我”是在日本向日本朋友学会日本菜的，选4。从祖母那里学的是自己国家的菜；文中没有在本国向日本朋友学做饭的经历。",
+        "<p><strong>文章译文</strong></p><p class=\"moji-trans\">这是爱丽丝写的作文。</p><p class=\"moji-trans\">我与祖母</p><p class=\"moji-trans\">爱丽丝&#183;雅帕</p><p class=\"moji-trans\">我的祖母非常擅长做饭。在自己国家时，我常和父母一起去祖母家玩。祖母和我都喜欢做饭，我们两个人一起做了各种菜。爸爸妈妈吃我们做的菜时，总是说“真好吃”。我感到非常高兴。</p><p class=\"moji-trans\">现在，我在日本和日本朋友住在一起。我有时会做从祖母那里学来的自己国家的菜，朋友有时也会做日本菜。我们互相教、互相学做饭。</p><p class=\"moji-trans\">明年，我要回国了。现在我已经会做一些日本菜，所以回国后想教给祖母。我还想再和祖母一起做饭。</p>"
+      ],
+      "sourceQuestionNumber": 21,
+      "sourceId": 72479969262391
+    },
+    {
+      "id": "imported:202512:N5:3:189370323270792:22",
+      "level": "N5",
+      "category": "阅读",
+      "prompt": "ジャックさんは、ワイシャツが　安い　日に　買い物に　行きたいです。くつしたも　安い　日が　いいです。いつ　行きますか。",
+      "instruction": "問題6 下の　ページを　見て、下の　しつもんに　こたえて　ください。こたえは、1・2・3・4から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "5日（土）か　9日（水）"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "5日（土）か　9日（水）か　12日（土）"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "5日（土）か　12日（土）"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "9日（水）か　12日（土）"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "题意：杰克想在衬衫和袜子都便宜的日子购物，应该哪天去？\n表格中衬衫（ワイシャツ）打折的日期为4—6日和11—13日；袜子每周三、周六打折。选项中的5日（周六）和12日（周六）同时满足两个条件，选3。9日虽然是周三、袜子便宜，但当天打折的商品没有衬衫，含9日的选项均应排除。"
+      ],
+      "sourceQuestionNumber": 22,
+      "sourceId": 189370323270792,
+      "media": {
+        "images": [
+          "pic/520251222.jpg"
+        ]
+      }
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "2f5f37e43f523fb21858991ee930ac25ea82a5d1058d73ac4c3c97909db2b0fa",
+    "examId": "c0EQHFNLo8",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:202512:N5:3:31292005718388:18",
+        "objectId": "bjYv2WFVKW",
+        "identity": "202512N5010310039*18",
+        "globalQuestionNumber": 39,
+        "sectionId": "utAbgwvkCZ",
+        "questionType": 31,
+        "parentObjectId": "FJKd4eiYf5",
+        "originalInstruction": "つぎの（一）から（二）の文章を読んで、しつもんに答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:3:159668896674718:19",
+        "objectId": "VYZ2BT6JkV",
+        "identity": "202512N5010310040*19",
+        "globalQuestionNumber": 40,
+        "sectionId": "utAbgwvkCZ",
+        "questionType": 31,
+        "parentObjectId": "H7G1scBDuV",
+        "originalInstruction": "つぎの（一）から（二）の文章を読んで、しつもんに答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:3:58750978094228:20",
+        "objectId": "JbQJJvIfgN",
+        "identity": "202512N5010311041*20",
+        "globalQuestionNumber": 41,
+        "sectionId": "1OJnweuQeI",
+        "questionType": 32,
+        "parentObjectId": "GYBroMguHE",
+        "originalInstruction": "つぎの文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:3:72479969262391:21",
+        "objectId": "BvceGiZSGf",
+        "identity": "202512N5010311042*21",
+        "globalQuestionNumber": 42,
+        "sectionId": "1OJnweuQeI",
+        "questionType": 32,
+        "parentObjectId": "GYBroMguHE",
+        "originalInstruction": "つぎの文章を読んで、質問に答えてください。答えは、１２３４から、いちばんいいものを一つえらんでください。"
+      },
+      {
+        "id": "imported:202512:N5:3:189370323270792:22",
+        "objectId": "EZJlIXOAtm",
+        "identity": "202512N5010315043*22",
+        "globalQuestionNumber": 43,
+        "sectionId": "4ZQmtPl1Fw",
+        "questionType": 36,
+        "parentObjectId": "7vomTL25VC",
+        "originalInstruction": "下の　ページを　見て、下の　しつもんに　こたえて　ください。こたえは、1・2・3・4から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+        "images": {
+          "passage": "mojitest/exams/picture/745006c3-3edf-419f-9a91-f5db26f0949e.png",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/520251222.jpg",
+          "question": ""
+        }
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 9,
+    "containers": 4
+  }
+}

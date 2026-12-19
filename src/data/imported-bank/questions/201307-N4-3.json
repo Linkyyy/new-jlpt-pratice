@@ -1,0 +1,525 @@
+{
+  "version": 1,
+  "sourceFile": "N4_2013年7月_bNZN2m5k2C.json",
+  "period": "201307",
+  "level": "N4",
+  "type": "reading",
+  "questions": [
+    {
+      "id": "imported:201307:N4:3:78670922559866:26",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "魚の切手をはるのは、どうしてですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（１）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私はきれいな切手をたくさん集めています。手紙を出すときは、書いたことに関係がある切手を選んで、封筒にはります。例えば、海で泳いだことを書いたときは、魚の切手をはります。手紙を読む人に、切手も楽しんでもらいたいからです。</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "手紙に、海に関係があることを書いたから。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "魚の切手を集めることが趣味だから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "手紙を読む人が、海が好きだから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "魚の切手はとてもきれいだから"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解：1  解析：为什么要贴鱼的邮票呢？\n1关键内容在文章的第二句。作者表示他在写信时，会选择使用与信件内容相关的邮票。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（１）</p><p class=\"moj-trans\">我收集了很多漂亮的邮票。寄信时，我会挑选跟写的内容有关的邮票，贴在信封上。比如说，如果写了在海里游泳的事，我就会贴上面有鱼的邮票。我这样做是希望看信的人看到邮票也能开心。</p>"
+      ],
+      "sourceQuestionNumber": 26,
+      "sourceId": 78670922559866
+    },
+    {
+      "id": "imported:201307:N4:3:94387284854735:27",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "このメモを読んで。真一さんがしなければならないことは何ですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（２）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">真一さんの家のテーブルの上に、このメモと封筒があります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">真一へ</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　お帰りなさい。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　今日は、おじいちゃんの家に寄ってから、家に帰ります。8時ごろには家に着くと思います。晩ご飯はピザです。7時ごろ、ピザ屋さんがピザを持ってくるので、封筒の中のお金を渡してください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　ピザを食べて、待っていてください。</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "お母さんが帰る前に、ピザ屋でピザを食べます。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ピザ屋に行って、8時ごろまでに家に帰ります。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ピザ屋が来たら、封筒の中にあるお金を払います。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "お母さんが帰るまで、ピザを食べないで待ちます。"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解：3  解析：读了留言后，真一必须做什么？\n3根据留言内容可知，真一的母亲在回家前要去爷爷家一趟，8点左右才能到家。所以她给真一点了晚餐，并把晚餐的费用放在了旁边的信封里，让真一收到外卖后把信封内的钱付给对方。她还嘱咐真一先吃了再等她回家。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（２）</p><p class=\"moj-trans\">真一先生家的桌子上放着这张纸条和信封。</p><p class=\"moj-trans\">给真一</p><p class=\"moj-trans\">欢迎回家。</p><p class=\"moj-trans\">我今天要去一趟爷爷家再回家，大概8点就能到家了。晚饭是披萨，披萨店7点左右会送披萨过去，你把信封里的钱给他吧。</p><p class=\"moj-trans\">你吃着披萨等我回家吧。</p>"
+      ],
+      "sourceQuestionNumber": 27,
+      "sourceId": 94387284854735
+    },
+    {
+      "id": "imported:201307:N4:3:174119732261209:28",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "日本で働きたい理由について、どんなことがわかりますか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　（３）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　夏川大学で、日本で働きたいという留学生８５人になぜ日本で働きたいか聞きました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　一番多かった理由は「日本語を使う仕事がしたい」で、次は「働きながら、日本の技術を勉強したい」でした。三番目は「日本にずっと住みたい」で、「お金がたくさんもらえる」は一番少なくて、5人でした。</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "日本語が上手になりたいから、という人が一番多い。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "日本の技術を勉強したいから、という人が二番目に多い。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "日本にずっと住みたいから、という人は5人だった。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "お金をたくさんもらえるから、という人は三番目に多い。"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2 解析：关于在日本工作的原因，你了解到了什么？\n2关键内容在文章的第二段，由第二段可知，排在第一的理由是想做使用日语的工作，排在第二的是想在工作过程中学习日本的技术，排在第三的是想在日本久居，排在最后的是想多赚些钱。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（３）</p><p class=\"moj-trans\">我采访了夏川大学85名想留日工作的留学生，想知道他们想留日工作的原因。</p><p class=\"moj-trans\">其中出现最多的理由是“想从事使用日语的工作”，其次是“想一边工作一边学习日本的技术”。排名第三的理由是“想一直住在日本”。而回答人数最少的理由是“想赚多点钱”，只有5人。</p>"
+      ],
+      "sourceQuestionNumber": 28,
+      "sourceId": 174119732261209
+    },
+    {
+      "id": "imported:201307:N4:3:180137665416466:29",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "このメールを見て、チンさんはどうしなければなりませんか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">（４）</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">これは石田先生からチンさんに届いたメールです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">チンさん</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私は9月３日から15日まで仕事で外国に行くことになりました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　「留学生新聞」に出す作文は、8月中に私にメールで送ってください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　出発までにチェックして返しますから、私が戻るまでに直しておいてください。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　「留学生新聞」には、9月20日ごろ送りましょう。</p>",
+      "instruction": "問題4 つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "8月15日までに石田先生に作文を送って、9月３日までに直しておきます。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "8月15日までに石田先生に作文を送って、9月15日までに直しておきます。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "8月31日までに石田先生に作文を送って、9月３までに直しておきます。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "8月31日までに石田先生に作文を送って、9月15日までに直しておきます。"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4 解析：看了这封邮件后，小陈必须怎样做？\n4根据邮件正文内容可知，石田老师9月3日到15日要去国外，希望小陈能在八月内把作文发给他，他会在离开前发还检查后的文件，希望小陈在他回来之前完成修改。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">（４）</p><p class=\"moj-trans\">这是石田老师发给陈同学的邮件。</p><p class=\"moj-trans\">陈同学</p><p class=\"moj-trans\">因工作原因，我9月3日到15日要去国外。</p><p class=\"moj-trans\">你要投稿给《留学生报》的作文，请在8月之内用邮件发给我。</p><p class=\"moj-trans\">我出发之前会检查完并进行反馈，请你在我回国前修改完毕。</p><p class=\"moj-trans\">我们大约9月20日把它发给《留学生报》吧。</p>"
+      ],
+      "sourceQuestionNumber": 29,
+      "sourceId": 180137665416466
+    },
+    {
+      "id": "imported:201307:N4:3:74559965384409:30",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "「わたし」は10歳のとき、母の誕生日プレゼントをどうやって選びましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしが、初めて自分が少し大人になったと思ったのは、10歳のときでした。とてもうれしかったことを今でもよく覚えています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　10歳になるまで、わたしは毎年、姉と一緒に両親の誕生日プレゼントを選んでいました。しかし10歳になって、母の誕生日プレゼントについて姉と話しているとき、姉が「今年は一人で選んでみる？」と言いました。わたしはびっくりしましたが、少し考えてから「うん。」と答えました。そして、プレゼントを選びに、一人で本屋に行ったり、花屋に行ったりしました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　母の誕生日の前の日曜日に、わたしはスーパーに行って、ハンカチを一枚買いました。母の好きな花の絵がかいてあるハンカチでした。母が喜んでくれるかどうか心配でしたが、母はハンカチを見て「とてもきれいね。ありがとう。」と言いました。わたしはとても<u>安心しました</u>。姉もにこにこしながら、「よかったね。」と言ってくれました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　もう子どもじゃないと思ったときの思い出です。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "自分一人で選びました。"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "姉と一緒に選びました。"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "姉に何がいいか聞いて選びました。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "母に何がいいか聞いて選びました。"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解：1 解析：“我”10岁时怎样为母亲挑选了生日礼物？\n1关键句是“しかし１０歳になって、母の誕生日プレゼントについて姉と話しているとき、姉が「今年は一人で選んでみる？」と言いました。わたしはびっくりしましたが、少し考えてから「うん。」と答えました。”，姐姐在“我”十岁时提出让“我”自己买礼物，“我”虽然觉得很吃惊，但还是答应了。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">我第一次觉得自己稍微成熟起来是在10岁时。我现在还记得自己当时非常开心。</p><p class=\"moj-trans\">10岁之前，我每年都跟姐姐一起挑选送给父母的生日礼物。但10岁那年，我跟姐姐讨论妈妈的生日礼物时，姐姐说：“你今年要不要一个人选选看”。我很惊讶，稍微想了想，回答：“嗯”。然后我就开始为妈妈选礼物，一会去书店逛逛，一会去花店看看。</p><p class=\"moj-trans\">妈妈生日前的周日，我去超市买了一块手帕，手帕上有妈妈喜欢的花朵图案。我当时很担心妈妈会不会喜欢。直到妈妈看到手帕时说“很漂亮啊。谢谢你”，我才放下心来。姐姐也笑眯眯地对我说：“太好了”。</p><p class=\"moj-trans\">就是那时，我意识到自己已经长大了</p>"
+      ],
+      "sourceQuestionNumber": 30,
+      "sourceId": 74559965384409
+    },
+    {
+      "id": "imported:201307:N4:3:274592172103475:31",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "「わたし」は母に何をプレゼントしましたか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしが、初めて自分が少し大人になったと思ったのは、10歳のときでした。とてもうれしかったことを今でもよく覚えています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　10歳になるまで、わたしは毎年、姉と一緒に両親の誕生日プレゼントを選んでいました。しかし10歳になって、母の誕生日プレゼントについて姉と話しているとき、姉が「今年は一人で選んでみる？」と言いました。わたしはびっくりしましたが、少し考えてから「うん。」と答えました。そして、プレゼントを選びに、一人で本屋に行ったり、花屋に行ったりしました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　母の誕生日の前の日曜日に、わたしはスーパーに行って、ハンカチを一枚買いました。母の好きな花の絵がかいてあるハンカチでした。母が喜んでくれるかどうか心配でしたが、母はハンカチを見て「とてもきれいね。ありがとう。」と言いました。わたしはとても<u>安心しました</u>。姉もにこにこしながら、「よかったね。」と言ってくれました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　もう子どもじゃないと思ったときの思い出です。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "本"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "花"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "花の絵"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ハンカチ"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4 解析：“我”送了母亲什么礼物？\n4关键句是“母の誕生日の前の日曜日に、わたしはスーパーに行って、ハンカチを一枚買いました。”，可知作者最终选择了手帕作为礼物。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">我第一次觉得自己稍微成熟起来是在10岁时。我现在还记得自己当时非常开心。</p><p class=\"moj-trans\">10岁之前，我每年都跟姐姐一起挑选送给父母的生日礼物。但10岁那年，我跟姐姐讨论妈妈的生日礼物时，姐姐说：“你今年要不要一个人选选看”。我很惊讶，稍微想了想，回答：“嗯”。然后我就开始为妈妈选礼物，一会去书店逛逛，一会去花店看看。</p><p class=\"moj-trans\">妈妈生日前的周日，我去超市买了一块手帕，手帕上有妈妈喜欢的花朵图案。我当时很担心妈妈会不会喜欢。直到妈妈看到手帕时说“很漂亮啊。谢谢你”，我才放下心来。姐姐也笑眯眯地对我说：“太好了”。</p><p class=\"moj-trans\">就是那时，我意识到自己已经长大了</p>"
+      ],
+      "sourceQuestionNumber": 31,
+      "sourceId": 274592172103475
+    },
+    {
+      "id": "imported:201307:N4:3:43807560423779:32",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "<u></u><u>安心しました</u>とありますが、どうしてですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしが、初めて自分が少し大人になったと思ったのは、10歳のときでした。とてもうれしかったことを今でもよく覚えています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　10歳になるまで、わたしは毎年、姉と一緒に両親の誕生日プレゼントを選んでいました。しかし10歳になって、母の誕生日プレゼントについて姉と話しているとき、姉が「今年は一人で選んでみる？」と言いました。わたしはびっくりしましたが、少し考えてから「うん。」と答えました。そして、プレゼントを選びに、一人で本屋に行ったり、花屋に行ったりしました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　母の誕生日の前の日曜日に、わたしはスーパーに行って、ハンカチを一枚買いました。母の好きな花の絵がかいてあるハンカチでした。母が喜んでくれるかどうか心配でしたが、母はハンカチを見て「とてもきれいね。ありがとう。」と言いました。わたしはとても<u>安心しました</u>。姉もにこにこしながら、「よかったね。」と言ってくれました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　もう子どもじゃないと思ったときの思い出です。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "スーパーでハンカチを見つけられたから"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "姉がプレゼントをきれいだとほめてくれたから"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "母がプレゼントを喜んでくれたから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "姉が「よかったね。」と言ってくれたから"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解：3  解析：文章提到了“我安心了”，是为什么？\n3关键句是“母が喜んでくれるかどうか心配でしたが、母はハンカチを見て「とてもきれいね。ありがとう。」と言いました。”，可知作者担心母亲会不会不喜欢自己的礼物，母亲表示喜欢后，作者便放心了。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">我第一次觉得自己稍微成熟起来是在10岁时。我现在还记得自己当时非常开心。</p><p class=\"moj-trans\">10岁之前，我每年都跟姐姐一起挑选送给父母的生日礼物。但10岁那年，我跟姐姐讨论妈妈的生日礼物时，姐姐说：“你今年要不要一个人选选看”。我很惊讶，稍微想了想，回答：“嗯”。然后我就开始为妈妈选礼物，一会去书店逛逛，一会去花店看看。</p><p class=\"moj-trans\">妈妈生日前的周日，我去超市买了一块手帕，手帕上有妈妈喜欢的花朵图案。我当时很担心妈妈会不会喜欢。直到妈妈看到手帕时说“很漂亮啊。谢谢你”，我才放下心来。姐姐也笑眯眯地对我说：“太好了”。</p><p class=\"moj-trans\">就是那时，我意识到自己已经长大了</p>"
+      ],
+      "sourceQuestionNumber": 32,
+      "sourceId": 43807560423779
+    },
+    {
+      "id": "imported:201307:N4:3:159868716222384:33",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "この文章で、「わたし」が一番言いたかったことは何ですか。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　わたしが、初めて自分が少し大人になったと思ったのは、10歳のときでした。とてもうれしかったことを今でもよく覚えています。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　10歳になるまで、わたしは毎年、姉と一緒に両親の誕生日プレゼントを選んでいました。しかし10歳になって、母の誕生日プレゼントについて姉と話しているとき、姉が「今年は一人で選んでみる？」と言いました。わたしはびっくりしましたが、少し考えてから「うん。」と答えました。そして、プレゼントを選びに、一人で本屋に行ったり、花屋に行ったりしました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　母の誕生日の前の日曜日に、わたしはスーパーに行って、ハンカチを一枚買いました。母の好きな花の絵がかいてあるハンカチでした。母が喜んでくれるかどうか心配でしたが、母はハンカチを見て「とてもきれいね。ありがとう。」と言いました。わたしはとても<u>安心しました</u>。姉もにこにこしながら、「よかったね。」と言ってくれました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　もう子どもじゃないと思ったときの思い出です。</p>",
+      "instruction": "問題5 つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "初めて一人で買い物ができて、とても楽しかったこと"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "プレゼントがなかなか選べなくて、困ったこと"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "自分が少し大人になったと思えて、うれしかったこと。"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "母がプレゼントを喜んでくれるかどうか、心配だったこと"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解：3 解析：通过这篇文章，“我”最想表达的内容是什么？\n3文章首尾呼应，首段便说明了文中这件事让他觉得自己长大了，末段又提到这一点，可知文章的重点落在了“成长”二字之上。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">我第一次觉得自己稍微成熟起来是在10岁时。我现在还记得自己当时非常开心。</p><p class=\"moj-trans\">10岁之前，我每年都跟姐姐一起挑选送给父母的生日礼物。但10岁那年，我跟姐姐讨论妈妈的生日礼物时，姐姐说：“你今年要不要一个人选选看”。我很惊讶，稍微想了想，回答：“嗯”。然后我就开始为妈妈选礼物，一会去书店逛逛，一会去花店看看。</p><p class=\"moj-trans\">妈妈生日前的周日，我去超市买了一块手帕，手帕上有妈妈喜欢的花朵图案。我当时很担心妈妈会不会喜欢。直到妈妈看到手帕时说“很漂亮啊。谢谢你”，我才放下心来。姐姐也笑眯眯地对我说：“太好了”。</p><p class=\"moj-trans\">就是那时，我意识到自己已经长大了</p>"
+      ],
+      "sourceQuestionNumber": 33,
+      "sourceId": 159868716222384
+    },
+    {
+      "id": "imported:201307:N4:3:92600335460397:34",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "住むところについて相談できるのはいつですか。",
+      "instruction": "問題6 次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "火曜日の午前か木曜日の午前"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "火曜日の午前か木曜日の夜"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "木曜日の午後か土曜日の午前"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "木曜日の午後か土曜日の夜"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解：2 解析：什么时候能进行有关住所的商谈？\n2根据A中的表格可知，可知每周二上午和每周四晚上商谈关于住所的事情。"
+      ],
+      "sourceQuestionNumber": 34,
+      "sourceId": 92600335460397,
+      "media": {
+        "images": [
+          "pic/420130734.jpg"
+        ]
+      }
+    },
+    {
+      "id": "imported:201307:N4:3:17460139811498:35",
+      "level": "N4",
+      "category": "阅读",
+      "prompt": "リーさんは国際結婚について相談をしたいと思っています。今週と来週で、いつ相談ができますか。",
+      "instruction": "問題6 次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "9日の午後"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "10日の午前"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "16日の午後"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "17日の午前"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解：4  解析：小李想商量关于跨国婚姻的事情，时间在本周或下周，他哪天可以进行商谈？\n4根据A中的表格可知，可在每周五下午和每周六上午商量关于跨国婚姻的事情。根据B表可知，小李两周的周五下午以及本周六的上午都没空，只有下周六，即17号上午有空去进行商谈。"
+      ],
+      "sourceQuestionNumber": 35,
+      "sourceId": 17460139811498,
+      "media": {
+        "images": [
+          "pic/420130734.jpg"
+        ]
+      }
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "3aa1e16da5fb812acf37af15bdaa27ae1505cd63254b2486a22be3176c511c62",
+    "examId": "bNZN2m5k2C",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:201307:N4:3:78670922559866:26",
+        "objectId": "LEjVFnJcuz",
+        "identity": "201307N4010310061*26",
+        "globalQuestionNumber": 61,
+        "sectionId": "09VZEXXq08",
+        "questionType": 31,
+        "parentObjectId": "f8Rsvsl8FB",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201307:N4:3:94387284854735:27",
+        "objectId": "Igv6IOfGwx",
+        "identity": "201307N4010310062*27",
+        "globalQuestionNumber": 62,
+        "sectionId": "09VZEXXq08",
+        "questionType": 31,
+        "parentObjectId": "fBw60ljc0C",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201307:N4:3:174119732261209:28",
+        "objectId": "GXMeG1aZee",
+        "identity": "201307N4010310063*28",
+        "globalQuestionNumber": 63,
+        "sectionId": "09VZEXXq08",
+        "questionType": 31,
+        "parentObjectId": "ZGbe597B7F",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201307:N4:3:180137665416466:29",
+        "objectId": "koFFeabxVj",
+        "identity": "201307N4010310064*29",
+        "globalQuestionNumber": 64,
+        "sectionId": "09VZEXXq08",
+        "questionType": 31,
+        "parentObjectId": "KMFnSbc2dC",
+        "originalInstruction": "つぎの（１）から（４）の文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　ひとつ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201307:N4:3:74559965384409:30",
+        "objectId": "QBICS3SZJ2",
+        "identity": "201307N4010311065*30",
+        "globalQuestionNumber": 65,
+        "sectionId": "SNVjVGlG5R",
+        "questionType": 32,
+        "parentObjectId": "F5G1E1BAGq",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201307:N4:3:274592172103475:31",
+        "objectId": "vHOHUBlEHr",
+        "identity": "201307N4010311066*31",
+        "globalQuestionNumber": 66,
+        "sectionId": "SNVjVGlG5R",
+        "questionType": 32,
+        "parentObjectId": "F5G1E1BAGq",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201307:N4:3:43807560423779:32",
+        "objectId": "jaoVyg6tcq",
+        "identity": "201307N4010311067*32",
+        "globalQuestionNumber": 67,
+        "sectionId": "SNVjVGlG5R",
+        "questionType": 32,
+        "parentObjectId": "F5G1E1BAGq",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201307:N4:3:159868716222384:33",
+        "objectId": "SBEG4I5wPD",
+        "identity": "201307N4010311068*33",
+        "globalQuestionNumber": 68,
+        "sectionId": "SNVjVGlG5R",
+        "questionType": 32,
+        "parentObjectId": "F5G1E1BAGq",
+        "originalInstruction": "つぎの　文章を　読んで、質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201307:N4:3:92600335460397:34",
+        "objectId": "PjsEUuP9fj",
+        "identity": "201307N4010315069*34",
+        "globalQuestionNumber": 69,
+        "sectionId": "OSYKA1QnB6",
+        "questionType": 36,
+        "parentObjectId": "IfGQ5HcCqd",
+        "originalInstruction": "次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+        "images": {
+          "passage": "mojitest/exams/picture/605c0c8b-09dd-4fd3-a9e3-e427bcc7e12f.jpg",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/420130734.jpg",
+          "question": ""
+        }
+      },
+      {
+        "id": "imported:201307:N4:3:17460139811498:35",
+        "objectId": "MgZ5iXvnW7",
+        "identity": "201307N4010315070*35",
+        "globalQuestionNumber": 70,
+        "sectionId": "OSYKA1QnB6",
+        "questionType": 36,
+        "parentObjectId": "IfGQ5HcCqd",
+        "originalInstruction": "次のページを　見て、下の質問に　答えて　ください。答えは、１・２・３・４から　いちばん　いい　ものを　一つ　えらんで　ください。",
+        "images": {
+          "passage": "mojitest/exams/picture/605c0c8b-09dd-4fd3-a9e3-e427bcc7e12f.jpg",
+          "question": ""
+        },
+        "uploadImages": {
+          "passage": "pic/420130734.jpg",
+          "question": ""
+        }
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 16,
+    "containers": 6
+  }
+}

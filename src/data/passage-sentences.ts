@@ -2,7 +2,7 @@ import type { PassageTranslation, TranslatedParagraph, TranslatedSentence } from
 
 const japanese = new Intl.Segmenter("ja", { granularity: "sentence" });
 const chinese = new Intl.Segmenter("zh-CN", { granularity: "sentence" });
-const sectionLabel = /^\s*(?:[ABＡＢ]|[（(]\s*[0-9０-９]{1,2}\s*[）)])\s*$/;
+const sectionLabel = /^\s*(?:[ABＡＢ]|[（(]\s*(?:[0-9０-９]{1,2}|[一二三四])\s*[）)])\s*$/;
 const trailingOpen = /[（(「『“‘《〈【〔［]+\s*$/u;
 
 function sentences(text: string, segmenter: Intl.Segmenter): string[] {

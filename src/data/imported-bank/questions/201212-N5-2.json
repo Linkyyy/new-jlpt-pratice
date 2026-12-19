@@ -1,0 +1,1208 @@
+{
+  "version": 1,
+  "sourceFile": "N5_2012年12月_uxVTybAUwd.json",
+  "period": "201212",
+  "level": "N5",
+  "type": "grammar",
+  "questions": [
+    {
+      "id": "imported:201212:N5:2:66529788875824:1",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "西川「はじめまして、私は　A銀行（　）西川です。」\n　 中山「はじめまして、中山です。」",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "や"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "が"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "を"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "の"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4\n句意：西川：“你好，我是A银行的西川。”。中山：“你好，我是中山。”\n考察の表示所有、所属的用法。"
+      ],
+      "sourceQuestionNumber": 1,
+      "sourceId": 66529788875824
+    },
+    {
+      "id": "imported:201212:N5:2:8834018252396:2",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "きのう、大山さんが　私（　）花を　くれました。",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "に"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "や"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "と"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "を"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1\n句意：大山先生昨天送了我花。\n考察に表示对象的用法"
+      ],
+      "sourceQuestionNumber": 2,
+      "sourceId": 8834018252396
+    },
+    {
+      "id": "imported:201212:N5:2:101351847194834:3",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "この　スカート（　）先週　デパートで　買いました。",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "の"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "に"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "で"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "は"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4\n句意：这条裙子是我上周在百货商店买的。\n考察は提示主题的用法。"
+      ],
+      "sourceQuestionNumber": 3,
+      "sourceId": 101351847194834
+    },
+    {
+      "id": "imported:201212:N5:2:48963232330246:4",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "今日は　風（　）強いです。",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "を"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "の"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "が"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "へ"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3\n句意：今天风很大\n考察句型～は～が～です。\nは提示主题，が提示主语"
+      ],
+      "sourceQuestionNumber": 4,
+      "sourceId": 48963232330246
+    },
+    {
+      "id": "imported:201212:N5:2:113788468387694:5",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "毎日　私は　1時間（　）さんぽします。",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "が"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "に"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ごろ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ぐらい"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4\n句意：我每天会散步一小时左右。\nごろ：......（某时间点）前后\nぐらい：......左右，可接在时间段后"
+      ],
+      "sourceQuestionNumber": 5,
+      "sourceId": 113788468387694
+    },
+    {
+      "id": "imported:201212:N5:2:223419025638306:6",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "きょうしつ（　）、ぼうしを　ぬいで　ください。",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "では"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "には"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "へは"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "とは"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1\n句意：在教室里请把帽子取下来。\n考察で表示动作场所的用法。で表示动作发生的场所。"
+      ],
+      "sourceQuestionNumber": 6,
+      "sourceId": 223419025638306
+    },
+    {
+      "id": "imported:201212:N5:2:60479683533871:7",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "（会社で）\nA「えいがの　チケットが　5枚あります。だれ（　）いきませんか。」\nB「あ、いきたいです。」",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "と"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "か"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "の"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "に"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2  句意：（公司里）\nA:“我有五张电影票，有人想去看电影吗？”\nB：“啊，我想去。”\n考察か接在疑问词后表示不确定的用法。"
+      ],
+      "sourceQuestionNumber": 7,
+      "sourceId": 60479683533871
+    },
+    {
+      "id": "imported:201212:N5:2:81190808122177:8",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "あしたは　しごとの　後、（　）びょういんへ　行きます。",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "すぐに"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "もう"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "よく"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "だんだん"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1\n句意：明天下班后立刻去医院。\n1.すぐに：……立刻，立即\n2.もう：……已经\n3.よく：……屡次，经常\n4.だんだん：逐渐"
+      ],
+      "sourceQuestionNumber": 8,
+      "sourceId": 81190808122177
+    },
+    {
+      "id": "imported:201212:N5:2:39136076960499:9",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "A「急いで　ください。出かけますよ。」\n　　B「あ、（　）待って　ください。」",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "とても"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "あまり"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "ぜんぜん"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "ちょっと"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4\n句意：A：“快点，要出门了。”\nB：“啊，稍微等一下。”\n考察情景交际用语。A催促B快点出门，B回答让对方稍等，应用“ちょっと待ってください。”\nとても：很\nあまり（～ない）：不太\nぜんぜん：完全"
+      ],
+      "sourceQuestionNumber": 9,
+      "sourceId": 39136076960499
+    },
+    {
+      "id": "imported:201212:N5:2:142949380053994:10",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "A「りょうりを　しますか。」\n　　B「はい、します。でも、じょうず（　）ですよ。」",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "ない"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "がない"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "しない"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "じゃない"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4\n句意：A：“你做菜吗？”\nB：“嗯，做菜。但是不太擅长。”"
+      ],
+      "sourceQuestionNumber": 10,
+      "sourceId": 142949380053994
+    },
+    {
+      "id": "imported:201212:N5:2:210445814925739:11",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "私は　小さい（　）、外国に　住んで　いました。",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "まで"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "までの"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "とき"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "のとき"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3\n句意：我小时候住在国外。\nとき前接形容词时接其基本形，表示“在...时候”；\nまで前可接部分形容词的连用形，表示“到...”之意，如“遅くまで”"
+      ],
+      "sourceQuestionNumber": 11,
+      "sourceId": 210445814925739
+    },
+    {
+      "id": "imported:201212:N5:2:241367511873613:12",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "日本の　食べ物は　おいしいです。いちばん（　）のは　すしです。",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "好き"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "好きな"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "好きだ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "好きで"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2\n句意：日本的食物很好吃，我最喜欢的是寿司。\n空后的の指代前文提到的食物，形容动词修饰名词时需将词尾だ变为な后再接名词。"
+      ],
+      "sourceQuestionNumber": 12,
+      "sourceId": 241367511873613
+    },
+    {
+      "id": "imported:201212:N5:2:166455493989264:13",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "（電話で）\n山下「もしもし、西川さんですか。」\n西川「はい、そうですが、（　）ですか。」\n山下「山下です。」",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "どなた"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "どの人"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "だれが"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "なにか"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1\n句意：（电话中）\n山下：“你好，请问是西川先生么？”\n西川：“嗯，是我。请问您是哪一位？”\n山下：“我是山下。”"
+      ],
+      "sourceQuestionNumber": 13,
+      "sourceId": 166455493989264
+    },
+    {
+      "id": "imported:201212:N5:2:20295752322907:14",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "A「来月の　旅行は　電車で　行きません。バスで　行きます。」\n　　B「（　）。」\n　　A「バスの　ほうが　安いからです。」",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "どちらですか"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "どうしてですか"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "どうしますか"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "どこへ行きますか"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2\n句意：A：“下个月去旅行时不坐电车，坐大巴。”\nB：“为什么呢”\nA：“公交车更便宜。”\nA表示因为大巴更便宜，所以选择坐大巴，回答的是选择大巴的原因，可知B是询问原因。"
+      ],
+      "sourceQuestionNumber": 14,
+      "sourceId": 20295752322907
+    },
+    {
+      "id": "imported:201212:N5:2:25719808796151:15",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "（きょうしつで）\n山下「南さん、いっしょに　しゅくだいを　やりませんか。」\n南「すみません、私は　家に　帰ってから（　）。」",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "います"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "あります"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "します"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "終わります"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3\n句意：（教室里）\n山下：“小南，要一起做作业吗？”\n小南：“不好意思，我回家了再做”\n考察句型~てから表示“...以后”的用法\n做作业应用“宿題をする”表示"
+      ],
+      "sourceQuestionNumber": 15,
+      "sourceId": 25719808796151
+    },
+    {
+      "id": "imported:201212:N5:2:120396484902649:16",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "（食堂で）\n西川「ラーメンは　ありませんか。」\n食堂の人「ええ、ありますよ。しょうゆラーメンと　しおラーメンが　あります。」\n西川「じゃあ、しおラーメン（　）。」",
+      "instruction": "問題1 （　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "にください"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "にしてください"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "がおねがいです"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "がおねがいします"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2\n句意：（食堂里）\n西川：“有拉面吗？”\n食堂的人：“嗯，有拉面。有酱油拉面和盐味拉面。”\n西川：“那，请给我盐味拉面。”\n考察句型名词+にする，表示决定选择某物。\n表达“请把...给我”时，应使用～をください或～をお願いします"
+      ],
+      "sourceQuestionNumber": 16,
+      "sourceId": 120396484902649
+    },
+    {
+      "id": "imported:201212:N5:2:54652198180528:17",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "毎日私は___　___　_<u>★</u>_　___　はを　みがきます。",
+      "instruction": "問題2 ★に　入る　ものは　どれですか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "前"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "の"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "に"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "朝ごはん"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1　　排序：4-2-1-3\n正确语序：毎日私は　朝ごはん　の　前　にはをみがきます。（我每天在吃早饭前刷牙。）\n～前に表示在某事之前，前接名词时需要在名词后加の"
+      ],
+      "sourceQuestionNumber": 17,
+      "sourceId": 54652198180528
+    },
+    {
+      "id": "imported:201212:N5:2:212170210624598:18",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "A「今日は　いい天気ですね。」\n　　B「きのうは___　___　_<u>★</u>_　___ましたね。」",
+      "instruction": "問題2 ★に　入る　ものは　どれですか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "晴れ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "雨"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "今日は"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "でしたが"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "译文：虽然昨天下雨了，但是今天天晴了。\n\n解析：排序：2-4-3-1\n正确语序：きのうは雨でしたが、今日は晴れましたね。\n此处が表示转折，意为“但是，然而”。"
+      ],
+      "sourceQuestionNumber": 18,
+      "sourceId": 212170210624598
+    },
+    {
+      "id": "imported:201212:N5:2:70015103130153:19",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "海に___　___　_<u>★</u>_　___です。",
+      "instruction": "問題2 ★に　入る　ものは　どれですか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "近くて"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "家に"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "大きい"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "住みたい"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2　　排序：1-3-2-4\n正确语序：海に近くて大きい家に住みたいです。（想住在离海近的大房子里。）\n形容词连用时，需将前一个形容词的词尾い 变为く后再加て"
+      ],
+      "sourceQuestionNumber": 19,
+      "sourceId": 70015103130153
+    },
+    {
+      "id": "imported:201212:N5:2:267799336649755:20",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "きのう　私が___　___　_<u>★</u>_　___です。",
+      "instruction": "問題2 ★に　入る　ものは　どれですか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "は"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "本"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "読んだ"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "おもしろかった"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1　　排序：3-2-1-4\n正确语序：きのう私が読んだ本はおもしろかったです。（我昨天读的那本书很有趣。）\n动词的连体形可修饰名词，常见的有四种形式，即动词基本形、动词た形、动词ている和动词ていた。"
+      ],
+      "sourceQuestionNumber": 20,
+      "sourceId": 267799336649755
+    },
+    {
+      "id": "imported:201212:N5:2:265683893169247:21",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "南「中山さん、ダンスを　教えて　ください。」\n　　中山「いいですよ。毎週水曜日と　土曜日は　ここで___　___　_<u>★</u>_　___ください。」",
+      "instruction": "問題2 ★に　入る　ものは　どれですか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "来て"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "います"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "れんしゅうして"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "から"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4　　排序：3-2-4-1\n正确语序：毎週水曜日と土曜日はここでれんしゅうしていますから来てください。（我每周周三和周六都在这里练习，你到时候来吧。）\n~から表示原因，意为“因为...（所以...）”"
+      ],
+      "sourceQuestionNumber": 21,
+      "sourceId": 265683893169247
+    },
+    {
+      "id": "imported:201212:N5:2:153202515808049:22",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "请选择第 22 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　日本で　べんきょうして　いる　学生が　「私の町」の　ぶんしょうを　書いて、クラスの　みんなの　前で　読みました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">①オウさんの　ぶんしょう</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私は　風町に　住んで　います。風町には　南駅が　あります。南駅（　22　）大きい駅です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　駅の前には　いろいろな　店が　あります。ようふくや　くつの　安い店が　多いです。いつも　たくさんの　人が　買い物を（　23　）。私も　よく　ようふくを　買います。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　みなさん　買い物は　好きですか。いっしょに　風町で　買い物（　24　）。駅の前の　安い店を　教えますよ。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">②ケントさんの　ぶんしょう</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私の町には　広い　こうえんが　あります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　毎朝　私は　町の人と　いっしょに　こうえんを　そうじします。（　25　）こうえんは　きれいです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　ゆうがたは　一人で　こうえんを　さんぽします。今、こうえんには　きれいな　さくらが　さいて　います。今日の　ゆうがたも　見に（　26　）。</p>",
+      "instruction": "問題3 （22）から　（26）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "は"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "か"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "で"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "より"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": [
+        "正解:1  此句的句意为“南站是一个大站”，此处需填入は提示主题。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">在日本学习的学生写了文章，题为《我的城市》，在全班同学面前朗读了。</p><p class=\"moj-trans\">①小王的文章</p><p class=\"moj-trans\">我住在风町，风町有一处车站叫南站。南站是一座很大的车站。</p><p class=\"moj-trans\">车站前面有各种各样的商店。很多店卖的衣服，鞋子很便宜。总是有很多人买东西。我也经常买衣服。</p><p class=\"moj-trans\">大家喜欢购物吗？我们一起去风町买东西吧。我会告诉你车站前便宜的店的。</p><p class=\"moj-trans\">②肯特的文章</p><p class=\"moj-trans\">我的城市有很大的公园。</p><p class=\"moj-trans\">每天早上我和城里人一起打扫公园。所以，这所公园很漂亮。</p><p class=\"moj-trans\">每天傍晚，我都会一个人在公园散步。现在，公园里开了美丽的樱花。今天傍晚我也想去看。</p>"
+      ],
+      "sourceQuestionNumber": 22,
+      "sourceId": 153202515808049
+    },
+    {
+      "id": "imported:201212:N5:2:79543240993225:23",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "请选择第 23 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　日本で　べんきょうして　いる　学生が　「私の町」の　ぶんしょうを　書いて、クラスの　みんなの　前で　読みました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">①オウさんの　ぶんしょう</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私は　風町に　住んで　います。風町には　南駅が　あります。南駅（　22　）大きい駅です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　駅の前には　いろいろな　店が　あります。ようふくや　くつの　安い店が　多いです。いつも　たくさんの　人が　買い物を（　23　）。私も　よく　ようふくを　買います。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　みなさん　買い物は　好きですか。いっしょに　風町で　買い物（　24　）。駅の前の　安い店を　教えますよ。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">②ケントさんの　ぶんしょう</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私の町には　広い　こうえんが　あります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　毎朝　私は　町の人と　いっしょに　こうえんを　そうじします。（　25　）こうえんは　きれいです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　ゆうがたは　一人で　こうえんを　さんぽします。今、こうえんには　きれいな　さくらが　さいて　います。今日の　ゆうがたも　見に（　26　）。</p>",
+      "instruction": "問題3 （22）から　（26）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "しますか"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "しています"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "しました"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "していましたか"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2 句首的いつも提示有很多人在那家店买东西是一种常态。选项中只有可表示动作的习惯、反复和状态的ている体符合此处的语境。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">在日本学习的学生写了文章，题为《我的城市》，在全班同学面前朗读了。</p><p class=\"moj-trans\">①小王的文章</p><p class=\"moj-trans\">我住在风町，风町有一处车站叫南站。南站是一座很大的车站。</p><p class=\"moj-trans\">车站前面有各种各样的商店。很多店卖的衣服，鞋子很便宜。总是有很多人买东西。我也经常买衣服。</p><p class=\"moj-trans\">大家喜欢购物吗？我们一起去风町买东西吧。我会告诉你车站前便宜的店的。</p><p class=\"moj-trans\">②肯特的文章</p><p class=\"moj-trans\">我的城市有很大的公园。</p><p class=\"moj-trans\">每天早上我和城里人一起打扫公园。所以，这所公园很漂亮。</p><p class=\"moj-trans\">每天傍晚，我都会一个人在公园散步。现在，公园里开了美丽的樱花。今天傍晚我也想去看。</p>"
+      ],
+      "sourceQuestionNumber": 23,
+      "sourceId": 79543240993225
+    },
+    {
+      "id": "imported:201212:N5:2:3234029930105:24",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "请选择第 24 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　日本で　べんきょうして　いる　学生が　「私の町」の　ぶんしょうを　書いて、クラスの　みんなの　前で　読みました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">①オウさんの　ぶんしょう</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私は　風町に　住んで　います。風町には　南駅が　あります。南駅（　22　）大きい駅です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　駅の前には　いろいろな　店が　あります。ようふくや　くつの　安い店が　多いです。いつも　たくさんの　人が　買い物を（　23　）。私も　よく　ようふくを　買います。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　みなさん　買い物は　好きですか。いっしょに　風町で　買い物（　24　）。駅の前の　安い店を　教えますよ。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">②ケントさんの　ぶんしょう</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私の町には　広い　こうえんが　あります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　毎朝　私は　町の人と　いっしょに　こうえんを　そうじします。（　25　）こうえんは　きれいです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　ゆうがたは　一人で　こうえんを　さんぽします。今、こうえんには　きれいな　さくらが　さいて　います。今日の　ゆうがたも　見に（　26　）。</p>",
+      "instruction": "問題3 （22）から　（26）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "ができませんよ"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "ができるからですね"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "をしませんか"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "をしないでください"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": [
+        "正解:3 句首的いっしょに提示作者想邀请他人和自己一起去购物，选项中只有ませんか表现出这种积极询问的态度。",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">在日本学习的学生写了文章，题为《我的城市》，在全班同学面前朗读了。</p><p class=\"moj-trans\">①小王的文章</p><p class=\"moj-trans\">我住在风町，风町有一处车站叫南站。南站是一座很大的车站。</p><p class=\"moj-trans\">车站前面有各种各样的商店。很多店卖的衣服，鞋子很便宜。总是有很多人买东西。我也经常买衣服。</p><p class=\"moj-trans\">大家喜欢购物吗？我们一起去风町买东西吧。我会告诉你车站前便宜的店的。</p><p class=\"moj-trans\">②肯特的文章</p><p class=\"moj-trans\">我的城市有很大的公园。</p><p class=\"moj-trans\">每天早上我和城里人一起打扫公园。所以，这所公园很漂亮。</p><p class=\"moj-trans\">每天傍晚，我都会一个人在公园散步。现在，公园里开了美丽的樱花。今天傍晚我也想去看。</p>"
+      ],
+      "sourceQuestionNumber": 24,
+      "sourceId": 3234029930105
+    },
+    {
+      "id": "imported:201212:N5:2:62091224386552:25",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "请选择第 25 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　日本で　べんきょうして　いる　学生が　「私の町」の　ぶんしょうを　書いて、クラスの　みんなの　前で　読みました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">①オウさんの　ぶんしょう</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私は　風町に　住んで　います。風町には　南駅が　あります。南駅（　22　）大きい駅です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　駅の前には　いろいろな　店が　あります。ようふくや　くつの　安い店が　多いです。いつも　たくさんの　人が　買い物を（　23　）。私も　よく　ようふくを　買います。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　みなさん　買い物は　好きですか。いっしょに　風町で　買い物（　24　）。駅の前の　安い店を　教えますよ。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">②ケントさんの　ぶんしょう</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私の町には　広い　こうえんが　あります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　毎朝　私は　町の人と　いっしょに　こうえんを　そうじします。（　25　）こうえんは　きれいです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　ゆうがたは　一人で　こうえんを　さんぽします。今、こうえんには　きれいな　さくらが　さいて　います。今日の　ゆうがたも　見に（　26　）。</p>",
+      "instruction": "問題3 （22）から　（26）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "しかし"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "もっと"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "それから"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "だから"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": [
+        "正解:4 前文提到会打扫公园，空后提到公园很干净，前后存在因果关系。\n1.しかし：但是，然而\n2.もっと：更加\n3.それから：然后\n4.だから：因此，所以",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">在日本学习的学生写了文章，题为《我的城市》，在全班同学面前朗读了。</p><p class=\"moj-trans\">①小王的文章</p><p class=\"moj-trans\">我住在风町，风町有一处车站叫南站。南站是一座很大的车站。</p><p class=\"moj-trans\">车站前面有各种各样的商店。很多店卖的衣服，鞋子很便宜。总是有很多人买东西。我也经常买衣服。</p><p class=\"moj-trans\">大家喜欢购物吗？我们一起去风町买东西吧。我会告诉你车站前便宜的店的。</p><p class=\"moj-trans\">②肯特的文章</p><p class=\"moj-trans\">我的城市有很大的公园。</p><p class=\"moj-trans\">每天早上我和城里人一起打扫公园。所以，这所公园很漂亮。</p><p class=\"moj-trans\">每天傍晚，我都会一个人在公园散步。现在，公园里开了美丽的樱花。今天傍晚我也想去看。</p>"
+      ],
+      "sourceQuestionNumber": 25,
+      "sourceId": 62091224386552
+    },
+    {
+      "id": "imported:201212:N5:2:61122513047838:26",
+      "level": "N5",
+      "category": "语法",
+      "prompt": "请选择第 26 题的答案（对应文章中的题号）。",
+      "passage": "<p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　日本で　べんきょうして　いる　学生が　「私の町」の　ぶんしょうを　書いて、クラスの　みんなの　前で　読みました。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">①オウさんの　ぶんしょう</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私は　風町に　住んで　います。風町には　南駅が　あります。南駅（　22　）大きい駅です。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　駅の前には　いろいろな　店が　あります。ようふくや　くつの　安い店が　多いです。いつも　たくさんの　人が　買い物を（　23　）。私も　よく　ようふくを　買います。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　みなさん　買い物は　好きですか。いっしょに　風町で　買い物（　24　）。駅の前の　安い店を　教えますよ。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">②ケントさんの　ぶんしょう</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　私の町には　広い　こうえんが　あります。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　毎朝　私は　町の人と　いっしょに　こうえんを　そうじします。（　25　）こうえんは　きれいです。</p><p class=\"moji-content\" data-starttime=\"\" data-endtime=\"\">　ゆうがたは　一人で　こうえんを　さんぽします。今、こうえんには　きれいな　さくらが　さいて　います。今日の　ゆうがたも　見に（　26　）。</p>",
+      "instruction": "問題3 （22）から　（26）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。",
+      "richText": true,
+      "options": [
+        {
+          "id": "A",
+          "label": "1",
+          "text": "行きません"
+        },
+        {
+          "id": "B",
+          "label": "2",
+          "text": "行きたいです"
+        },
+        {
+          "id": "C",
+          "label": "3",
+          "text": "来ません"
+        },
+        {
+          "id": "D",
+          "label": "4",
+          "text": "来たいです"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": [
+        "正解:2 前文提到公园里现在开满了美丽的樱花，此处需用“たい”表示想实现某种行为主观愿望。表示去某处应使用动词“行く”",
+        "<p><strong>文章译文</strong></p><p class=\"moj-trans\">在日本学习的学生写了文章，题为《我的城市》，在全班同学面前朗读了。</p><p class=\"moj-trans\">①小王的文章</p><p class=\"moj-trans\">我住在风町，风町有一处车站叫南站。南站是一座很大的车站。</p><p class=\"moj-trans\">车站前面有各种各样的商店。很多店卖的衣服，鞋子很便宜。总是有很多人买东西。我也经常买衣服。</p><p class=\"moj-trans\">大家喜欢购物吗？我们一起去风町买东西吧。我会告诉你车站前便宜的店的。</p><p class=\"moj-trans\">②肯特的文章</p><p class=\"moj-trans\">我的城市有很大的公园。</p><p class=\"moj-trans\">每天早上我和城里人一起打扫公园。所以，这所公园很漂亮。</p><p class=\"moj-trans\">每天傍晚，我都会一个人在公园散步。现在，公园里开了美丽的樱花。今天傍晚我也想去看。</p>"
+      ],
+      "sourceQuestionNumber": 26,
+      "sourceId": 61122513047838
+    }
+  ],
+  "unavailable": [],
+  "sourceMetadata": {
+    "format": "jlpt-practice/import-exam-bank/v1",
+    "checksum": "ccf08af62bf52161ec7d488e4f418de32f3f3de52a0870fe172a2174bda4f1a6",
+    "examId": "uxVTybAUwd",
+    "sourceStatus": "partial",
+    "mediaAvailability": "owner-confirmed",
+    "questions": [
+      {
+        "id": "imported:201212:N5:2:66529788875824:1",
+        "objectId": "wPIAkMwwa9",
+        "identity": "201212N5010207036*01",
+        "globalQuestionNumber": 36,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:8834018252396:2",
+        "objectId": "i7RbPaBdaa",
+        "identity": "201212N5010207037*02",
+        "globalQuestionNumber": 37,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:101351847194834:3",
+        "objectId": "iYfItn1s0S",
+        "identity": "201212N5010207038*03",
+        "globalQuestionNumber": 38,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:48963232330246:4",
+        "objectId": "5ho1nniIpn",
+        "identity": "201212N5010207039*04",
+        "globalQuestionNumber": 39,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:113788468387694:5",
+        "objectId": "bCL2YJd57Y",
+        "identity": "201212N5010207040*05",
+        "globalQuestionNumber": 40,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:223419025638306:6",
+        "objectId": "xUG3r2EmZR",
+        "identity": "201212N5010207041*06",
+        "globalQuestionNumber": 41,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:60479683533871:7",
+        "objectId": "RWou1wByg8",
+        "identity": "201212N5010207042*07",
+        "globalQuestionNumber": 42,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:81190808122177:8",
+        "objectId": "ZfO9WOc0pz",
+        "identity": "201212N5010207043*08",
+        "globalQuestionNumber": 43,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:39136076960499:9",
+        "objectId": "dkJMDAhZpY",
+        "identity": "201212N5010207044*09",
+        "globalQuestionNumber": 44,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:142949380053994:10",
+        "objectId": "h8lyCLMvOA",
+        "identity": "201212N5010207045*10",
+        "globalQuestionNumber": 45,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:210445814925739:11",
+        "objectId": "EUIrusbQ86",
+        "identity": "201212N5010207046*11",
+        "globalQuestionNumber": 46,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:241367511873613:12",
+        "objectId": "woefILNozr",
+        "identity": "201212N5010207047*12",
+        "globalQuestionNumber": 47,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:166455493989264:13",
+        "objectId": "TP6WtPCLCv",
+        "identity": "201212N5010207048*13",
+        "globalQuestionNumber": 48,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:20295752322907:14",
+        "objectId": "XoMjT3h9f4",
+        "identity": "201212N5010207049*14",
+        "globalQuestionNumber": 49,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:25719808796151:15",
+        "objectId": "fIoy9fkvUD",
+        "identity": "201212N5010207050*15",
+        "globalQuestionNumber": 50,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:120396484902649:16",
+        "objectId": "WWV1eNityz",
+        "identity": "201212N5010207051*16",
+        "globalQuestionNumber": 51,
+        "sectionId": "lQY9gXnzLM",
+        "questionType": 21,
+        "originalInstruction": "（　　　）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:54652198180528:17",
+        "objectId": "zqKdHBT1rX",
+        "identity": "201212N5010208052*17",
+        "globalQuestionNumber": 52,
+        "sectionId": "iCZ4TD5CTJ",
+        "questionType": 22,
+        "originalInstruction": "★に　入る　ものは　どれですか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:212170210624598:18",
+        "objectId": "JfnDkSzNkz",
+        "identity": "201212N5010208053*18",
+        "globalQuestionNumber": 53,
+        "sectionId": "iCZ4TD5CTJ",
+        "questionType": 22,
+        "originalInstruction": "★に　入る　ものは　どれですか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:70015103130153:19",
+        "objectId": "gjdmnupc2o",
+        "identity": "201212N5010208054*19",
+        "globalQuestionNumber": 54,
+        "sectionId": "iCZ4TD5CTJ",
+        "questionType": 22,
+        "originalInstruction": "★に　入る　ものは　どれですか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:267799336649755:20",
+        "objectId": "vXzcO7PpEN",
+        "identity": "201212N5010208055*20",
+        "globalQuestionNumber": 55,
+        "sectionId": "iCZ4TD5CTJ",
+        "questionType": 22,
+        "originalInstruction": "★に　入る　ものは　どれですか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:265683893169247:21",
+        "objectId": "y72LJgR8cm",
+        "identity": "201212N5010208056*21",
+        "globalQuestionNumber": 56,
+        "sectionId": "iCZ4TD5CTJ",
+        "questionType": 22,
+        "originalInstruction": "★に　入る　ものは　どれですか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:153202515808049:22",
+        "objectId": "XlL5GZlJtR",
+        "identity": "201212N5010209057*22",
+        "globalQuestionNumber": 57,
+        "sectionId": "qItNhiBAxM",
+        "questionType": 23,
+        "parentObjectId": "BodHxCU1Rv",
+        "originalInstruction": "（22）から　（26）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:79543240993225:23",
+        "objectId": "Xh52ERZi5E",
+        "identity": "201212N5010209058*23",
+        "globalQuestionNumber": 58,
+        "sectionId": "qItNhiBAxM",
+        "questionType": 23,
+        "parentObjectId": "BodHxCU1Rv",
+        "originalInstruction": "（22）から　（26）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:3234029930105:24",
+        "objectId": "aqPlsFY7sV",
+        "identity": "201212N5010209059*24",
+        "globalQuestionNumber": 59,
+        "sectionId": "qItNhiBAxM",
+        "questionType": 23,
+        "parentObjectId": "BodHxCU1Rv",
+        "originalInstruction": "（22）から　（26）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:62091224386552:25",
+        "objectId": "1ke8VLDrVK",
+        "identity": "201212N5010209060*25",
+        "globalQuestionNumber": 60,
+        "sectionId": "qItNhiBAxM",
+        "questionType": 23,
+        "parentObjectId": "BodHxCU1Rv",
+        "originalInstruction": "（22）から　（26）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      },
+      {
+        "id": "imported:201212:N5:2:61122513047838:26",
+        "objectId": "LVgTSBYnP9",
+        "identity": "201212N5010209061*26",
+        "globalQuestionNumber": 61,
+        "sectionId": "qItNhiBAxM",
+        "questionType": 23,
+        "parentObjectId": "BodHxCU1Rv",
+        "originalInstruction": "（22）から　（26）に　何を　入れますか。1・2・3・4から　いちばん　いい　ものを　一つ　えらんで　ください。"
+      }
+    ]
+  },
+  "importStats": {
+    "sourceRecords": 27,
+    "containers": 1
+  }
+}

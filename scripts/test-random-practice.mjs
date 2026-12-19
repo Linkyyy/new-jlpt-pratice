@@ -221,7 +221,8 @@ test("question shortages are redistributed and reading quotas use whole passages
 test("a missing listening heading between the same source subtype inherits that subtype", async () => {
   const paper = await papers.loadPracticePaper("imported", "N2", "202112", "listening");
   const pool = paper.questions.slice(-3);
-  assert.equal(pool[1].instruction, undefined);
+  // Old saved papers may still lack the heading now present in the bank.
+  pool[1] = { ...pool[1], instruction: undefined };
   const { questions, randomSubtypes } = random.selectRandomPractice(pool, seed(6));
   assert.equal(questions.length, 3);
   assert.ok(questions.every(question => randomSubtypes[question.id].label === "问题5"));
