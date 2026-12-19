@@ -143,7 +143,43 @@ test('every supported bank recording has ordered, translated cues, including shu
     'imported:201807:N1:4:4758:104','imported:201807:N1:4:4759:105','imported:201912:N2:4:993:82',
   ]);
   assert.deepEqual(Object.keys(catalog).sort(),[...papers].sort());
-  assert.deepEqual([papers.size,count,seen.size,shared,totalCues,playable,options],[106,3233,3170,63,46420,41045,6030]);
+  assert.deepEqual([papers.size,count,seen.size,shared,totalCues,playable,options],[106,3233,3170,63,46219,40844,6030]);
+});
+
+test('listening cues follow the printed script without moving the audio or losing spoken options',async()=>{
+  const {listeningSource,loadListeningTrack,cueIndexAt}=loadTs('src/data/listening-subtitles.ts');
+  const {questions}=require('../src/data/imported-bank/questions/202207-N3-4.json');
+  const spoon=questions.find(q=>q.sourceQuestionNumber===88);
+  const track=await loadListeningTrack(listeningSource(spoon));
+  const cue=track.cues[cueIndexAt(track.cues,10.27)];
+  assert.deepEqual([cue.start,cue.end,cue.text],[10.27,12.2,'店員に何と言いますか。']);
+  assert.ok(spoon.explanation.join('').includes(cue.text));
+  assert.match(cue.zh,/店员/);
+  assert.match(cue.en,/server/);
+  assert.deepEqual(Array.from(track.cues.slice(-3),c=>c.optionNumber),[1,2,3]);
+  assert.match(track.cues.at(-2).text,/お使いください/);
+  const snack=await loadListeningTrack({reference:'audio/201112n1/16.mp3',file:'16.mp3'});
+  assert.equal(snack.cues.find(c=>c.start===13.93).text,'飴、');
+  const delivery=await loadListeningTrack({reference:'audio/202012n1/13.mp3',file:'13.mp3'});
+  assert.ok(delivery.cues.some(c=>c.text.startsWith('スーパーなどが野菜')));
+  const partial=await loadListeningTrack({reference:'audio/201212n1/9.mp3',file:'9.mp3'});
+  assert.equal(partial.incomplete,true);
+  assert.equal(partial.cues[0].start,64.13);
+});
+
+test('reviewed transcript corrections survive import at the original recording offsets',()=>{
+  const repairs=require('./listening-transcript-repairs.json');
+  for(const [key,changes] of Object.entries(repairs)){
+    const [paper,file]=key.split('/');
+    const exam=require(`../src/data/listening-subtitles/${paper}.json`);
+    const rows=new Map(exam.subtitles.filter(r=>r.audio_file===file+'.mp3').map(r=>[r.start_ms,r]));
+    assert.ok(rows.size,key);
+    for(const [ms,changeset] of Object.entries(changes)){
+      const cue=rows.get(Number(ms));
+      if(changeset===null)assert.equal(cue,undefined,key+' '+ms);
+      else for(const [field,value] of Object.entries(changeset))assert.equal(cue?.[field],value,key+' '+ms);
+    }
+  }
 });
 
 test('N4/N5 preserve local recording times, translation language and numbering around untimed recordings',async()=>{

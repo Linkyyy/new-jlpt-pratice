@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation";
 import type { OptionId, PracticeQuestion } from "@/data/practice-question";
 import type { PracticePaper } from "@/data/practice-papers";
 import PracticeConfirmDialog, { type ConfirmationAction } from "./practice-confirm-dialog";
+import ListeningFeedback from "./listening-feedback";
 import QuestionAnswer from "./question-answer";
 import ReadingWorkspace from "./reading-workspace";
 import { articleGroup, usesArticleDrawer } from "./article-questions";
@@ -81,6 +82,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
   const answer = answers[question.id];
   const selectedOptionId = answer?.selectedOptionId ?? null;
   const submitted = answer?.submitted ?? false;
+  const listeningFeedback = !finished && question.category === "听力";
   const totalQuestions = paper.questions.length;
   const completedQuestions = paper.questions.filter((item) => answers[item.id]?.submitted).length;
   const percent = Math.round((completedQuestions / totalQuestions) * 100);
@@ -239,6 +241,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
         </header>
 
         {finished && !showResults && <ReviewToolbar onReturn={() => setShowResults(true)} />}
+        {listeningFeedback && <ListeningFeedback key={question.id} group={group} answers={answers} />}
         <SessionAnswerCard paper={paper} mode="practice" reviewing={finished} trigger={t(`答题卡 · 已提交 ${completedQuestions}/${totalQuestions}`)}
           questionIndex={questionIndex} getStatus={questionStatus} onSelect={goToQuestion} fontSize={fontSize} onFontSizeChange={setFontSize} />
         <div className="session-content">
@@ -259,7 +262,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
           <form key={`answer-${question.id}`} onSubmit={handleSubmit}>
             <QuestionBody question={question} hideInstruction={instructions?.open === false} compact={mobile && article} part={article ? "question" : "all"} lookup={submitted || finished}>
               <div className="question-answers mt-7">
-                <QuestionAnswer question={question} selectedOptionId={selectedOptionId} locked={submitted || finished} revealAnswer={submitted || finished} onSelect={selectOption} feedbackRef={resultRef} showTranslation={!article} />
+                <QuestionAnswer question={question} selectedOptionId={selectedOptionId} locked={submitted || finished} revealAnswer={submitted || finished} onSelect={selectOption} feedbackRef={resultRef} showTranslation={!article} announceFeedback={!listeningFeedback} />
               </div>
             </QuestionBody>
 

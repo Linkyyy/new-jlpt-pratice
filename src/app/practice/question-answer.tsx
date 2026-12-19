@@ -16,9 +16,10 @@ interface QuestionAnswerProps {
   onSelect: (optionId: OptionId) => void;
   feedbackRef?: RefObject<HTMLHeadingElement | null>;
   showTranslation?: boolean;
+  announceFeedback?: boolean;
 }
 
-export default function QuestionAnswer({ question, selectedOptionId, locked, revealAnswer, onSelect, feedbackRef, showTranslation = true }: QuestionAnswerProps) {
+export default function QuestionAnswer({ question, selectedOptionId, locked, revealAnswer, onSelect, feedbackRef, showTranslation = true, announceFeedback = true }: QuestionAnswerProps) {
   const { t } = useI18n();
   const referenceAnswer = question.correctOptionId ?? question.reviewOptionId;
   const isCorrect = selectedOptionId === question.correctOptionId;
@@ -50,7 +51,7 @@ export default function QuestionAnswer({ question, selectedOptionId, locked, rev
           })}
         </div>
       </fieldset>
-      <p aria-live="polite" aria-atomic="true" className="sr-only">{t(revealAnswer ? `${feedback}，答案已锁定。` : "")}</p>
+      {announceFeedback && <p aria-live="polite" aria-atomic="true" className="sr-only">{t(revealAnswer ? `${feedback}，答案已锁定。` : "")}</p>}
       {revealAnswer && question.category === "听力" && <IntensiveListening />}
       {revealAnswer && (
         <section aria-labelledby="result-title" className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5">

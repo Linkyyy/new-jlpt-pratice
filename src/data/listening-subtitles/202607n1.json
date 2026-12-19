@@ -346,7 +346,9 @@
       "section_no": 5,
       "subquestion_no": 2,
       "audio_file": "29.mp3",
-      "monologue_speakers": ["男教师"],
+      "monologue_speakers": [
+        "男教师"
+      ],
       "duration_ms": 165212,
       "first_subtitle_id": 399,
       "last_subtitle_id": 430,
@@ -419,7 +421,7 @@
       "speaker": "男学生（羽毛球部）",
       "voice": "男",
       "type": "speech",
-      "text": "よしかわさん。",
+      "text": "吉川さん。",
       "text_zh": "吉川同学。",
       "text_en": "Yoshikawa?"
     },
@@ -504,7 +506,7 @@
       "speaker": "男学生（羽毛球部）",
       "voice": "男",
       "type": "speech",
-      "text": "昨日、顧問のおおた先生と話したんだけど、アンケートを印刷して部員に配るって案はやめて、スマホで回答できるアンケートフォームに変更したらどうって言われて。",
+      "text": "昨日顧問の太田先生と話したんだけど、アンケートを印刷して部員に配るって案はやめて、スマホで回答できるアンケートフォームに変更したらどうって言われて。",
       "text_zh": "昨天我跟指导老师太田老师聊了聊，老师建议别把问卷印出来发给部员了，改成能用手机填写的在线问卷。",
       "text_en": "I spoke to our club adviser, Professor Ota, yesterday. Instead of printing out questionnaires for everyone, they suggested switching to an online form members can fill out on their phones."
     },
@@ -589,7 +591,7 @@
       "speaker": "女学生（よしかわ）",
       "voice": "女",
       "type": "speech",
-      "text": "あ、そのほうがいいと思います。",
+      "text": "あ、その方がいいと思います。",
       "text_zh": "嗯，我觉得这样更好。",
       "text_en": "Yes, I think that's better."
     },
@@ -776,7 +778,7 @@
       "speaker": "男导游",
       "voice": "男",
       "type": "speech",
-      "text": "あさひ町歴史博物館にもうすぐ到着いたします。",
+      "text": "朝日町歴史博物館にもうすぐ到着いたします。",
       "text_zh": "我们马上就到朝日町历史博物馆了。",
       "text_en": "We'll soon arrive at the Asahi Town History Museum."
     },
@@ -793,7 +795,7 @@
       "speaker": "男导游",
       "voice": "男",
       "type": "speech",
-      "text": "見学は2時間で、今月の特別展では16世紀ごろにこの地域の祭りで使われた衣装や道具などをご覧いただけます。",
+      "text": "見学は2時間で、今月の特別展では16世紀頃にこの地域の祭りで使われた衣装や道具などをご覧いただけます。",
       "text_zh": "参观时间为两小时。本月的特展将展出16世纪前后这一带举办祭典时使用的服装、用具等。",
       "text_en": "We'll have two hours at the museum. This month's special exhibition features costumes, tools and other items used in local festivals around the 16th century."
     },
@@ -827,7 +829,7 @@
       "speaker": "男导游",
       "voice": "男",
       "type": "speech",
-      "text": "セミナー室で皆さんそろって祭りの歴史について講義を聞いていただき、その後、集合時間まで展示室を自由にご見学いただきます。",
+      "text": "セミナー室で皆さん揃って、祭りの歴史について講義を聞いていただき、その後集合時間まで展示室を自由にご見学いただきます。",
       "text_zh": "大家先一起到研讨室听一场关于祭典历史的讲座，之后到集合时间为止，可以自由参观展厅。",
       "text_en": "We'll all attend a talk on the history of the festival in the seminar room. After that, you're free to explore the galleries until we meet again."
     },
@@ -844,7 +846,7 @@
       "speaker": "男导游",
       "voice": "男",
       "type": "speech",
-      "text": "見学の後半、2階で伝統的な楽器の演奏会がちょうど始まるそうですので、ぜひそちらもお楽しみください。",
+      "text": "見学の後半、2階で伝統的な楽器の演奏会がちょうど始まるそうですので、是非そちらもお楽しみください。",
       "text_zh": "听说参观的后半段，二楼正好有一场传统乐器演奏会，欢迎大家也去欣赏。",
       "text_en": "I hear a concert featuring traditional instruments will start upstairs on the second floor during the latter half of our visit. Do take the opportunity to enjoy it."
     },
@@ -963,7 +965,7 @@
       "speaker": "男职员",
       "voice": "男",
       "type": "speech",
-      "text": "みなみ食品さんにご注文いただいた食品トレーなんですが、ご注文と異なるサイズが届いてしまったそうなんです。",
+      "text": "未来食品さんにご注文いただいた食品トレーなんですが、ご注文と異なるサイズが届いてしまったそうなんです。",
       "text_zh": "南食品公司订的食品托盘，听说送过去的尺寸和他们订的不一样。",
       "text_en": "Minami Foods says the food trays they received were a different size from the ones they ordered."
     },
@@ -997,7 +999,7 @@
       "speaker": "女课长",
       "voice": "女",
       "type": "speech",
-      "text": "電話で謝罪はしたんですか。",
+      "text": "電話で謝罪をしたんですか？",
       "text_zh": "你在电话里道过歉了吗？",
       "text_en": "Did you apologize over the phone?"
     },
@@ -1048,7 +1050,7 @@
       "speaker": "男职员",
       "voice": "男",
       "type": "speech",
-      "text": "電話で謝罪はしました。",
+      "text": "電話で謝罪をしました。",
       "text_zh": "我已经在电话里道过歉了。",
       "text_en": "I apologized over the phone."
     },
@@ -1150,7 +1152,7 @@
       "speaker": "女课长",
       "voice": "女",
       "type": "speech",
-      "text": "では、倉庫のほうで調べてもらいますね。",
+      "text": "それは倉庫の方で調べてもらいますね。",
       "text_zh": "那我让仓库那边查一下。",
       "text_en": "I'll ask the warehouse staff to look into it."
     },
@@ -1286,7 +1288,7 @@
       "speaker": "女课长",
       "voice": "女",
       "type": "speech",
-      "text": "なかたさん、おはよう。",
+      "text": "中田さん、おはよう。",
       "text_zh": "中田，早上好。",
       "text_en": "Morning, Nakata."
     },
@@ -1643,7 +1645,7 @@
       "speaker": "女实习生",
       "voice": "女",
       "type": "speech",
-      "text": "あの、私が書いている「今まねしたいファッショングッズ5つ」というタイトルのウェブ記事について、アドバイスいただけませんか。",
+      "text": "あの、私が書いている、「今真似したいファッショングッズ五つ」というタイトルのウェブ記事についてアドバイスいただけませんか？",
       "text_zh": "能请您给我正在写的网文《现在就想跟着买的五件时尚单品》提点建议吗？",
       "text_en": "Could you give me some feedback on the article I'm writing for the website, “Five Fashion Finds You'll Want to Try Right Now”?"
     },
@@ -1660,7 +1662,7 @@
       "speaker": "女实习生",
       "voice": "女",
       "type": "speech",
-      "text": "ちょっとタイトルがありきたりなので、練り直したほうがいいとは思ってるんですけど。",
+      "text": "ちょっとタイトルがありきたりなので、練り直した方がいいとは思ってるんですけど。",
       "text_zh": "我觉得标题有点老套，可能得再琢磨一下。",
       "text_en": "The title sounds a bit generic, so I think I should rework it."
     },
@@ -1728,7 +1730,7 @@
       "speaker": "男负责人",
       "voice": "男",
       "type": "speech",
-      "text": "20代といっても幅広いから、例えば社会人も学生もいるでしょ？",
+      "text": "20代と言っても幅広いから。例えば、社会人も学生もいるでしょう。",
       "text_zh": "二十多岁这个范围很广啊，比如既有上班族，也有学生，对吧？",
       "text_en": "That's a pretty broad group. Some are working and others are still students, right?"
     },
@@ -1745,7 +1747,7 @@
       "speaker": "男负责人",
       "voice": "男",
       "type": "speech",
-      "text": "学生なら、記事で紹介するグッズを手頃な値段のものに選び直したほうがいいし、社会人なら予算にも余裕があるだろうし。",
+      "text": "学生なら、記事で紹介するグッズを手頃な値段のものに選び直した方がいいし、社会人なら予算にも余裕があるだろうしね。",
       "text_zh": "如果是学生，最好重新挑些价格实惠的单品来介绍；如果是上班族，预算应该会宽裕些。",
       "text_en": "For students, you'd want to pick more affordable items to feature. Working adults probably have a bit more money to spend."
     },
@@ -1796,7 +1798,7 @@
       "speaker": "男负责人",
       "voice": "男",
       "type": "speech",
-      "text": "ウェブ記事を書く上で、その記事を読んでほしい読者層をいかに絞り込むかが大事だよ。",
+      "text": "ウェブ記事を書く上では、その記事を読んでほしい読者層をいかに絞り込むかが大事ですよ。",
       "text_zh": "写网文时，关键在于把想吸引的读者群体界定得足够具体。",
       "text_en": "When writing for the web, it's important to narrow down exactly who you want to reach."
     },
@@ -1813,7 +1815,7 @@
       "speaker": "男负责人",
       "voice": "男",
       "type": "speech",
-      "text": "あと、何時ごろ公開するかは決めてるの？",
+      "text": "あと何時頃公開するかは決めてるの？",
       "text_zh": "还有，你决定几点发布了吗？",
       "text_en": "Have you decided what time to publish it?"
     },
@@ -1983,7 +1985,7 @@
       "speaker": "女主持人",
       "voice": "女",
       "type": "speech",
-      "text": "すずき記者に聞きます。",
+      "text": "鈴木記者に聞きます。",
       "text_zh": "我们来问问铃木记者。",
       "text_en": "Let's ask our reporter, Suzuki."
     },
@@ -2068,7 +2070,7 @@
       "speaker": "男记者（すずき）",
       "voice": "男",
       "type": "speech",
-      "text": "さまざまな場面で使われるようになったことが最たる要因です。",
+      "text": "様々な場面で使われるようになったことが最たる要因です。",
       "text_zh": "最主要的原因是耳机的使用场景越来越多了。",
       "text_en": "The main reason is that people now use them in many more situations."
     },
@@ -2085,7 +2087,7 @@
       "speaker": "男记者（すずき）",
       "voice": "男",
       "type": "speech",
-      "text": "動画などをスマートフォンで楽しむ人が増えたのもその一つですね。",
+      "text": "動画等をスマートフォンで楽しむ人が増えたのもその一つですね。",
       "text_zh": "比如，用智能手机看视频等内容的人就比以前多了。",
       "text_en": "For example, more people are watching videos and other content on their phones."
     },
@@ -2255,7 +2257,7 @@
       "speaker": "男主持人",
       "voice": "男",
       "type": "speech",
-      "text": "柔道のほんだ選手です。",
+      "text": "柔道の本田選手です。",
       "text_zh": "今天的嘉宾是柔道运动员本田。",
       "text_en": "Joining us today is Honda, the judo athlete."
     },
@@ -2306,7 +2308,7 @@
       "speaker": "女柔道选手（ほんだ）",
       "voice": "女",
       "type": "speech",
-      "text": "ここ数年、けがに苦しむことも多かったのですが、乗り越えられたのは皆様の応援のおかげです。",
+      "text": "ここ数年怪我に苦しむことも多かったのですが、乗り越えられたのは皆様の応援のおかげです。",
       "text_zh": "过去几年我常常饱受伤病困扰，多亏了大家的支持才挺了过来。",
       "text_en": "I've struggled with injuries quite often over the past few years. Everyone's support got me through it."
     },
@@ -2425,7 +2427,7 @@
       "speaker": "女柔道选手（ほんだ）",
       "voice": "女",
       "type": "speech",
-      "text": "あれから1年、夢が実現してから目標を失い、これは潮時なのだろうと思うに至りました。",
+      "text": "それから1年、夢が実現してから目標を失い、これは潮時なのだろうと思うようになりました。",
       "text_zh": "从那时起已经一年了。梦想实现后，我失去了奋斗目标，渐渐觉得也许是时候退役了。",
       "text_en": "It's been a year since then. Once I'd achieved my dream, I no longer had a goal to work toward, and I came to feel it might be time to retire."
     },
@@ -2459,7 +2461,7 @@
       "speaker": "女提问员",
       "voice": "女",
       "type": "question_repeat",
-      "text": "柔道の選手が引退を決めた理由は何ですか。",
+      "text": "柔道の選手は引退を決めた理由は何ですか？",
       "text_zh": "这位柔道运动员为什么决定退役？",
       "text_en": "Why did the judo athlete decide to retire?"
     },
@@ -2510,7 +2512,7 @@
       "speaker": "女提问员",
       "voice": "女",
       "type": "question",
-      "text": "専門家が高齢者に趣味を勧める一番の理由は何ですか。",
+      "text": "専門家が高齢者に趣味を勧める1番の理由は何ですか？",
       "text_zh": "专家建议老年人培养兴趣爱好的首要原因是什么？",
       "text_en": "What is the main reason the expert recommends hobbies for older adults?"
     },
@@ -2561,7 +2563,7 @@
       "speaker": "男专家",
       "voice": "男",
       "type": "speech",
-      "text": "人が趣味を楽しんでいるとき、脳はリラックスしていることが調査で分かっています。",
+      "text": "人が趣味を楽しんでいる時、脳はリラックスしていることが調査でわかっています。",
       "text_zh": "研究发现，人在享受自己的爱好时，大脑处于放松状态。",
       "text_en": "Research shows that the brain relaxes when people engage in hobbies they enjoy."
     },
@@ -2595,7 +2597,7 @@
       "speaker": "男专家",
       "voice": "男",
       "type": "speech",
-      "text": "高齢になると人との関わりが徐々に減っていき、一人の時間が長くなる傾向があります。",
+      "text": "高齢になると、人との関わりが徐々に減っていき、1人の時間が長くなる傾向があります。",
       "text_zh": "随着年龄增长，人们与他人的接触逐渐减少，独处的时间往往越来越长。",
       "text_en": "As people age, they tend to have less contact with others and spend more time alone."
     },
@@ -2612,7 +2614,7 @@
       "speaker": "男专家",
       "voice": "男",
       "type": "speech",
-      "text": "趣味があれば、そのために出かけて、人と会い、話す機会も多くなります。",
+      "text": "趣味があればそのために出かけて、人と会い話す機会も多くあります。",
       "text_zh": "有了爱好，就有理由出门，也会有更多机会与人见面、聊天。",
       "text_en": "Having a hobby gives you a reason to go out and more chances to meet and talk to people."
     },
@@ -2646,7 +2648,7 @@
       "speaker": "女提问员",
       "voice": "女",
       "type": "question_repeat",
-      "text": "専門家が高齢者に趣味を勧める一番の理由は何ですか。",
+      "text": "専門家は高齢者に趣味を勧める一番の理由は何ですか？",
       "text_zh": "专家建议老年人培养兴趣爱好的首要原因是什么？",
       "text_en": "What is the main reason the expert recommends hobbies for older adults?"
     },
@@ -2714,7 +2716,7 @@
       "speaker": "女检查员",
       "voice": "女",
       "type": "speech",
-      "text": "たけださん、お疲れさまです。",
+      "text": "武田さん、お疲れ様です。",
       "text_zh": "武田厂长，辛苦了。",
       "text_en": "Hello, Mr. Takeda."
     },
@@ -2765,7 +2767,7 @@
       "speaker": "女检查员",
       "voice": "女",
       "type": "speech",
-      "text": "道具は使いやすいように整理されていました。",
+      "text": "道具は扱いやすいように整理されていました。",
       "text_zh": "工具都整理得井井有条，取用很方便。",
       "text_en": "The tools were well organized and easy to access."
     },
@@ -2782,7 +2784,7 @@
       "speaker": "女检查员",
       "voice": "女",
       "type": "speech",
-      "text": "作業の能率を向上させるのにつながっていると思います。",
+      "text": "作業の効率を向上させるのに繋がっていると思います。",
       "text_zh": "我想这有助于提高工作效率。",
       "text_en": "I think that helps people work more efficiently."
     },
@@ -2799,7 +2801,7 @@
       "speaker": "女检查员",
       "voice": "女",
       "type": "speech",
-      "text": "作業で出るくずが各機械の横にまとめてありましたけど、火災などにつながることもありますから、そういうものはため込まず、終業時に所定の倉庫に運び出す必要があります。",
+      "text": "作業で出るくずは各機械の横にまとめてありましたけど、火災などにつながることもありますから、そういうものは溜め込まず、終業時に所定の倉庫に運び出す必要があります。",
       "text_zh": "我看到每台机器旁都堆着生产过程中产生的废料。这可能引发火灾等事故，所以不能让废料积压，要在下班时运到指定仓库。",
       "text_en": "Scraps from production were piled beside each machine. They can pose a fire hazard, so instead of letting them accumulate, staff need to move them to the designated storage area at the end of each shift."
     },
@@ -2816,7 +2818,7 @@
       "speaker": "男厂长（たけだ）",
       "voice": "男",
       "type": "speech",
-      "text": "ああ、そうですね。",
+      "text": "あ、そうですね。",
       "text_zh": "啊，确实如此。",
       "text_en": "Ah, you're right."
     },
@@ -2833,7 +2835,7 @@
       "speaker": "女检查员",
       "voice": "女",
       "type": "speech",
-      "text": "工場の機械の掃除は徹底されていました。",
+      "text": "工場の機械の掃除は徹底されていますから、",
       "text_zh": "厂里的机器都清洁得很彻底。",
       "text_en": "The machinery was thoroughly cleaned."
     },
@@ -3054,7 +3056,7 @@
       "speaker": "女上司",
       "voice": "女",
       "type": "speech",
-      "text": "おのさん、配達お疲れさまです。",
+      "text": "小野さん、配達お疲れ様です。",
       "text_zh": "小野，送货辛苦了。",
       "text_en": "Thanks for making those deliveries, Ono."
     },
@@ -3071,7 +3073,7 @@
       "speaker": "男司机（おの）",
       "voice": "男",
       "type": "speech",
-      "text": "お疲れさまです。",
+      "text": "お疲れ様です。",
       "text_zh": "您也辛苦了。",
       "text_en": "Thanks. You too."
     },
@@ -3139,7 +3141,7 @@
       "speaker": "女上司",
       "voice": "女",
       "type": "speech",
-      "text": "あの、新しいトラックドライバーを募集するんですけど、どんな情報を載せたほうがいいか、ドライバーのおのさんにぜひ伺いたくて。",
+      "text": "あの新しいトラックドライバーを募集するんですけど、どんな情報を載せた方がいいか、ドライバーの小野さんにぜひ伺いたくて。",
       "text_zh": "我们打算招聘新的卡车司机，特别想听听你作为司机的意见，看招聘启事里写些什么好。",
       "text_en": "We're hiring new truck drivers, and I'd like your perspective as a driver on what to put in the job ad."
     },
@@ -3173,7 +3175,7 @@
       "speaker": "男司机（おの）",
       "voice": "男",
       "type": "speech",
-      "text": "うちは結構給与はいいですよね。",
+      "text": "うちはけっこう給料はいいですよね。",
       "text_zh": "我们公司的工资挺不错的吧？",
       "text_en": "The pay here is pretty good, isn't it?"
     },
@@ -3207,7 +3209,7 @@
       "speaker": "女上司",
       "voice": "女",
       "type": "speech",
-      "text": "給与はもちろん載せるんですが、それとは別に、うちの会社のアピールポイントです。",
+      "text": "給料はもちろん載せたんですが、それとは別にうちの会社のアピールポイントです。",
       "text_zh": "工资当然会写，我想问的是除此之外，公司还有什么吸引人的地方。",
       "text_en": "We'll certainly list the pay. I'm wondering what else makes our company attractive."
     },
@@ -3241,7 +3243,7 @@
       "speaker": "女上司",
       "voice": "女",
       "type": "speech",
-      "text": "そういったこともアピールできる点かと思ったんですが。",
+      "text": "そういったこともアピールできる点だと思ったんですが。",
       "text_zh": "我想这类事情或许也可以作为卖点。",
       "text_en": "I thought something like that might be worth highlighting."
     },
@@ -3275,7 +3277,7 @@
       "speaker": "男司机（おの）",
       "voice": "男",
       "type": "speech",
-      "text": "まあ、ないほうがいいって人もいますけどね。",
+      "text": "まぁ、ないほうがいいって人もいますけどね。",
       "text_zh": "不过也有人觉得没有手册更好。",
       "text_en": "Some people would rather do without it, though."
     },
@@ -3292,7 +3294,7 @@
       "speaker": "男司机（おの）",
       "voice": "男",
       "type": "speech",
-      "text": "あと、給与がよくても仕事がつらかったらすぐ辞めちゃう人もいるだろうし。",
+      "text": "あと、給料がよくても仕事がつらかったらすぐ辞めちゃう人もいるだろうし。",
       "text_zh": "另外，就算工资高，工作太辛苦的话，有些人可能很快就辞职了。",
       "text_en": "And even if the pay is good, some people might quit right away if the work is too demanding."
     },
@@ -3343,7 +3345,7 @@
       "speaker": "男司机（おの）",
       "voice": "男",
       "type": "speech",
-      "text": "あと、会社では新しいトラックの導入など環境への配慮も推進されていていいと思いますが、応募の際に重要視するかはちょっと私には分かりません。",
+      "text": "あと、会社では新しいトラックの導入など、環境への配慮も推進されていていいとは思うんですが、応募の際に重要視するかはちょっと私には分かりません。",
       "text_zh": "另外，公司引进新卡车等环保举措也很好，但我不太清楚求职者会不会看重这一点。",
       "text_en": "I also like the company's environmental efforts, like bringing in new trucks, but I'm not sure how much that matters to applicants."
     },
@@ -3445,7 +3447,7 @@
       "speaker": "女提问员",
       "voice": "女",
       "type": "question",
-      "text": "新しい品種のいちごについて、これまでのいちごと異なる点は何だと言っていますか。",
+      "text": "新しい品種のイチゴについて、これまでのイチゴと異なる点は何だと言っていますか。",
       "text_zh": "据介绍，新品种草莓和以往的草莓有什么不同？",
       "text_en": "What do they say sets the new strawberry variety apart from earlier ones?"
     },
@@ -3462,7 +3464,7 @@
       "speaker": "男主持人",
       "voice": "男",
       "type": "speech",
-      "text": "農業開発センターの品種開発担当のなかやまさんです。",
+      "text": "農業開発センターの品種開発担当の高山さんです。",
       "text_zh": "这位是农业开发中心负责品种培育的中山女士。",
       "text_en": "With us is Ms. Nakayama, who develops new varieties at the Agricultural Development Center."
     },
@@ -3479,7 +3481,7 @@
       "speaker": "男主持人",
       "voice": "男",
       "type": "speech",
-      "text": "こちらで新しく開発されたいちごが好評だそうですね。",
+      "text": "こちらで新しく開発されたイチゴが好評だそうですね。",
       "text_zh": "听说贵中心新培育的草莓很受欢迎。",
       "text_en": "I hear the new strawberry variety you developed here has been very well received."
     },
@@ -3496,7 +3498,7 @@
       "speaker": "男主持人",
       "voice": "男",
       "type": "speech",
-      "text": "このいちごの特徴について教えてください。",
+      "text": "このイチゴの特徴について教えてください。",
       "text_zh": "请介绍一下这种草莓的特点。",
       "text_en": "Could you tell us about its characteristics?"
     },
@@ -3547,7 +3549,7 @@
       "speaker": "女研发人员（なかやま）",
       "voice": "女",
       "type": "speech",
-      "text": "従来の品種は果実が柔らかく、収穫作業やパック詰めの作業だけでも果実が傷んでしまうことがあったんですが、これは硬めで傷がつきにくいんです。",
+      "text": "従来の品種は果実が柔らかく、収穫作業やパック詰めの作業だけでも果実が傷んでしまうことがあったんですが、これは硬めで傷が付きにくいんです。",
       "text_zh": "以往的品种果肉柔软，有时光是采摘、装盒就会碰伤果实。这个品种比较硬实，不容易碰伤。",
       "text_en": "Earlier varieties were so soft that even picking or packing could bruise the fruit. This variety is firmer and less prone to bruising."
     },
@@ -3598,7 +3600,7 @@
       "speaker": "女研发人员（なかやま）",
       "voice": "女",
       "type": "speech",
-      "text": "従来のものより長持ちしますので、長距離の輸送にも適しているんです。",
+      "text": "従来の物より長持ちしますので、長距離の輸送にも適しているんです。",
       "text_zh": "它比以前的品种更耐放，所以也适合长途运输。",
       "text_en": "It keeps longer than earlier varieties, which makes it suitable for long-distance shipping."
     },
@@ -3683,7 +3685,7 @@
       "speaker": "女提问员",
       "voice": "女",
       "type": "question_repeat",
-      "text": "新しい品種のいちごについて、これまでのいちごと異なる点は何だと言っていますか。",
+      "text": "新しい品種のイチゴについてこれまでのイチゴと異なる点は何だと言っていますか？",
       "text_zh": "据介绍，新品种草莓和以往的草莓有什么不同？",
       "text_en": "What do they say sets the new strawberry variety apart from earlier ones?"
     },
@@ -3734,7 +3736,7 @@
       "speaker": "男主持人",
       "voice": "男",
       "type": "speech",
-      "text": "株式会社あおい、代表ののださんにお話を伺います。",
+      "text": "株式会社あおい代表の野田さんにお話を伺います。",
       "text_zh": "下面我们来听听葵股份公司负责人野田女士的介绍。",
       "text_en": "Let's hear from Ms. Noda, head of Aoi Corporation."
     },
@@ -3768,7 +3770,7 @@
       "speaker": "女公司代表（のだ）",
       "voice": "女",
       "type": "speech",
-      "text": "綿からは普通の紙よりも水をはじく強い紙ができるので、清涼飲料水のラベルやコースター、ごみ箱、野外に展示するアート作品に使われています。",
+      "text": "綿からは普通の紙よりも水をはじく強い紙ができるので、清涼飲料水のラベルやコースター、ゴミ箱、野外に展示するアート作品に使われています。",
       "text_zh": "棉布能制成比普通纸更结实、更防水的纸，因此可用来制作软饮料标签、杯垫、垃圾桶和户外展出的艺术品。",
       "text_en": "Cotton makes paper that's stronger and more water-resistant than ordinary paper. It's used for soft drink labels, coasters, wastebaskets and outdoor artworks."
     },
@@ -3802,7 +3804,7 @@
       "speaker": "女公司代表（のだ）",
       "voice": "女",
       "type": "speech",
-      "text": "「再利用できるものって実はたくさんあるんだ」と気づいていただきたい。",
+      "text": "材料にできるものって実はたくさんあるんだ、と気づいていただきたい。",
       "text_zh": "我希望大家能意识到：“原来有这么多东西可以再利用。”",
       "text_en": "I want people to realize just how many things can be reused."
     },
@@ -3943,7 +3945,7 @@
       "speaker": "女选项朗读者",
       "voice": "女",
       "type": "option",
-      "text": "布をリサイクルするための条件",
+      "text": "布をリサイクルする為の条件。",
       "option_no": 3,
       "text_zh": "回收利用布料的条件",
       "text_en": "Requirements for recycling fabric"
@@ -4082,7 +4084,7 @@
       "speaker": "男播音员",
       "voice": "男",
       "type": "speech",
-      "text": "そのほか、法律についても整える必要があり、安心して利用できるようになるまでにはもう少し時間がかかりそうです。",
+      "text": "その他法律についても整える必要があり、安心して利用できるようになるまでにはもう少し時間がかかりそうです。",
       "text_zh": "此外，还需要完善相关法律。看来，要让大家能够放心乘坐，还得再等一段时间。",
       "text_en": "The necessary laws also need to be put in place. It looks like it will be a while before people can ride with confidence."
     },
@@ -4311,7 +4313,7 @@
       "speaker": "女营养师",
       "voice": "女",
       "type": "speech",
-      "text": "ゆでたり、油で炒めたりして熱を加えて食べる温野菜は、調理することでかさが減り、一度にたくさん食べられる上に消化しやすいです。",
+      "text": "茹でたり、油で炒めたりして、熱を加えて食べる温野菜は調理することで、かさは減り、一度にたくさん食べられる上に消化しやすいです。",
       "text_zh": "蔬菜经水煮、油炒等方式加热后，体积会缩小，既能一次吃下更多，也更容易消化。",
       "text_en": "Cooking vegetables by boiling or stir-frying reduces their volume, so you can eat more in one sitting. They're also easier to digest."
     },
@@ -4328,7 +4330,7 @@
       "speaker": "女营养师",
       "voice": "女",
       "type": "speech",
-      "text": "ただ、野菜を加熱すると、ビタミンCやビタミンB群、ミネラルが破壊されたり流出したりしてしまいます。",
+      "text": "ただ、野菜を加熱すると、ビタミンやビタミン群ミネラルが破壊されたり流出したりしてしまいます。",
       "text_zh": "不过，加热蔬菜时，维生素C、B族维生素和矿物质等营养成分可能遭到破坏或流失。",
       "text_en": "Heating vegetables can, however, destroy nutrients or cause them to leach out, including vitamin C, B vitamins and minerals."
     },
@@ -4362,7 +4364,7 @@
       "speaker": "女营养师",
       "voice": "女",
       "type": "speech",
-      "text": "胃腸が弱っているときに食べ過ぎると、体に負担をかけてしまいます。",
+      "text": "胃腸が弱っている時に食べ過ぎると、体に負担をかけてしまいます。",
       "text_zh": "肠胃虚弱时吃太多生蔬菜，会给身体带来负担。",
       "text_en": "Eating too many raw vegetables when your digestion is weak can put a strain on your body."
     },
@@ -4379,7 +4381,7 @@
       "speaker": "女营养师",
       "voice": "女",
       "type": "speech",
-      "text": "温野菜と生野菜、上手に組み合わせて食べるのが理想的ですね。",
+      "text": "温野菜と生野菜上手に組み合わせて食べるのは理想的ですね。",
       "text_zh": "最理想的吃法是把熟蔬菜和生蔬菜合理搭配起来。",
       "text_en": "Ideally, you should eat a good mix of cooked and raw vegetables."
     },
@@ -4431,7 +4433,7 @@
       "speaker": "女选项朗读者",
       "voice": "女",
       "type": "option",
-      "text": "おいしく食べるための工夫",
+      "text": "美味しく食べる為の工夫。",
       "option_no": 1,
       "text_zh": "让蔬菜更好吃的窍门",
       "text_en": "Ways to make vegetables taste better"
@@ -4503,7 +4505,7 @@
       "speaker": "女选项朗读者",
       "voice": "女",
       "type": "option",
-      "text": "たくさん食べたほうがいいわけ",
+      "text": "沢山食べた方がいい訳。",
       "option_no": 3,
       "text_zh": "为什么应该多吃蔬菜",
       "text_en": "Why it's good to eat plenty of vegetables"
@@ -4625,7 +4627,7 @@
       "speaker": "女大学教师",
       "voice": "女",
       "type": "speech",
-      "text": "このとき、海水に含まれる酸素や栄養分がよく混ざり、海の生物が住みやすい環境になります。",
+      "text": "この時海水に含まれる酸素や栄養分がよく混ざり、海の生物が住みやすい環境になります。",
       "text_zh": "这时，海水中的氧气和养分充分混合，海洋生物也就有了更适宜的生存环境。",
       "text_en": "This distributes oxygen and nutrients throughout the water, creating a better habitat for marine life."
     },
@@ -4905,7 +4907,7 @@
       "speaker": "男专家",
       "voice": "男",
       "type": "speech",
-      "text": "ほかにも、群れで生活していたかどうかや、けがをしていたかどうかなどを知る手掛かりにもなります。",
+      "text": "他にも群れで生活していたかどうかや、怪我をしていたかどうかなどを知る手がかりにもなります。",
       "text_zh": "脚印还能提供其他线索，比如恐龙是否群居、是否受过伤。",
       "text_en": "Tracks also give us clues about whether dinosaurs lived in groups or had injuries."
     },
@@ -5082,7 +5084,7 @@
       "speaker": "女选项朗读者",
       "voice": "女",
       "type": "option",
-      "text": "恐竜の足跡から分かること",
+      "text": "恐竜の足跡からわかること。",
       "option_no": 4,
       "text_zh": "从恐龙脚印中能了解到什么",
       "text_en": "What dinosaur footprints can tell us"
@@ -5117,7 +5119,7 @@
       "speaker": "男同事",
       "voice": "男",
       "type": "prompt",
-      "text": "さくら社の人たちと一緒に仕事するのはこりごりですよね。",
+      "text": "サクラ社の人たちと一緒に仕事するのはこりごりですよね。",
       "text_zh": "跟樱花公司那些人一起工作，咱们可真是受够了，对吧？",
       "text_en": "We've had enough of working with the people at Sakura, haven't we?"
     },
@@ -5259,7 +5261,7 @@
       "speaker": "女同事",
       "voice": "女",
       "type": "prompt",
-      "text": "きむらさん、お客さんに頼まれたからって、安くするにも程があるんじゃない？",
+      "text": "木村さん、お客さんに頼まれたからって安くするにも程があるんじゃない。",
       "text_zh": "木村，就算是顾客要求的，降价也得有个限度吧？",
       "text_en": "Kimura, even if the customer asked for a discount, there's a limit to how far you can cut the price, isn't there?"
     },
@@ -5330,7 +5332,7 @@
       "speaker": "男同事（きむら）",
       "voice": "男",
       "type": "option",
-      "text": "もっと安くしたほうがよかった？",
+      "text": "もっと安くした方がよかった？",
       "option_no": 2,
       "text_zh": "我应该再便宜一点吗？",
       "text_en": "Should I have lowered the price even more?"
@@ -5366,7 +5368,7 @@
       "speaker": "男同事（きむら）",
       "voice": "男",
       "type": "option",
-      "text": "次からは気をつけるよ。",
+      "text": "次からは気を付けるよ。",
       "option_no": 3,
       "text_zh": "下次我会注意的。",
       "text_en": "I'll be more careful next time."
@@ -5401,7 +5403,7 @@
       "speaker": "男联络人",
       "voice": "男",
       "type": "prompt",
-      "text": "やましたさん、来月の自治会の集まりですが、参加するにせよしないにせよ、出欠をお知らせいただけますか。",
+      "text": "山下さん、来月の自治会の集まりですが、参加するにせよしないにせよ出欠をお知らせいただけますか。",
       "text_zh": "山下，关于下个月的居民自治会会议，无论您来不来，都能请您告知一声吗？",
       "text_en": "Yamashita, could you let us know whether you'll be at next month's neighborhood association meeting? We'd like to hear from you either way."
     },
@@ -5543,7 +5545,7 @@
       "speaker": "女说话人",
       "voice": "女",
       "type": "prompt",
-      "text": "おかもとさんがなんだか不機嫌なんだけど、理由聞くに聞けなくて。",
+      "text": "岡本さんがなんだか不機嫌なんだけど理由聞くに聞けなくて。",
       "text_zh": "冈本好像心情不太好，可我又不好开口问原因。",
       "text_en": "Okamoto seems to be in a bad mood, but I can't bring myself to ask why."
     },
@@ -5614,7 +5616,7 @@
       "speaker": "男回应者",
       "voice": "男",
       "type": "option",
-      "text": "理由、何て言ってた？",
+      "text": "理由なんて言ってた？",
       "option_no": 2,
       "text_zh": "冈本说是什么原因？",
       "text_en": "What reason did Okamoto give?"
@@ -5685,7 +5687,7 @@
       "speaker": "女兼职人员",
       "voice": "女",
       "type": "prompt",
-      "text": "ねえ、物価が上がった分、アルバイト代にも反映してほしくない？",
+      "text": "ねぇ、物価が上がった分、アルバイト代にも反映してほしくない？",
       "text_zh": "哎，物价涨了这么多，你不希望咱们的兼职工资也跟着涨吗？",
       "text_en": "Hey, don't you wish our part-time pay would go up to match the rise in prices?"
     },
@@ -5792,7 +5794,7 @@
       "speaker": "男兼职人员",
       "voice": "男",
       "type": "option",
-      "text": "え、物価とは関係なく上げてほしいの？",
+      "text": "えっ？物価とは関係なく上げてほしいの？",
       "option_no": 3,
       "text_zh": "咦，你是说不管物价怎么变，你都希望涨工资？",
       "text_en": "Wait, you want a raise regardless of what happens to prices?"
@@ -5969,7 +5971,7 @@
       "speaker": "男学生",
       "voice": "男",
       "type": "prompt",
-      "text": "おださんは学生会の会長だけあるよね。",
+      "text": "和田さんは学生会の会長だけあるよね。",
       "text_zh": "小田真不愧是学生会主席啊。",
       "text_en": "You can see why Oda's the student council president, can't you?"
     },
@@ -6111,7 +6113,7 @@
       "speaker": "女同事",
       "voice": "女",
       "type": "prompt",
-      "text": "あおば機械への納品の日程、あちらの都合で変更を余儀なくされました。",
+      "text": "アオバ機械への納品の日程、あちらの都合で変更を余儀なくされました。",
       "text_zh": "由于青叶机械公司那边的原因，我们不得不更改给他们的交货日期。",
       "text_en": "We've had to change the delivery date for Aoba Machinery to accommodate their schedule."
     },
@@ -6182,7 +6184,7 @@
       "speaker": "男同事",
       "voice": "男",
       "type": "option",
-      "text": "うちの都合を聞いてもらえたんですね。",
+      "text": "うちの都合も聞いてもらえたんですね。",
       "option_no": 2,
       "text_zh": "看来他们迁就了我们这边的安排。",
       "text_en": "So they were able to accommodate our schedule."
@@ -6430,7 +6432,7 @@
       "speaker": "女学生",
       "voice": "女",
       "type": "option",
-      "text": "え、中止になっちゃったの？",
+      "text": "えっ、中止になっちゃったの？",
       "option_no": 1,
       "text_zh": "啊？已经取消了吗？",
       "text_en": "What? Has it been canceled?"
@@ -6555,7 +6557,7 @@
       "speaker": "男上司",
       "voice": "男",
       "type": "prompt",
-      "text": "みなみ電機からの機械の購入ですが、いくら条件がよかろうと、相手への即答は避けてくださいね。",
+      "text": "ミナミ電気からの機械の購入ですが、いくら条件がよかろうと相手への即答は避けてくださいね。",
       "text_zh": "关于向南电机购买机器这件事，无论对方开的条件多好，都请不要当场答复。",
       "text_en": "Regarding the machinery purchase from Minami Electric, please don't give them an immediate answer, no matter how good their terms are."
     },
@@ -6697,7 +6699,7 @@
       "speaker": "女店长1",
       "voice": "女",
       "type": "speech",
-      "text": "あそこに大型スーパーができてから、この商店街から客足が遠のいてますよね。",
+      "text": "あそこに大型スーパーができてから、この商店街から客足が遠のいていますよね。",
       "text_zh": "自从那边开了家大型超市，来咱们这条商店街的顾客就越来越少了，是吧？",
       "text_en": "Ever since that big supermarket opened over there, fewer and fewer shoppers have been coming to our street, haven't they?"
     },
@@ -6748,7 +6750,7 @@
       "speaker": "男店长",
       "voice": "男",
       "type": "speech",
-      "text": "ここはひとつ景気づけに、何かおっきいイベントとかどうでしょうか。",
+      "text": "ここはひとつ景気づけに、何か大きいイベントとかはどうでしょうか。",
       "text_zh": "要不咱们办个大型活动，带动一下气氛？",
       "text_en": "How about putting on a big event to liven things up?"
     },
@@ -6867,7 +6869,7 @@
       "speaker": "男店长",
       "voice": "男",
       "type": "speech",
-      "text": "ポイント制って、買い物したらポイントがもらえて、たまったら景品と交換できるっていうあれでしょ？",
+      "text": "ポイント制って、買い物したらポイントがもらえて、貯まったら景品と交換できるっていうあれでしょ？",
       "text_zh": "积分制，就是买东西能攒积分，攒够了就能换奖品的那种吧？",
       "text_en": "You mean the kind where you earn points for shopping and trade them in for prizes once you've saved up enough?"
     },
@@ -6901,7 +6903,7 @@
       "speaker": "女店长1",
       "voice": "女",
       "type": "speech",
-      "text": "そうですね。",
+      "text": "そうですねえ。",
       "text_zh": "也是。",
       "text_en": "That's true."
     },
@@ -6935,7 +6937,7 @@
       "speaker": "女店长1",
       "voice": "女",
       "type": "speech",
-      "text": "ところで、さっき言ってたもう一つの憩いの場の提供っていうのは何ですか。",
+      "text": "ところで、さっき言っていた、もう一つの憩いの場の提供っていうのは何ですか？",
       "text_zh": "对了，你刚才提到的另一个办法，说要提供一个休息交流的地方，具体是指什么？",
       "text_en": "By the way, what did you mean by your other suggestion about giving people somewhere to relax?"
     },
@@ -6952,7 +6954,7 @@
       "speaker": "女店长2",
       "voice": "女",
       "type": "speech",
-      "text": "ああ、町の皆さんが気軽に集まってコミュニケーションできるような場所を作るんです。",
+      "text": "ああ、街の皆さんが気軽に集まって、コミュニケーションできるような場所を作るんです。",
       "text_zh": "哦，就是让街坊邻里有个能随时聚在一起聊聊天的地方。",
       "text_en": "Oh, I mean creating a place where people in the neighborhood can drop by and chat."
     },
@@ -7283,7 +7285,7 @@
       "speaker": "男教师",
       "voice": "男",
       "type": "speech",
-      "text": "コースは全部で4つありますので、各自その中から一つ選んでください。",
+      "text": "コースは全部で4つありますので、各自その中から一つ選んで下さい。",
       "text_zh": "一共有四个方向，请每人从中选一个。",
       "text_en": "There are four tracks. Please choose one."
     },
@@ -7470,7 +7472,7 @@
       "speaker": "男学生",
       "voice": "男",
       "type": "speech",
-      "text": "やまもとさんは子供が好きだから、子供の指導が学べるのがいいんじゃない？",
+      "text": "山本さんは子供が好きだから、子供の指導が学べるのがいいんじゃない？",
       "text_zh": "山本，你喜欢孩子，选个能学怎么指导孩子的方向不是挺好吗？",
       "text_en": "Yamamoto, you like kids. Why not pick the track where you learn to coach them?"
     },
@@ -7504,7 +7506,7 @@
       "speaker": "女学生（やまもと）",
       "voice": "女",
       "type": "speech",
-      "text": "うーん、それは将来の保険というか何というか、特に夢ってわけじゃないんだ。",
+      "text": "うーん、それは将来の保険というかなんというか、特に夢ってわけじゃないんだ。",
       "text_zh": "嗯，怎么说呢，那算是给将来留条后路吧，倒也不是我的梦想。",
       "text_en": "Well, that's more of a backup plan for the future, I guess. It's not exactly my dream."
     },
@@ -7572,7 +7574,7 @@
       "speaker": "男学生",
       "voice": "男",
       "type": "speech",
-      "text": "プレーヤーの気持ちとか、心の状態みたいなものにも興味あるし。",
+      "text": "プレイヤーの気持ちとか、心の状態みたいなものにも興味あるし。",
       "text_zh": "我对运动员的感受、心理状态这些也很感兴趣。",
       "text_en": "I'm also interested in how players feel and what's going on in their minds."
     },
@@ -7606,7 +7608,7 @@
       "speaker": "女学生（やまもと）",
       "voice": "女",
       "type": "speech",
-      "text": "私はスポーツを通して、みんなの健康づくりに関われる仕事ができればいいなって思ってるんだ。",
+      "text": "私はスポーツを通してみんなの健康づくりにかかわる仕事ができればいいなって思ってるんだ。",
       "text_zh": "我呢，希望以后能做一份通过运动帮助大家强身健体的工作。",
       "text_en": "I'd like a job where I can help people improve their health through sports."
     },
@@ -7640,7 +7642,7 @@
       "speaker": "女学生（やまもと）",
       "voice": "女",
       "type": "speech",
-      "text": "体の調子がよくなって友達も増えたって、なんだか楽しそうなの。",
+      "text": "体の調子が良くなって友達も増えたって、なんだか楽しそうなの。",
       "text_zh": "她说身体舒服多了，还交了不少新朋友，看起来挺开心的。",
       "text_en": "She says she feels better and has made more friends. She seems to be having a great time."
     },
@@ -7674,7 +7676,7 @@
       "speaker": "女学生（やまもと）",
       "voice": "女",
       "type": "speech",
-      "text": "いろんな世代の人がスポーツを楽しめる場が作れたらいいなって思ってるんだ。",
+      "text": "色んな世代の人がスポーツを楽しめる場が作れたらいいなって思ってるんだ。",
       "text_zh": "我希望能创造一个让不同年龄段的人都能享受运动乐趣的地方。",
       "text_en": "I'd love to create a place where people of all ages can enjoy sports."
     },

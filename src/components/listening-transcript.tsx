@@ -97,6 +97,6 @@ export default function ListeningTranscript({ track, current, playing, continuou
         </li>;
       })}
     </ol>
-    {expanded && track.draft && <p className="px-3 pb-2 text-xs text-slate-500">{t("字幕和译文由自动识别与翻译生成，仅供参考。")}</p>}
+    {expanded && track.draft && <p className="px-3 pb-2 text-xs text-slate-500">{t("字幕和译文可能有误，请参照题库原文。")}</p>}
   </>;
 }

@@ -1206,7 +1206,7 @@ export const messages: readonly (readonly [string, string, string])[] = [
   ["查看题库原文", "問題集の原文を見る", "View original transcript"],
   ["查看题库原文与译文", "問題集の原文と訳を見る", "View original transcript and translation"],
   ["部分语句缺少独立时间戳，完整原文见题库解析。", "一部の文には個別のタイムスタンプがありません。全文は解説をご覧ください。", "Some lines lack individual timestamps. See the explanation for the full transcript."],
-  ["字幕和译文由自动识别与翻译生成，仅供参考。", "自動生成の字幕・翻訳には誤りが含まれることがあります。", "Automatic captions and translations may contain errors."],
+  ["字幕和译文可能有误，请参照题库原文。", "字幕・翻訳には誤りが含まれる場合があります。解説の原文もご参照ください。", "Captions and translations may contain errors. Check the transcript in the explanation."],
   ["题目播报", "問題の読み上げ", "Question narration"],
   ["男", "男", "M"],
   ["女", "女", "F"],
