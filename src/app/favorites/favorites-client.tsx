@@ -220,13 +220,26 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
     window.history.replaceState(null, "", url);
   }
 
+  const dueReview = modern && ready && history.ready && now > 0 && due.length > 0 && view !== "due" && (
+    <Link className="jl-due-review" href="/favorites/practice?view=due&fresh=1">
+      <LibraryIcon symbol="calendar" />{t("开始复习")} · {due.length}
+    </Link>
+  );
+  const categoryFilter = modern && !loadingImported && (entries.length > 0 || filteredByUser) && (
+    <nav className="jl-category-filter" aria-label={t("筛选题型")}>
+      {(["all", ...questionCategories] as const).map(option =>
+        <button type="button" key={option} aria-pressed={category === option} onClick={() => { setCategory(option); resetSelection(); }}>
+          {t(option === "all" ? "全部" : option)}
+        </button>)}
+    </nav>
+  );
+
   return (
     <main aria-busy={loadingImported} className="favorites-page min-h-screen bg-slate-50 px-4 py-4 font-sans text-slate-900 sm:px-8 sm:py-6">
       <div className="favorites-shell" data-empty={modern && !entries.length && !filteredByUser || undefined} style={{ "--practice-font-size": `${fontSize}px` } as CSSProperties}>
         {modern ? <header className="jl-library-heading">
           <h1>{t("收藏与错题")}</h1>
-          {ready && history.ready && now > 0 && due.length > 0 && view !== "due" &&
-            <Link href="/favorites/practice?view=due&fresh=1"><LibraryIcon symbol="calendar" />{t("开始复习")} · {due.length}</Link>}
+          {!desktop && dueReview}
         </header> : <header className="sr-only lg:not-sr-only lg:shrink-0">
           <Link href="/" className="hidden min-h-11 items-center text-sm font-semibold text-indigo-600 hover:underline lg:inline-flex">{t("← 首页")}</Link>
           <h1 className="text-2xl font-bold">{t("收藏与错题")}<span className="ml-2 text-sm font-normal text-slate-500">{entries.length} {t("题")}</span></h1>
@@ -239,6 +252,7 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
           </nav>
           {history.error && <p role="alert" className="text-sm text-rose-700">{t(history.error)}</p>}
           <section aria-label={t("收藏工具栏")} className="collection-toolbar">
+            {desktop && categoryFilter}
             {(!modern || entries.length > 0 || filteredByUser) && <FloatingSettings title={t("筛选与排序")} triggerClassName="collection-filter-trigger" trigger={<>{modern && <><LibraryIcon symbol="filter" /><span className="collection-filter-compact truncate">{level !== "all" ? level : t("筛选")}</span></>}<span className="min-w-0 truncate">{filterSummary} · {t(sortLabel)}</span><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor" className="shrink-0"><path d="m5 7 5 6 5-6Z" /></svg></>}>
               <div className="collection-filter-fields">
                 {view === "favorites" && <label className="text-xs font-semibold text-slate-500">{t("收藏夹")}<select aria-label={t("筛选收藏夹")} value={activeFolder} onChange={event => { setFolderId(event.target.value); resetSelection(); }} className={selectClass}><option value="all">{t("全部收藏夹 ·")}{data.entries.length} {t("题")}</option>{data.folders.map(folder => <option key={folder.id} value={folder.id}>{folder.id === "default" ? t("默认收藏夹") : folder.name} · {data.entries.filter(entry => entry.folderIds.includes(folder.id)).length} {t("题")}</option>)}</select></label>}
@@ -248,8 +262,10 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
               </div>
               <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-4"><p role="status" className="text-xs text-slate-500">{filtered.length} {t("题")}</p><div className="flex items-center gap-3"><button type="button" onClick={clearFilters} className="min-h-11 text-sm font-semibold text-slate-500 hover:text-indigo-600">{t("清除筛选")}</button><button type="button" onClick={event => event.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover()} className="min-h-11 rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700">{t("完成")}</button></div></div>
             </FloatingSettings>}
-            <div className="collection-toolbar-actions">{practiceCount > 0 && !loadingImported &&
-              <CollectionPracticeOptions key={view} view={view} folder={view === "favorites" ? activeFolder : "all"} category={category} level={level} count={practiceCount} />}
+            <div className="collection-toolbar-actions">
+              {desktop && dueReview}
+              {practiceCount > 0 && !loadingImported &&
+                <CollectionPracticeOptions key={view} view={view} folder={view === "favorites" ? activeFolder : "all"} category={category} level={level} count={practiceCount} />}
               <CollectionSettings catalog={[...catalogById.values()]} initialFolderId={view === "favorites" ? activeFolder : "all"}>
                 {!desktop && <fieldset className="min-w-0 lg:hidden">
                   <legend className="mb-2 text-sm font-semibold">{t("查看模式")}</legend>
@@ -269,13 +285,7 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
               </CollectionSettings>
             </div>
           </section>
-          {modern && !loadingImported && (entries.length > 0 || filteredByUser) &&
-            <nav className="jl-category-filter" aria-label={t("筛选题型")}>
-              {(["all", ...questionCategories] as const).map(option =>
-                <button type="button" key={option} aria-pressed={category === option} onClick={() => { setCategory(option); resetSelection(); }}>
-                  {t(option === "all" ? "全部" : option)}
-                </button>)}
-            </nav>}
+          {!desktop && categoryFilter}
           {loadingImported && <LoadingSkeleton label="正在读取用户题库中的收藏题目……" />}
           {remote.key === importedIdsKey && remote.error && <p role="alert" className="text-sm text-rose-700">{t(remote.error)}<button type="button" onClick={() => { setRemote({ key: "", items: [], error: null }); setRetry(value => value + 1); }} className="ml-2 min-h-11 px-3 underline">{t("重试")}</button></p>}
           {filtered.length === 0 ? !(modern && loadingImported) &&

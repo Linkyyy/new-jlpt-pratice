@@ -2,6 +2,8 @@
 
 import { useI18n } from "@/lib/i18n";
 
+import { Icon } from "../v1.1/icons";
+import { useV11 } from "@/components/v11-link";
 import { useMemo } from "react";
 import { questionTrails, useStudyHistory } from "@/lib/study-store";
 import { questionCategories, type OptionId, type PracticeQuestion, type QuestionCategory } from "@/data/practice-question";
@@ -37,10 +39,15 @@ export default function QuestionOverview({ paper, ...props }: Omit<OverviewGridP
 
 export function QuestionOverviewGrid<Question extends OverviewQuestion>({ questions: allQuestions, format, currentIndex, questionRange, onSelect, getStatus, getDescription, label = "题目导航", results = false }: OverviewGridProps<Question>) {
   const { t } = useI18n();
+  const modern = useV11();
   const { data } = useStudyHistory();
   const trails = useMemo(() => questionTrails(data), [data]);
   const firstIndex = questionRange?.[0] ?? 0;
   const questions = questionRange ? allQuestions.slice(firstIndex, questionRange[1]) : allQuestions;
+
+  // A review set often contains only previously seen questions. State it once
+  // rather than putting a visually identical history dot on every number.
+  const allSeen = modern && questions.length > 1 && questions.every(q => trails.has(q.id));
 
   function renderNumber(question: Question, index: number) {
     const status = getStatus(question);
@@ -50,14 +57,40 @@ export function QuestionOverviewGrid<Question extends OverviewQuestion>({ questi
     const title = t(`${format.showSourceNumber && question.sourceQuestionNumber != null ? `原题号 ${question.sourceQuestionNumber}` : ""}${visited ? " · 曾练习" : ""}`);
     return <button key={question.id} type="button" onClick={() => onSelect(index)} aria-current={currentIndex === index ? "step" : undefined} aria-label={description ? `${accessibleName} · ${description}` : accessibleName}
       title={[title, description].filter(Boolean).join(" · ")} className={`relative question-number question-${status} ${currentIndex === index ? "question-current" : ""}`}>
-      {index + 1}{visited && <span aria-hidden="true" className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-indigo-400" />}
+      {index + 1}
+      {modern && (status === "correct" || status === "incorrect") && (
+        <span aria-hidden="true" className="jl-result-mark"><Icon name={status === "correct" ? "check" : "close"} size={10}/></span>
+      )}
+      {visited && !allSeen && <span aria-hidden="true" className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-indigo-400" />}
     </button>;
   }
 
   const className = `question-overview${format.stacked ? " overview-stacked" : ""}${results ? " overview-results" : ""}`;
   const { groups: questionGroups } = format;
+  const historyNote = !results && allSeen && <p className="jl-sheet-history"><Icon name="back" size={14}/>{t("全部题目均曾练习")}</p>;
+  if (modern && !questionGroups && questions.length > 20) {
+    const blockSize = 20;
+    return <nav data-question-overview aria-label={t(label)} className={className}>
+      {historyNote}
+      {Array.from({ length: Math.ceil(questions.length / blockSize) }, (_, part) => {
+        const offset = part * blockSize;
+        const start = firstIndex + offset;
+        const items = questions.slice(offset, offset + blockSize);
+        const end = start + items.length;
+        const current = currentIndex !== undefined && currentIndex >= start && currentIndex < end;
+        return <section className="jl-sheet-block" key={start} data-current={current || undefined}
+          aria-label={t("第 {0} 至 {1} 题", { 0: start + 1, 1: end })}>
+          <h3>{start + 1} – {end}</h3>
+          <div className="overview-numbers">
+            {items.map((q, i) => renderNumber(q, start + i))}
+          </div>
+        </section>;
+      })}
+    </nav>;
+  }
   if (!questionGroups) {
     return <nav data-question-overview aria-label={t(label)} className={className}>
+      {historyNote}
       <div className="overview-numbers">{questions.map((question, index) => renderNumber(question, firstIndex + index))}</div>
     </nav>;
   }
@@ -72,11 +105,12 @@ export function QuestionOverviewGrid<Question extends OverviewQuestion>({ questi
   });
   return (
     <nav data-question-overview aria-label={t(label)} className={className}>
+      {historyNote}
       {questionCategories.map((category) => {
         const groups = categories.get(category);
         if (!groups) return null;
         return <section key={category} aria-label={t(`${category}题目`)} className="overview-category">
-          <h3 className="overview-category-title">— {t(category)} —</h3>
+          <h3 className="overview-category-title">{modern ? t(category) : <>— {t(category)} —</>}</h3>
           {[...groups.entries()].map(([key, group]) => <div key={key} className="overview-group">
             <p className="overview-group-label">{t(group.label)}</p>
             <div className="overview-numbers">

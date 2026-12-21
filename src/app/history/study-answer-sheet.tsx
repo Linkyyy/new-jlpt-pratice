@@ -87,7 +87,18 @@ export default function StudyAnswerSheet({ attempt }: { attempt: StudyAttempt })
 
 export function StudyAnswerSheetDisclosure({ attempt, open, onOpenChange }: { attempt: StudyAttempt; open: boolean; onOpenChange: (open: boolean) => void }) {
   const { t } = useI18n();
-  return <details open={open} onToggle={event => onOpenChange(event.currentTarget.open)} className="mt-3 border-t border-slate-200 pt-2">
+  return <details open={open} onToggle={event => {
+    const details = event.currentTarget;
+    onOpenChange(details.open);
+    // When opening the last visible row, bring the questions into the feed
+    // without moving the report or the document.
+    const feed = details.closest<HTMLElement>(".jl-history-cards");
+    if (details.open && !open && feed) requestAnimationFrame(() => {
+      if (!details.open || feed.scrollHeight <= feed.clientHeight) return;
+      const row = details.closest("article") ?? details;
+      feed.scrollTop += row.getBoundingClientRect().top - feed.getBoundingClientRect().top;
+    });
+  }} className="mt-3 border-t border-slate-200 pt-2">
     <summary className="cursor-pointer rounded py-2 text-sm font-semibold text-indigo-600">{t("答题卡")}</summary>
     {open && <StudyAnswerSheet attempt={attempt} />}
   </details>;

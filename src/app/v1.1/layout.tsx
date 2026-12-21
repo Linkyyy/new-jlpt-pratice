@@ -4,6 +4,7 @@ import Shell from "./shell";
 import "./shell.css";
 import "./library.css";
 import "./answer.css";
+import "./answer-sheet.css";
 
 export const metadata = {
   title: "JLPT Practice",

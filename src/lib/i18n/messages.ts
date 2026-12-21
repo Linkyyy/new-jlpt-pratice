@@ -1,4 +1,9 @@
 export const messages: readonly (readonly [string, string, string])[] = [
+  ["题号…", "番号", "No."],
+  ["未答", "未解答", "Blank"],
+  ["全部题目均曾练习", "全問練習済み", "All questions practiced before"],
+  ["第 {0} 至 {1} 题", "第{0}～{1}問", "Questions {0}–{1}"],
+  ["跳转至第 {0} 题", "第{0}問へ移動", "Go to question {0}"],
   ["筛选", "絞り込み", "Filter"],
   ["学习偏好", "学習設定", "Study preferences"],
   ["继续学习", "学習を再開", "Welcome back"],

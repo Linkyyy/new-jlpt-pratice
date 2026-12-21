@@ -59,7 +59,7 @@ export default function StudyHistory() {
       </select>
     </div>}
     <nav aria-label={t("记录筛选")} className="flex flex-wrap gap-2">{[["all", "全部"], ["active", "未完成"], ["completed", "已完成"], ["practice", "练习"], ["exam", "考试"]].map(([value, label]) => <button key={value} aria-pressed={filter === value} onClick={() => setFilter(value)} className={`min-h-10 rounded-full px-4 text-sm font-semibold ${filter === value ? "bg-indigo-600 text-white" : "bg-white text-slate-600 border border-slate-200"}`}>{t(label)}</button>)}</nav>
-    {!ready ? <LoadingSkeleton label="正在读取学习记录……" /> : attempts.length ? <div className={modern ? "jl-history-cards" : "grid items-start gap-3 md:grid-cols-2"}>{columns.map((column, index) => (
+    {!ready ? <LoadingSkeleton label="正在读取学习记录……" /> : attempts.length ? <div key={modern ? `${level}-${filter}` : undefined} className={modern ? "jl-history-cards" : "grid items-start gap-3 md:grid-cols-2"}>{columns.map((column, index) => (
       <div key={index} className="grid min-w-0 gap-3">
         {column.map(attempt => <AttemptCard key={attempt.id} attempt={attempt} showProgress>
           <StudyAnswerSheetDisclosure attempt={attempt} open={openAnswerSheets.has(attempt.id)} onOpenChange={open => setAnswerSheetOpen(attempt.id, open)} />

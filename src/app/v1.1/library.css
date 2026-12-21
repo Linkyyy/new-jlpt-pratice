@@ -32,6 +32,7 @@
   letter-spacing: -.035em;
   line-height: 1.35;
 }
+.jl11 .collection-toolbar .jl-due-review,
 .jl11 .jl-library-heading :is(a,button),
 .jl11 .jl-history-toolbar select,
 .jl11 .collection-toolbar > .collection-toolbar-actions > .collection-icon-action,
@@ -49,12 +50,14 @@
   gap: 8px;
   padding: 8px 14px;
 }
+.jl11 .collection-toolbar .jl-due-review:hover,
 .jl11 .jl-library-heading :is(a,button):hover,
 .jl11 .collection-toolbar .collection-filter-trigger:hover,
 .jl11 .collection-toolbar > .collection-toolbar-actions > .collection-icon-action:hover {
   background: var(--jl-tint);
   color: var(--jl-brand);
 }
+.jl11 .collection-toolbar .jl-due-review svg,
 .jl11 .jl-library-heading svg,
 .jl11 .jl-history-toolbar svg,
 .jl11 .collection-toolbar .collection-filter-trigger svg {
@@ -219,20 +222,51 @@ html[data-theme="dark"] .jl11-library :is(.favorite-preview, .favorite-question)
 
 /* Keep long lists and question reading independently scrollable on wide screens. */
 @media (min-width: 1024px) {
-  .jl11 .favorites-shell:not([data-empty]) {
-    display: grid;
-    grid-template-columns: minmax(400px, 41%) minmax(0, 1fr);
+  .jl11 .favorites-shell .collection-tabs button:not([aria-pressed=true]):hover {
+    background: var(--jl-tint);
+    color: var(--jl-brand);
   }
-  .jl11 .favorites-shell:not([data-empty]) > * { grid-column: 1 / -1; }
-  .jl11 .favorites-shell:not([data-empty]) > .collection-tabs { grid-column: 1; }
-  .jl11 .favorites-shell:not([data-empty]) > .collection-toolbar { grid-column: 2; align-self: center; }
+  .jl11 .favorites-shell {
+    --preview-width: 34%;
+  }
+  .jl11 .jl-category-filter {
+    flex-wrap: nowrap;
+    min-width: var(--preview-width);
+    margin-inline-end: 8px;
+  }
+  .jl11 .jl-category-filter button { flex: 1 0 auto; }
+  .jl11 .collection-toolbar-actions { margin-inline-start: auto; }
+
+  .jl11.jl11-library main.favorites-page:has(.favorites-browser) {
+    display: flex;
+    min-height: 620px;
+    height: calc(100dvh - 76px);
+    padding-bottom: 24px;
+  }
+  .jl11 .favorites-shell:has(.favorites-browser) { flex: 1; }
   .jl11 .favorites-browser {
-    grid-template-columns: minmax(300px,34%) minmax(0,1fr);
-    flex: auto;
-    height: max(460px, calc(100dvh - 350px));
+    position: relative;
+    grid-template-columns: var(--preview-width) minmax(0,1fr);
+    min-height: 320px;
   }
+  /* Keep the drawing controls inside the reading area, clear of both toolbar rows. */
+  .jl11 .favorites-shell .favorites-browser:has(> .passage-pen-tools) {
+    --question-pen-rail: 56px;
+    --pen-dock-space: 0px;
+  }
+  .jl11 .favorites-shell .favorites-browser > .passage-pen-tools {
+    position: absolute;
+    inset: 4px 0 auto auto;
+    flex-direction: column-reverse;
+  }
+  .jl11 .favorites-browser > .passage-pen-tools button { border-radius: 12px; box-shadow: var(--jl-shadow); }
   .jl11 .favorites-list,
   .jl11 .favorites-detail-pane { scroll-padding-block: 4px; padding: 3px; }
+}
+
+@media (min-width: 1024px) and (max-width: 1160px) {
+  .jl11 .jl-category-filter button { padding-inline: 10px; }
+  .jl11 .collection-toolbar .jl-due-review { padding-inline: 10px; }
 }
 
 /* Overview and recent attempts. */
@@ -320,6 +354,137 @@ html[data-theme="dark"] .jl11-library :is(.favorite-preview, .favorite-question)
 .jl11.jl11-library main progress::-webkit-progress-value { background-color: var(--jl-brand); }
 .jl11.jl11-library main progress::-moz-progress-bar { background-color: var(--jl-brand); }
 
+/* Let the report size the desktop row. The feed keeps its own scroll position,
+   even if a long answer sheet opens or the learner switches report periods. */
+@media (min-width: 1024px) {
+  .jl11 .jl-history-workspace { align-items: stretch; }
+  .jl11 .jl-history-feed {
+    min-height: 0;
+    grid-template-rows: auto auto minmax(218px, 1fr);
+    gap: 14px;
+  }
+  .jl11 .jl-history-feed > section {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+  }
+  .jl11 .jl-history-toolbar h2 span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    color: var(--jl-brand);
+    background: var(--jl-tint);
+  }
+  .jl11 .jl-history-feed > nav {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    background: var(--jl-bg);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .jl11 .jl-history-feed > nav button {
+    padding: 6px 2px;
+    min-height: 36px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    background: transparent;
+    overflow-wrap: anywhere;
+  }
+  .jl11 .jl-history-feed > nav button:hover { color: var(--jl-brand); }
+  .jl11 .jl-history-feed > nav button[aria-pressed=true] {
+    background: var(--jl-card);
+    box-shadow: 0 1px 4px #153d8717;
+  }
+  .jl11 .jl-history-cards {
+    contain: size;
+    overflow: auto;
+    min-height: 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-gutter: stable;
+    margin-right: -11px;
+    padding-right: 4px;
+    scroll-padding-block: 6px;
+  }
+  .jl11 .jl-history-cards > div { gap: 8px; }
+  .jl11 .jl-history-cards article {
+    padding: 10px 15px 4px;
+    background: var(--jl-card);
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    --link-space: 104px;
+  }
+  .jl11 .jl-history-cards article:lang(en) { --link-space: 150px; }
+  .jl11 .jl-history-cards article:has(details[open]) { border-color: var(--accent-border); }
+  .jl11 .jl-history-cards article > div:first-child { gap: 10px; }
+  .jl11 .jl-history-cards article a[href*="practice"] {
+    min-height: 36px;
+    padding-inline: 12px;
+    border-radius: 10px;
+  }
+  .jl11 .jl-history-cards article > progress,
+  .jl11 .jl-history-cards article > details {
+    grid-area: 2 / 1;
+    margin: 4px 0 0;
+  }
+  .jl11 .jl-history-cards article > progress {
+    width: calc(100% - var(--link-space));
+    align-self: start;
+    margin-top: 19px;
+  }
+  .jl11 .jl-history-cards article > details {
+    min-width: 0;
+    padding: 0;
+    border: none;
+  }
+  .jl11 .jl-history-cards article summary {
+    display: flex;
+    margin-left: auto;
+    align-items: center;
+    justify-content: end;
+    min-height: 36px;
+    width: fit-content;
+    padding: 0 3px;
+    font-size: 13px;
+    gap: 10px;
+  }
+  .jl11 .jl-history-cards article summary::-webkit-details-marker { display: none; }
+  .jl11 .jl-history-cards article summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 1.7px 1.7px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .jl11 .jl-history-cards article details[open] summary::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+  .jl11 .jl-history-cards article details[open] summary { margin-bottom: 4px; }
+  .jl11 .jl-history-workspace #weekly-report {
+    display: flex;
+    flex-direction: column;
+  }
+  .jl11 .jl-history-workspace #weekly-report > [role=tabpanel] {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .jl11 .jl-history-workspace #weekly-report [role=tabpanel] > p.border-dashed {
+    flex: 1;
+    display: grid;
+    place-content: center;
+    text-align: center;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1160px) {
+  .jl11 .jl-history-feed:lang(en) > nav { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
 @media (max-width: 1023px) {
   .jl11.jl11-library main { padding: 24px 28px; }
   .jl11 .jl-history-workspace { grid-template-columns: minmax(0,1fr); }
@@ -360,9 +525,6 @@ html[data-theme="dark"] .jl11-library :is(.favorite-preview, .favorite-question)
 }
 .jl11 .favorite-question .jl-right-option { font-size: 13px; color: var(--jl-brand); font-weight: 650; }
 .jl11 .favorite-question [data-correct] .question-text { min-width: min(100%, 12ch); }
-@media (min-width: 1024px) and (min-height: 720px) {
-  .jl11 .jl-history-workspace #weekly-report { position: sticky; top: 18px; }
-}
 
 .jl11 .jl-period-steps { display: flex; gap: 8px; align-items: center; }
 .jl11.jl11-library main nav [aria-current=page],

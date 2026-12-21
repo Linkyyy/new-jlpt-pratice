@@ -45,50 +45,6 @@
   box-shadow: var(--sheet-shadow);
   background: var(--jl-card);
 }
-.jl11 .session-page .panel-heading { border-bottom: var(--sheet-border); margin-bottom: 14px; }
-.jl11 .session-page .panel-heading h2 { font-size: 17px; }
-.jl11 .answer-card-panel :is(.settings-toggle,.panel-overview,.panel-close) {
-  border: var(--sheet-border);
-  border-radius: 12px;
-  color: var(--jl-sub);
-}
-.jl11 .jl-sheet-summary {
-  display: grid;
-  gap: 10px;
-  font-size: 13px;
-  color: var(--jl-sub);
-  font-variant-numeric: tabular-nums;
-  padding: 0 4px 18px;
-  margin-bottom: 16px;
-  border-bottom: var(--sheet-border);
-}
-.jl11 .jl-sheet-count { display: flex; align-items: center; justify-content: space-between; }
-.jl11 .jl-sheet-count strong { font-size: 15px; color: var(--jl-brand); }
-.jl11 .jl-sheet-jumps { display: flex; flex-wrap: wrap; gap: 6px; }
-.jl11 .jl-sheet-jumps button {
-  font-size: 12px;
-  font-weight: 600;
-  display: inline-flex;
-  gap: 3px;
-  padding: 6px 7px 6px 10px;
-  min-height: 36px;
-  align-items: center;
-  border-radius: 10px;
-  border-width: 1px;
-}
-.jl11 .jl-sheet-jumps button:hover { box-shadow: inset 0 0 0 1px currentColor; }
-.jl11 .jl-sheet-summary progress {
-  height: 6px;
-  width: 100%;
-  appearance: none;
-  border: none;
-  border-radius: 8px;
-  background: var(--jl-line);
-  overflow: hidden;
-}
-.jl11 .jl-sheet-summary progress::-webkit-progress-bar { background: var(--jl-line); }
-.jl11 .jl-sheet-summary progress::-webkit-progress-value { background: var(--jl-brand); border-radius: 8px; }
-.jl11 .jl-sheet-summary progress::-moz-progress-bar { background: var(--jl-brand); border-radius: 8px; }
 .jl11 .session-page .question-current {
   outline-color: var(--jl-brand);
   outline-offset: 1px;
@@ -99,9 +55,6 @@
   border-color: var(--jl-brand);
 }
 .jl11 .session-page .question-current.question-empty > span { background: var(--jl-on-brand); }
-.jl11 .session-page .question-overview .question-number { height: 40px; font-size: 14px; }
-.jl11 .session-page .overview-group-label { margin-block-end: 4px; }
-.jl11 .session-page .overview-category-title { color: var(--jl-ink); }
 .jl11 .session-page .question-title {
   color: var(--jl-ink);
   font-weight: 650;
@@ -208,7 +161,6 @@
 .jl11 .exam-ready > p.text-lg { background: var(--jl-tint); color: var(--jl-brand); padding: 14px 18px; border-radius: 12px; }
 .jl11 .exam-ready li::marker { color: var(--jl-brand); }
 .jl11 .exam-ready .bg-indigo-600 { min-width: 170px; }
-.jl11 [aria-labelledby="results-title"] .overview-results .overview-numbers { grid-template-columns: repeat(auto-fill, minmax(40px,1fr)); }
 .jl11 [aria-labelledby="results-title"] > section > .bg-indigo-50 {
   background: var(--jl-tint); border-color: var(--jl-line);
 }
@@ -219,7 +171,6 @@
     grid-template-columns: 300px minmax(0,1fr);
   }
   .jl11 .session-page .session-header { margin: 0; }
-  .jl11 .session-page .answer-card-panel .panel-dialog:not(:modal) .overview-numbers { grid-template-columns: repeat(5,minmax(0,1fr)); }
   .jl11 .session-page .session-header > p:not(.session-save-error) { font-size: 13px; margin-bottom: 0; }
   .jl11 .session-page .jl-session-bar { margin-bottom: 8px; font-size: 16px; }
   .jl11 .session-page .question-card > header { align-items: center; }
@@ -584,21 +535,4 @@
   html[lang="en"] .jl11 .jl-sheet-trigger > .jl-sheet-title { display: none; }
   .jl11 .session-layout:has(.passage-pen-tools button + button) .jl-session-bar:has(.article-tools) > span { display: none; }
   .jl11 .session-layout:has(.passage-pen-tools button + button) .jl-session-bar .article-tools:has([role="group"]) .instruction-toggle { display: none; }
-}
-@media (min-height: 680px) {
-  /* Keep jump targets in reach on long papers. The pen and reading drawer
-     remain outside the scrolling answer sheet. */
-  .jl11 .session-page .answer-card-panel .panel-heading {
-    height: 76px;
-    margin-bottom: 0;
-    z-index: 3;
-  }
-  .jl11 .jl-sheet-summary {
-    position: sticky;
-    top: 76px;
-    z-index: 2;
-    background: var(--jl-card);
-    padding-top: 12px;
-  }
-  .jl11 .answer-card-panel .panel-dialog { scroll-padding-block-start: 252px; }
 }

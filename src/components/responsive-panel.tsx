@@ -16,19 +16,23 @@ function showInline(element: HTMLDialogElement) {
   window.scrollTo(previousScroll);
 }
 
-function revealCurrentQuestion(dialog: HTMLDialogElement) {
+function revealCurrentQuestion(dialog: HTMLDialogElement, onlyIfHidden = false) {
   const current = dialog.querySelector('nav[data-question-overview] button[aria-current="step"]');
   if (!current || dialog.scrollHeight <= dialog.clientHeight) return;
 
   // Center below the sticky header without moving the page or changing keyboard focus.
   const panel = dialog.getBoundingClientRect();
-  const visibleTop = dialog.querySelector(".panel-heading")?.getBoundingClientRect().bottom ?? panel.top;
+  const summary = dialog.querySelector("[data-overview-summary]");
+  const lastSticky = summary && getComputedStyle(summary).position === "sticky"
+    ? summary : dialog.querySelector(".panel-heading");
+  const visibleTop = lastSticky?.getBoundingClientRect().bottom ?? panel.top;
   const question = current.getBoundingClientRect();
+  if (onlyIfHidden && question.top >= visibleTop + 2 && question.bottom <= panel.bottom - 2) return;
   dialog.scrollTop += (question.top + question.bottom - visibleTop - panel.bottom) / 2;
 }
 
 /** Share the sidebar controls with the modal version of the panel. */
-export default function ResponsivePanel({ title, trigger, children, className = "", headerAction, overviewLabel }: { title: string; trigger?: ReactNode; children: ReactNode; className?: string; headerAction?: ReactNode; overviewLabel?: string }) {
+export default function ResponsivePanel({ title, trigger, children, className = "", headerAction, overviewLabel, overviewIndex }: { title: string; trigger?: ReactNode; children: ReactNode; className?: string; headerAction?: ReactNode; overviewLabel?: string; overviewIndex?: number }) {
   const { t } = useI18n();
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -41,13 +45,23 @@ export default function ResponsivePanel({ title, trigger, children, className = 
       const element = dialog.current;
       if (!element) return;
       setExpanded(false);
-      if (media.matches) showInline(element);
-      else if (element.open) element.close();
+      if (media.matches) {
+        showInline(element);
+        if (element.querySelector("[data-overview-summary]")) revealCurrentQuestion(element, true);
+      } else if (element.open) element.close();
     }
     sync();
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
   }, []);
+
+  // An inline sheet stays open across keyboard, direct and sequential navigation.
+  // Keep the selected cell in view without scrolling the question itself.
+  useEffect(() => {
+    const element = dialog.current;
+    if (overviewIndex === undefined || !element?.open) return;
+    revealCurrentQuestion(element, true);
+  }, [overviewIndex, expanded]);
 
   function openModal(triggerButton: HTMLButtonElement) {
     const element = dialog.current;
@@ -55,7 +69,7 @@ export default function ResponsivePanel({ title, trigger, children, className = 
     modalTrigger.current = triggerButton;
     if (element.open) element.close();
     element.showModal();
-    revealCurrentQuestion(element);
+    revealCurrentQuestion(element, overviewIndex !== undefined);
     setExpanded(true);
   }
 

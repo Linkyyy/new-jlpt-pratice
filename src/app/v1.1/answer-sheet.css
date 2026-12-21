@@ -1,0 +1,300 @@
+/* The panel is inline on desktop and can also open as a dialog. Keep its
+   header and summary over the same scrolling list in both layouts. */
+.jl11 .answer-card-panel .panel-dialog {
+  --sheet-pad: 17px;
+  --sheet-head: 64px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  scroll-padding-block: var(--sheet-head) 16px;
+}
+.jl11 .answer-card-panel .panel-inner {
+  padding: 0 0 max(18px, env(safe-area-inset-bottom));
+}
+.jl11 .answer-card-panel .panel-heading {
+  padding: 0 var(--sheet-pad);
+  margin: 0;
+  height: var(--sheet-head);
+  gap: 6px;
+  z-index: 4;
+  border: none;
+  background: var(--jl-card);
+}
+.jl11 .answer-card-panel .panel-heading h2 {
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--jl-ink);
+}
+.jl11 .answer-card-panel .panel-heading h2::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: 0 9px 9px 0;
+  background: var(--jl-brand);
+  border-radius: 2px;
+  box-shadow: 9px 0 var(--jl-brand), 0 9px var(--jl-brand), 9px 9px var(--accent-border);
+}
+.jl11 .answer-card-panel .panel-heading-actions { gap: 5px; }
+.jl11 .answer-card-panel .panel-heading-actions :is(.panel-overview,.settings-toggle,.panel-close) {
+  border: none;
+  background: var(--jl-bg);
+  color: var(--jl-sub);
+  border-radius: 11px;
+  font-size: 13px;
+}
+.jl11 .answer-card-panel .panel-heading-actions .panel-overview {
+  padding-inline: 12px;
+  color: var(--jl-brand);
+  background: var(--jl-tint);
+}
+.jl11 .jl-sheet-summary {
+  display: grid;
+  gap: 10px;
+  padding: 1px var(--sheet-pad) 12px;
+  border-bottom: 1px solid var(--jl-line);
+  background: var(--jl-card);
+  color: var(--jl-sub);
+  font-size: 13px;
+}
+.jl11 .jl-sheet-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--jl-tint);
+}
+.jl11 .jl-sheet-ring {
+  width: 50px;
+  height: 50px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--jl-brand);
+  position: relative;
+  font-size: 12px;
+  font-weight: 750;
+}
+.jl11 .jl-sheet-ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.jl11 .jl-sheet-count { font-size: 12px; font-weight: 540; }
+.jl11 .jl-sheet-count strong {
+  display: block;
+  color: var(--jl-ink);
+  font-size: 21px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.jl11 .jl-sheet-count small { color: var(--jl-sub); font-weight: 540; font-size: 14px; }
+.jl11 .jl-sheet-seek {
+  display: flex;
+  margin-left: auto;
+  border: 1px solid var(--accent-line);
+  border-radius: 10px;
+  background: var(--jl-card);
+}
+.jl11 .jl-sheet-seek:focus-within { border-color: var(--jl-brand); }
+.jl11 .jl-sheet-seek input {
+  font-size: 14px;
+  color: var(--jl-ink);
+  text-align: center;
+  appearance: textfield;
+  width: 44px;
+  min-width: 0;
+}
+.jl11 .jl-sheet-seek input::placeholder { color: var(--jl-sub); font-size: 12px; }
+.jl11 .jl-sheet-seek input::-webkit-inner-spin-button,
+.jl11 .jl-sheet-seek input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.jl11 .jl-sheet-seek button {
+  display: grid;
+  place-items: center;
+  background: var(--jl-brand);
+  color: var(--jl-on-brand);
+  border-radius: 9px;
+  width: 32px;
+  height: 32px;
+  margin: 2px;
+}
+.jl11 .jl-sheet-jumps {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.jl11 .jl-sheet-jumps button {
+  min-height: 34px;
+  background: var(--jl-bg);
+  color: var(--subtle);
+  border: none;
+  border-radius: 9px;
+  display: inline-flex;
+  justify-content: center;
+  gap: 5px;
+  align-items: center;
+  font-size: 12px;
+  padding-inline: 9px 6px;
+  font-weight: 520;
+}
+.jl11 .jl-sheet-jumps b { font-size: 13px; }
+.jl11 .jl-sheet-jumps button > svg { opacity: .74; }
+.jl11 .jl-sheet-jumps i, .jl11 .question-number .jl-result-mark {
+  display: grid;
+  place-items: center;
+  color: white;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--sheet-tone);
+}
+.jl11 .jl-sheet-jumps i svg, .jl11 .jl-result-mark svg { stroke-width: 3.2; }
+.jl11 .jl-sheet-jumps .question-empty i { border: 1.5px solid var(--jl-sub); width: 11px; height: 11px; }
+.jl11 :is(.jl-sheet-jumps,.question-overview) .question-correct { --sheet-tone: #069873; }
+.jl11 :is(.jl-sheet-jumps,.question-overview) .question-incorrect { --sheet-tone: #e1465e; }
+.jl11 :is(.jl-sheet-jumps,.question-overview) .question-draft { --sheet-tone: #cf7909; }
+.jl11 :is(.jl-sheet-jumps,.question-overview) .question-answered { --sheet-tone: var(--accent-solid); }
+.jl11 :is(.jl-sheet-jumps,.question-overview) :is(.question-correct,.question-incorrect,.question-draft,.question-answered) {
+  color: color-mix(in srgb, var(--sheet-tone) 78%, #071934);
+  background-color: color-mix(in srgb, var(--sheet-tone) 10%, var(--jl-card));
+}
+html[data-theme="dark"] .jl11 :is(.jl-sheet-jumps,.question-overview) :is(.question-correct,.question-incorrect,.question-draft,.question-answered) {
+  color: color-mix(in srgb, var(--sheet-tone) 44%, white);
+  background-color: color-mix(in srgb, var(--sheet-tone) 21%, var(--jl-card));
+}
+.jl11 .answer-card-panel .question-overview {
+  margin: 0;
+  padding: 15px var(--sheet-pad) 4px;
+}
+.jl11 .jl-sheet-history {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--jl-sub);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.jl11 .jl-sheet-block + .jl-sheet-block, .jl11 .overview-category + .overview-category { margin-top: 20px; }
+.jl11 .jl-sheet-block h3, .jl11 .overview-category-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--jl-sub);
+  font-size: 13px;
+  font-weight: 640;
+  margin-bottom: 10px;
+}
+.jl11 .jl-sheet-block[data-current] h3 { color: var(--jl-brand); }
+.jl11 .overview-category-title {
+  color: var(--jl-ink);
+  font-size: 15px;
+  font-weight: 720;
+}
+.jl11 .overview-category-title::before {
+  content: "";
+  height: 15px;
+  width: 4px;
+  background: var(--jl-brand);
+  border-radius: 3px;
+}
+.jl11 .jl-sheet-block h3::after, .jl11 .overview-category-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--jl-line);
+}
+.jl11 .question-overview .overview-group { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.jl11 .question-overview .overview-group + .overview-group { margin-top: 14px; }
+.jl11 .question-overview .overview-group-label { color: var(--jl-sub); font-size: 12px; padding-top: 0; }
+.jl11 .question-overview .overview-numbers {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 9px;
+}
+.jl11 .question-overview .question-number {
+  font-size: 14px;
+  height: 39px;
+  border-radius: 11px;
+  font-weight: 610;
+  border: 1px solid transparent;
+  outline-offset: 2px;
+}
+.jl11 .question-overview .question-empty {
+  background: var(--jl-bg);
+  color: var(--subtle);
+}
+.jl11 .question-overview .question-number.question-current {
+  border-color: var(--jl-brand);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--jl-brand);
+}
+.jl11 .question-overview .question-current.question-empty {
+  background: var(--jl-brand);
+  color: var(--jl-on-brand);
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--jl-brand) 25%, transparent);
+}
+.jl11 .question-overview .question-number:focus-visible {
+  outline: 2px solid var(--jl-brand);
+  outline-offset: 2px;
+}
+.jl11 .question-overview .question-number .jl-result-mark {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  box-shadow: 0 0 0 1.5px var(--jl-card);
+}
+.jl11 .question-overview .question-number .absolute {
+  width: 4px;
+  height: 4px;
+}
+.jl11 .overview-results { container-type: inline-size; }
+@container (min-width: 485px) {
+  .jl11 .overview-results .overview-numbers { grid-template-columns: repeat(10,minmax(0,1fr)); }
+}
+@media (hover:hover) {
+  .jl11 .jl-sheet-jumps button:hover, .jl11 .question-overview .question-number:hover {
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+  .jl11 .answer-card-panel .panel-heading-actions button:hover { color: var(--jl-brand); }
+}
+@media (min-height: 680px) {
+  .jl11 .jl-sheet-summary { position: sticky; top: var(--sheet-head); z-index: 3; }
+  .jl11 .answer-card-panel .panel-dialog { scroll-padding-block-start: 258px; }
+}
+@media (min-width: 1024px) {
+  .jl11 .answer-card-panel .panel-heading-actions :is(.panel-overview,.settings-toggle,.panel-close) {
+    min-height: 36px;
+    height: 36px;
+  }
+  .jl11 .answer-card-panel .panel-heading-actions .settings-toggle { width: 36px; }
+  .jl11 .answer-card-panel .panel-dialog:modal { --sheet-pad: 26px; border-radius: 22px; }
+  .jl11 .answer-card-panel .panel-dialog:modal .jl-sheet-summary {
+    grid-template-columns: minmax(275px, 2fr) minmax(0,3fr);
+    align-items: center;
+    gap: 18px;
+  }
+  .jl11 .answer-card-panel .panel-dialog:modal .overview-numbers {
+    grid-template-columns: repeat(10,minmax(0,1fr));
+  }
+  .jl11 .answer-card-panel .panel-dialog:modal .jl-sheet-progress { padding: 8px 12px; }
+  .jl11 .answer-card-panel .panel-dialog:modal .jl-sheet-jumps button { min-height: 38px; font-size: 13px; }
+  .jl11 .session-layout:has(.reading-workspace) .panel-dialog:not(:modal) {
+    --sheet-pad: 14px;
+  }
+  .jl11 .session-layout:has(.reading-workspace) .panel-dialog:not(:modal) .jl-sheet-progress {
+    padding: 10px 8px;
+    gap: 7px;
+  }
+}
+@media (max-width: 1023px) {
+  .jl11 .answer-card-panel .question-overview .question-number { height: 44px; }
+  .jl11 .jl-sheet-jumps button { min-height: 42px; padding-inline: 11px 8px; }
+  .jl11 .jl-sheet-seek input { font-size: 16px; }
+  .jl11 .jl-sheet-seek button { width:40px; height:40px; }
+}
+@media (max-width: 359px) {
+  .jl11 .answer-card-panel .panel-dialog { --sheet-pad: 13px; }
+  .jl11 .jl-sheet-progress { padding: 9px; gap: 7px; }
+}
