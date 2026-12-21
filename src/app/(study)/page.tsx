@@ -4,6 +4,7 @@ import { useMemo, useState, useTransition } from "react";
 import { useStudyRouter } from "@/components/v11-link";
 import ClassicLink from "next/link";
 import Link from "@/components/v11-link";
+import { wohiDictionaryLink } from "@/components/home-resources";
 import { AttemptCard } from "@/components/study-dashboard";
 import { useJlptCards } from "@/components/jlpt-cards";
 import { useI18n } from "@/lib/i18n";
@@ -295,6 +296,14 @@ export default function PracticeHub() {
               <span />
               <Icon name="next" size={17} />
             </Link>
+            <a href={wohiDictionaryLink.href} target="_blank" rel="noopener noreferrer">
+              <i>
+                <Icon name="vocabulary" />
+              </i>
+              {t(wohiDictionaryLink.label)}
+              <span />
+              <Icon name="external" size={17} />
+            </a>
           </section>
           {showStudySuggestions && notices.length > 0 && (
             <section className="jl-card jl-notices">

@@ -406,6 +406,10 @@ html[data-theme="monochrome"] .jl-logo img {
   background: color-mix(in srgb, #8a90fa 15%, var(--jl-card));
   color: #7276d2;
 }
+.jl-tools a:nth-of-type(4) i {
+  background: color-mix(in srgb, #15b8a6 13%, var(--jl-card));
+  color: #0b9486;
+}
 .jl-tools a > svg,
 .jl-notices a > svg {
   color: var(--jl-sub);
@@ -520,6 +524,9 @@ html[data-theme="monochrome"] .jl-logo img {
   }
 }
 @media (max-width: 840px), (max-width: 1023px) and (pointer: coarse) {
+  .jl-hub {
+    padding-bottom: 16px;
+  }
   .jl-hub footer {
     display: none;
   }

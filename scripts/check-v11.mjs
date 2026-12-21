@@ -23,6 +23,7 @@ async function redirect(path, target, status = 308) {
 const hub = await page("/");
 assert.match(hub, /class="jl11 jl11-home"/);
 assert.match(hub, /class="jl-papers"/);
+assert.ok(hub.includes('href="https://wohi.applicat.cloud/"'), "Missing Wohi dictionary link");
 assert.match(hub, /src="\/v1\.1\/flight\.svg"/);
 assert.match(await page("/v1.1/flight.svg"), /<svg/);
 for (const kind of ["vocabulary", "grammar", "reading", "listening"]) {

@@ -6,9 +6,11 @@ import ExternalLinkIcon from "@/components/external-link-icon";
 import { importedBankSummary } from "@/data/bank-catalog";
 import { useI18n } from "@/lib/i18n";
 
+export const wohiDictionaryLink = { label: "Wohi词典", href: "https://wohi.applicat.cloud/" } as const;
+
 const toolLinks = [
   { label: "题库词频统计", href: "/frequency" },
-  { label: "Wohi词典", href: "https://wohi.applicat.cloud/" },
+  wohiDictionaryLink,
   { label: "PasteBoard Plus", href: "https://pasteboard-plus.applicat.cloud/" },
   { label: "手书", href: "https://tekaku-website.applicat.cloud/" },
   { label: "Pastepin", href: "https://pastepin.applicat.cloud/" },
