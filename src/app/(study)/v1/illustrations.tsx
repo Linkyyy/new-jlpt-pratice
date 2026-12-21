@@ -1,178 +1,102 @@
-import { useId } from "react";
 import type { StudyScene, ToolSymbol } from "../practice-hub";
 
-// Shared paper, printed ink and edge colours keep the small drawings legible
-// at both the 40 px phone size and 80 px desktop size.
-const palette = {
-  vocabulary: ["#70b4ff", "#316ef8", "#173ba5", "#9ac7ff"],
-  grammar: ["#b5aaff", "#7261ed", "#392b94", "#c5bdff"],
-  reading: ["#53d9cf", "#009da9", "#075470", "#90dfde"],
-  listening: ["#7cbfff", "#397cef", "#18377d", "#a6d4ff"],
-  paper: ["#78bdff", "#3077f8", "#143ca3", "#a9ccff"],
-  exam: ["#aca8ff", "#6962ea", "#302e8c", "#b9baff"],
+const accent = "var(--mark-accent)";
+const paper = "var(--mark-paper)";
+
+const subjects = {
+  vocabulary: (
+    <>
+      <path fill={accent} d="M25 17a7 7 0 0 1 7-7h28a7 7 0 0 1 7 7v28a7 7 0 0 1-7 7V28a11 11 0 0 0-11-11Z" />
+      <rect x="13" y="21" width="43" height="41" rx="7" />
+      {/* A path keeps the kana legible even without a Japanese system font. */}
+      <path d="M23 35q11 0 19-1m-11-6c-2.6 10-2.1 19.2 2 25m7-15c-3.6 10.1-17.7 19.2-17.7 10.8 0-8.5 23.1-15.3 23.1-3.4q0 6-8 8"
+        stroke={paper} fill="none" strokeWidth="3.4" />
+    </>
+  ),
+  grammar: (
+    <>
+      <path d="M14 17h27M14 32h16M14 47h6" stroke="currentColor" strokeWidth="7" />
+      <path d="m28 46 24-24 11 11-24 24-11 2q-3 .5-2-3Z" />
+      <path fill={accent} d="m55 19 5-5a4.25 4.25 0 0 1 6 0l5 5a4.25 4.25 0 0 1 0 6l-5 5Z" />
+      <path fill={accent} d="m44 58 7-7h14a3.5 3.5 0 0 1 0 7Z" />
+    </>
+  ),
+  reading: (
+    <>
+      <path d="M9 17q0-3 3-3 15 0 26 7v39Q27 54 12 53q-3 0-3-3Z" />
+      <path fill={accent} d="M42 21q11-7 26-7 3 0 3 3v33q0 3-3 3-15 1-26 7Z" />
+      <path fill={paper} d="M52 14h9v20l-4.5-3-4.5 3Z" />
+    </>
+  ),
+  listening: (
+    <g className="jl-audio-bars" stroke="currentColor" strokeWidth="8">
+      <path d="M14 32v8" stroke={accent} />
+      <path d="M27 21v30" />
+      <path d="M40 13v46" />
+      <path d="M53 25v22" />
+      <path d="M66 31v10" stroke={accent} />
+    </g>
+  ),
+  paper: (
+    <>
+      <path d="M17 14a6 6 0 0 1 6-6h22v16a4 4 0 0 0 4 4h14v30a6 6 0 0 1-6 6H23a6 6 0 0 1-6-6Z" />
+      <path d="M49 8v16h15Z" fill={accent} />
+      <path d="m28 43 8 8 15-17" fill="none" stroke={paper} strokeWidth="5.5" />
+    </>
+  ),
+  exam: (
+    <>
+      <path d="M33 6h14m12 13 4-4" stroke="currentColor" strokeWidth="6" />
+      <circle cx="40" cy="39" r="26" />
+      <path d="M40 13a26 26 0 0 1 26 26H40Z" fill={accent} />
+      <path d="m40 39 12-12" stroke={paper} strokeWidth="5" />
+      <circle cx="40" cy="39" r="4.5" fill={paper} />
+    </>
+  ),
 };
 
 export function StudyArt({ name }: { name: StudyScene }) {
-  const id = useId();
-  const [light, ink, deep, edge] = palette[name];
-  const cover = `url(#${id}-cover)`;
-  const paper = `url(#${id}-paper)`;
-  const accent = "#ff7953";
   return (
     <svg className="jl-illustration" aria-hidden="true" width="80" height="72"
-      viewBox="0 0 80 72" fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <defs>
-        <linearGradient id={id + "-cover"} x1=".15" x2=".76" y2="1">
-          <stop stopColor={light} />
-          <stop offset=".58" stopColor={ink} />
-          <stop offset="1" stopColor={deep} />
-        </linearGradient>
-        <linearGradient id={id + "-paper"} x2=".85" y2="1">
-          <stop offset=".3" stopColor="#fff" />
-          <stop offset="1" stopColor={edge} stopOpacity=".66" />
-        </linearGradient>
-      </defs>
-      {name === "vocabulary" && (
-        <>
-          <g className="jl-card-back">
-            <g transform="rotate(14 47 35)">
-              <rect x="26" y="9" width="42" height="50" rx="6" fill={deep} />
-              <rect x="26" y="7" width="42" height="50" rx="6" fill={cover} />
-              <path d="M62 14v36" stroke="#fff" opacity=".45" strokeWidth="1.5" />
-            </g>
-          </g>
-          <g transform="rotate(-10 32 36)">
-            <rect x="11" y="11" width="44" height="52" rx="6" fill={ink} />
-            <rect x="11" y="9" width="44" height="51" rx="6" fill="white" />
-            <rect x="11" y="9" width="44" height="51" rx="6" fill={paper} stroke={edge} strokeWidth="1.6" />
-            <path d="M40 9h8v13l-4-2.8-4 2.8z" fill={accent} />
-            <path d="M18 16h8" stroke={light} strokeWidth="2.4" />
-            {/* Draw the kana as strokes so a missing Japanese font cannot change the mark. */}
-            <path d="M22 28q9 1 18-1m-10-5.5q-4.5 15 1.5 26.5M39 30.5C35 42 20 54 20 43c0-9 25-16 25-3 0 5-4 8-10 9.5"
-              stroke={deep} strokeWidth="3.15" />
-          </g>
-        </>
-      )}
-      {name === "grammar" && (
-        <>
-          <g transform="rotate(-7 32 37)">
-            <rect x="11" y="10" width="42" height="53" rx="5" fill={deep} />
-            <rect x="11" y="8" width="42" height="53" rx="5" fill={cover} />
-            <rect x="16" y="8" width="37" height="50" rx="4" fill="white" />
-            <rect x="16" y="8" width="37" height="50" rx="4" fill={paper} stroke={edge} strokeWidth="1.5" />
-            <path d="M24 21h15" stroke={deep} strokeWidth="3.5" />
-            <path d="M24 30h21m-21 7h13" stroke={light} strokeWidth="2.6" />
-            <path d="M24 47h9" stroke={accent} strokeWidth="3" />
-          </g>
-          <g className="jl-pen">
-            <g transform="rotate(35 55 36)">
-              <path d="M49 14a6 6 0 0 1 12 0v33H49Z" fill={deep} />
-              <path d="M49 16a4.5 4.5 0 0 1 9 0v29h-9z" fill={cover} />
-              <path d="M49 18h12v3H49z" fill="#ffb254" />
-              <path d="M52 25v15" stroke="white" strokeWidth="1.6" opacity=".7" />
-              <path d="M49 45h12l-2 5h-8Z" fill={ink} />
-              <path d="M51 49h8l2 5-6 10-6-10Z" fill="#ffba60" stroke={deep} strokeWidth="1.4" />
-              <path d="M55 55v8" stroke={deep} strokeWidth="1.7" />
-              <circle cx="55" cy="55" r="1.6" fill={deep} />
-            </g>
-          </g>
-        </>
-      )}
-      {name === "reading" && (
-        <>
-          <path d="M6 18q17-3 34 6 17-9 34-6v37q-19-1-31 7h-6Q25 54 6 55Z" stroke={deep} strokeWidth="3.5" fill={deep} />
-          <path d="M5 15q18-3 35 6 17-9 35-6v37q-20-1-32 7h-6Q25 51 5 52Z" fill={cover} stroke={ink} strokeWidth="2" />
-          <path d="M10 15q17 0 30 8 13-8 30-8v34q-15-1-30 8-15-9-30-8Z" fill={edge} />
-          <path d="M11 10q17 0 29 9 12-9 29-9v36q-15-1-29 8-14-9-29-8Z" fill="white" stroke={edge} strokeWidth="1.5" />
-          <path d="M11 10q17 0 29 9v35q-14-9-29-8Z" fill={paper} />
-          <path d="M40 19v34" stroke={edge} strokeWidth="1.8" />
-          <path d="M17 22q8 0 16 4m-16 3q8 0 16 4m-16 3q6 0 11 2.5" stroke={ink} strokeWidth="2.5" />
-          <circle cx="59" cy="22" r="4.2" fill={accent} />
-          <path d="m44 40 10-14 5 6 5-4 3 9q-12 0-23 6Z" fill={light} />
-          <path d="m44 40 10-14-2 9 13 2q-11 0-21 6Z" fill={ink} />
-          <path d="m50 31.6 4-5.6 4.7 5.6-3.2-1-1.4 2.2-1.5-2Z" fill="white" />
-          <path d="M19 46.5q4 .4 7 1.4v12L22 56l-3 1.5Z" fill={accent} />
-        </>
-      )}
-      {name === "listening" && (
-        <>
-          <path d="M12 44V34a28 28 0 1 1 56 0v10" stroke={deep} strokeWidth="5" />
-          <path d="M12 41v-8a28 28 0 0 1 56 0v8" stroke={light} strokeWidth="3" />
-          <path d="M15 22C23 1 57 1 65 22" stroke={deep} strokeWidth="9" />
-          <path d="M15 21C23 0 57 0 65 21" stroke={cover} strokeWidth="8" />
-          <path d="M17 17C25 3 46 0 58 11" stroke="white" opacity=".55" strokeWidth="1.7" />
-          {[false, true].map((right) => (
-            <g key={String(right)} transform={right ? "translate(80) scale(-1 1)" : undefined}>
-              <g transform="rotate(-9 18 47)">
-                <rect x="6" y="35" width="19" height="25" rx="9" fill={cover} />
-                <rect x="15" y="31" width="12" height="33" rx="6" fill={deep} />
-                <rect x="15" y="32" width="8" height="29" rx="4" fill={ink} />
-                <path d="M10 42v8m9-12v16" stroke="white" strokeWidth="1.8" opacity=".6" />
-              </g>
-            </g>
-          ))}
-          <g strokeWidth="3.3" className="jl-wave">
-            <path d="M32 40v6" stroke={light} />
-            <path d="M40 33v20" stroke={accent} />
-            <path d="M48 37v12" stroke={ink} />
-          </g>
-        </>
-      )}
-      {name === "paper" && (
-        <g transform="rotate(-7 40 36)">
-          <rect x="15" y="8" width="48" height="57" rx="6" fill={deep} />
-          <rect x="15" y="6" width="48" height="56" rx="6" fill={cover} />
-          <rect x="20" y="11" width="38" height="46" rx="3" fill="white" />
-          <rect x="20" y="11" width="38" height="46" rx="3" fill={paper} />
-          <path d="M33 8a6 6 0 0 1 12 0h5v8H28V8Z" fill={deep} />
-          <circle cx="39" cy="8" r="2.3" fill={edge} />
-          <path d="M26 25h3m-3 9h3m-3 9h3" stroke={ink} strokeWidth="3" />
-          <path d="M35 25h15m-15 9h11m-11 9h7" stroke={light} strokeWidth="3" />
-          <circle cx="56" cy="50" r="13" fill={ink} stroke="white" strokeWidth="2.4" />
-          <path d="m50 50 4 4 8-9" stroke="white" strokeWidth="3.4" />
-        </g>
-      )}
-      {name === "exam" && (
-        <>
-          <path d="M40 8v8m17 5 6-7" stroke={deep} strokeWidth="6" />
-          <path d="M60 11l6 6" stroke={ink} strokeWidth="5" />
-          <rect x="31" y="2" width="18" height="7" rx="2" fill={deep} />
-          <circle cx="40" cy="40" r="28" fill={deep} />
-          <circle cx="40" cy="38" r="28" fill={cover} />
-          <circle cx="40" cy="38" r="22.5" fill="white" />
-          <circle cx="40" cy="38" r="22.5" fill={paper} />
-          <path d="M40 18a20 20 0 0 1 20 20H40Z" fill={edge} />
-          <path d="M40 19v3m0 32v3M21 38h3m32 0h3" stroke={deep} strokeWidth="2.6" />
-          <path d="m30 48 10-10" stroke={deep} strokeWidth="4.4" />
-          <path d="m40 38 12-13" stroke={accent} strokeWidth="3.6" />
-          <circle cx="40" cy="38" r="4" fill={deep} />
-        </>
-      )}
+      viewBox="0 0 80 72" fill="currentColor" strokeLinecap="round">
+      {subjects[name]}
     </svg>
   );
 }
 
+const tools = {
+  time: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6.5V12l4 2.5" stroke={paper} strokeWidth="2" fill="none" />
+    </>
+  ),
+  back: (
+    <>
+      <path d="M6 2h12a2 2 0 0 1 2 2v17q0 1.5-1.5.75L12 18.5l-6.5 3.25Q4 22.5 4 21V4a2 2 0 0 1 2-2Z" />
+      <path d="m9.5 7 5 5m0-5-5 5" stroke={paper} strokeWidth="2" />
+    </>
+  ),
+  chart: (
+    <>
+      <rect x="2" y="12" width="5" height="9" rx="1.5" fill={accent} />
+      <rect x="9.5" y="3" width="5" height="18" rx="1.5" />
+      <rect x="17" y="7" width="5" height="14" rx="1.5" />
+    </>
+  ),
+  vocabulary: (
+    <>
+      <rect x="3" y="2" width="18" height="20" rx="3" />
+      <path d="M12 5v1.7M8 6.7h8m-1.5 0q-1 4-6 6M10 8.5q1.6 3 5.5 4.5M6 18h15"
+        fill="none" stroke={paper} strokeWidth="1.6" />
+    </>
+  ),
+};
+
 export function ToolIcon({ name }: { name: ToolSymbol }) {
   return (
-    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"
-      fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      {name === "time" && <>
-        <circle cx="12" cy="12" r="9" stroke="none" fill="currentColor" fillOpacity=".1" />
-        <path d="M3 10a9.2 9.2 0 1 1 .6 6M3 5.4V10h4.6" />
-        <path d="M12 6.9V12l3.8 2.4" />
-      </>}
-      {name === "back" && <>
-        <rect x="4" y="2.75" width="16" height="18.5" rx="3" fill="currentColor" fillOpacity=".1" />
-        <path d="m10 8 5 5m0-5-5 5m-2 4h8" />
-      </>}
-      {name === "chart" && <>
-        <path d="M3 20.5h18" />
-        <path d="M5 16V9m7 7V4m7 12v-5" strokeWidth="3.75" />
-      </>}
-      {name === "vocabulary" && <>
-        <path d="M4 19V6a3 3 0 0 1 3-3h13v13H7a3 3 0 0 0 0 6h13" fill="currentColor" fillOpacity=".11" />
-        <path d="M12 5.7v1.7m-4 0h8m-1.6 0q-1 4-6 6m1.5-4.5q1.6 3.1 5.7 4.5M19 16v6" strokeWidth="1.55" />
-      </>}
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" strokeLinecap="round">
+      {tools[name]}
     </svg>
   );
 }
