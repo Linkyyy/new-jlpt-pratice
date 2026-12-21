@@ -20,6 +20,7 @@ export default function PaperPicker({ data, initial, busy, onStart, onDismiss }:
   const { t } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
   const [draft, setDraft] = useState(initial);
+  const handle = useRef<HTMLElement>(null);
   const dragOrigin = useRef<number | null>(null);
   const [dates, setDates] = useState(false);
   const dateButton = useRef<HTMLButtonElement>(null);
@@ -30,8 +31,19 @@ export default function PaperPicker({ data, initial, busy, onStart, onDismiss }:
   const update = (patch: Partial<Selection>) => setDraft({ ...selection, ...patch });
   useEffect(() => {
     const el = dialog.current!;
+    const grip = handle.current!;
+    // Avoid starting a native fling on the drag handle. A fling can consume
+    // the next tap even after the sheet has disappeared.
+    function onDrag(event: TouchEvent) {
+      if (dragOrigin.current !== null && event.touches.length === 1 && event.cancelable)
+        event.preventDefault();
+    }
+    grip.addEventListener("touchmove", onDrag, { passive: false });
     el.showModal();
-    return () => el.close();
+    return () => {
+      grip.removeEventListener("touchmove", onDrag);
+      el.close();
+    };
   }, []);
   useEffect(() => {
     if (dates)
@@ -86,6 +98,7 @@ export default function PaperPicker({ data, initial, busy, onStart, onDismiss }:
     >
       <div className="jl-picker-content">
         <header
+          ref={handle}
           onPointerDown={(event) => {
             if (event.pointerType !== "touch" || (event.target as HTMLElement).closest("button")) return;
             event.currentTarget.setPointerCapture(event.pointerId);
