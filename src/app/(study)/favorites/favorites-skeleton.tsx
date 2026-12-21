@@ -20,12 +20,10 @@ export function FavoritesBrowserSkeleton({
   count = 6,
   detail = false,
   cards = false,
-  pen = true,
 }: {
   count?: number;
   detail?: boolean;
   cards?: boolean;
-  pen?: boolean;
 }) {
   return (
     <div
@@ -69,7 +67,6 @@ export function FavoritesBrowserSkeleton({
           </div>
         </div>
       </div>
-      {pen && <div className="passage-pen-tools"><i className="size-11 rounded-xl" /></div>}
     </div>
   );
 }

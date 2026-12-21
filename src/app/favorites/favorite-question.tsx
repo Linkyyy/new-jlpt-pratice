@@ -55,7 +55,7 @@ export default function FavoriteQuestion({ questionId, item, folderName, loading
       {wrongCount !== undefined && <p className="mt-2 text-xs text-rose-600">{t("答错 {count} 次", { count: wrongCount })}</p>}
     </header>
     {!q && loading ? <LoadingSkeleton label="正在读取收藏题目" variant="question" /> : !q ? <p className="mt-4 break-words text-sm leading-7 text-slate-500">{questionId}{t("。收藏记录已保留，可通过星标管理收藏。")}</p> : <>
-      <QuestionBody question={q} preview={preview} lookup={lookup} reviewing={showExplanation}>
+      <QuestionBody question={q} withPen={false} lookup={lookup} reviewing={showExplanation}>
         <ol lang="ja" className="mt-4 grid gap-2">{q.options.map(option => <li key={option.id} data-correct={modern && showExplanation && option.id === q.correctOptionId || undefined} className="flex items-start gap-2 rounded-xl border border-slate-200 px-3 py-3"><span className="pt-0.5 text-sm font-semibold text-slate-500">{option.label ?? option.id}.</span><RichContent text={option.text} html={q.richText} lookup={lookup} inkPart={`option-${option.id}`} className="question-text flex-1" />{modern && showExplanation && option.id === q.correctOptionId && <span className="jl-right-option">{t("正确答案")}</span>}</li>)}</ol>
         {showExplanation && q.category === "听力" && <IntensiveListening />}
         <details open={showExplanation} onToggle={event => {

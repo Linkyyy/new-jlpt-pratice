@@ -55,7 +55,6 @@ body:has(dialog:modal) { overflow: hidden; }
   .mobile-primary-nav:has(.mobile-nav-menu:is(:popover-open, .\:popover-open)) .mobile-nav-trigger path:nth-child(2) { opacity: 0; }
   .mobile-primary-nav:has(.mobile-nav-menu:is(:popover-open, .\:popover-open)) .mobile-nav-trigger path:last-child { transform: rotate(-45deg) translateY(-6px); }
   .mobile-nav-trigger:focus-visible, .mobile-nav-item:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 2px; }
-  body:has(> .mobile-primary-nav) .favorites-browser > .passage-pen-tools { bottom: var(--mobile-nav-clearance); }
 }
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
   .mobile-nav-trigger { transition: transform 140ms ease-out, width 160ms ease-out, right 160ms ease-out, border-radius 160ms ease-out; }
@@ -546,7 +545,6 @@ body:has(dialog:modal) { overflow: hidden; }
 .session-layout:has(.reading-workspace-written, .reading-workspace > .reading-sheet:not(.reading-sheet-expanded)) > .passage-pen-tools {
   --pen-dock-bottom: calc(var(--reading-sheet-bottom, var(--answer-card-height, 0px)) + var(--reading-sheet-height, 36px) + 8px);
 }
-.favorites-browser:has(> .passage-pen-tools) .favorites-detail-pane::after { content: ""; display: block; height: var(--pen-dock-space, 52px); }
 .passage-pen-tools button { pointer-events: auto; touch-action: manipulation; display: grid; flex: none; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--accent-text); box-shadow: 0 2px 8px color-mix(in srgb, var(--overlay) 18%, transparent); }
 .passage-pen-tools button svg { pointer-events: none; }
 .passage-pen-tools button[aria-pressed] { border-color: var(--accent-line); background: var(--accent-surface); }
@@ -567,9 +565,8 @@ body:has(dialog:modal) { overflow: hidden; }
   .session-content:has(> .reading-workspace-written) ~ .session-progress { padding-bottom: 0; }
   .passage-pen-tools { right: max(40px, calc((100vw - 1536px) / 2 + 8px)); }
 
-  :is(.session-layout:not(:has(.reading-workspace-written)), .favorites-browser:not(:has([data-pen-scope="passage"]))):has(> .passage-pen-tools) {
+  .session-layout:not(:has(.reading-workspace-written)):has(> .passage-pen-tools) {
     --question-pen-rail: 60px;
-    --pen-dock-space: 0px;
 
     > .passage-pen-tools {
       right: max(32px, (100% - 1536px) / 2);
@@ -577,8 +574,7 @@ body:has(dialog:modal) { overflow: hidden; }
       flex-direction: column;
     }
   }
-  .session-layout > :is(.session-content, .session-progress),
-  .favorites-browser > .favorites-detail-pane {
+  .session-layout > :is(.session-content, .session-progress) {
     margin-inline-end: var(--question-pen-rail, 0px);
   }
 }

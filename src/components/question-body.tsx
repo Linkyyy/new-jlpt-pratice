@@ -20,13 +20,13 @@ interface QuestionBodyProps {
   hideInstruction?: boolean;
   compact?: boolean;
   lookup?: boolean;
-  preview?: boolean;
+  withPen?: boolean;
   reviewing?: boolean;
   inlineTranslation?: { questionId: string; enabled: boolean; bySentence: boolean };
   children?: ReactNode;
 }
 
-export default function QuestionBody({ question, part = "all", audioGroupId, hideAudio, hideInstruction, compact, inlineTranslation, lookup, preview = false, reviewing = lookup, children }: QuestionBodyProps) {
+export default function QuestionBody({ question, part = "all", audioGroupId, hideAudio, hideInstruction, compact, inlineTranslation, lookup, withPen = true, reviewing = lookup, children }: QuestionBodyProps) {
   const { t } = useI18n();
   const passageText = question.passage;
   const comparableText = (text: string) => (question.richText ? richContentText(text) : text).replace(/\s/gu, "");
@@ -53,7 +53,7 @@ export default function QuestionBody({ question, part = "all", audioGroupId, hid
   </>;
   const materials = part !== "question" && <>
     {!hideInstruction && instruction}
-    {passageKey && !preview ? <PassagePen key={passageKey} contentKey={passageKey}>{passage}</PassagePen> : passage}
+    {passageKey && withPen ? <PassagePen key={passageKey} contentKey={passageKey}>{passage}</PassagePen> : passage}
     {!hideAudio && question.media?.audio && <ListeningPlayer reference={question.media.audio} questionId={audioGroupId ?? question.id} />}
   </>;
   const content = <>
@@ -64,7 +64,7 @@ export default function QuestionBody({ question, part = "all", audioGroupId, hid
   </>;
   const body = part === "passage" ? materials : <>
     {shared && materials}
-    {preview ? content : <PassagePen key={question.id} contentKey={question.id} scope="question">{content}</PassagePen>}
+    {withPen ? <PassagePen key={question.id} contentKey={question.id} scope="question">{content}</PassagePen> : content}
   </>;
   return <JapaneseLookupScope question={question} enabled={lookup}>{part === "all" && question.category === "听力"
     ? <ListeningWorkspace question={question} reviewing={Boolean(reviewing)}>{body}</ListeningWorkspace>

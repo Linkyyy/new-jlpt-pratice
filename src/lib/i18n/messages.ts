@@ -11,6 +11,7 @@ export const messages: readonly (readonly [string, string, string])[] = [
   ["学习偏好", "学習設定", "Study preferences"],
   ["继续学习", "学習を再開", "Welcome back"],
   ["今日复习", "今日の復習", "Review time"],
+  ["放飞纸飞机", "紙飛行機を飛ばす", "Launch the paper plane"],
   ["今日速练", "今日の練習", "Quick practice"],
   ["专项练习", "分野別練習", "By skill"],
   ["随机组题", "ランダム出題", "Random sets"],

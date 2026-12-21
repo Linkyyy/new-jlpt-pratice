@@ -228,7 +228,7 @@
 .jl11 .favorite-question details[open] { padding-bottom: 16px; }
 .jl11 .favorite-question details summary { color: var(--jl-brand); padding-block: 14px; }
 html[data-theme="dark"] .jl11-library :is(.favorite-preview, .favorite-question) .text-rose-600 { color: #ffa8bd; }
-/* Match the loaded list and reader, including the optional pen column. */
+/* Match the loaded list and reader. */
 .jl11 .jl-favorites-placeholder :is(.favorites-list, .favorites-detail-pane) { overflow: hidden; }
 .jl11 .jl-favorites-placeholder .favorites-detail-pane > nav { min-height: 46px; }
 .jl11 .jl-favorites-placeholder i {
@@ -270,17 +270,6 @@ html[data-theme="dark"] .jl11-library :is(.favorite-preview, .favorite-question)
     grid-template-columns: var(--preview-width) minmax(0,1fr);
     min-height: 320px;
   }
-  /* Keep the drawing controls inside the reading area, clear of both toolbar rows. */
-  .jl11 .favorites-shell .favorites-browser:has(> .passage-pen-tools) {
-    --question-pen-rail: 56px;
-    --pen-dock-space: 0px;
-  }
-  .jl11 .favorites-shell .favorites-browser > .passage-pen-tools {
-    position: absolute;
-    inset: 4px 0 auto auto;
-    flex-direction: column-reverse;
-  }
-  .jl11 .favorites-browser > .passage-pen-tools button { border-radius: 12px; box-shadow: var(--jl-shadow); }
   .jl11 .favorites-list,
   .jl11 .favorites-detail-pane { scroll-padding-block: 4px; padding: 3px; }
 }
@@ -606,8 +595,7 @@ html[data-theme="dark"] .jl11-library :is(.favorite-preview, .favorite-question)
   .jl11 .jl-history-toolbar select { max-width: 48%; font-size: 16px; }
   .jl11 .favorites-shell .jl-toolbar-placeholder { flex-wrap: wrap; row-gap: 16px; }
   .jl11 .jl-toolbar-placeholder .jl-category-filter { order: 1; flex-basis: calc(100% + 6px); }
-  .jl11 .jl-favorites-placeholder[data-view-mode=preview][data-mobile-detail=false] .favorites-detail-pane,
-  .jl11 .jl-favorites-placeholder[data-mobile-detail=false] > .passage-pen-tools { display: none; }
+  .jl11 .jl-favorites-placeholder[data-view-mode=preview][data-mobile-detail=false] .favorites-detail-pane { display: none; }
   .jl11 .favorites-shell .jl-library-heading { min-height: 44px; }
   .jl11 .collection-toolbar,
   .jl11 .collection-toolbar-actions { gap: 8px; }
@@ -620,7 +608,6 @@ html[data-theme="dark"] .jl11-library :is(.favorite-preview, .favorite-question)
   }
   .jl11 .favorite-preview,
   .jl11 .jl-history-cards article { scroll-margin-block: 76px 90px; }
-  .jl11 .favorites-browser { --pen-dock-bottom: calc(80px + env(safe-area-inset-bottom)); }
 
   /* An open question gets the whole viewport. The list and filters keep their state. */
   .jl11-library:has(.favorites-browser[data-mobile-detail=true]) {
@@ -646,18 +633,6 @@ html[data-theme="dark"] .jl11-library :is(.favorite-preview, .favorite-question)
     border-top: 1px solid var(--jl-line);
     padding: 9px max(12px, calc(50vw - 358px)) calc(9px + env(safe-area-inset-bottom));
     box-shadow: 0 -4px 16px #10234b08;
-  }
-  .jl11 .favorites-browser[data-mobile-detail=true]:has(> .passage-pen-tools) {
-    --pen-dock-space: 0;
-  }
-  .jl11 .favorites-browser[data-mobile-detail=true]:has(> .passage-pen-tools) .jl-reader-controls {
-    padding-right: max(64px, calc(50vw - 306px));
-  }
-  .jl11 .favorites-browser[data-mobile-detail=true] > .passage-pen-tools {
-    bottom: calc(11px + env(safe-area-inset-bottom));
-    right: max(12px, calc(50vw - 358px));
-    z-index: 31;
-    flex-direction: column;
   }
   .jl11 .jl-reader-controls button {
     display: flex;

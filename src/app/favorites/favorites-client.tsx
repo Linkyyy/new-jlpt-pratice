@@ -10,7 +10,6 @@ import { useI18n } from "@/lib/i18n";
 
 import { useSearchParams } from "next/navigation";
 import FloatingSettings from "@/components/floating-settings";
-import PenProvider from "@/components/pen-provider";
 import FontSizeSetting from "@/app/practice/font-size-setting";
 import FavoriteQuestion, { favoriteTitle } from "./favorite-question";
 import CollectionPracticeOptions from "./collection-practice-options";
@@ -296,7 +295,7 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
             : <LoadingSkeleton label="正在读取用户题库中的收藏题目……" />)}
           {remote.key === importedIdsKey && remote.error && <p role="alert" className="text-sm text-rose-700">{t(remote.error)}<button type="button" onClick={() => { setRemote({ key: "", items: [], error: null }); setRetry(value => value + 1); }} className="ml-2 min-h-11 px-3 underline">{t("重试")}</button></p>}
           {modern && loadingImported ? (
-            <FavoritesBrowserSkeleton count={entries.length} detail={detailOpen} cards={showCards} pen={preferences.data.practice.passagePenEnabled} />
+            <FavoritesBrowserSkeleton count={entries.length} detail={detailOpen} cards={showCards} />
           ) : filtered.length === 0 ?
             <section className={modern ? "jl-library-empty" : "rounded-2xl border border-slate-200 bg-white p-6 text-center"}>
               {modern && <LibraryArt />}
@@ -311,7 +310,6 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
                   <button type="button" onClick={() => changeView("mistakes")}>{t("查看错题 →")}</button>}
               </div>
             </section> : <div className="favorites-browser" data-mobile-detail={detailOpen} data-view-mode={viewMode}>
-            <PenProvider questionId={detailOpen || (modern && desktop) ? activeId ?? undefined : undefined}>
             <nav ref={listRef} aria-label={t("收藏题目一览")} className="favorites-list">
               {filtered.map((entry, index) => {
                 const item = catalogById.get(entry.questionId), folders = data.folders.filter(folder => entry.folderIds.includes(folder.id)).map(folder => folder.id === "default" ? t("默认收藏夹") : folder.name).join("、");
@@ -345,7 +343,6 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
                 current={entry.questionId === selectedId} onBack={() => returnToList(entry.questionId)}
                 collectionView={view} wrongCount={insights.get(entry.questionId)?.wrongCount} />)}
             </div>}
-            </PenProvider>
           </div>}
         </>}
       </div>

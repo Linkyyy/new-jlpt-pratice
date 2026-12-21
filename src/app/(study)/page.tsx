@@ -17,6 +17,7 @@ import { Icon } from "./icons";
 import { freshPaper, matchesPaper, resolveSelection, type Selection } from "./selection";
 import PaperPicker from "./paper-picker";
 import StudyArt from "./study-art";
+import SkyFlight from "./sky-flight";
 import "./home.css";
 import "./paper-picker.css";
 
@@ -132,10 +133,11 @@ export default function PracticeHub() {
                 </>
               )}
             </p>
-            <button type="button" disabled={!readyToStart} onClick={launch}>
+            <button className="jl-launch" type="button" disabled={!readyToStart} onClick={launch}>
               {t(last ? (last.mode === "exam" ? "继续考试" : "继续作答") : dueNow ? "开始复习" : "开始练习")}
               <Icon name="arrow" size={19} />
             </button>
+            <SkyFlight />
           </section>
           <section className="jl-practice">
             <div className="jl-levels" role="group" aria-label={t("日语等级")}>

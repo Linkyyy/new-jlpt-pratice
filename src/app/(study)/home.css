@@ -26,7 +26,7 @@
   letter-spacing: -0.4px;
   line-height: 1.4;
 }
-.jl-sky button,
+.jl-launch,
 .jl-today,
 .jl-split,
 .jl-split > *,
@@ -56,9 +56,11 @@
   font-size: 13px;
 }
 .jl-sky {
-  background:
-    linear-gradient(100deg, #124bea 0%, #144cef99 29%, transparent 58%),
-    #1665ed url(/v1.1/tokyo.webp) center right / cover no-repeat;
+  --sky-x: 100%;
+  --sky-shade: linear-gradient(100deg, #124bea 0%, #144cef99 29%, transparent 58%);
+  position: relative;
+  isolation: isolate;
+  background: #1665ed url(/v1.1/tokyo.webp) var(--sky-x) center / cover no-repeat;
   color: white;
   min-height: 254px;
   padding: 26px 36px;
@@ -69,7 +71,54 @@
   align-items: start;
   justify-content: center;
 }
-html[data-theme="dark"] .jl-sky {
+.jl-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--sky-shade);
+}
+.jl-flight {
+  display: none;
+}
+@supports (width: 1cqh) {
+  @media (prefers-reduced-motion: no-preference) {
+    .jl-flight {
+      display: block;
+      container-type: size;
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      overflow: hidden;
+    }
+    /* Match background-size: cover at each aspect ratio and crop position. */
+    .jl-flight svg {
+      position: absolute;
+      left: var(--sky-x);
+      top: 50%;
+      width: max(100%, 300cqh);
+      max-width: none;
+      translate: calc(-1 * var(--sky-x)) -50%;
+      pointer-events: none;
+    }
+    .jl-flight-fold {
+      filter: drop-shadow(0 4px 5px #0857ac63);
+    }
+    .jl-flight:active {
+      opacity: 1;
+    }
+    .jl-flight:focus-visible {
+      outline: 3px solid white;
+      outline-offset: -6px;
+    }
+  }
+}
+html[data-theme="dark"] .jl-sky::before {
   box-shadow: inset 0 0 0 100vmax #08144142;
 }
 html[data-theme="monochrome"] .jl-sky,
@@ -97,7 +146,7 @@ html[data-theme="monochrome"] .jl-logo img {
   max-width: 60%;
   overflow-wrap: anywhere;
 }
-.jl-sky button {
+.jl-launch {
   border-radius: 14px;
   padding-inline: 24px;
   background: white;
@@ -371,7 +420,7 @@ html[data-theme="monochrome"] .jl-logo img {
   }
   .jl-drills button:enabled:hover,
   .jl-papers button:enabled:hover,
-  .jl-sky button:enabled:hover {
+  .jl-launch:enabled:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 18px #1d53a615;
   }
@@ -428,7 +477,7 @@ html[data-theme="monochrome"] .jl-logo img {
   .jl-sky {
     min-height: 210px;
   }
-  .jl-sky button {
+  .jl-launch {
     min-height: 46px;
     margin-top: 16px;
   }
@@ -449,12 +498,8 @@ html[data-theme="monochrome"] .jl-logo img {
     min-height: 164px;
     padding: 16px 19px;
     border-radius: 19px;
-    background-image:
-      linear-gradient(90deg, #144bed 0%, #144bedf0 36%, transparent 57%), url(/v1.1/tokyo.webp);
-    background-size: cover, cover;
-    background-position:
-      center,
-      91% center;
+    --sky-x: 91%;
+    --sky-shade: linear-gradient(90deg, #144bed 0%, #144bedf0 36%, transparent 57%);
   }
   .jl-today {
     font-size: 12px;
@@ -472,7 +517,7 @@ html[data-theme="monochrome"] .jl-logo img {
     font-size: 13px;
     max-width: 55%;
   }
-  .jl-sky button {
+  .jl-launch {
     padding-inline: 17px;
     font-size: 14px;
     min-height: 44px;
@@ -583,9 +628,7 @@ html[data-theme="monochrome"] .jl-logo img {
 @media (max-width: 365px) {
   .jl-sky {
     padding-inline: 15px;
-    background-position:
-      center,
-      84% center;
+    --sky-x: 84%;
   }
   .jl-sky-note {
     max-width: 61%;
