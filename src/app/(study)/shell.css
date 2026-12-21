@@ -366,7 +366,9 @@ html[data-theme="dark"] .jl-theme > span + span {
 .jl-config aside nav {
   padding-block: 10px;
 }
-.jl-config aside a {
+.jl-config aside nav > :is(a, button) {
+  width: 100%;
+  text-align: left;
   min-height: 56px;
   display: flex;
   gap: 14px;
@@ -374,14 +376,14 @@ html[data-theme="dark"] .jl-theme > span + span {
   align-items: center;
   font-size: 15px;
 }
-.jl-config aside a + a {
+.jl-config aside nav > * + * {
   border-top: 1px solid var(--jl-line);
 }
-.jl-config aside a:hover,
-.jl-config aside a svg {
+.jl-config aside nav > :hover,
+.jl-config aside nav svg {
   color: var(--jl-brand);
 }
-.jl-config aside a svg:last-child {
+.jl-config aside nav svg:last-child {
   margin-left: auto;
 }
 @media (max-width: 760px) {

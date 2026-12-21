@@ -1,0 +1,97 @@
+dialog.jl-resource {
+  padding: 0;
+  overflow: hidden;
+  background: var(--jl-card);
+  color: var(--jl-ink);
+}
+.jl-resource[open] {
+  display: flex;
+  flex-direction: column;
+}
+.jl-resource header {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--jl-line);
+  padding: 14px 18px 14px 24px;
+}
+.jl-resource header > svg {
+  flex: none;
+  color: var(--jl-brand);
+}
+.jl-resource h2 {
+  font-size: 19px;
+  font-weight: 700;
+}
+.jl-resource header button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  color: var(--jl-sub);
+  background: var(--jl-bg);
+  border-radius: 50%;
+}
+.jl-resource-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 24px 24px;
+  color: var(--jl-sub);
+}
+.jl-resource-body h3 {
+  margin-bottom: 3px;
+  color: var(--jl-ink);
+  font-size: 16px;
+}
+.jl-resource-body ul {
+  margin: -10px -10px -12px;
+}
+.jl-resource-body li a {
+  min-height: 56px;
+  padding-inline: 10px;
+  color: var(--jl-ink);
+  font-size: 15px;
+}
+.jl-resource-body li svg {
+  color: var(--jl-brand);
+  font-size: 18px;
+}
+@media (hover: hover) {
+  .jl-resource header button:hover,
+  .jl-resource-body li a:hover {
+    background: var(--jl-tint);
+    color: var(--jl-brand);
+  }
+}
+@media (min-width: 1024px) {
+  .jl-resource {
+    width: min(560px, 100% - 48px);
+    max-height: calc(100dvh - 64px);
+    margin: auto;
+    border-radius: 22px;
+    box-shadow: 0 20px 80px #06164140;
+  }
+}
+@media (max-width: 1023px) {
+  .jl-resource header {
+    padding: 18px 14px 10px 20px;
+    touch-action: pan-x pinch-zoom;
+  }
+  .jl-resource header::before {
+    content: "";
+    position: absolute;
+    inset: 8px 0 auto;
+    margin-inline: auto;
+    width: 38px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--line-strong);
+  }
+  .jl-resource-body {
+    padding: 16px 20px calc(24px + env(safe-area-inset-bottom));
+  }
+}

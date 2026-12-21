@@ -30,7 +30,12 @@ for (const kind of ["vocabulary", "grammar", "reading", "listening"]) {
   assert.ok(hub.includes(`data-kind="${kind}"`), "Missing drill: " + kind);
 }
 assert.ok(hub.includes('href="/old"'));
-assert.ok((await page("/settings")).includes('href="/old"'));
+const settings = await page("/settings");
+assert.ok(settings.includes('href="/old"'));
+assert.equal(settings.match(/<button[^>]+aria-controls="jl-resource-panel"/g)?.length, 2);
+assert.match(settings, /<dialog[^>]+id="jl-resource-panel"/);
+assert.match(await page("/settings/help"), /href="mailto:/);
+assert.match(await page("/settings/tools"), /href="\/frequency"/);
 
 const classic = await page("/old");
 assert.match(classic, /name="level"/);
