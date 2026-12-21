@@ -114,7 +114,7 @@ export default function PracticeHub() {
       {(error || prefs.error) && <p role="alert">{t(error ?? prefs.error)}</p>}
       <div className="jl-columns">
         <div className="jl-stack">
-          <section className="jl-sky">
+          <SkyFlight>
             <p className="jl-today">
               <Icon name="calendar" size={16} />
               {now ? dateFormat.format(now) + "  " + dayName.format(now) : "JLPT Practice"}
@@ -137,8 +137,7 @@ export default function PracticeHub() {
               {t(last ? (last.mode === "exam" ? "继续考试" : "继续作答") : dueNow ? "开始复习" : "开始练习")}
               <Icon name="arrow" size={19} />
             </button>
-            <SkyFlight />
-          </section>
+          </SkyFlight>
           <section className="jl-practice">
             <div className="jl-levels" role="group" aria-label={t("日语等级")}>
               {levels.map((l) => (
