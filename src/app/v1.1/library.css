@@ -107,16 +107,19 @@
 .jl11 .collection-toolbar-actions > .floating-settings > button:hover,
 .jl11 .favorite-question a[href*="/favorites/practice"]:hover { filter: brightness(.93); }
 
-/* Library tabs and shortcut filters. */
+/* Library tabs and shortcut filters. When empty only the settings menu is needed. */
+.jl11 .favorites-shell[data-empty] { position: relative; }
+.jl11 .favorites-shell[data-empty] .jl-library-heading { min-height: 44px; padding-right: 54px; }
+.jl11 .favorites-shell[data-empty] .collection-toolbar { position: absolute; right: 0; top: 0; }
 .jl11 .favorites-shell { gap: 16px; height: auto; }
 .jl11 .collection-tabs,
 .jl11 .jl-history-switch {
   display: flex;
   border: 1px solid var(--jl-line);
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--jl-card);
-  padding: 5px;
-  gap: 4px;
+  padding: 4px;
+  gap: 2px;
 }
 .jl11 .collection-tabs button,
 .jl11 .jl-history-switch button {
@@ -125,11 +128,11 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 46px;
   font-weight: 650;
   font-size: 15px;
   color: var(--jl-sub);
-  border-radius: 11px;
+  border-radius: 14px;
 }
 .jl11 .collection-tabs .counted-tab-count {
   padding: 2px 7px;
@@ -139,11 +142,12 @@
   font-weight: 650;
 }
 .jl11 .collection-tabs .collection-tab-current,
-.jl11 .jl-history-switch [aria-pressed=true] { background: var(--jl-tint); color: var(--jl-brand); }
+.jl11 .jl-history-switch [aria-pressed=true] { background: var(--jl-brand); color: var(--jl-on-brand); }
 .jl11 .collection-tabs .collection-tab-current .counted-tab-count {
-  background: var(--jl-brand);
+  background: color-mix(in srgb, var(--jl-on-brand) 20%, transparent);
   color: var(--jl-on-brand);
 }
+.jl11 .collection-toolbar-actions > .floating-settings > button { gap: 5px; }
 .jl11 .collection-toolbar .collection-filter-trigger { width: auto; max-width: 100%; }
 .jl11 .collection-toolbar > .collection-toolbar-actions > .collection-icon-action { padding: 0; }
 .jl11 .collection-toolbar .floating-settings-window,
@@ -162,20 +166,20 @@
   flex-shrink: 0;
   border: 1px solid var(--jl-line);
   color: var(--jl-sub);
-  min-height: 38px;
+  min-height: 44px;
   background: var(--jl-card);
   font-size: 14px;
   padding: 7px 16px;
-  border-radius: 999px;
+  border-radius: 12px;
   font-weight: 600;
 }
 .jl11 .jl-category-filter button:hover,
 .jl11 .jl-history-feed > nav button:hover { border-color: var(--jl-brand); }
 .jl11 .jl-category-filter button[aria-pressed=true],
 .jl11 .jl-history-feed > nav button[aria-pressed=true] {
-  background: var(--jl-brand);
-  color: var(--jl-on-brand);
-  border-color: var(--jl-brand);
+  background: var(--jl-tint);
+  color: var(--jl-brand);
+  border-color: var(--accent-border);
 }
 .jl11 .favorites-list,
 .jl11 .favorites-detail-pane { min-width: 0; padding: 0; scroll-margin-top: 84px; }
@@ -185,6 +189,8 @@
   border-color: var(--jl-line);
   border-radius: 16px;
 }
+.jl11 .favorite-preview:active { background: var(--jl-tint); }
+.jl11 .favorite-preview > span:first-child > span:last-child { flex: none; }
 .jl11 .favorite-preview:hover { border-color: var(--jl-brand); }
 .jl11 .favorite-preview-current { background: var(--jl-tint); border-color: var(--jl-brand); }
 .jl11 .favorite-preview-current > span:first-child { color: var(--jl-brand); }
@@ -194,8 +200,8 @@
   -webkit-line-clamp: 2;
   overflow: hidden;
   margin-top: 7px;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.7;
 }
 .jl11 .favorites-detail-pane > nav {
   border-radius: 12px;
@@ -205,15 +211,25 @@
 }
 .jl11 .favorite-question > header { border-bottom: 1px solid var(--jl-line); padding-bottom: 14px; }
 .jl11 .favorite-question .favorite-detail-title { font-size: 16px; }
-.jl11 .favorite-question details { background: var(--jl-tint); }
-.jl11 .favorite-question summary { color: var(--jl-brand); }
+.jl11 .favorite-question details { background: var(--jl-tint); padding: 0 16px; }
+.jl11 .favorite-question details[open] { padding-bottom: 16px; }
+.jl11 .favorite-question details summary { color: var(--jl-brand); padding-block: 14px; }
+html[data-theme="dark"] .jl11-library :is(.favorite-preview, .favorite-question) .text-rose-600 { color: #ffa8bd; }
+.jl11 .collection-filter-compact { display: none; }
 
 /* Keep long lists and question reading independently scrollable on wide screens. */
 @media (min-width: 1024px) {
+  .jl11 .favorites-shell:not([data-empty]) {
+    display: grid;
+    grid-template-columns: minmax(400px, 41%) minmax(0, 1fr);
+  }
+  .jl11 .favorites-shell:not([data-empty]) > * { grid-column: 1 / -1; }
+  .jl11 .favorites-shell:not([data-empty]) > .collection-tabs { grid-column: 1; }
+  .jl11 .favorites-shell:not([data-empty]) > .collection-toolbar { grid-column: 2; align-self: center; }
   .jl11 .favorites-browser {
     grid-template-columns: minmax(300px,34%) minmax(0,1fr);
     flex: auto;
-    height: max(460px, calc(100dvh - 410px));
+    height: max(460px, calc(100dvh - 350px));
   }
   .jl11 .favorites-list,
   .jl11 .favorites-detail-pane { scroll-padding-block: 4px; padding: 3px; }
@@ -279,9 +295,22 @@
   background: var(--jl-bg);
   border-color: var(--jl-line);
 }
-.jl11 .jl-history-cards article a[href*="/history/"] { font-size: 15px; }
-.jl11 .jl-history-cards article a[href*="practice"] { padding: 3px 10px; border-radius: 9px; background: var(--jl-card); }
-.jl11 .jl-history-cards summary { padding-block: 6px; }
+.jl11 .jl-history-cards article a[href*="practice"] {
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: var(--jl-tint);
+  color: var(--jl-brand);
+}
+.jl11 .jl-history-cards article a[href*="/history/"] {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  min-height: 44px;
+  margin-block: -9px;
+}
+.jl11 .jl-history-cards article summary { padding-block: 12px; }
+.jl11 .jl-history-cards article details { padding-top: 2px; }
 .jl11 .jl-history-cards article details[open] summary { margin-bottom: 8px; }
 .jl11 .jl-history #weekly-report { scroll-margin-top: 92px; }
 .jl11 .jl-history-workspace [role=tabpanel] > div.grid > div { padding-inline: 10px; }
@@ -295,8 +324,8 @@
   .jl11.jl11-library main { padding: 24px 28px; }
   .jl11 .jl-history-workspace { grid-template-columns: minmax(0,1fr); }
   .jl11 .jl-history-switch { display: flex; }
-  .jl11 .jl-history-workspace[data-recent=false] .jl-history-feed,
-  .jl11 .jl-history-workspace[data-recent=true] #weekly-report { display: none; }
+  .jl11 .jl-history:not([data-recent]) .jl-history-feed,
+  .jl11 .jl-history[data-recent] #weekly-report { display: none; }
   .jl11 .collection-toolbar .floating-settings-window,
   .jl11 .favorites-shell .collection-sheet[data-panel="settings"] { inset: auto 0 var(--keyboard-gap,0px); }
   .jl11 .favorite-preview-current { background: var(--jl-card); border-color: var(--jl-line); }
@@ -317,13 +346,12 @@
     flex-grow: 1;
     padding-inline: 8px;
     font-size: 13px;
-    min-height: 40px;
   }
   .jl11 .jl-history-feed > nav button { padding-inline: 5px; }
   .jl11 .jl-library-empty { padding: 36px 16px; }
   .jl11 .jl-library-empty h2 { font-size: 18px; }
   .jl11 .jl-library-empty p { font-size: 14px; }
-  .jl11 .jl-library-empty .jl-library-art { width: 144px; height: 100px; }
+  .jl11 .jl-library-empty .jl-library-art { width: 156px; height: 104px; }
 }
 .jl11 .favorite-question [data-correct] {
   border-color: var(--jl-brand);
@@ -355,11 +383,176 @@
   .jl11 .jl-period-steps > a:first-child:nth-last-child(3) { max-width: 29%; }
   .jl11 .jl-category-filter,
   .jl11 .jl-history-feed > nav {
-    overflow-x: auto;
-    flex-wrap: nowrap;
     padding: 3px;
     margin: -3px;
   }
   .jl11 .jl-category-filter button,
   .jl11 .jl-history-feed > nav button { min-width: 44px; }
+}
+
+.jl11 .jl-pref-toggle { display: none; }
+.jl11 .jl-config select { min-height: 44px; }
+.jl11 .jl-config [role=switch] + span { padding: 0; }
+.jl11 .jl-backup-card h2 { display: flex; align-items: center; gap: 12px; }
+.jl11 .jl-backup-card h2 svg { color: var(--jl-brand); }
+.jl11 .jl-backup-card .jl-user {
+  justify-content: center;
+  min-height: 44px;
+  width: 100%;
+  max-width: none;
+  background: var(--jl-tint);
+  color: var(--jl-brand);
+  border-radius: 12px;
+}
+
+@media (max-width: 1023px) {
+  .jl11 .jl-history[data-recent] .jl-stat-grid { display: none; }
+  .jl11 .jl-history-workspace .jl-history-feed {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    gap: 12px;
+  }
+  .jl11 .jl-history-cards article {
+    border-radius: 18px;
+    padding: 16px 16px 6px;
+    background: var(--jl-card);
+  }
+  .jl11 .jl-history-cards article > div:first-child { gap: 8px; }
+  .jl11 .jl-history-toolbar select { max-width: 48%; font-size: 16px; }
+  .jl11 .favorites-shell .collection-filter-trigger { width: 100%; }
+  .jl11 .favorites-shell .collection-filter-trigger > span { flex: 1; }
+  .jl11 .collection-toolbar > .floating-settings { container: filter-trigger / inline-size; }
+  @container filter-trigger (max-width: 180px) {
+    .jl11 .collection-filter-compact { display: block; }
+    .jl11 .collection-filter-compact + span { display: none; }
+  }
+  .jl11 .collection-toolbar,
+  .jl11 .collection-toolbar-actions { gap: 8px; }
+  .jl11 .collection-tabs,
+  .jl11 .jl-history-switch {
+    position: sticky;
+    z-index: 12;
+    top: 6px;
+    box-shadow: 0 3px 15px #10234b09;
+  }
+  .jl11 .favorite-preview,
+  .jl11 .jl-history-cards article { scroll-margin-block: 76px 90px; }
+  .jl11 .favorites-browser { --pen-dock-bottom: calc(80px + env(safe-area-inset-bottom)); }
+
+  /* An open question gets the whole viewport. The list and filters keep their state. */
+  .jl11-library:has(.favorites-browser[data-mobile-detail=true]) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  .jl11-library:has(.favorites-browser[data-mobile-detail=true]) .jl-top,
+  .jl11 .favorites-shell:has(.favorites-browser[data-mobile-detail=true]) >
+    :is(.jl-library-heading, .collection-tabs, .collection-toolbar, .jl-category-filter) { display: none; }
+  .jl11.jl11-library .favorites-page:has(.favorites-browser[data-mobile-detail=true]) {
+    padding: max(12px, env(safe-area-inset-top)) 12px 0;
+    max-width: 740px;
+  }
+  .jl11 .favorites-detail-pane > .jl-reader-controls {
+    position: fixed;
+    z-index: 30;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: 1fr minmax(80px, auto) 1fr;
+    gap: 8px;
+    background: var(--jl-card);
+    border-radius: 0;
+    border: 0;
+    border-top: 1px solid var(--jl-line);
+    padding: 9px max(12px, calc(50vw - 358px)) calc(9px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 16px #10234b08;
+  }
+  .jl11 .favorites-browser[data-mobile-detail=true]:has(> .passage-pen-tools) {
+    --pen-dock-space: 0;
+  }
+  .jl11 .favorites-browser[data-mobile-detail=true]:has(> .passage-pen-tools) .jl-reader-controls {
+    padding-right: max(64px, calc(50vw - 306px));
+  }
+  .jl11 .favorites-browser[data-mobile-detail=true] > .passage-pen-tools {
+    bottom: calc(11px + env(safe-area-inset-bottom));
+    right: max(12px, calc(50vw - 358px));
+    z-index: 31;
+    flex-direction: column;
+  }
+  .jl11 .jl-reader-controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--jl-tint);
+    color: var(--jl-brand);
+    min-height: 48px;
+    padding: 5px;
+    font-size: 14px;
+    font-weight: 650;
+    border-radius: 14px;
+    touch-action: manipulation;
+  }
+  .jl11 .jl-reader-controls button:nth-child(2) {
+    gap: 6px;
+    font-size: 13px;
+    color: var(--jl-ink);
+    background: var(--jl-card);
+  }
+  .jl11 .jl-reader-controls button:last-child {
+    background: var(--jl-brand);
+    color: var(--jl-on-brand);
+  }
+  .jl11 .jl-reader-controls button:disabled {
+    color: var(--jl-sub);
+    background: var(--jl-bg);
+    opacity: .7;
+  }
+  .jl11 .jl-reader-controls button:enabled:active { filter: brightness(.92); }
+  .jl11 .favorite-question details { scroll-margin-top: max(80px, 15dvh); }
+  .jl11 .favorite-question > header > div:first-child { margin: -5px -5px 12px 0; }
+  .jl11 .favorite-question > header > div:first-child button { min-height: 44px; min-width: 44px; }
+  .jl11 .favorite-question a[href*="/favorites/practice"] { width: 100%; min-height: 48px; }
+}
+
+@media (max-width: 760px) {
+  .jl11 .jl-config,
+  .jl11 .jl-config aside { gap: 14px; }
+  .jl11 .jl-config > section { padding: 0; }
+  .jl11 .jl-pref-toggle {
+    display: flex;
+    width: 100%;
+    padding: 18px;
+    text-align: left;
+    align-items: center;
+    gap: 12px;
+  }
+  .jl11 .jl-pref-toggle svg { color: var(--jl-brand); flex: none; }
+  .jl11 .jl-pref-toggle svg:last-child { margin-left: auto; }
+  .jl11 .jl-pref-toggle[aria-expanded=true] svg:last-child { transform: rotate(180deg); }
+  .jl11 .jl-pref-toggle small { display: block; color: var(--jl-sub); margin-top: 4px; }
+  .jl11 .jl-pref-toggle[aria-expanded=false] + #jl-pref-fields { display: none; }
+  .jl11 #jl-pref-fields { padding: 16px; border-top: 1px solid var(--jl-line); }
+  .jl11 #jl-pref-fields legend { font-size: 15px; }
+  .jl11 #jl-pref-fields fieldset + fieldset { margin-top: 18px; }
+  .jl11 #jl-pref-fields label:has([role=switch]) { min-height: 48px; }
+  .jl11 .jl-config aside > div { padding: 18px; }
+  .jl11 .jl-config aside nav { padding-inline: 18px; }
+  .jl11 .jl-backup-card h2 { font-size: 16px; }
+  .jl11 .jl-backup-card h2 svg { width: 22px; height: 22px; }
+  .jl11 .jl-config aside p { margin: 12px 0; text-wrap: pretty; }
+}
+@media (max-width: 420px) {
+  .jl11 .jl-category-filter:lang(en) button,
+  .jl11 .jl-history-feed:lang(en) > nav button { flex-basis: 30%; }
+}
+@media (max-width: 360px) {
+  .jl11 .collection-tabs button { padding-inline: 3px; gap: 4px; font-size: 13px; }
+  .jl11 .jl-category-filter,
+  .jl11 .jl-history-feed > nav { gap: 4px; }
+  .jl11 .jl-category-filter button,
+  .jl11 .jl-history-feed > nav button { padding-inline: 4px; font-size: 13px; }
+  .jl11 .favorites-detail-pane > .jl-reader-controls { grid-template-columns: 1fr auto 1fr; gap: 4px; }
+  .jl11 .jl-reader-controls button { font-size: 13px; min-width: 52px; }
+  .jl11 .jl-history-switch button { font-size: 13px; }
+  .jl11 .jl-history-toolbar h2 svg { display: none; }
+  .jl11 .jl-history-toolbar select { padding-inline: 6px; }
+  .jl11 .jl-reader-controls button:nth-child(2) { flex-direction: column; gap: 1px; font-size: 12px; }
 }

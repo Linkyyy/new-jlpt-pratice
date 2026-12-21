@@ -1,6 +1,7 @@
 "use client";
 
 import { useI18n } from "@/lib/i18n";
+import { useV11 } from "@/components/v11-link";
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -105,6 +106,7 @@ function passageEnding(article: HTMLElement): Element | Range {
 
 function ReadingSheet({ question, questions, questionIndex, reviewing = false, onNavigate, getStatus, translateInline, children, mobile, articleTools, instructions }: ReadingWorkspaceProps) {
   const { t } = useI18n();
+  const modern = useV11();
   const [expanded, setExpanded] = useState(reviewing);
   const [height, setHeight] = useState<number | null>(null);
   const id = useId();
@@ -264,7 +266,9 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
     if (start.resizing) {
       suppressClick.current = true;
       if (heightRef.current !== null) resizeSheet(heightRef.current);
-    } else if (event.type === "pointerup" && event.pointerType === "touch" && event.target instanceof Element) {
+    } else if (!(modern && mobile) && event.type === "pointerup" && event.pointerType === "touch" && event.target instanceof Element) {
+      // The v1.1 dock replaces the opener with Submit or Next. Let the native
+      // click open it, otherwise the same touch can activate both controls.
       // Browsers may drop the first click after a fast drag. Activate a stationary
       // tap on release and ignore any subsequent native click from the same touch.
       const button = event.target.closest("button");

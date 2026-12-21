@@ -1,0 +1,299 @@
+.jl-picker {
+  inset: 0;
+  margin: auto;
+  width: min(550px, calc(100% - 32px));
+  max-height: none;
+  max-width: none;
+  color: var(--jl-ink);
+  background: var(--jl-card);
+  border-radius: 24px;
+  box-shadow: 0 20px 80px #06164140;
+  overflow: hidden;
+}
+.jl-picker::backdrop {
+  background: #08193673;
+}
+.jl-picker-content {
+  display: flex;
+  flex-direction: column;
+  max-height: min(92dvh, 890px);
+}
+.jl-picker header {
+  display: flex;
+  flex: none;
+  touch-action: pan-x pinch-zoom;
+  align-items: center;
+  padding: 14px 17px 12px 24px;
+  gap: 6px;
+  border-bottom: 1px solid var(--jl-line);
+}
+.jl-picker header button {
+  color: var(--jl-sub);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.jl-picker header button:last-child {
+  background: var(--jl-bg);
+  margin-left: auto;
+}
+.jl-picker header button:first-child {
+  transform: rotate(180deg);
+  margin-left: -12px;
+}
+.jl-builder {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.jl-picker-scroll,
+.jl-period-grid {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding: 19px 24px;
+  scroll-padding: 10px;
+}
+.jl-picker-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+.jl-picker-scroll > * {
+  flex-shrink: 0;
+  min-width: 0;
+}
+.jl-picker legend {
+  margin-bottom: 9px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.jl-picker .jl-levels {
+  background: var(--jl-bg);
+  box-shadow: none;
+  gap: 3px;
+}
+.jl-picker .jl-levels button {
+  font-size: 16px;
+}
+.jl-banks,
+.jl-types,
+.jl-mode,
+.jl-period-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.jl-period-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-block-end: calc(24px + env(safe-area-inset-bottom));
+}
+.jl-period-grid button:first-child {
+  grid-column: 1 / -1;
+}
+.jl-picker :is(.jl-mode, .jl-banks, .jl-types, .jl-period-grid) button,
+.jl-date-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  border: 1px solid var(--jl-line);
+  padding: 6px;
+  color: var(--subtle);
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 570;
+}
+.jl-picker :is(.jl-mode, .jl-banks, .jl-types, .jl-period-grid) button[aria-pressed="true"] {
+  background: var(--jl-tint);
+  color: var(--jl-brand);
+  border-color: var(--jl-brand);
+  font-weight: 700;
+}
+.jl-picker .jl-mode button {
+  font-size: 16px;
+  min-height: 48px;
+}
+.jl-picker .jl-mode button[aria-pressed="true"] {
+  background: var(--jl-brand);
+  color: var(--jl-on-brand);
+}
+.jl-date-button {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 54px;
+  padding-inline: 14px;
+  text-align: left;
+}
+.jl-date-button strong {
+  margin-left: auto;
+  color: var(--jl-brand);
+  text-align: right;
+}
+.jl-picker .jl-types button {
+  padding: 7px 13px;
+  justify-content: space-between;
+  text-align: left;
+  flex-wrap: wrap;
+}
+.jl-types small {
+  font-size: 12px;
+  font-weight: 480;
+}
+.jl-types button:first-child {
+  grid-column: 1/-1;
+}
+.jl-timing,
+.jl-timing label,
+.jl-go,
+.jl-go button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.jl-timing {
+  flex-wrap: wrap;
+  column-gap: 20px;
+  row-gap: 0;
+  margin-top: -6px;
+}
+.jl-timing label {
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 630;
+  cursor: pointer;
+}
+.jl-timing input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--jl-brand);
+}
+.jl-timing span,
+.jl-builder p,
+.jl-trails {
+  font-size: 13px;
+  color: var(--jl-sub);
+  line-height: 1.6;
+}
+.jl-timing span {
+  margin-left: auto;
+}
+.jl-builder p {
+  margin-top: -10px;
+}
+.jl-trails summary {
+  padding-block: 12px;
+  color: var(--jl-brand);
+}
+.jl-picker-actions {
+  flex: none;
+  padding: 14px 24px calc(16px + env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 18px #23325108;
+  border-top: 1px solid var(--jl-line);
+}
+.jl-picker-actions p {
+  margin: 0 auto 10px;
+}
+.jl-go button {
+  min-height: 50px;
+  padding: 8px 14px;
+  justify-content: center;
+  border-radius: 14px;
+  font-weight: 700;
+}
+.jl-go button[type="submit"] {
+  flex: 1;
+  color: var(--jl-on-brand);
+  background: var(--jl-brand);
+}
+.jl-go button[type="button"] {
+  color: var(--jl-brand);
+  background: var(--jl-tint);
+  font-size: 14px;
+}
+.jl-go svg {
+  flex-shrink: 0;
+}
+.jl-picker button:disabled {
+  opacity: 0.45;
+}
+@media (hover: hover) {
+  .jl-picker button:not(:disabled, [aria-pressed="true"]):hover {
+    border-color: var(--jl-brand);
+    filter: brightness(0.94);
+  }
+}
+@media (max-width: 640px) {
+  .jl-picker {
+    margin: auto 0 0;
+    width: 100%;
+    border-radius: 23px 23px 0 0;
+  }
+  .jl-picker-content {
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top));
+  }
+  .jl-picker header {
+    padding: 15px 16px 7px 20px;
+    position: relative;
+  }
+  .jl-picker header::before {
+    content: "";
+    position: absolute;
+    width: 36px;
+    height: 4px;
+    border-radius: 3px;
+    top: 8px;
+    left: calc(50% - 18px);
+    background: var(--line-strong);
+  }
+  .jl-picker-scroll,
+  .jl-period-grid {
+    padding: 16px 18px;
+  }
+  .jl-period-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+  .jl-picker-scroll {
+    gap: 14px;
+  }
+  .jl-picker-actions {
+    padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+  }
+  .jl-picker .jl-mode button {
+    font-size: 15px;
+  }
+  .jl-picker .jl-types button {
+    padding-inline: 10px;
+  }
+  .jl-timing {
+    column-gap: 12px;
+  }
+  .jl-timing span {
+    font-size: 12px;
+  }
+  .jl-types:lang(en) button {
+    gap: 3px;
+  }
+  .jl-go button {
+    font-size: 15px;
+    padding-inline: 9px;
+  }
+  .jl-picker .jl-levels {
+    padding: 3px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 640px) {
+  .jl-picker[open] {
+    animation: jl-sheet-in 0.2s cubic-bezier(0.18, 0.63, 0.27, 1);
+  }
+  @keyframes jl-sheet-in {
+    from {
+      transform: translateY(28%);
+      opacity: 0.5;
+    }
+  }
+}

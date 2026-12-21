@@ -1,4 +1,5 @@
 const symbols = {
+  close: "M6 6l12 12M6 18 18 6",
   home: "M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z",
   book: "M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14",
   chart: "M4 20V10h3v10H4Zm6.5 0V4h3v16h-3Zm6.5 0V8h3v12h-3Z",

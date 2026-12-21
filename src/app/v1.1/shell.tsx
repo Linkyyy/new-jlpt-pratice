@@ -1,4 +1,6 @@
 "use client";
+import Image from "next/image";
+import { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import Link, { V11Context } from "@/components/v11-link";
@@ -13,6 +15,11 @@ const tabs = [
   ["/history", "学习数据", "chart"],
   ["/settings", "设置", "gear"],
 ] as const;
+function PendingTab() {
+  const { pending } = useLinkStatus();
+  return pending ? <i className="jl-tab-progress" aria-hidden="true" /> : null;
+}
+
 function Navigation({ route }: { route: string }) {
   const { t } = useI18n();
   const { theme } = useDisplayPreferences();
@@ -29,26 +36,7 @@ function Navigation({ route }: { route: string }) {
     <header className="jl-top">
       <div className="jl-wrap jl-bar">
         <Link href="/" className="jl-logo" aria-label="JLPT Practice">
-          <svg width="41" height="40" viewBox="0 0 44 42" aria-hidden="true">
-            <circle cx="25" cy="13" r="10.5" fill="#ff8648" />
-            <path
-              fill="var(--jl-card)"
-              stroke="var(--jl-card)"
-              strokeWidth="5"
-              d="M3 14Q14 13 22 21Q30 13 41 14V34Q31 33 22 40Q13 33 3 34Z"
-            />
-            <path
-              fill="currentColor"
-              d="M2 14Q13 13 20.5 21V39Q12 33 2 34ZM42 14Q31 13 23.5 21V39Q32 33 42 34Z"
-            />
-            <path
-              stroke="var(--jl-card)"
-              strokeWidth="2"
-              strokeLinecap="round"
-              fill="none"
-              d="M7 21Q12 21 16 24M7 26Q12 26 16 29"
-            />
-          </svg>
+          <Image src="/v1.1/flight.svg" width={42} height={42} alt="" unoptimized />
           <span>
             JLPT <b>Practice</b>
           </span>
@@ -58,10 +46,17 @@ function Navigation({ route }: { route: string }) {
             <Link
               key={href}
               href={href}
+              onNavigate={(event) => {
+                if (route !== href || window.location.search || window.location.hash) return;
+                event.preventDefault();
+                const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
+              }}
               aria-current={route === href || route.startsWith(href + "/") ? "page" : undefined}
             >
               <Icon name={icon} />
-              {t(label)}
+              <span>{t(label)}</span>
+              <PendingTab />
             </Link>
           ))}
         </nav>

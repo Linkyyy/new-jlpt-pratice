@@ -58,7 +58,14 @@ export default function FavoriteQuestion({ questionId, item, folderName, loading
       <QuestionBody question={q} preview={preview} lookup={lookup} reviewing={showExplanation}>
         <ol lang="ja" className="mt-4 grid gap-2">{q.options.map(option => <li key={option.id} data-correct={modern && showExplanation && option.id === q.correctOptionId || undefined} className="flex items-start gap-2 rounded-xl border border-slate-200 px-3 py-3"><span className="pt-0.5 text-sm font-semibold text-slate-500">{option.label ?? option.id}.</span><RichContent text={option.text} html={q.richText} lookup={lookup} inkPart={`option-${option.id}`} className="question-text flex-1" />{modern && showExplanation && option.id === q.correctOptionId && <span className="jl-right-option">{t("正确答案")}</span>}</li>)}</ol>
         {showExplanation && q.category === "听力" && <IntensiveListening />}
-        <details open={showExplanation} onToggle={event => setShowExplanation(event.currentTarget.open)} className="mt-4 rounded-xl bg-slate-50 p-4"><summary className="cursor-pointer text-sm font-semibold text-indigo-700">{t("查看答案与解析")}</summary><div className="mt-3">{explanation}</div></details>
+        <details open={showExplanation} onToggle={event => {
+          const panel = event.currentTarget;
+          setShowExplanation(panel.open);
+          if (modern && panel.open && window.matchMedia("(max-width: 1023px)").matches &&
+            panel.getBoundingClientRect().top > window.innerHeight / 2) {
+            panel.scrollIntoView({ block: "start", behavior: "instant" });
+          }
+        }} className="mt-4 rounded-xl bg-slate-50 p-4"><summary className="cursor-pointer text-sm font-semibold text-indigo-700">{t("查看答案与解析")}</summary><div className="mt-3">{explanation}</div></details>
       </QuestionBody>
       <div className="mt-4 flex flex-wrap items-center gap-4"><Link href={`/favorites/practice?${new URLSearchParams({ view: collectionView, question: q.id, ...(collectionView !== "favorites" ? { fresh: "1" } : {}) })}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-indigo-600">{t("练习本题 →")}</Link></div>
     </>}

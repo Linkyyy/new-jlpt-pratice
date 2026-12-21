@@ -5,8 +5,16 @@ import "./shell.css";
 import "./library.css";
 import "./answer.css";
 
-export const metadata = { title: "JLPT Practice", robots: { index: false, follow: false } };
+export const metadata = {
+  title: "JLPT Practice",
+  icons: { icon: "/v1.1/flight.svg" },
+  robots: { index: false, follow: false },
+};
 
 export default function StudyLayout({ children }: { children: ReactNode }) {
-  return <Suspense fallback={null}><Shell>{children}</Shell></Suspense>;
+  return (
+    <Suspense fallback={null}>
+      <Shell>{children}</Shell>
+    </Suspense>
+  );
 }

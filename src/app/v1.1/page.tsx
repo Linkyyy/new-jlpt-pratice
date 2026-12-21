@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { useStudyRouter } from "@/components/v11-link";
 import ClassicLink from "next/link";
 import Link from "@/components/v11-link";
@@ -9,57 +9,16 @@ import { useJlptCards } from "@/components/jlpt-cards";
 import { useI18n } from "@/lib/i18n";
 import { useStudyClock } from "@/lib/use-study-clock";
 import { getStudyRecommendations, getStudyWeeklyReport, jstDay } from "@/lib/study-insights";
-import {
-  latestStudyAttempt,
-  questionTrails,
-  studyAttemptUrl,
-  studyScore,
-  studySummary,
-  useStudyHistory,
-} from "@/lib/study-store";
-import { setUserPreferences, useUserPreferences, type UserPreferences } from "@/lib/user-preferences";
-import { questionTypes, type QuestionType } from "@/data/practice-papers";
-import { examTimings, getExamDuration, practiceModes, type ExamQuestionCounts } from "@/data/practice-modes";
-import {
-  bankSources,
-  formatPeriod,
-  getBankCount,
-  getBankLevels,
-  getBankPeriods,
-  importedBankSummary,
-} from "@/data/bank-catalog";
-import {
-  createRandomPeriod,
-  isRandomPeriod,
-  RANDOM_PERIOD,
-  RANDOM_QUESTION_TARGET,
-} from "@/data/random-practice";
+import { studyAttemptUrl, studyScore, studySummary, useStudyHistory } from "@/lib/study-store";
+import { setUserPreferences, useUserPreferences } from "@/lib/user-preferences";
+import { RANDOM_PERIOD } from "@/data/random-practice";
+import { importedBankSummary } from "@/data/bank-catalog";
 import { Icon } from "./icons";
+import { freshPaper, matchesPaper, resolveSelection, type Selection } from "./selection";
+import PaperPicker from "./paper-picker";
+import StudyArt from "./study-art";
 import "./home.css";
-
-type Selection = UserPreferences["home"];
-function resolveSelection(input: Selection) {
-  const source = importedBankSummary.available ? input.source : "original";
-  const levels = getBankLevels(source);
-  const level = levels.includes(input.level) ? input.level : levels[0];
-  const periods = getBankPeriods(source, level);
-  const random = input.year === RANDOM_PERIOD;
-  const year = random || periods.includes(input.year) ? input.year : periods[0];
-  const options = questionTypes.map((item) => {
-    const available =
-      random && item.value === "all" ? 0 : getBankCount(source, level, year, item.value).available;
-    return {
-      ...item,
-      count: random ? Math.min(available, RANDOM_QUESTION_TARGET) : available,
-      approximate: random && item.value !== "vocabulary" && available > RANDOM_QUESTION_TARGET,
-    };
-  });
-  const active =
-    options.find((item) => item.value === input.type && item.count) ??
-    options.find((item) => item.count) ??
-    options[0];
-  return { source, level, levels, periods, year, random, options, active };
-}
+import "./paper-picker.css";
 
 export default function PracticeHub() {
   const { t, locale } = useI18n();
@@ -70,55 +29,56 @@ export default function PracticeHub() {
   const now = useStudyClock(data);
   const notices = useJlptCards(now);
   const home = prefs.data.home;
-  const { mode, examTiming = "timed", showRecentAttempts = true, showStudySuggestions = true } = home;
-  const { source, level, levels, periods, year, random, options, active } = resolveSelection(home);
-  const type = active.value;
-  const { resume, recent, summary, week, advice } = useMemo(
-    () => ({
-      resume: latestStudyAttempt(data),
-      recent: [...data.attempts].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 3),
+
+  const { showRecentAttempts = true, showStudySuggestions = true } = home;
+  const [picker, setPicker] = useState<Selection["mode"] | null>(null);
+  // One-tap drills use the complete bank, independent of the last custom paper.
+  const drill = {
+    source: importedBankSummary.available ? "imported" : "original",
+    level: home.level,
+    mode: "practice",
+    year: RANDOM_PERIOD,
+    type: "vocabulary",
+  } as const;
+  const { level, levels, options } = resolveSelection(drill);
+  const { recent, unfinished, summary, week, advice } = useMemo(() => {
+    const attempts = [...data.attempts].sort((a, b) => b.updatedAt - a.updatedAt);
+    return {
+      unfinished: attempts.filter((a) => a.status === "active"),
+      recent: attempts.slice(0, 3),
       summary: studySummary(data, now),
       week: getStudyWeeklyReport(data, now).current,
       advice: getStudyRecommendations(data, now),
-    }),
-    [data, now],
+    };
+  }, [data, now]);
+
+  const drills = options.flatMap((item) =>
+    item.value === "all"
+      ? []
+      : [
+          {
+            type: item.value,
+            label: item.label,
+            count: item.count,
+            approximate: item.approximate,
+            attempt: unfinished.find((a) => matchesPaper(a, { ...drill, level, type: item.value })),
+          },
+        ],
   );
-  const matching = data.attempts
-    .filter(
-      (a) =>
-        a.source === source &&
-        a.level === level &&
-        a.type === type &&
-        a.mode === mode &&
-        (mode !== "exam" || (a.examTiming ?? "timed") === examTiming) &&
-        (random ? isRandomPeriod(a.year) : a.year === year),
-    )
-    .sort((a, b) => b.updatedAt - a.updatedAt);
-  const pending = matching.find((a) => a.status !== "completed");
-  const completed = matching.filter((a) => a.status === "completed");
-  const best = completed
-    .map(studyScore)
-    .filter((s) => !s.pendingAnswers && s.maxScore > 0)
-    .sort((a, b) => b.score / b.maxScore - a.score / a.maxScore)[0];
-  const trails = useMemo(() => questionTrails(data), [data]);
-  const completedCount = [...trails].filter(([id, question]) => {
-    if (question.level !== level || (active.category && question.category !== active.category)) return false;
-    if (random) return id.startsWith("imported:") === (source === "imported");
-    return id.startsWith(source === "imported" ? `imported:${year}:${level}:` : `${level}-${year}-`);
-  }).length;
-  const last = showStudySuggestions ? resume : undefined;
+  const last = showStudySuggestions
+    ? unfinished.find((a) => a.level === level || a.level === "混合")
+    : undefined;
   const due = advice.dueQuestionIds.length;
-  const readyToStart = ready && prefs.ready && !starting && !!active.count;
-  const sectionCounts: ExamQuestionCounts = {};
-  for (const item of options) {
-    if (item.category && (type === "all" || item.value === type)) sectionCounts[item.category] = item.count;
-  }
-  const totalMinutes = getExamDuration(level, sectionCounts, source === "original") / 60;
-  const suggested = options.find(
-    (o) => o.category && o.category === advice.suggestedCategory && o.count,
-  )?.value;
-  const quickType = type !== "all" ? type : (showStudySuggestions && suggested) || "vocabulary";
-  const focus = options.find((o) => o.value === quickType)!;
+  const dueNow = showStudySuggestions && due > 0;
+  const focus =
+    drills.find((d) => d.count && showStudySuggestions && d.label === advice.suggestedCategory) ??
+    drills.find((d) => d.count && d.type === home.type) ??
+    drills.find((d) => d.count) ??
+    drills[0];
+  const readyToStart = ready && prefs.ready && !starting;
+  const answered =
+    last && (last.mode === "exam" ? Object.keys(last.answers).length : studyScore(last).answered);
+  const quantity = (count: number, approx = false) => t(approx ? "约 {0} 题" : "{0} 题", { 0: count });
   const localeTag = locale === "zh" ? "zh-CN" : locale;
   const dateFormat = new Intl.DateTimeFormat(localeTag, {
     timeZone: "Asia/Tokyo",
@@ -133,234 +93,114 @@ export default function PracticeHub() {
   const today = now ? jstDay(now) : "";
   const visited = new Set(data.activityDays);
 
-  function select(patch: Partial<Selection>) {
-    const changed = { ...home, source, level, year, type, ...patch };
-    const next = resolveSelection(changed);
-    setUserPreferences("home", { ...changed, year: next.year, level: next.level, type: next.active.value });
+  function open(url: string, paper?: Selection) {
+    if (!readyToStart) return;
+    if (paper) setUserPreferences("home", paper);
+    start(() => router.push(url));
   }
-  function open(url: string) {
-    if (readyToStart) start(() => router.push(url));
+  function practice(item: (typeof drills)[number]) {
+    if (item.attempt) open(studyAttemptUrl(item.attempt));
+    else if (item.count) open(freshPaper({ ...drill, level, type: item.type }));
   }
-  function begin(fresh = false, quick?: QuestionType) {
-    if (!fresh && pending) return open(studyAttemptUrl(pending));
-    const params = new URLSearchParams({
-      source,
-      level,
-      year: random || quick ? createRandomPeriod() : year,
-      type: quick ?? type,
-      mode: quick ? "practice" : mode,
-      fresh: "1",
-    });
-    if (mode === "exam" && !quick) params.set("timing", examTiming);
-    open("/practice?" + params);
+  function launch() {
+    if (last) open(studyAttemptUrl(last));
+    else if (dueNow) open("/favorites/practice?view=due&fresh=1");
+    else practice(focus);
   }
-  const quantity = (count: number, approx: boolean) => t(approx ? "约 {0} 题" : "{0} 题", { 0: count });
-  const dueNow = showStudySuggestions && due > 0;
-  const startLabel = pending ? "继续上次" : mode === "exam" ? "进入考试准备" : "开始练习";
 
   return (
     <main className="jl-wrap jl-hub">
-      <section className="jl-landscape">
-        <p>
-          <Icon name="calendar" size={17} />
-          {now ? dateFormat.format(now) + " · " + dayName.format(now) : "JLPT Practice"}
-        </p>
-        <h1>{t(last ? "欢迎回来，继续学习吧" : "今天想练什么？")}</h1>
-        <button
-          type="button"
-          disabled={!readyToStart}
-          onClick={() =>
-            last
-              ? open(studyAttemptUrl(last))
-              : dueNow
-                ? open("/favorites/practice?view=due&fresh=1")
-                : begin(true, quickType)
-          }
-        >
-          <Icon name={last ? "back" : dueNow ? "bookmark" : "shuffle"} size={18} />
-          <span>
-            {last
-              ? t("继续上次") + " · " + last.level + " " + t(last.typeLabel)
-              : dueNow
-                ? t("开始复习") + " · " + quantity(due, false)
-                : t("随机练习") + " · " + level + " " + t(focus.label)}
-          </span>
-          <Icon name="arrow" size={17} />
-        </button>
-      </section>
       {(error || prefs.error) && <p role="alert">{t(error ?? prefs.error)}</p>}
       <div className="jl-columns">
         <div className="jl-stack">
-          <form
-            className="jl-card jl-builder"
-            onSubmit={(e) => {
-              e.preventDefault();
-              begin();
-            }}
-            aria-labelledby="builder-title"
-          >
-            <div className="jl-split">
-              <h2 id="builder-title">{t("选择练习")}</h2>
-              <div className="jl-mode" role="group" aria-label={t("作答模式")}>
-                {practiceModes.map((m) => (
-                  <button
-                    type="button"
-                    key={m.value}
-                    aria-pressed={mode === m.value}
-                    onClick={() => select({ mode: m.value })}
-                  >
-                    {t(m.label)}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <fieldset>
-              <legend>{t("日语等级")}</legend>
-              <div className="jl-five jl-levels">
-                {levels.map((l) => (
-                  <button
-                    type="button"
-                    key={l}
-                    className="jl-choice"
-                    aria-pressed={l === level}
-                    onClick={() => select({ level: l })}
-                  >
-                    {l}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-            <div className="jl-selects">
-              <label>
-                {t("题库来源")}
-                <span>
-                  <Icon name="book" size={18} />
-                  <select
-                    name="source"
-                    value={source}
-                    onChange={(e) =>
-                      select({ source: e.target.value === "original" ? "original" : "imported" })
-                    }
-                  >
-                    {bankSources.map((item) => (
-                      <option
-                        key={item.value}
-                        value={item.value}
-                        disabled={item.value === "imported" && !importedBankSummary.available}
-                      >
-                        {t(item.label)}
-                      </option>
-                    ))}
-                  </select>
-                  <Icon name="down" size={17} />
-                </span>
-              </label>
-              <label>
-                {t("场次／版本")}
-                <span>
-                  <Icon name="calendar" size={18} />
-                  <select name="year" value={year} onChange={(e) => select({ year: e.target.value })}>
-                    <option value={RANDOM_PERIOD}>{t("全部题库随机")}</option>
-                    {periods.map((period) => (
-                      <option key={period} value={period}>
-                        {t(formatPeriod(period))}
-                      </option>
-                    ))}
-                  </select>
-                  <Icon name="down" size={17} />
-                </span>
-              </label>
-            </div>
-            <fieldset>
-              <legend>{t("题目类型")}</legend>
-              <div className="jl-five jl-types">
-                {options.map((item) => (
-                  <button
-                    key={item.value}
-                    type="button"
-                    className="jl-choice"
-                    aria-pressed={type === item.value}
-                    disabled={!item.count}
-                    onClick={() => select({ type: item.value })}
-                  >
-                    <Icon name={item.value} size={24} />
-                    <strong>{t(item.label)}</strong>
-                    <span>{item.count ? quantity(item.count, item.approximate) : "—"}</span>
-                    {type === item.value && (
-                      <i>
-                        <Icon name="check" size={12} />
-                      </i>
-                    )}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-            {random && <p>{t("随机练习仅限单项，共用材料的题目会整组保留。")}</p>}
-            {source === "original" && type === "all" && (
-              <p>{t("原创卷尚无听力题，整卷估分会标记为不完整。完整整卷请选用户提供题库。")}</p>
-            )}
-            {mode === "exam" && (
-              <div className="jl-timing">
-                <Icon name="time" size={18} />
-                {examTimings.map((item) => (
-                  <label key={item.value}>
-                    <input
-                      type="radio"
-                      name="timing"
-                      checked={examTiming === item.value}
-                      onChange={() => select({ examTiming: item.value })}
-                    />
-                    {t(item.label)}
-                  </label>
-                ))}
-                <span>
-                  {examTiming === "timed" && !random
-                    ? t("训练时长：{0} 分钟", { 0: totalMinutes })
-                    : t("交卷后统一判定")}
-                </span>
-              </div>
-            )}
-            {pending && (
-              <p>
-                {t("上次未完成")} ·{" "}
-                {t(mode === "exam" ? "已选择 {0}/{1} 题" : "已提交 {0}/{1} 题", {
-                  0: mode === "exam" ? Object.keys(pending.answers).length : studyScore(pending).answered,
-                  1: pending.questions.length,
-                })}
-              </p>
-            )}
-            <div className="jl-go">
-              <button type="submit" aria-busy={starting} disabled={!readyToStart}>
-                {t(startLabel)}
-                <Icon name="arrow" size={21} />
-              </button>
-              {pending && (
-                <button type="button" onClick={() => begin(true)} disabled={!readyToStart}>
-                  {t("重新开始")}
-                </button>
+          <section className="jl-sky">
+            <p className="jl-today">
+              <Icon name="calendar" size={16} />
+              {now ? dateFormat.format(now) + "  " + dayName.format(now) : "JLPT Practice"}
+            </p>
+            <h1>{t(last ? "继续学习" : dueNow ? "今日复习" : "今日速练")}</h1>
+            <p className="jl-sky-note">
+              {last ? (
+                <>
+                  {t(last.level)} {t(last.typeLabel)} · {answered}/{last.questions.length}
+                </>
+              ) : dueNow ? (
+                t("待复习") + " · " + quantity(due)
+              ) : (
+                <>
+                  {level} {t(focus.label)} · {quantity(focus.count, focus.approximate)}
+                </>
               )}
+            </p>
+            <button type="button" disabled={!readyToStart} onClick={launch}>
+              {t(last ? (last.mode === "exam" ? "继续考试" : "继续作答") : dueNow ? "开始复习" : "开始练习")}
+              <Icon name="arrow" size={19} />
+            </button>
+          </section>
+          <section className="jl-practice">
+            <div className="jl-levels" role="group" aria-label={t("日语等级")}>
+              {levels.map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  aria-pressed={l === level}
+                  onClick={() => setUserPreferences("home", { level: l })}
+                >
+                  {l}
+                </button>
+              ))}
             </div>
-            {(completedCount > 0 || best) && (
-              <details className="jl-trails">
-                <summary>
-                  {t("本卷历史足迹")} ·{" "}
-                  {random
-                    ? t("累计已练 {0} 题", { 0: completedCount })
-                    : t("累计已练 {0}/{1} 题", { 0: Math.min(completedCount, active.count), 1: active.count })}
-                </summary>
-                <div>{t("累计完成题目，重复只计一次，非上次进度。")}</div>
-                {best && (
-                  <div>
-                    {t("已完成 {0} 次 · 最佳 {1}/{2}", {
-                      0: completed.length,
-                      1: best.score,
-                      2: best.maxScore,
-                    })}
-                  </div>
-                )}
-              </details>
-            )}
-          </form>
+            <div className="jl-split">
+              <h2>{t("专项练习")}</h2>
+              <span>
+                <Icon name="shuffle" size={16} />
+                {t("随机组题")}
+              </span>
+            </div>
+            <div className="jl-drills">
+              {drills.map((d) => (
+                <button
+                  key={d.type}
+                  type="button"
+                  data-kind={d.type}
+                  disabled={!readyToStart || !d.count}
+                  onClick={() => practice(d)}
+                >
+                  <StudyArt name={d.type} />
+                  <strong>{t(d.label)}</strong>
+                  <small>
+                    {d.attempt
+                      ? t("继续 {0}/{1}", {
+                          0: studyScore(d.attempt).answered,
+                          1: d.attempt.questions.length,
+                        })
+                      : d.count
+                        ? quantity(d.count, d.approximate)
+                        : "—"}
+                  </small>
+                </button>
+              ))}
+            </div>
+            <h2>{t("试卷练习")}</h2>
+            <div className="jl-papers">
+              {(["practice", "exam"] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  disabled={!readyToStart}
+                  aria-haspopup="dialog"
+                  onClick={() => setPicker(mode)}
+                >
+                  <StudyArt name={mode === "practice" ? "paper" : "exam"} />
+                  <span>
+                    <strong>{t(mode === "practice" ? "按卷练习" : "模拟考试")}</strong>
+                    <small>{t(mode === "practice" ? "逐题解析" : "交卷评分")}</small>
+                  </span>
+                  <Icon name="next" size={18} />
+                </button>
+              ))}
+            </div>
+          </section>
           {showRecentAttempts && recent.length > 0 && (
             <section className="jl-card jl-recent">
               <div className="jl-split">
@@ -479,6 +319,20 @@ export default function PracticeHub() {
           {t("返回旧版")}
         </ClassicLink>
       </footer>
+      {picker && (
+        <PaperPicker
+          data={data}
+          initial={{ ...home, mode: picker }}
+          busy={starting}
+          onStart={open}
+          onDismiss={() => setPicker(null)}
+        />
+      )}
+      {starting && !picker && (
+        <div role="status" className="jl-opening">
+          {t("正在打开")}
+        </div>
+      )}
     </main>
   );
 }

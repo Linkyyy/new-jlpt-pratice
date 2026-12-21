@@ -9,7 +9,7 @@
   --jl-on-brand: #fff;
   --jl-accent: #d96322;
   --jl-warm: #fff1df;
-  --jl-shadow: 0 3px 12px #253e3310;
+  --jl-shadow: 0 4px 16px #22498108, 0 1px 3px #22498105;
   background: var(--jl-bg);
   color: var(--jl-ink);
   font-family:
@@ -30,42 +30,42 @@ html[data-theme="light"],
 html[data-theme="dark"] {
   .jl11,
   body:has(.jl11) > dialog {
-    --surface-muted: #f5f7f7;
-    --line: #e2e9e8;
-    --line-strong: #cbd8d5;
-    --soft-surface: #edf2f1;
-    --ink: #182e31;
-    --muted: #637577;
-    --subtle: #41585a;
-    --accent-solid: #087e72;
-    --accent-hover: #05695f;
-    --accent-text: #066c61;
-    --accent-focus: #109a89;
-    --accent-surface: #e5f6f0;
-    --accent-soft: #d7f3ea;
-    --accent-line: #b1dfd3;
-    --accent-border: #65bcab;
+    --surface-muted: #f3f6fc;
+    --line: #e3e9f5;
+    --line-strong: #c9d6eb;
+    --soft-surface: #ebf0fa;
+    --ink: #10234b;
+    --muted: #5e6f8a;
+    --subtle: #364867;
+    --accent-solid: #235af3;
+    --accent-hover: #1748d4;
+    --accent-text: #1a4ed6;
+    --accent-focus: #3974ff;
+    --accent-surface: #ecf3ff;
+    --accent-soft: #dbe8ff;
+    --accent-line: #bdd4ff;
+    --accent-border: #80aaff;
   }
 }
 html[data-theme="dark"] :is(.jl11, body:has(.jl11) > dialog) {
-  --surface-muted: #111b1d;
-  --surface: #1b2a2c;
-  --line: #304143;
-  --line-strong: #476360;
-  --soft-surface: #253636;
-  --ink: #edf6f6;
-  --muted: #a1b6b5;
-  --subtle: #c8dbd8;
-  --accent-solid: #14786c;
-  --accent-hover: #0e675f;
-  --accent-text: #77decc;
-  --accent-focus: #5cd7b5;
-  --accent-surface: #1c403d;
-  --accent-soft: #24534e;
-  --accent-line: #315b54;
-  --accent-border: #3c9181;
-  --jl-brand: #74dec7;
-  --jl-on-brand: #103331;
+  --surface-muted: #0d1425;
+  --surface: #172239;
+  --line: #283855;
+  --line-strong: #495f83;
+  --soft-surface: #1d2e4c;
+  --ink: #f1f6ff;
+  --muted: #a8bad9;
+  --subtle: #d6e1f5;
+  --accent-solid: #275add;
+  --accent-hover: #244eb6;
+  --accent-text: #96beff;
+  --accent-focus: #82b0ff;
+  --accent-surface: #1b3259;
+  --accent-soft: #253f6a;
+  --accent-line: #344f7d;
+  --accent-border: #4977be;
+  --jl-brand: #90bcff;
+  --jl-on-brand: #0a2049;
   --jl-warm: #483429;
   --jl-accent: #ffb782;
 }
@@ -105,7 +105,7 @@ body:has(.jl11) > dialog {
   outline-offset: 3px;
 }
 .jl-wrap {
-  width: min(1160px, calc(100% - 64px));
+  width: min(1140px, calc(100% - 64px));
   margin-inline: auto;
 }
 .jl-top {
@@ -123,45 +123,43 @@ body:has(.jl11) > dialog {
   align-items: center;
 }
 .jl-bar {
-  height: 74px;
-  gap: 46px;
+  height: 76px;
+  justify-content: space-between;
+  gap: 24px;
 }
 .jl-logo {
-  color: var(--jl-brand);
-  gap: 10px;
+  gap: 9px;
   white-space: nowrap;
-}
-.jl-logo span {
-  color: var(--jl-ink);
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.85px;
+  letter-spacing: -1px;
+  font-size: 23px;
+  font-weight: 820;
+  line-height: 1;
 }
 .jl-logo b {
   color: var(--jl-brand);
-  font-weight: 750;
+  font-weight: 700;
 }
 .jl-actions {
-  margin-left: auto;
-  gap: 15px;
   min-width: 0;
+  gap: 14px;
 }
 .jl-user {
-  background: var(--jl-tint);
-  color: var(--jl-brand);
-  height: 40px;
-  max-width: 155px;
-  padding: 0 18px;
-  gap: 7px;
-  border-radius: 24px;
+  gap: 6px;
+  min-width: 0;
+  max-width: 150px;
+  padding-inline: 19px;
+  border-radius: 14px;
+  min-height: 44px;
+  color: var(--jl-on-brand);
+  background: var(--jl-brand);
   font-size: 14px;
   font-weight: 650;
-  min-width: 0;
 }
 .jl-theme {
-  color: var(--jl-sub);
-  width: 42px;
-  height: 42px;
+  color: var(--subtle);
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
   justify-content: center;
   border-radius: 50%;
 }
@@ -172,47 +170,56 @@ html[data-theme="dark"] .jl-theme > span:first-child {
 html[data-theme="dark"] .jl-theme > span + span {
   display: block;
 }
-.jl-user:hover,
-.jl-theme:hover {
-  background: var(--accent-soft);
+.jl-user:hover {
+  filter: brightness(0.94);
 }
 .jl-bar nav {
-  height: 100%;
-  gap: clamp(20px, 3vw, 40px);
+  gap: clamp(6px, 1.1vw, 18px);
 }
 .jl-bar nav a {
-  height: 100%;
+  position: relative;
+  min-height: 44px;
+  padding-inline: clamp(10px, 1.2vw, 18px);
+  border-radius: 14px;
   font-size: 15px;
   font-weight: 550;
   gap: 8px;
-  position: relative;
   color: var(--jl-sub);
   white-space: nowrap;
 }
-.jl-bar nav a:hover,
+.jl-bar nav a span:first-letter {
+  text-transform: uppercase;
+}
 .jl-bar nav a[aria-current] {
   color: var(--jl-brand);
-}
-.jl-bar nav a[aria-current] {
+  background: var(--jl-tint);
   font-weight: 700;
 }
-.jl-bar nav a[aria-current]::after {
-  content: "";
-  height: 3px;
-  background: currentColor;
-  inset: auto 0 0;
-  position: absolute;
-  border-radius: 5px;
+@media (hover: hover) {
+  .jl-theme:hover,
+  .jl-bar nav a:hover {
+    color: var(--jl-brand);
+    background: var(--jl-tint);
+  }
 }
-@media (max-width: 940px) {
+.jl11 :where(button, a, summary, label) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.jl11 :where(a, button:not(:disabled)):active {
+  opacity: 0.76;
+}
+@media (max-width: 1024px) {
   .jl-bar {
-    gap: 22px;
+    gap: 14px;
   }
   .jl-bar nav {
-    gap: 18px;
+    gap: 2px;
   }
   .jl-bar nav a {
     font-size: 14px;
+    padding-inline: 10px;
+    gap: 6px;
   }
   .jl-actions {
     gap: 5px;
@@ -220,36 +227,44 @@ html[data-theme="dark"] .jl-theme > span + span {
   .jl-wrap {
     width: calc(100% - 40px);
   }
+  .jl-logo {
+    font-size: 20px;
+  }
+  .jl-logo img {
+    width: 36px;
+  }
 }
 @media (max-width: 840px) {
   .jl11:not(.jl11-session) {
     padding-bottom: calc(72px + env(safe-area-inset-bottom));
   }
+  html:has(.jl11:not(.jl11-session)) {
+    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
   .jl-bar {
-    height: 60px;
-    gap: 12px;
+    height: 62px;
+    gap: 10px;
   }
   .jl-wrap {
     width: calc(100% - 32px);
   }
   .jl-logo {
+    letter-spacing: -0.8px;
     gap: 6px;
   }
-  .jl-logo svg {
-    width: 33px;
-  }
-  .jl-logo span {
-    font-size: 19px;
+  .jl-logo img {
+    width: 34px;
   }
   .jl-user {
-    font-size: 13px;
-    height: 36px;
-    padding: 0 12px;
+    max-width: 105px;
     gap: 4px;
-    max-width: 112px;
+    padding-inline: 12px;
+    font-size: 14px;
+    background: var(--jl-tint);
+    color: var(--jl-brand);
   }
   .jl-user svg {
-    width: 17px;
+    width: 18px;
   }
   .jl-bar nav {
     position: fixed;
@@ -257,44 +272,49 @@ html[data-theme="dark"] .jl-theme > span + span {
     inset: auto 0 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-    height: auto;
-    padding: 4px 4px calc(5px + env(safe-area-inset-bottom));
     background: var(--jl-card);
     border-top: 1px solid var(--jl-line);
-    box-shadow: 0 -4px 14px #142c2905;
+    padding: 4px 8px calc(5px + env(safe-area-inset-bottom));
+    box-shadow: 0 -3px 24px #1c407707;
   }
   .jl-bar nav a {
-    gap: 3px;
-    padding-block: 7px;
     flex-direction: column;
+    gap: 3px;
+    padding: 6px 0 4px;
+    min-height: 54px;
     justify-content: center;
-    font-size: 12px;
-    min-height: 55px;
-    white-space: normal;
     text-align: center;
+    font-size: 12px;
+    white-space: normal;
+  }
+  .jl-bar nav a[aria-current] {
+    background: transparent;
   }
   .jl-bar nav a svg {
-    width: 22px;
-    height: 22px;
-  }
-  .jl-bar nav a[aria-current]::after {
-    display: none;
+    width: 23px;
+    height: 23px;
   }
   .jl-bar nav a[aria-current] svg {
-    fill: var(--jl-tint);
-    stroke-width: 2;
+    stroke-width: 2.15;
+    fill: var(--accent-soft);
   }
 }
-@media (max-width: 370px) {
-  .jl-theme {
-    width: 31px;
+@media (max-width: 365px) {
+  .jl-wrap {
+    width: calc(100% - 24px);
   }
   .jl-user {
-    padding: 0 9px;
+    padding-inline: 8px;
+    max-width: 82px;
   }
-  .jl-logo span {
+  .jl-logo {
     font-size: 17px;
+  }
+  .jl-logo img {
+    width: 31px;
+  }
+  .jl-actions {
+    gap: 0;
   }
 }
 .jl-preferences {
@@ -385,11 +405,27 @@ html[data-theme="dark"] .jl-theme > span + span {
   }
 }
 .jl-config [data-palette="light"] {
-  --accent-solid: #087e72;
+  --accent-solid: #235af3;
 }
 .jl-config [data-palette="dark"] {
-  --accent-solid: #14786c;
+  --accent-solid: #275add;
 }
-.jl-bar nav a::first-letter {
-  text-transform: uppercase;
+
+.jl-tab-progress {
+  position: absolute;
+  inset: auto 25% -1px;
+  height: 3px;
+  background: var(--jl-brand);
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jl-tab-progress {
+    animation: jl-wait 0.68s 0.14s alternate infinite both;
+  }
+  @keyframes jl-wait {
+    from {
+      opacity: 0;
+      scale: 0.25 1;
+    }
+  }
 }

@@ -13,7 +13,7 @@ function load(filename) {
   if (!modules.has(filename)) {
     const exports = {}; modules.set(filename, exports);
     const output = ts.transpileModule(fs.readFileSync(filename, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText;
-    vm.runInNewContext(output, { exports, process, crypto: webcrypto, require: specifier => {
+    vm.runInNewContext(output, { exports, process, URLSearchParams, crypto: webcrypto, require: specifier => {
       if (specifier.startsWith("@/")) {
         const dependency = path.join(root, "src", specifier.slice(2));
         return path.extname(dependency) ? require(dependency) : load(`${dependency}.ts`);
@@ -296,4 +296,43 @@ test("random snapshots retain their seed and restore through the unchanged backu
   const same = await papers.loadPracticePaper(restored.study.attempts[0].source, "N2", restored.study.attempts[0].year, "reading");
   assert.equal(ids(restore.restorePracticePaper(same, restored.study.attempts[0], "practice").questions), ids(paper.questions));
   assert.equal(restore.restorePracticePaper({ ...same, questions: [...same.questions].reverse() }, attempt, "practice"), null);
+});
+
+const { resolveSelection, freshPaper, matchesPaper } = load(path.join(root, "src/app/v1.1/selection.ts"));
+const drill = { level: "N2", source: "imported", year: "random", type: "grammar", mode: "practice" };
+
+test("one-tap study drills are available at every level and never assemble a random full paper", () => {
+  for (const level of ["N1", "N2", "N3", "N4", "N5"]) {
+    const selection = resolveSelection({ ...drill, level, type: "all" });
+    assert.equal(selection.level, level);
+    assert.equal(selection.options[0].count, 0);
+    assert.equal(selection.active.value, "vocabulary");
+    assert.ok(selection.options.slice(1).every(item => item.count > 0 && item.count <= random.RANDOM_QUESTION_TARGET));
+  }
+});
+
+test("the paper picker drops obsolete months and unavailable subjects after changing banks", () => {
+  const custom = resolveSelection({ ...drill, year: "202412", type: "listening", source: "original" });
+  assert.ok(custom.periods.includes(custom.year));
+  assert.equal(custom.active.value, "all");
+  assert.equal(custom.options.find(item => item.value === "listening").count, 0);
+});
+
+test("fresh, resumed and timed sessions keep distinct links and never reuse a different session type", () => {
+  const first = new URL(freshPaper(drill), "https://example.org").searchParams;
+  assert.ok(random.isRandomPeriod(first.get("year")));
+  assert.notEqual(first.get("year"), "random");
+  assert.notEqual(first.get("year"), new URL(freshPaper(drill), "https://example.org").searchParams.get("year"));
+  const active = Object.fromEntries(first);
+  assert.ok(matchesPaper(active, drill));
+  for (const change of [{ level: "N1" }, { type: "reading" }, { year: "202412" }, { source: "original" }, { mode: "exam" }]) {
+    assert.ok(!matchesPaper(active, { ...drill, ...change }));
+  }
+  const exam = { ...drill, mode: "exam", year: "202412", examTiming: "untimed" };
+  assert.ok(matchesPaper(exam, exam));
+  assert.ok(!matchesPaper(exam, { ...exam, examTiming: "timed" }));
+  assert.ok(!first.has("timing"));
+  const params = new URL(freshPaper(exam), "https://example.org").searchParams;
+  assert.equal(params.get("timing"), "untimed");
+  assert.equal(params.get("year"), "202412");
 });

@@ -34,6 +34,11 @@ export default function StudyHistory() {
   const attempts = [...data.attempts].filter(a => (!modern || level === "all" || a.level === level) && (filter === "all" || filter === "active" && a.status !== "completed" || filter === "completed" && a.status === "completed" || a.mode === filter)).sort((a, b) => b.updatedAt - a.updatedAt);
   const columns = twoColumns && !modern ? [attempts.filter((_, index) => index % 2 === 0), attempts.filter((_, index) => index % 2 === 1)] : [attempts];
 
+  function switchTab(recent: boolean) {
+    setShowRecent(recent);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
   function setAnswerSheetOpen(attemptId: string, open: boolean) {
     setOpenAnswerSheets(previous => {
       if (previous.has(attemptId) === open) return previous;
@@ -64,7 +69,7 @@ export default function StudyHistory() {
   </>;
   const report = <StudyReportPreview data={data} ready={ready} now={now} />;
 
-  return <main className="min-h-screen bg-slate-50 px-4 py-5 text-slate-900 sm:p-8"><div className={modern ? "jl-history" : "mx-auto max-w-5xl space-y-4 sm:space-y-6"}>
+  return <main className="min-h-screen bg-slate-50 px-4 py-5 text-slate-900 sm:p-8"><div className={modern ? "jl-history" : "mx-auto max-w-5xl space-y-4 sm:space-y-6"} data-recent={modern && showRecent || undefined}>
     {modern ? <header className="jl-library-heading">
       <h1>{t("学习记录")}</h1>
       <Link href="/history/reports"><LibraryIcon symbol="calendar" />{t("学习报告查询")}</Link>
@@ -73,13 +78,15 @@ export default function StudyHistory() {
       <h1 className="text-2xl font-bold lg:mt-3">{t("学习记录")}</h1>
     </header>}
     {error && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{t(error)}</p>}
-    <StudyStats data={data} ready={ready && now > 0} now={now} />
+    {modern && ready && data.attempts.length > 0 &&
+      <nav className="jl-history-switch" aria-label={t("学习记录")}>
+        <button type="button" aria-pressed={!showRecent} onClick={() => switchTab(false)}><LibraryIcon symbol="stats" />{t("学习概况")}</button>
+        <button type="button" aria-pressed={showRecent} onClick={() => switchTab(true)}><LibraryIcon symbol="paper" />{t("最近作答")}</button>
+      </nav>}
+    {(!modern || data.attempts.length > 0 || data.activityDays.length > 0) &&
+      <StudyStats data={data} ready={ready && now > 0} now={now} />}
     {!modern ? <>{report}{feed}</> : !ready ? <LoadingSkeleton label="正在读取学习记录……" /> :
-      data.attempts.length ? <div className="jl-history-workspace" data-recent={showRecent}>
-        <nav className="jl-history-switch" aria-label={t("学习记录")}>
-          <button type="button" aria-pressed={!showRecent} onClick={() => setShowRecent(false)}><LibraryIcon symbol="stats" />{t("学习概况")}</button>
-          <button type="button" aria-pressed={showRecent} onClick={() => setShowRecent(true)}><LibraryIcon symbol="paper" />{t("最近作答")}</button>
-        </nav>
+      data.attempts.length ? <div className="jl-history-workspace">
         {report}
         <section className="jl-history-feed">{feed}</section>
       </div> : <section className="jl-library-empty">

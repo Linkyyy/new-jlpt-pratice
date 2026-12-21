@@ -113,7 +113,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
     const previous = previousAnswer.current;
     previousAnswer.current = { id: question.id, submitted };
     if (previous.id !== question.id || previous.submitted || !submitted) return;
-    const listening = resultRef.current?.closest(".question-answers")?.querySelector<HTMLElement>(".listening-inline");
+    const listening = resultRef.current?.closest(".question-answers")?.querySelector<HTMLElement>(".jl-listening-result, .listening-inline");
     const target = listening ?? resultRef.current;
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ block: listening ? "start" : "nearest" });
@@ -231,6 +231,34 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
 
   const swipe = useQuestionSwipe((direction) => goToQuestion(questionIndex + direction), swipeEnabled);
 
+  // On phones the actions share the answer sheet row, outside both scrolling panes.
+  const docked = modern && mobile;
+  const listeningResult = listeningFeedback && <ListeningFeedback key={question.id} group={group} answers={answers} inline={docked} />;
+  const actions = (
+    <div className="answer-actions mt-5">
+      {buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex - 1)} disabled={questionIndex === 0} className={`${secondaryButton} jl-previous`}>{t("← 上一题")}</button>}
+      {finished ? (
+        docked && lastQuestion
+          ? <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t("返回结算")}</button>
+          : !lastQuestion && buttonsEnabled && <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t("下一题 →")}</button>
+      ) : article && !submitted ? (
+        !groupComplete && buttonsEnabled && selectedOptionId !== null && nextGroupDraft ? <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t("下一小题 →")}</button> : <button type="submit" form={docked ? "jl-practice-form" : undefined} disabled={!groupComplete} className={`${primaryButton} flex-1`}>{t(question.category === "听力" ? "提交本组答案" : "提交本篇答案")}{!groupComplete && group.length > 1 && <span className="lg:hidden"> · {groupAnswered}/{group.length}</span>}</button>
+      ) : !submitted ? (
+        <>
+          {!instantFeedback && <button type="submit" form={docked ? "jl-practice-form" : undefined} disabled={selectedOptionId === null} className={`${primaryButton} flex-1`}>{t("提交答案")}</button>}
+          {instantFeedback && <p className="flex-1 self-center text-sm text-slate-500">{t("点击选项即可查看解析")}</p>}
+          {buttonsEnabled && !lastQuestion && <button type="button" onClick={() => goToQuestion(questionIndex + 1)} className={`${secondaryButton} jl-skip`}>{t("跳过")}</button>}
+        </>
+      ) : readyToFinish ? (
+        <button type="button" onClick={finishPaper} className={`${primaryButton} flex-1`}>{t("完成并交卷")}</button>
+      ) : nextQuestionIndex < totalQuestions ? (
+        buttonsEnabled && <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t(advanceByArticle ? "下一篇 →" : "下一题 →")}</button>
+      ) : remainingQuestions > 0 ? (
+        buttonsEnabled && <button type="button" onClick={() => goToQuestion(firstIncompleteIndex)} className={`${primaryButton} flex-1`}>{t("继续未完成题（")}{remainingQuestions}）</button>
+      ) : <button type="button" onClick={finishPaper} className={`${primaryButton} flex-1`}>{t("完成并交卷")}</button>}
+    </div>
+  );
+
   return (
     <main className="session-page min-h-screen bg-slate-50 px-4 py-4 font-sans text-slate-900 sm:px-8 sm:py-6">
       <div className="session-layout" style={{ "--practice-font-size": `${fontSize}px` } as CSSProperties}>
@@ -245,7 +273,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
         </header>
 
         {finished && !showResults && <ReviewToolbar onReturn={() => setShowResults(true)} />}
-        {listeningFeedback && <ListeningFeedback key={question.id} group={group} answers={answers} />}
+        {!docked && listeningResult}
         <SessionAnswerCard paper={paper} mode="practice" reviewing={finished} trigger={t(`答题卡 · 已提交 ${completedQuestions}/${totalQuestions}`)}
           questionIndex={questionIndex} getStatus={questionStatus} onSelect={goToQuestion} fontSize={fontSize} onFontSizeChange={setFontSize} />
         <div className="session-content">
@@ -263,34 +291,15 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
             <QuestionActions key={question.id} questionId={question.id} question={question} instructions={article ? undefined : instructions} />
           </header>
           <p id="answer-help" className="sr-only">{t(finished ? "解析回顾：本次练习已交卷，答案不可修改。" : submitted ? "本题已提交，答案已锁定。查看解析后可继续作答或交卷。" : article ? "先完成本篇所有小题，再一次提交本篇答案。切换小题会保留选择。" : instantFeedback ? "点击选项立即显示答案和解析，并锁定本题；已有草稿可再次点击已选项进行判定。" : "选择答案后提交，切题会保留选择。")}</p>
-          <form key={`answer-${question.id}`} onSubmit={handleSubmit}>
+          <form key={`answer-${question.id}`} id={docked ? "jl-practice-form" : undefined} onSubmit={handleSubmit}>
             <QuestionBody question={question} hideInstruction={instructions?.open === false} compact={mobile && article} part={article ? "question" : "all"} lookup={submitted || finished}>
               <div className="question-answers mt-7">
-                <QuestionAnswer question={question} selectedOptionId={selectedOptionId} locked={submitted || finished} revealAnswer={submitted || finished} onSelect={selectOption} feedbackRef={resultRef} showTranslation={!article} announceFeedback={!listeningFeedback} />
+                <QuestionAnswer question={question} selectedOptionId={selectedOptionId} locked={submitted || finished} revealAnswer={submitted || finished} onSelect={selectOption} feedbackRef={resultRef} showTranslation={!article} announceFeedback={!listeningFeedback} listeningResult={docked && listeningResult} />
               </div>
             </QuestionBody>
 
             {article && !finished && !submitted && <p role="status" className="mt-4 text-sm text-slate-500 max-lg:sr-only">{t("本篇已选择")}{groupAnswered} / {group.length} {t("题，全部选择后统一提交判定。")}</p>}
-            <div className="answer-actions mt-5">
-              {buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex - 1)} disabled={questionIndex === 0} className={secondaryButton}>{t("← 上一题")}</button>}
-              {finished ? (
-                !lastQuestion && buttonsEnabled && <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t("下一题 →")}</button>
-              ) : article && !submitted ? (
-                !groupComplete && buttonsEnabled && selectedOptionId !== null && nextGroupDraft ? <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t("下一小题 →")}</button> : <button type="submit" disabled={!groupComplete} className={`${primaryButton} flex-1`}>{t(question.category === "听力" ? "提交本组答案" : "提交本篇答案")}{!groupComplete && group.length > 1 && <span className="lg:hidden"> · {groupAnswered}/{group.length}</span>}</button>
-              ) : !submitted ? (
-                <>
-                  {!instantFeedback && <button type="submit" disabled={selectedOptionId === null} className={`${primaryButton} flex-1`}>{t("提交答案")}</button>}
-                  {instantFeedback && <p className="flex-1 self-center text-sm text-slate-500">{t("点击选项即可查看解析")}</p>}
-                  {buttonsEnabled && !lastQuestion && <button type="button" onClick={() => goToQuestion(questionIndex + 1)} className={secondaryButton}>{t("跳过")}</button>}
-                </>
-              ) : readyToFinish ? (
-                <button type="button" onClick={finishPaper} className={`${primaryButton} flex-1`}>{t("完成并交卷")}</button>
-              ) : nextQuestionIndex < totalQuestions ? (
-                buttonsEnabled && <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t(advanceByArticle ? "下一篇 →" : "下一题 →")}</button>
-              ) : remainingQuestions > 0 ? (
-                buttonsEnabled && <button type="button" onClick={() => goToQuestion(firstIncompleteIndex)} className={`${primaryButton} flex-1`}>{t("继续未完成题（")}{remainingQuestions}）</button>
-              ) : <button type="button" onClick={finishPaper} className={`${primaryButton} flex-1`}>{t("完成并交卷")}</button>}
-            </div>
+            {!docked && actions}
           </form>
         </section>
         </ReadingWorkspace>
@@ -301,6 +310,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
         </>
         )}
         </div>
+        {docked && !showResults && actions}
         <footer className="session-progress" aria-label={t("练习进度")}>
           <div className="mt-5 flex justify-between text-sm text-slate-600">
             <label htmlFor="answer-progress">{t("答题进度")}</label>

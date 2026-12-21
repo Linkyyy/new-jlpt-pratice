@@ -54,9 +54,8 @@ export default function SessionAnswerCard({ paper, mode, reviewing, trigger, que
       <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>
       <rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>
     </svg>
-    <span aria-hidden="true">{t("答题卡")}</span>
-    <progress aria-hidden="true" max={total} value={count}/>
-    <span aria-hidden="true">{count} / {total}</span>
+    <span aria-hidden="true" className="jl-sheet-title">{t("答题卡")}</span>
+    <span aria-hidden="true" className="jl-sheet-amount">{count} / {total}</span>
     <span className="sr-only">{trigger}</span>
   </span>;
 

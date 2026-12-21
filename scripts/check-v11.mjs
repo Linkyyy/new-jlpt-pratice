@@ -14,6 +14,11 @@ assert.match(classic, /name="level"/);
 assert.doesNotMatch(classic, /class="jl11 /);
 const hub = await page("/v1.1/");
 assert.match(hub, /class="jl11 jl11-home"/);
+assert.match(hub, /class="jl-papers"/);
+assert.match(hub, /src="\/v1\.1\/flight\.svg"/);
+for (const kind of ["vocabulary", "grammar", "reading", "listening"]) {
+  assert.ok(hub.includes(`data-kind="${kind}"`), "Missing drill: " + kind);
+}
 for (const href of ["/", "/v1.1/history", "/v1.1/favorites", "/v1.1/settings", "/v1.1/frequency"]) {
   assert.ok(hub.includes(`href="${href}"`), href);
 }

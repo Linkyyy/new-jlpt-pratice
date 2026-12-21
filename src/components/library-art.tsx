@@ -1,6 +1,8 @@
-type LibrarySymbol = "stats" | "calendar" | "filter" | "target" | "streak" | "paper" | "completed";
+type LibrarySymbol = "stats" | "calendar" | "filter" | "target" | "streak" | "paper" | "completed" | "list" | "cloud";
 
 const paths: Record<LibrarySymbol, string> = {
+  list: "M8 6h13M8 12h13M8 18h13M3 6h.8M3 12h.8M3 18h.8",
+  cloud: "M7 19H6A4.5 4.5 0 0 1 5.4 10a6.5 6.5 0 0 1 12.7-1A5 5 0 0 1 18 19h-1m-5 1V10m-4 4 4-4 4 4",
   stats: "M3 4v16h18M8 15v-4m5 4V5m5 10V8",
   calendar: "M7 3v4m10-4v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 14h2m3 0h1m3 0h1M7 17h1m3 0h1",
   filter: "M3 6h5m4 0h9M3 17h10m4 0h4M12 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM17 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
@@ -16,16 +18,19 @@ export function LibraryIcon({ symbol }: { symbol: LibrarySymbol }) {
   </svg>;
 }
 
-/** A small reading illustration for the first visit or an empty selection. */
+/** Blue flashcards, also legible when no system Japanese fonts are installed. */
 export function LibraryArt() {
-  return <svg aria-hidden="true" className="jl-library-art" width="184" height="122" viewBox="0 0 184 122" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="93" cy="61" r="56" fill="var(--jl-tint)" stroke="none" />
-    <circle cx="94" cy="41" r="21" fill="var(--jl-accent)" stroke="none" />
-    <path d="M24 103h136m-145 0h2m151 0h3M25 41h10m-5-5v10M135 13v9m-4-4h8" />
-    <path d="m145 28 4 10 9 4-9 4-4 10-4-10-9-4 9-4Z" fill="var(--jl-warm)" />
-    <path d="M92 60Q64 44 38 57v43q27-9 54 3 27-12 54-3V57q-26-13-54 3Z" fill="currentColor" />
-    <path d="M92 56Q70 39 46 47v45q24-6 46 10 22-16 46-10V47q-24-8-46 9Zm0 0v46" fill="var(--jl-card)" />
-    <path d="M56 59q14-2 26 5m-26 7q14-2 26 5m-26 6q8-1 13 0m33-18 8-4m-8 16q12-7 26-5m-26 16q12-7 21-6" />
-    <path d="M115 46q6-2 12-1v21l-6-4-6 6Z" fill="var(--jl-warm)" />
+  return <svg aria-hidden="true" className="jl-library-art" width="184" height="122" viewBox="0 0 184 122" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+    <ellipse cx="93" cy="102" rx="67" ry="7" fill="var(--jl-tint)" stroke="none" />
+    <rect x="38" y="27" width="88" height="70" rx="11" transform="rotate(-13 82 62)" fill="currentColor" />
+    <g transform="rotate(7 98 60)">
+      <rect x="50" y="24" width="96" height="75" rx="12" fill="var(--jl-card)" />
+      <path d="M51 42h94M64 34h3m5 0h3" />
+      <path d="M85 56q12 0 26-4m-16-4q-6 20 1 36m12-28q-9 29-23 29c-8 0-3-20 16-22 21-2 21 20 4 23" strokeWidth="3.4" />
+    </g>
+    <circle cx="138" cy="82" r="17" fill="var(--jl-brand)" stroke="var(--jl-card)" strokeWidth="3" />
+    <path d="m131 82 5 5 9-10" stroke="var(--jl-on-brand)" strokeWidth="3" />
+    <path d="m146 7 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="var(--jl-brand)" stroke="none" />
+    <path d="M31 19v12m-6-6h12M21 70v7m-3.5-3.5h7M164 51v7m-3.5-3.5h7" />
   </svg>;
 }

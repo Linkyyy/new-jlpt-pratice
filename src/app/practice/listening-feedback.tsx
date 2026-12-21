@@ -9,9 +9,10 @@ import type { articleGroup } from "./article-questions";
 interface ListeningFeedbackProps {
   group: ReturnType<typeof articleGroup>;
   answers: StudyAttempt["answers"];
+  inline?: boolean;
 }
 
-export default function ListeningFeedback({ group, answers }: ListeningFeedbackProps) {
+export default function ListeningFeedback({ group, answers, inline = false }: ListeningFeedbackProps) {
   const { t } = useI18n();
   // The parent keys this component by question. Never announce restored or revisited submissions.
   const [pending] = useState(() => group.filter(({ item }) => !answers[item.id]?.submitted));
@@ -19,13 +20,16 @@ export default function ListeningFeedback({ group, answers }: ListeningFeedbackP
   const visible = !dismissed && pending.length > 0 && pending.every(({ item }) => answers[item.id]?.submitted);
 
   useEffect(() => {
-    if (!visible) return;
+    // Inline feedback stays above the transcript until dismissed. It should
+    // not shift the text while someone is reading in sync with the audio.
+    if (!visible || inline) return;
     const timer = window.setTimeout(() => setDismissed(true), 5000);
     return () => window.clearTimeout(timer);
-  }, [visible]);
+  }, [visible, inline]);
 
   return (
-    <div className={visible ? "listening-feedback pointer-events-none fixed inset-x-3 bottom-[var(--answer-card-height,0px)] mb-14 lg:mb-4 z-20 mx-auto flex w-fit max-w-[min(22rem,calc(100%-1.5rem))] items-center gap-2 rounded-2xl border border-slate-200 bg-white py-2 pr-1 pl-3 text-sm text-slate-900 shadow-lg" : "sr-only"}>
+    <div tabIndex={inline && visible ? -1 : undefined} data-pen-control={inline || undefined}
+      className={visible ? inline ? "jl-listening-result" : "listening-feedback pointer-events-none fixed inset-x-3 bottom-[var(--answer-card-height,0px)] mb-14 lg:mb-4 z-20 mx-auto flex w-fit max-w-[min(22rem,calc(100%-1.5rem))] items-center gap-2 rounded-2xl border border-slate-200 bg-white py-2 pr-1 pl-3 text-sm text-slate-900 shadow-lg" : "sr-only"}>
       <div role="status" aria-live="polite" aria-atomic="true" className="min-w-0 space-y-2">
         {visible && pending.map(({ item, index }) => {
           const correct = answers[item.id]?.selectedOptionId === item.correctOptionId;

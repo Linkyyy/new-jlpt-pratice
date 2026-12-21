@@ -2,7 +2,7 @@
 
 import { useI18n } from "@/lib/i18n";
 
-import type { RefObject } from "react";
+import type { ReactNode, RefObject } from "react";
 import { optionLabel, type OptionId, type PracticeQuestion } from "@/data/practice-question";
 import QuestionExplanation from "@/components/question-explanation";
 import IntensiveListening from "@/components/intensive-listening";
@@ -17,9 +17,10 @@ interface QuestionAnswerProps {
   feedbackRef?: RefObject<HTMLHeadingElement | null>;
   showTranslation?: boolean;
   announceFeedback?: boolean;
+  listeningResult?: ReactNode;
 }
 
-export default function QuestionAnswer({ question, selectedOptionId, locked, revealAnswer, onSelect, feedbackRef, showTranslation = true, announceFeedback = true }: QuestionAnswerProps) {
+export default function QuestionAnswer({ question, selectedOptionId, locked, revealAnswer, onSelect, feedbackRef, showTranslation = true, announceFeedback = true, listeningResult }: QuestionAnswerProps) {
   const { t } = useI18n();
   const referenceAnswer = question.correctOptionId ?? question.reviewOptionId;
   const isCorrect = selectedOptionId === question.correctOptionId;
@@ -52,6 +53,7 @@ export default function QuestionAnswer({ question, selectedOptionId, locked, rev
         </div>
       </fieldset>
       {announceFeedback && <p aria-live="polite" aria-atomic="true" className="sr-only">{t(revealAnswer ? `${feedback}，答案已锁定。` : "")}</p>}
+      {listeningResult}
       {revealAnswer && question.category === "听力" && <IntensiveListening />}
       {revealAnswer && (
         <section aria-labelledby="result-title" className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5">

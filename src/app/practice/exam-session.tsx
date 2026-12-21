@@ -7,7 +7,7 @@ import SessionTopline, { QuestionHeading } from "./session-topline";
 import type { QuestionStatus } from "./question-overview";
 import SessionAnswerCard from "./session-answer-card";
 import PenProvider from "@/components/pen-provider";
-import { useStudyRouter } from "@/components/v11-link";
+import { useStudyRouter, useV11 } from "@/components/v11-link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import type { OptionId, PracticeQuestion } from "@/data/practice-question";
 import type { PracticePaper } from "@/data/practice-papers";
@@ -40,6 +40,7 @@ const secondaryButton = "min-h-12 rounded-xl border border-slate-300 bg-white px
 export default function ExamSession({ paper, attempt, initialSaveError, initialQuestionIndex = 0, initialReview = false, onRestart }: { paper: PracticePaper; attempt: StudyAttempt; initialSaveError: string | null; initialQuestionIndex?: number; initialReview?: boolean; onRestart: () => void }) {
   const { t } = useI18n();
   const router = useStudyRouter();
+  const modern = useV11();
   const listeningStart = paper.questions.findIndex(question => question.category === "听力");
   const [status, setStatus] = useState(attempt.status);
   const [examStage, setExamStage] = useState<ExamStage | undefined>(() => {
@@ -231,6 +232,15 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
 
   const swipe = useQuestionSwipe((direction) => goToQuestion(questionIndex + direction), swipeEnabled);
 
+  // On phones the actions share the answer sheet row, outside both scrolling panes.
+  const docked = modern && mobile;
+  const actions = (
+    <div className="answer-actions mt-5">
+      {buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex - 1)} disabled={questionIndex === firstIndex} className={`${secondaryButton} jl-previous`}>{t("← 上一题")}</button>}
+      {!lastQuestion ? buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex + 1)} className={`${primaryButton} flex-1`}>{t("下一题 →")}</button> : finished ? <button type="button" onClick={() => setShowResults(true)} className={`${primaryButton} flex-1`}>{t("返回结算")}</button> : <button type="button" onClick={() => requestConfirmation(submitAction)} className={`${primaryButton} flex-1`}>{t(submitLabel)}</button>}
+    </div>
+  );
+
   return (
     <main className="session-page min-h-screen bg-slate-50 px-4 py-4 font-sans text-slate-900 sm:px-8 sm:py-6">
       <div className="session-layout" style={{ "--practice-font-size": `${fontSize}px` } as CSSProperties}>
@@ -247,7 +257,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
         {finished && !showResults && <ReviewToolbar onReturn={() => setShowResults(true)} />}
         {phase === "running" && <div className="session-timer sticky top-0 z-10 mb-5 flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-sm backdrop-blur">
           <p className={`text-sm font-semibold ${timed && timer.remainingSeconds <= 60 ? "text-rose-700" : "text-slate-700"}`}>
-            {examStage && `${t(examStage === "written" ? "笔试" : "听力")} · `}{t(timed ? "剩余时间" : "不限时")}
+            {examStage && `${t(examStage === "written" ? "笔试" : "听力")} · `}<span>{t(timed ? "剩余时间" : "不限时")}</span>
             {timed && <span role="timer" aria-live="off" data-remaining-seconds={timer.remainingSeconds} className="ml-1 font-mono text-lg tabular-nums">{formatDuration(timer.remainingSeconds)}</span>}
           </p>
           <button type="button" onClick={() => requestConfirmation(submitAction)} className={primaryButton}>{t(submitLabel)}</button>
@@ -305,10 +315,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
                   <QuestionAnswer question={question} selectedOptionId={selectedOptionId} locked={finished} revealAnswer={finished} onSelect={selectOption} showTranslation={!article} />
                 </div>
               </QuestionBody>
-              <div className="answer-actions mt-5">
-                {buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex - 1)} disabled={questionIndex === firstIndex} className={secondaryButton}>{t("← 上一题")}</button>}
-                {!lastQuestion ? buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex + 1)} className={`${primaryButton} flex-1`}>{t("下一题 →")}</button> : finished ? <button type="button" onClick={() => setShowResults(true)} className={`${primaryButton} flex-1`}>{t("返回结算")}</button> : <button type="button" onClick={() => requestConfirmation(submitAction)} className={`${primaryButton} flex-1`}>{t(submitLabel)}</button>}
-              </div>
+              {!docked && actions}
             </section>
         </ReadingWorkspace>
             <div className="mt-5 hidden lg:flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -317,6 +324,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
             </div>
             </div>
         )}
+        {docked && !showResults && (phase === "running" || finished) && actions}
         <footer className="session-progress" aria-label={t("考试进度")}>
           {(phase === "running" || finished) && <>
             <div className="flex justify-between gap-3 text-sm text-slate-600">
