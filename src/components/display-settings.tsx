@@ -14,7 +14,7 @@ import SettingSwitch from "./setting-switch";
 export function DisplaySync() {
   const { theme, locale } = useDisplayPreferences();
   const { t } = useI18n();
-  const path = usePathname().replace(/^\/v1\.1(?=\/|$)/, "") || "/";
+  const path = usePathname().replace(/^\/old(?=\/|$)/, "") || "/";
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     function apply() {

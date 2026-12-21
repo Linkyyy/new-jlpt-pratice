@@ -11,7 +11,7 @@ import { useStudyHistory } from "@/lib/study-store";
 import { AttemptCard, StudyStats } from "@/components/study-dashboard";
 import { StudyReportPreview } from "@/components/study-report";
 import { useStudyClock } from "@/lib/use-study-clock";
-import HistorySkeleton from "../v1.1/history/history-skeleton";
+import HistorySkeleton from "../(study)/history/history-skeleton";
 import { StudyAnswerSheetDisclosure } from "./study-answer-sheet";
 
 const twoColumnViewport = "(min-width: 48rem)";

@@ -68,7 +68,7 @@ async function SelectedExercise({ searchParams, prefix }: PageProps<"/practice">
   return <StudySession key={`${paper.id}-${mode}-${examTiming}-${attemptId ?? ""}-${params.fresh ?? ""}-${questionId ?? ""}`} paper={paper} mode={mode} examTiming={examTiming} initialQuestionIndex={initialQuestionIndex} requestedQuestion={questionId !== undefined} />;
 }
 
-export default function PracticePage({ prefix = "", ...props }: PageProps<"/practice"> & { prefix?: "" | "/v1.1" }) {
+export default function PracticePage({ prefix = "", ...props }: PageProps<"/practice"> & { prefix?: "" | "/old" }) {
   return (
     <Suspense fallback={<SessionLoading label="正在准备练习卷……" />}>
       <SelectedExercise {...props} prefix={prefix} />

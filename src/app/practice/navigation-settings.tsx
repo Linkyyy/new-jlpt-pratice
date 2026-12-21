@@ -2,7 +2,7 @@
 
 import { useI18n } from "@/lib/i18n";
 import { useV11 } from "@/components/v11-link";
-import { Icon } from "../v1.1/icons";
+import { Icon } from "../(study)/icons";
 import SettingSwitch from "@/components/setting-switch";
 
 interface NavigationSettingsProps {

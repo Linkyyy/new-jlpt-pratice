@@ -1,13 +1,13 @@
 "use client";
 
-import { useV11 } from "./v11-link";
+import { studyPath, useV11 } from "./v11-link";
 import ExternalLinkIcon from "@/components/external-link-icon";
 
 import { importedBankSummary } from "@/data/bank-catalog";
 import { useI18n } from "@/lib/i18n";
 
 const toolLinks = [
-  { label: "题库词频统计", href: "https://new-jlpt-pratice.applicat.cloud/frequency" },
+  { label: "题库词频统计", href: "/frequency" },
   { label: "Wohi词典", href: "https://wohi.applicat.cloud/" },
   { label: "PasteBoard Plus", href: "https://pasteboard-plus.applicat.cloud/" },
   { label: "手书", href: "https://tekaku-website.applicat.cloud/" },
@@ -47,7 +47,7 @@ export function ToolLinks({ inline = false }: { inline?: boolean }) {
   const { t } = useI18n();
   return <ul className={inline ? "flex flex-wrap items-center gap-x-3 gap-y-2" : "divide-y divide-slate-200"}>
     {toolLinks.map(({ label, href }) => (
-      <li key={href}><a href={modern && label === "题库词频统计" ? "/v1.1/frequency" : href} target="_blank" rel="noopener noreferrer" className={inline
+      <li key={href}><a href={studyPath(href, modern)} target="_blank" rel="noopener noreferrer" className={inline
         ? "inline-flex min-h-9 items-center gap-1 font-semibold text-indigo-600 hover:underline"
         : "flex min-h-12 items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-indigo-600 hover:bg-indigo-50"}>
         {t(label)} <ExternalLinkIcon />

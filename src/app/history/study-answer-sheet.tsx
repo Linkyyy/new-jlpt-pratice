@@ -8,7 +8,7 @@ import { isCatalogQuestion, isRecord } from "@/data/question-validation";
 import { isRandomPeriod } from "@/data/random-practice";
 import { useI18n } from "@/lib/i18n";
 import { studyAttemptUrl, type StudyAttempt } from "@/lib/study-store";
-import { HistorySheetSkeleton } from "../v1.1/history/history-skeleton";
+import { HistorySheetSkeleton } from "../(study)/history/history-skeleton";
 import { QuestionOverviewGrid, submittedQuestionStatus } from "../practice/question-overview";
 import { questionOverviewFormat, type QuestionOverviewFormat } from "../practice/question-overview-format";
 

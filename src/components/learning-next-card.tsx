@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./v11-link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useI18n } from "@/lib/i18n";
 import { useStudyClock } from "@/lib/use-study-clock";

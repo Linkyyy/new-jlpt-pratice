@@ -4,7 +4,7 @@ import Link, { useV11 } from "@/components/v11-link";
 import { LibraryArt, LibraryIcon } from "@/components/library-art";
 import { plainQuestionText } from "@/data/grammar-answers";
 import LoadingSkeleton from "@/components/loading-skeleton";
-import FavoritesSkeleton, { FavoritesBrowserSkeleton, PendingCollectionPractice } from "@/app/v1.1/favorites/favorites-skeleton";
+import FavoritesSkeleton, { FavoritesBrowserSkeleton, PendingCollectionPractice } from "@/app/(study)/favorites/favorites-skeleton";
 import CountedTab from "@/components/counted-tab";
 import { useI18n } from "@/lib/i18n";
 

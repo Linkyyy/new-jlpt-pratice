@@ -2,7 +2,7 @@
 
 import { useI18n } from "@/lib/i18n";
 
-import { Icon } from "../v1.1/icons";
+import { Icon } from "../(study)/icons";
 import { useV11 } from "@/components/v11-link";
 import { useMemo } from "react";
 import { questionTrails, useStudyHistory } from "@/lib/study-store";

@@ -10,7 +10,6 @@ import JapaneseDictionary from "@/components/japanese-dictionary";
 import { DisplaySync } from "@/components/display-settings";
 import {startupBootScript} from "@/lib/startup-check";
 import StartupStatus from "@/components/startup-status";
-import MobilePrimaryNav from "@/components/mobile-primary-nav";
 import CloudAccountProvider from "@/components/cloud-account";
 
 export const metadata: Metadata = {
@@ -30,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Script src="/vendor/popover-polyfill-0.7.3.min.js" strategy="beforeInteractive" />
         <StartupStatus />
         <CloudAccountProvider>
-          <Suspense fallback={null}><DisplaySync /><MobilePrimaryNav /></Suspense>
+          <Suspense fallback={null}><DisplaySync /></Suspense>
           <PopupPositioning />
           <JapaneseDictionary>{children}</JapaneseDictionary>
         </CloudAccountProvider>

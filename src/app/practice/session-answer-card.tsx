@@ -9,7 +9,7 @@ import type { PracticeMode } from "@/data/practice-modes";
 import type { PracticePaper } from "@/data/practice-papers";
 import type { PracticeQuestion } from "@/data/practice-question";
 import { useI18n } from "@/lib/i18n";
-import { Icon } from "../v1.1/icons";
+import { Icon } from "../(study)/icons";
 import { useV11 } from "@/components/v11-link";
 import { translatePeriod } from "@/lib/i18n/translate";
 import { setUserPreferences, useUserPreferences } from "@/lib/user-preferences";

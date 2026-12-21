@@ -298,7 +298,7 @@ test("random snapshots retain their seed and restore through the unchanged backu
   assert.equal(restore.restorePracticePaper({ ...same, questions: [...same.questions].reverse() }, attempt, "practice"), null);
 });
 
-const { resolveSelection, freshPaper, matchesPaper } = load(path.join(root, "src/app/v1.1/selection.ts"));
+const { resolveSelection, freshPaper, matchesPaper } = load(path.join(root, "src/app/(study)/selection.ts"));
 const drill = { level: "N2", source: "imported", year: "random", type: "grammar", mode: "practice" };
 
 test("one-tap study drills are available at every level and never assemble a random full paper", () => {

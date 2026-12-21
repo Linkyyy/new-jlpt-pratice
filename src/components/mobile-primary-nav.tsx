@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./v11-link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef } from "react";
 import { useI18n } from "@/lib/i18n";
@@ -15,7 +15,7 @@ const tabs = [
 ] as const;
 
 export default function MobilePrimaryNav() {
-  const path = usePathname();
+  const path = usePathname().replace(/^\/old(?=\/|$)/, "") || "/";
   const { t } = useI18n();
   const menuId = useId();
   const menu = useRef<HTMLElement>(null);

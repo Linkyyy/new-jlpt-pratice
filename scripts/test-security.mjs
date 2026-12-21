@@ -22,8 +22,19 @@ function environment(env = {}, overrides = {}) {
 }
 const req = (path = '/api/frequency', init = {}) => new Request(`https://jlpt.example${path}`, init);
 
-test('statistics API rejects direct and cross-site access but accepts a valid remembered visit', () => {
-  const e = environment({ACCESS_TOKEN_SECRET: 's'.repeat(64)}), gate = e.load('frequency-access.server');
+test('frequency queries, exports and feedback require no passphrase and still reject cross-site calls', () => {
+  const gate = environment().load('frequency-access.server');
+  for (const path of ['/api/frequency', '/api/frequency/export?format=pdf', '/api/frequency/feedback', '/api/frequency/feedback/status']) {
+    assert.equal(gate.checkFrequencyAccess(req(path)), null, path);
+    assert.equal(gate.checkFrequencyAccess(req(path, {headers: {cookie: 'jlpt_activation=expired'}})), null, path);
+    assert.equal(gate.checkFrequencyAccess(req(path, {headers: {origin: 'https://evil.example'}})).status, 403);
+    assert.equal(gate.checkFrequencyAccess(req(path, {headers: {'sec-fetch-site': 'cross-site'}})).status, 403);
+  }
+});
+
+test('the optional frequency gate checks the activation cookie when explicitly enabled', () => {
+  const e = environment({ACCESS_TOKEN_SECRET: 's'.repeat(64)}, {'access-config.server': {PASSPHRASE_REQUIRED: true}});
+  const gate = e.load('frequency-access.server');
   assert.equal(gate.checkFrequencyAccess(req()).status, 401);
   assert.equal(gate.checkFrequencyAccess(req('/api/frequency/export?format=pdf')).status, 401);
   const token = e.load('browser-access.server').browserAccessToken();

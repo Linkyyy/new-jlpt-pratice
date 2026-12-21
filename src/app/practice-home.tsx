@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import Link, { useStudyRouter } from "@/components/v11-link";
 import PracticeStartButton from "@/components/practice-start-button";
 import LoadingSkeleton from "@/components/loading-skeleton";
 import { BankHelp, ToolLinks } from "@/components/home-resources";
@@ -11,7 +11,6 @@ import { CloudAccountButton } from "@/components/cloud-account";
 import { useI18n } from "@/lib/i18n";
 
 import { useMemo, useTransition, type FormEvent, type MouseEvent } from "react";
-import Link from "next/link";
 import { AttemptCard, studyCard } from "@/components/study-dashboard";
 import { questionTrails, studyScore, useStudyHistory } from "@/lib/study-store";
 import { questionTypes } from "@/data/practice-papers";
@@ -23,7 +22,7 @@ import { setUserPreferences, useUserPreferences } from "@/lib/user-preferences";
 const selectClassName = "mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-slate-900 focus:border-indigo-500 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500";
 export default function PracticeHome() {
   const { t } = useI18n();
-  const router = useRouter();
+  const router = useStudyRouter();
   const [starting, startNavigation] = useTransition();
   const preferences = useUserPreferences();
   const { level, year, type, mode, showStudySuggestions = true, showRecentAttempts = true } = preferences.data.home;
@@ -105,7 +104,7 @@ export default function PracticeHome() {
         <div className={`grid items-start gap-5${showRecentAttempts ? " lg:grid-cols-[1.05fr_1fr]" : ""}`}>
         <section aria-labelledby="selection-title" className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
           <h2 id="selection-title" className="text-xl font-bold">{t("选择练习")}</h2>
-          <form action="/practice" method="get" onSubmit={beginPractice} className="mt-4">
+          <form action="/old/practice" method="get" onSubmit={beginPractice} className="mt-4">
             <input type="hidden" name={resumable ? "attempt" : "fresh"} value={resumable?.id ?? "1"} />
             <label className="mb-4 block text-sm font-semibold">{t("题库来源")}<select name="source" value={source} onChange={(event) => { const next = bankSources.find((item) => item.value === event.target.value); if (next) setUserPreferences("home", { source: next.value }); }} className={selectClassName}>
                 {bankSources.map((item) => <option key={item.value} value={item.value} disabled={item.value === "imported" && importedBankSummary.available === 0}>{t(item.label)}</option>)}
@@ -157,7 +156,7 @@ export default function PracticeHome() {
             {examDuration !== undefined && <p className="mt-3 text-xs leading-6 text-slate-500">{t("训练时长：{0} 分钟", { 0: examDuration / 60 })}</p>}
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <PracticeStartButton pending={starting} disabled={!ready || !preferences.ready || questionCount === 0} label={resumable ? "继续上次" : mode === "exam" ? "进入考试准备" : "开始练习"} />
-              {resumable && <Link href={newUrl} onClick={restartRandom} prefetch={random ? false : undefined} className="inline-flex min-h-12 items-center rounded-xl px-3 text-sm font-semibold text-slate-500 hover:bg-slate-50 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">{t("重新开始")}</Link>}
+              {resumable && <Link href={newUrl} onClick={restartRandom} className="inline-flex min-h-12 items-center rounded-xl px-3 text-sm font-semibold text-slate-500 hover:bg-slate-50 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">{t("重新开始")}</Link>}
             </div>
           </form>
           <section aria-label={t("本卷历史足迹")} aria-live="polite" aria-atomic="true" className="mt-5 rounded-xl bg-slate-50 p-4">

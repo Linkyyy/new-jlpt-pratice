@@ -1,2 +1,2 @@
-// First-visit frequency-statistics entry gate, independent from cloud-account authentication.
-export const PASSPHRASE_REQUIRED = true;
+// Frequency statistics are public. Cloud accounts and moderation use separate authentication.
+export const PASSPHRASE_REQUIRED = false;
