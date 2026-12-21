@@ -333,7 +333,7 @@ html[data-theme="dark"] .jl-theme > span + span {
 }
 .jl-config > section,
 .jl-config > aside > *,
-.jl11-settings main:not(.jl-preferences) .space-y-4 {
+.jl11-settings main:not(.jl-preferences) > div > .space-y-4 {
   background: var(--jl-card);
   border: 1px solid var(--jl-line);
   border-radius: 20px;

@@ -1,6 +1,7 @@
 "use client";
 
 import { studyPath, useV11 } from "./v11-link";
+import { Icon } from "@/app/(study)/icons";
 import ExternalLinkIcon from "@/components/external-link-icon";
 
 import { importedBankSummary } from "@/data/bank-catalog";
@@ -18,6 +19,7 @@ const toolLinks = [
 ];
 
 export function BankHelp({ compact = false }: { compact?: boolean }) {
+  const modern = useV11();
   const { t } = useI18n();
   const heading = "font-semibold text-slate-900";
   return <div className={compact ? "space-y-2 text-xs leading-6" : "space-y-4 text-sm leading-7 text-slate-600"}>
@@ -41,6 +43,13 @@ export function BankHelp({ compact = false }: { compact?: boolean }) {
       <h3 className={heading}>{t("联系方式")}</h3>
       <p>{t("有问题请联系")} <a href="mailto:link68892@gmail.com" className="break-all font-semibold text-indigo-600 hover:underline">link68892@gmail.com</a></p>
     </section>
+    {modern && <section className="jl-help-notice rounded-xl bg-indigo-50 px-4 py-3 text-slate-600">
+      <h3 className={`${heading} flex items-center gap-2`}>
+        <span className="text-indigo-800"><Icon name="shield" size={18} /></span>
+        {t("免责声明")}
+      </h3>
+      <p className="text-balance wrap-anywhere [&:lang(zh)]:break-keep">{t("网站所有功能永久开源免费，禁止拿来出售盈利。")}</p>
+    </section>}
   </div>;
 }
 

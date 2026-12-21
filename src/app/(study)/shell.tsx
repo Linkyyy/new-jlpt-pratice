@@ -9,8 +9,8 @@ import { useI18n } from "@/lib/i18n";
 import { setDisplayPreferences, useDisplayPreferences } from "@/lib/display-preferences";
 import { Icon } from "./icons";
 
-const tabs = [
-  ["/", "练习", "home"],
+const tabs = (home: string) => [
+  [home, "练习", "home"],
   ["/favorites", "收藏复习", "bookmark"],
   ["/history", "学习数据", "chart"],
   ["/settings", "设置", "gear"],
@@ -23,6 +23,7 @@ function PendingTab() {
 function Navigation({ route }: { route: string }) {
   const { t } = useI18n();
   const { theme } = useDisplayPreferences();
+  const home = route === "/v1" ? route : "/";
   const [previous, setPrevious] = useState(theme);
   function switchMode() {
     if (document.documentElement.dataset.theme === "dark") {
@@ -35,14 +36,14 @@ function Navigation({ route }: { route: string }) {
   return (
     <header className="jl-top">
       <div className="jl-wrap jl-bar">
-        <Link href="/" className="jl-logo" aria-label="JLPT Practice">
+        <Link href={home} className="jl-logo" aria-label="JLPT Practice">
           <Image src="/v1.1/flight.svg" width={42} height={42} alt="" unoptimized />
           <span>
             JLPT <b>Practice</b>
           </span>
         </Link>
         <nav aria-label={t("主导航")}>
-          {tabs.map(([href, label, icon]) => (
+          {tabs(home).map(([href, label, icon]) => (
             <Link
               key={href}
               href={href}
@@ -83,7 +84,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   const session = route === "/practice" || route === "/favorites/practice";
   const area = session
     ? "session"
-    : route === "/"
+    : route === "/" || route === "/v1"
       ? "home"
       : route.startsWith("/settings")
         ? "settings"
@@ -92,7 +93,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           : "library";
   return (
     <V11Context value={true}>
-      <div className={`jl11 jl11-${area}`}>
+      <div className={`jl11 jl11-${area}`} data-home={route === "/v1" ? "v1" : undefined}>
         {!session && <Navigation route={route} />}
         {children}
       </div>

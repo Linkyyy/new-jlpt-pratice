@@ -1,7 +1,6 @@
 import { useId } from "react";
-import type { QuestionType } from "@/data/practice-papers";
+import type { StudyScene } from "./practice-hub";
 
-type Scene = Exclude<QuestionType, "all"> | "paper" | "exam";
 const tones = {
   vocabulary: ["#70bcff", "#3168fb", "#1441c6"],
   grammar: ["#bcacff", "#8764f3", "#6234d6"],
@@ -11,7 +10,7 @@ const tones = {
   exam: ["#adabff", "#786bfa", "#4736c8"],
 };
 
-export default function StudyArt({ name }: { name: Scene }) {
+export default function StudyArt({ name }: { name: StudyScene }) {
   const id = useId();
   const [light, medium, dark] = tones[name];
   const paint = "url(#" + id + ")";

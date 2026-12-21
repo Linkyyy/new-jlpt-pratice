@@ -21,21 +21,31 @@ async function redirect(path, target, status = 308) {
 }
 
 const hub = await page("/");
-assert.match(hub, /class="jl11 jl11-home"/);
-assert.match(hub, /class="jl-papers"/);
-assert.ok(hub.includes("网站所有功能永久开源免费，禁止拿来出售盈利。"), "Missing free-use notice");
-assert.ok(hub.includes('href="https://wohi.applicat.cloud/"'), "Missing Wohi dictionary link");
-assert.match(hub, /src="\/v1\.1\/flight\.svg"/);
-assert.match(await page("/v1.1/flight.svg"), /<svg/);
-for (const kind of ["vocabulary", "grammar", "reading", "listening"]) {
-  assert.ok(hub.includes(`data-kind="${kind}"`), "Missing drill: " + kind);
+const variant = await page("/v1");
+const notice = "网站所有功能永久开源免费，禁止拿来出售盈利。";
+assert.doesNotMatch(hub, /data-home="v1"|class="jl-illustration"/);
+assert.match(variant, /data-home="v1"/);
+assert.equal(variant.match(/class="jl-illustration"/g)?.length, 6);
+assert.match(variant, /<a [^>]*aria-current="page"[^>]*href="\/v1"/);
+for (const home of [hub, variant]) {
+  assert.match(home, /class="jl11 jl11-home"/);
+  assert.match(home, /class="jl-papers"/);
+  assert.ok(!home.includes(notice), "The free-use notice belongs in Help");
+  assert.ok(home.includes('href="https://wohi.applicat.cloud/"'), "Missing Wohi dictionary link");
+  assert.match(home, /src="\/v1\.1\/flight\.svg"/);
+  for (const kind of ["vocabulary", "grammar", "reading", "listening"]) {
+    assert.ok(home.includes(`data-kind="${kind}"`), "Missing drill: " + kind);
+  }
+  assert.ok(home.includes('href="/old"'));
 }
-assert.ok(hub.includes('href="/old"'));
+assert.match(await page("/v1.1/flight.svg"), /<svg/);
 const settings = await page("/settings");
 assert.ok(settings.includes('href="/old"'));
 assert.equal(settings.match(/<button[^>]+aria-controls="jl-resource-panel"/g)?.length, 2);
 assert.match(settings, /<dialog[^>]+id="jl-resource-panel"/);
-assert.match(await page("/settings/help"), /href="mailto:/);
+const help = await page("/settings/help");
+assert.match(help, /href="mailto:/);
+assert.ok(help.indexOf(notice) > help.indexOf("mailto:"), "Missing free-use notice after contact info");
 assert.match(await page("/settings/tools"), /href="\/frequency"/);
 
 const classic = await page("/old");
