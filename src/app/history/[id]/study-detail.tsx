@@ -6,10 +6,12 @@ import { useI18n } from "@/lib/i18n";
 import ScoreReport from "@/components/score-report";
 import { ResultReview, ResultScore, useResultView } from "../../(study)/result-report";
 import { Icon } from "../../(study)/icons";
+import { StudyDetailSkeleton } from "../../(study)/history/history-skeleton";
 import Link, { useV11 } from "@/components/v11-link";
-import { studyAttemptUrl, studyModeLabel, studyScore, useStudyHistory } from "@/lib/study-store";
+import { studyAttemptUrl, studyModeLabel, studyProgress, studyScore, useStudyHistory } from "@/lib/study-store";
 import { attemptTitle, studyDate } from "@/components/study-dashboard";
 import StudyAnswerSheet from "../study-answer-sheet";
+import ProgressCard from "./progress-card";
 
 export default function StudyDetail({ id }: { id: string }) {
   const modern = useV11();
@@ -17,26 +19,31 @@ export default function StudyDetail({ id }: { id: string }) {
   const { t, locale } = useI18n();
   const { data, ready, error } = useStudyHistory();
   const attempt = data.attempts.find(a => a.id === id);
-  if (!ready) return <LoadingSkeleton label="正在读取作答记录……" fullPage />;
+  if (!ready) return modern ? <StudyDetailSkeleton /> : <LoadingSkeleton label="正在读取作答记录……" fullPage />;
   if (!attempt) return <main className="p-8"><p role="alert">{t(error ?? "当前浏览器没有这份记录。")}</p><Link href="/history" className="mt-5 inline-block text-indigo-600">{t("返回学习记录")}</Link></main>;
   const score = studyScore(attempt), completed = attempt.status === "completed";
-  if (modern && completed) {
+  if (modern) {
+    const progress = completed ? undefined : studyProgress(attempt);
+    const action = completed ? "查看题目与解析" : attempt.status === "ready" ? "准备开始考试" : "继续作答";
     const exam = attempt.mode === "exam";
     const title = attemptTitle(exam && attempt.type === "all" ? { ...attempt, typeLabel: "整卷考试" } : attempt, t);
-    return <main className="jl-results">
+    return <main className="jl-results" aria-labelledby="results-title">
       <header className="jl-results-top">
         <Link href="/history"><Icon name="arrow"/><span>{t("返回学习记录")}</span></Link>
-        <h1 id="results-title">{t("成绩报告")}</h1>
+        <h1 id="results-title">{t(completed ? "成绩报告" : "作答详情")}</h1>
         <time>{studyDate(attempt.completedAt ?? attempt.updatedAt, locale)}</time>
       </header>
       <div className="jl-results-layout">
-        <ResultScore result={score} title={title} exam={exam ? attempt : undefined}/>
-        <ResultReview view={view} result={score}>
-          {filter => <StudyAnswerSheet attempt={attempt} resultFilter={filter}/>}
-        </ResultReview>
+        {progress
+          ? <ProgressCard title={title} attempt={attempt} progress={progress} score={score}/>
+          : <ResultScore result={score} title={title} exam={exam ? attempt : undefined}/>}
         <div className="jl-results-actions">
-          <Link className="jl-result-primary" href={studyAttemptUrl(attempt)}>{t("查看题目与解析")} <Icon name="arrow" size={18}/></Link>
+          <Link className="jl-result-primary" href={studyAttemptUrl(attempt)}>{t(action)} <Icon name="arrow" size={18}/></Link>
         </div>
+        <ResultReview view={view} result={score} progress={progress} headerAction={progress &&
+          <span className="jl-progress-badge">{t(studyModeLabel(attempt))} · {t(attempt.status === "ready" ? "待开始" : "未完成")}</span>}>
+          {filter => <StudyAnswerSheet key={attempt.id} attempt={attempt} resultFilter={filter}/>}
+        </ResultReview>
       </div>
     </main>;
   }

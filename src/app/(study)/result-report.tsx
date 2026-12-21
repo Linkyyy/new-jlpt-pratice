@@ -4,6 +4,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { formatDuration } from "@/data/practice-modes";
 import { useI18n } from "@/lib/i18n";
 import type { PracticeScoreResult } from "@/lib/practice-scoring";
+import type { StudyProgress } from "@/lib/study-store";
 import type { ResultFilter } from "../practice/question-overview";
 import { Icon } from "./icons";
 
@@ -18,6 +19,15 @@ type ScoreProps = {
 function resultDuration(seconds: number) {
   if (seconds < 3600) return formatDuration(seconds);
   return Math.floor(seconds / 3600) + ":" + formatDuration(seconds % 3600);
+}
+
+export function ResultMetrics({ items }: { items: readonly (readonly [string, string, string | number])[] }) {
+  const { t } = useI18n();
+  return <dl className="jl-score-metrics" data-count={items.length}>
+    {items.map(([tone, label, value]) => <div key={tone} data-tone={tone}>
+      <dt>{t(label)}</dt><dd>{value}</dd>
+    </div>)}
+  </dl>;
 }
 
 export function ResultScore({ result, title, source, excluded, exam }: ScoreProps) {
@@ -44,11 +54,7 @@ export function ResultScore({ result, title, source, excluded, exam }: ScoreProp
           <strong>{result.score}</strong><span>/ {result.maxScore}</span>
         </p>}
     </div>
-    <dl className="jl-score-metrics">
-      {metrics.map(([tone, label, value]) => <div key={tone} data-tone={tone}>
-        <dt>{t(label)}</dt><dd>{value}</dd>
-      </div>)}
-    </dl>
+    <ResultMetrics items={metrics}/>
     {exam && <div className="jl-score-time" role="status">
       <span><Icon name="time" size={17}/>{t("作答用时：{0}", { 0: resultDuration(exam.elapsedSeconds) })}</span>
       {!exam.timedOut && <span>{t("答案已锁定")}</span>}
@@ -94,10 +100,11 @@ export function useResultView() {
   return {filter, setFilter, showAnalysis, setShowAnalysis};
 }
 
-export function ResultReview({ result, save, analysis, view, children }: {
+export function ResultReview({ result, progress, headerAction, analysis, view, children }: {
+  progress?: StudyProgress;
   view: ReturnType<typeof useResultView>;
   result: PracticeScoreResult;
-  save?: ReactNode;
+  headerAction?: ReactNode;
   analysis?: ReactNode;
   children: (filter: ResultFilter) => ReactNode;
 }) {
@@ -114,24 +121,34 @@ export function ResultReview({ result, save, analysis, view, children }: {
     if (section && section.getBoundingClientRect().top < 0) section.scrollIntoView({block: "start"});
   }
   const { total, correct, unanswered, pendingSubmitted } = result;
-  const counts = [
+  const title = t(progress ? "作答足迹" : "逐题回顾");
+  const counts = progress?.mode === "exam" ? [
+    ["all", "全部", total],
+    ["answered", "已作答", progress.done],
+    ["empty", "未答", progress.empty],
+  ] as const : [
     ["all", "全部", total],
     ["incorrect", "答错", total - correct - unanswered - pendingSubmitted],
-    ["empty", "未答", unanswered],
+    ["draft", "待提交", progress?.draft ?? 0],
+    ["empty", "未答", progress?.empty ?? unanswered],
     ["correct", "答对", correct],
     ["answered", "未计分", pendingSubmitted],
   ] as const;
 
-  return <section ref={panel} className="jl-result-review" data-long={(total > 50 && result.sections.length > 1) || undefined} aria-label={t("逐题回顾")}>
+  const blankPractice = progress?.mode === "practice" && progress.empty === total;
+  const sections = progress?.sections ?? result.sections;
+  return <section ref={panel} className="jl-result-review" data-long={(total > 50 && sections.length > 1) || undefined} aria-label={title}>
     <div className="jl-review-head">
       <header>
         {analysis ? <div className="jl-result-switch">
           <button type="button" aria-pressed={!showAnalysis} onClick={() => switchView(filter)}>{t("逐题回顾")}</button>
           <button type="button" aria-pressed={showAnalysis} onClick={() => switchView("analysis")}>{t("题型分析")}</button>
-        </div> : <h2>{t("逐题回顾")}</h2>}
-        {save}
+        </div> : <h2>{title}</h2>}
+        {headerAction}
       </header>
-      {!showAnalysis && <div className="jl-result-filters" role="group" aria-label={t("筛选")}>
+      {blankPractice ? <p className="jl-result-hint">
+        <Icon name="tools" size={16}/>{t("点击题号，即可从该题开始练习。")}
+      </p> : !showAnalysis && <div className="jl-result-filters" role="group" aria-label={t("筛选")}>
         {counts.map(([key, label, count]) => count > 0 && <button type="button" key={key}
           data-tone={key} aria-pressed={filter === key} onClick={() => switchView(key)}>
           {t(label)}<strong>{count}</strong>

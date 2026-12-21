@@ -1,4 +1,4 @@
-import LoadingSkeleton from "@/components/loading-skeleton";
+import { StudyDetailSkeleton } from "../history-skeleton";
 import type { Metadata } from "next";
 import StudyDetail from "@/app/history/[id]/study-detail";
 import { Suspense } from "react";
@@ -9,5 +9,5 @@ async function SelectedDetail({ params }: PageProps<"/history/[id]">) {
   return <StudyDetail id={id} />;
 }
 export default function HistoryDetailPage(props: PageProps<"/history/[id]">) {
-  return <Suspense fallback={<LoadingSkeleton label="正在读取作答记录……" fullPage />}><SelectedDetail {...props} /></Suspense>;
+  return <Suspense fallback={<StudyDetailSkeleton />}><SelectedDetail {...props} /></Suspense>;
 }

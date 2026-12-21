@@ -77,6 +77,25 @@ test("random practice URLs preserve the saved seed and restarting creates indepe
   assert.equal(s.read().attempts[1].year, nextYear);
 });
 
+test("history progress separates practice drafts and counts exam selections without grading", () => {
+  const { api } = store();
+  const questions = [...paper.questions, { id: "three", category: "阅读", correctOptionId: null }];
+  const answers = {
+    one: { selectedOptionId: "B", submitted: true },
+    two: { selectedOptionId: "A", submitted: false },
+  };
+  const progress = mode => JSON.parse(JSON.stringify(api.studyProgress({ mode, questions, answers })));
+  assert.deepEqual(progress("practice"), {
+    mode: "practice", total: 3, done: 1, draft: 1, empty: 1,
+    sections: [{ category: "词汇", done: 1, total: 2 }, { category: "阅读", done: 0, total: 1 }],
+  });
+  answers.one.submitted = false;
+  assert.deepEqual(progress("exam"), {
+    mode: "exam", total: 3, done: 2, draft: 0, empty: 1,
+    sections: [{ category: "词汇", done: 2, total: 2 }, { category: "阅读", done: 0, total: 1 }],
+  });
+});
+
 test("history answer-sheet links address a question within the saved attempt", () => {
   const { api } = store();
   const exam = api.createStudyAttempt(paper, "exam", "untimed").attempt;

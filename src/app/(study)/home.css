@@ -366,7 +366,6 @@ html[data-theme="monochrome"] .jl-logo img {
 .jl-numbers > div + div {
   border-left: 1px solid var(--jl-line);
 }
-.jl-tools,
 .jl-notices {
   padding-bottom: 12px;
 }
@@ -413,6 +412,27 @@ html[data-theme="monochrome"] .jl-logo img {
 .jl-tools a > svg,
 .jl-notices a > svg {
   color: var(--jl-sub);
+}
+.jl-use-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--jl-tint);
+  color: var(--subtle);
+  font-size: 13px;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+.jl-use-notice:lang(zh) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.jl-use-notice svg {
+  flex: none;
+  color: var(--jl-brand);
 }
 .jl-notices a {
   padding-block: 12px;
@@ -633,9 +653,6 @@ html[data-theme="monochrome"] .jl-logo img {
   }
   .jl-numbers {
     padding-top: 14px;
-  }
-  .jl-tools {
-    padding-block-end: 6px;
   }
   .jl-drills:lang(en) {
     grid-template-columns: repeat(2, minmax(0, 1fr));

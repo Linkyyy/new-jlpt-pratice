@@ -304,6 +304,10 @@ export default function PracticeHub() {
               <span />
               <Icon name="external" size={17} />
             </a>
+            <p className="jl-use-notice">
+              <Icon name="shield" size={19} />
+              {t("网站所有功能永久开源免费，禁止拿来出售盈利。")}
+            </p>
           </section>
           {showStudySuggestions && notices.length > 0 && (
             <section className="jl-card jl-notices">

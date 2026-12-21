@@ -64,6 +64,34 @@ export default function HistorySkeleton() {
   </div>;
 }
 
+export function StudyDetailSkeleton() {
+  const { t } = useI18n();
+  return <main className="jl-results motion-safe:animate-pulse" aria-busy="true" aria-label={t("正在读取作答记录……")}>
+    <div className="jl-results-top h-11" aria-hidden="true">
+      <Block className="h-4 w-1/2 max-w-28" /><Block className="h-5 w-20" /><Block className="h-3 w-16 justify-self-end" />
+    </div>
+    <div className="jl-results-layout" aria-hidden="true">
+      <div className="jl-score">
+        <Block className="min-h-40 flex-1 min-[900px]:min-h-48" />
+        <div className="jl-score-metrics">
+          {[0, 1, 2, 3].map(index => <div key={index}>
+            <Block className="h-3 w-9" /><Block className="mb-1 h-7 w-7" />
+          </div>)}
+        </div>
+      </div>
+      <div className="jl-results-actions"><Block className="h-12 w-full min-[900px]:h-[52px]" /></div>
+      <div className="jl-result-review">
+        <header><Block className="h-5 w-20" /><Block className="h-6 w-24" /></header>
+        <div className="jl-result-filters"><Block className="h-9 w-20" /><Block className="h-9 w-20" /></div>
+        <div className="jl-result-scroll">
+          <Block className="mb-3 h-5 w-1/4" />
+          <HistorySheetSkeleton count={20} grouped={false} />
+        </div>
+      </div>
+    </div>
+  </main>;
+}
+
 export function HistorySheetSkeleton({ count, grouped }: { count: number; grouped: boolean }) {
   const { t } = useI18n();
   const blockSize = 20;

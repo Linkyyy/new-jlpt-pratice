@@ -68,10 +68,11 @@ export default function StudyAnswerSheet({ attempt, resultFilter }: { attempt: S
   }, [attempt, useSavedOrder]);
 
   const complete = attempt.status === "completed";
+  const progressMode = resultFilter && !complete ? attempt.mode : undefined;
   const legend = complete && !resultFilter && <p className="mt-2 text-xs leading-6 text-slate-500">{t("绿色为答对，红色为答错，灰色为未作答。点击题号查看答案与解析。")}</p>;
   if (!format) return modern ? <>
     {legend}
-    <HistorySheetSkeleton count={attempt.questions.length} grouped={!!savedFormat(attempt).groups} />
+    <HistorySheetSkeleton count={attempt.questions.length} grouped={resultFilter ? false : !!savedFormat(attempt).groups} />
   </> : <LoadingSkeleton label="正在读取作答记录……" />;
   const { groups } = format;
   // Older random draws were saved before the practice view sorted the subtypes.
@@ -79,10 +80,13 @@ export default function StudyAnswerSheet({ attempt, resultFilter }: { attempt: S
     ? [...attempt.questions].sort((a, b) => (groups[a.id]?.order ?? 0) - (groups[b.id]?.order ?? 0)) : attempt.questions;
   return <>
     {legend}
-    <QuestionOverviewGrid resultFilter={resultFilter} questions={questions} format={format} label="作答足迹" results
+    <QuestionOverviewGrid resultFilter={resultFilter} progressMode={progressMode} questions={questions} format={format} label="作答足迹" results
+      currentIndex={progressMode && attempt.status === "active"
+        ? questions.findIndex(q => q.id === attempt.questions[attempt.questionIndex]?.id) : undefined}
       onSelect={index => router.push(studyAttemptUrl(attempt, questions[index].id))}
       getStatus={question => {
         const answer = attempt.answers[question.id];
+        if (answer && progressMode === "exam") return "answered";
         if (answer && !answer.submitted) return attempt.mode === "exam" ? "answered" : "draft";
         return submittedQuestionStatus(question.correctOptionId, answer?.selectedOptionId);
       }}
@@ -90,7 +94,7 @@ export default function StudyAnswerSheet({ attempt, resultFilter }: { attempt: S
         const answer = attempt.answers[question.id];
         if (!answer) return "";
         const selection = t("你的选择：") + displayedChoice(question.id, answer.selectedOptionId);
-        return answer.submitted && question.correctOptionId !== null
+        return progressMode !== "exam" && answer.submitted && question.correctOptionId !== null
           ? `${selection} ${t("· 正确答案：")}${displayedChoice(question.id, question.correctOptionId)}` : selection;
       }} />
   </>;

@@ -82,13 +82,24 @@ html[data-theme="dark"] .jl-results { --result-good: #51dfb5; --result-bad: #ff8
   text-shadow: 0 1px 4px #0835a054;
   overflow-wrap: anywhere;
 }
-.jl-score-sky button { margin-top: 16px; min-height: 40px; gap: 6px; font-size: 14px; color: #eff6ff; }
+.jl-score-sky :is(button, .jl-progress-label) { margin-top: 16px; min-height: 40px; gap: 6px; font-size: 14px; color: #eff6ff; }
+.jl-progress-label { display: flex; align-items: center; }
+.jl-progress-label span { border-radius: 7px; background: #ffffff26; padding: 1px 7px; font-weight: 600; }
+.jl-progress-badge {
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: var(--jl-tint);
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--jl-brand);
+}
 .jl-score-sky button:focus-visible { outline-color: #fff; }
 .jl-score-sky p { display: flex; align-items: baseline; gap: 10px; line-height: 1; }
 .jl-score-sky strong { font-size: 68px; letter-spacing: -.05em; font-weight: 750; }
 .jl-score-sky p span { font-size: 24px; font-weight: 550; color: #e4edff; }
 .jl-score-sky .jl-score-pending { display: block; max-width: 66%; font-size: 26px; }
 .jl-score-metrics { display: grid; grid-template-columns: repeat(4, 1fr); padding: 23px 8px; }
+.jl-score-metrics[data-count="3"] { grid-template-columns: repeat(3, 1fr); }
 .jl-score-metrics div { display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; position: relative; }
 .jl-score-metrics div + div::before {
   content: "";
@@ -100,6 +111,7 @@ html[data-theme="dark"] .jl-results { --result-good: #51dfb5; --result-bad: #ff8
 .jl-score-metrics dd { font-size: 25px; font-weight: 720; letter-spacing: -.03em; line-height: 1.25; }
 .jl-results [data-tone="correct"] { color: var(--result-good); }
 .jl-results [data-tone="incorrect"] { color: var(--result-bad); }
+.jl-results [data-tone="draft"] { color: var(--jl-accent); }
 .jl-results [data-tone="accuracy"] { color: var(--jl-brand); }
 .jl-score-time, .jl-score-sections { border-top: 1px solid var(--jl-line); margin-inline: var(--result-pad); }
 .jl-score-time { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding-block: 14px; }
@@ -182,6 +194,18 @@ html[data-theme="dark"] .jl-results { --result-good: #51dfb5; --result-bad: #ff8
 .jl-result-save { color: var(--jl-brand); font-size: 14px; font-weight: 550; min-height: 44px; }
 .jl-result-save:disabled { color: var(--jl-sub); }
 .jl-result-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 19px var(--result-pad) 12px; }
+.jl-result-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--subtle);
+  margin: 16px var(--result-pad) 12px;
+  background: var(--jl-bg);
+  border-radius: 11px;
+  font-size: 13px;
+  padding: 11px 14px;
+}
+.jl-result-hint svg { color: var(--jl-brand); }
 .jl-result-filters button {
   border-radius: 11px;
   min-height: 38px;
@@ -249,7 +273,7 @@ html[data-theme="dark"] .jl-results { --result-good: #51dfb5; --result-bad: #ff8
   .jl-results-layout { display: flex; flex-direction: column; gap: var(--result-gap); }
   .jl-score-sky { padding-block: 19px 20px; background-position: 90% 55%; }
   .jl-score-sky h2 { font-size: 15px; }
-  .jl-score-sky button { font-size: 13px; margin-top: 8px; min-height: 36px; }
+  .jl-score-sky :is(button, .jl-progress-label) { font-size: 13px; margin-top: 8px; min-height: 36px; }
   .jl-score-sky p { gap: 7px; }
   .jl-score-sky strong { font-size: 54px; }
   .jl-score-sky p span { font-size: 20px; }
@@ -278,6 +302,7 @@ html[data-theme="dark"] .jl-results { --result-good: #51dfb5; --result-bad: #ff8
   .jl-result-scroll :is(a, button) { scroll-margin-top: 140px; }
   .jl-result-review header { min-height: 58px; }
   .jl-result-switch { gap: 20px; }
+  .jl-progress-badge { font-size: 12px; padding: 4px 8px; }
   .jl-result-switch button, .jl-result-review h2 { font-size: 16px; }
   .jl-result-save { gap: 4px; font-size: 13px; }
   .jl-result-filters { padding-block: 14px 10px; gap: 6px; }
@@ -301,6 +326,8 @@ html[data-theme="dark"] .jl-results { --result-good: #51dfb5; --result-bad: #ff8
 }
 @media (max-width: 560px) {
   .jl-results-top time { font-size: 11px; }
+  .jl-result-filters:has(> :nth-child(5)):lang(zh) { gap: 4px; }
+  .jl-result-filters:has(> :nth-child(5)):lang(zh) button { padding-inline: 5px; gap: 4px; }
   .jl-results-top a:first-child span, html:not([lang^="zh"]) .jl-results-top a:last-child span,
   html:not([lang^="zh"]) .jl-result-save span {
     clip-path: inset(50%);
@@ -369,7 +396,7 @@ html[data-theme="dark"] .jl-results { --result-good: #51dfb5; --result-bad: #ff8
   .jl-results { padding-block: 10px 20px; }
   .jl-results-top { margin-bottom: 10px; }
   .jl-score-sky { padding-block: 18px; }
-  .jl-score-sky button { margin-top: 8px; }
+  .jl-score-sky :is(button, .jl-progress-label) { margin-top: 8px; }
   .jl-score-sections { padding-block: 14px 20px; }
   .jl-score-metrics { padding-block: 18px; }
   .jl-score-sections .jl-score-row { margin-top: 12px; }
@@ -390,13 +417,33 @@ html[data-theme="dark"] .jl-results { --result-good: #51dfb5; --result-bad: #ff8
   }
 }
 
+/* On short screens, leave the resume action in view. Section totals
+   also appear beside each group of question numbers. */
+@media (min-width: 900px) and (max-height: 865px) {
+  .jl11.jl11-library main.jl-results { padding-block: 12px; }
+  .jl11-library .jl-result-review[data-long] { min-height: clamp(475px, 100dvh - 159px, 634px); }
+  .jl11-library .jl-result-review[data-long] .jl-result-scroll { padding-bottom: 16px; }
+  .jl-progress-card .jl-score-sections { padding-block: 14px 18px; }
+  .jl-progress-card .jl-score-row {
+    display: grid;
+    grid-template-columns: 28% 1fr 20%;
+    align-items: center;
+    margin-top: 9px;
+  }
+  .jl-progress-card .jl-score-row > div { display: contents; }
+  .jl-progress-card .jl-score-row strong { grid-column: 3; grid-row: 1; text-align: right; }
+  .jl-progress-card .jl-score-row progress { margin: 0; }
+}
+@media (max-width: 899px) and (max-height: 640px) {
+  .jl-progress-card .jl-score-sections { display: none; }
+}
 @media (max-width: 899px) and (max-height: 700px) {
   .jl-results { --result-gap: 10px; padding-top: 3px; }
   .jl-result-filters { padding-block: 8px 6px; }
   .jl-result-review header { min-height: 48px; }
   .jl-results-top { margin-bottom: 4px; }
   .jl-score-sky { padding-block: 13px; }
-  .jl-score-sky button { margin-top: 0; }
+  .jl-score-sky :is(button, .jl-progress-label) { margin-top: 0; }
   .jl-score-sky strong { font-size: 46px; }
   .jl-score-metrics { padding-block: 11px; }
   .jl-score-time { padding-block: 7px; }

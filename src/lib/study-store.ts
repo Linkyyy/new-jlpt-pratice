@@ -192,6 +192,26 @@ export function studyModeLabel(attempt: StudyAttempt) {
   if (attempt.mode === "practice") return "练习";
   return attempt.examTiming === "untimed" ? "不限时考试" : "限时考试";
 }
+// Practice drafts don't count until submitted. Exam selections count toward
+// progress immediately, without revealing grades before submission.
+export function studyProgress(attempt: StudyAttempt) {
+  const sections = new Map<QuestionCategory, { category: QuestionCategory; done: number; total: number }>();
+  let done = 0, draft = 0;
+  for (const { id, category } of attempt.questions) {
+    const section = sections.get(category) ?? { category, done: 0, total: 0 };
+    const answer = attempt.answers[id];
+    section.total++;
+    if (answer && (attempt.mode === "exam" || answer.submitted)) {
+      section.done++;
+      done++;
+    } else if (answer) draft++;
+    sections.set(category, section);
+  }
+  const total = attempt.questions.length;
+  return { mode: attempt.mode, total, done, draft, empty: total - done - draft, sections: [...sections.values()] };
+}
+export type StudyProgress = ReturnType<typeof studyProgress>;
+
 export function studyScore(attempt: StudyAttempt) {
   const answers: Partial<Record<string, OptionId>> = {};
   let answered = 0;

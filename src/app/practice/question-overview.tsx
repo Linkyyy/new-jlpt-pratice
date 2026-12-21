@@ -11,7 +11,7 @@ import type { PracticePaper } from "@/data/practice-papers";
 import { overviewProblemGroup, questionOverviewFormat, type QuestionOverviewFormat } from "./question-overview-format";
 
 export type QuestionStatus = "empty" | "draft" | "correct" | "incorrect" | "answered";
-export type ResultFilter = "all" | Exclude<QuestionStatus, "draft">;
+export type ResultFilter = "all" | QuestionStatus;
 const statusLabels: Record<QuestionStatus, string> = { empty: "未作答", draft: "已选择，未提交", correct: "回答正确", incorrect: "回答错误", answered: "已作答" };
 
 export function submittedQuestionStatus(correctOptionId: OptionId | null, selectedOptionId: OptionId | undefined): QuestionStatus {
@@ -32,6 +32,7 @@ interface OverviewGridProps<Question extends OverviewQuestion> {
   label?: string;
   results?: boolean;
   resultFilter?: ResultFilter;
+  progressMode?: "practice" | "exam";
 }
 
 export default function QuestionOverview({ paper, ...props }: Omit<OverviewGridProps<PracticeQuestion>, "questions" | "format"> & { paper: PracticePaper }) {
@@ -39,7 +40,7 @@ export default function QuestionOverview({ paper, ...props }: Omit<OverviewGridP
   return <QuestionOverviewGrid questions={paper.questions} format={format} {...props} />;
 }
 
-export function QuestionOverviewGrid<Question extends OverviewQuestion>({ questions: allQuestions, format, currentIndex, questionRange, onSelect, getStatus, getDescription, label = "题目导航", results = false, resultFilter }: OverviewGridProps<Question>) {
+export function QuestionOverviewGrid<Question extends OverviewQuestion>({ questions: allQuestions, format, currentIndex, questionRange, onSelect, getStatus, getDescription, label = "题目导航", results = false, resultFilter, progressMode }: OverviewGridProps<Question>) {
   const { t } = useI18n();
   const modern = useV11();
   const { data } = useStudyHistory();
@@ -53,7 +54,7 @@ export function QuestionOverviewGrid<Question extends OverviewQuestion>({ questi
 
   function renderNumber(question: Question, index: number) {
     const status = getStatus(question);
-    const visited = !resultFilter && (status === "empty" || status === "draft") && trails.has(question.id);
+    const visited = (!resultFilter || progressMode) && (status === "empty" || status === "draft") && trails.has(question.id);
     const description = getDescription?.(question);
     const accessibleName = t("第 {0} 题，{1}{2}", { 0: index + 1, 1: t(statusLabels[status]), 2: visited ? t("，曾练习") : "" });
     const title = t(`${format.showSourceNumber && question.sourceQuestionNumber != null ? `原题号 ${question.sourceQuestionNumber}` : ""}${visited ? " · 曾练习" : ""}`);
@@ -78,10 +79,13 @@ export function QuestionOverviewGrid<Question extends OverviewQuestion>({ questi
         const visible = resultFilter === "all" ? group : group.filter(item => item.status === resultFilter);
         if (!visible.length) return null;
         const graded = group.filter(item => item.question.correctOptionId !== null);
+        const summary = progressMode
+          ? t(progressMode === "exam" ? "已选择 {0}/{1} 题" : "已提交 {0}/{1} 题", {
+              0: group.filter(item => item.status !== "empty" && item.status !== "draft").length, 1: group.length,
+            })
+          : graded.length ? t("答对 {0}/{1} 题", {0: graded.filter(item => item.status === "correct").length, 1: graded.length}) : "";
         return <section key={category} className="overview-category">
-          <h3 className="overview-category-title">{t(category)}
-            {!!graded.length && <small>{t("答对 {0}/{1} 题", {0: graded.filter(item => item.status === "correct").length, 1: graded.length})}</small>}
-          </h3>
+          <h3 className="overview-category-title">{t(category)}{summary && <small>{summary}</small>}</h3>
           <div className="overview-numbers">{visible.map(item => renderNumber(item.question, item.index))}</div>
         </section>;
       })}

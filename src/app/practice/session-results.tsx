@@ -79,7 +79,7 @@ export default function SessionResults({ paper, answers, view, saveError, headin
       <div className="jl-results-layout">
         <ResultScore result={result} title={`${t(paper.level)} · ${period} · ${t(exam && paper.typeLabel === "整卷练习" ? "整卷考试" : paper.typeLabel)}`}
           source={t(paper.sourceLabel ?? "原创模拟题库")} excluded={paper.excludedCount} exam={exam}/>
-        <ResultReview view={view} result={result} save={save} analysis={result.gradedTotal > 0 &&
+        <ResultReview view={view} result={result} headerAction={save} analysis={result.gradedTotal > 0 &&
           <QuestionTypeReport paper={paper} answers={answers} onReview={onReview} />}>
           {filter => filter === "incorrect" || filter === "empty" || total <= 5
             ? <ReviewList paper={paper} answers={answers} filter={filter} onReview={onReview}/>
