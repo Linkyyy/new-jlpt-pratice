@@ -311,7 +311,6 @@
     line-height: 1.35;
   }
   .jl11 .session-layout > .answer-actions button.bg-indigo-600 {
-    order: 1;
     font-size: 15px;
     padding-inline: 8px;
     font-weight: 700;

@@ -11,6 +11,7 @@ import { useStudyHistory } from "@/lib/study-store";
 import { AttemptCard, StudyStats } from "@/components/study-dashboard";
 import { StudyReportPreview } from "@/components/study-report";
 import { useStudyClock } from "@/lib/use-study-clock";
+import HistorySkeleton from "../v1.1/history/history-skeleton";
 import { StudyAnswerSheetDisclosure } from "./study-answer-sheet";
 
 const twoColumnViewport = "(min-width: 48rem)";
@@ -49,6 +50,7 @@ export default function StudyHistory() {
     });
   }
 
+  const loading = modern && (!ready || !now);
   const feed = <>
     {modern && <div className="jl-history-toolbar">
       <h2><LibraryIcon symbol="paper" />{t("最近作答")} <span aria-live="polite">{attempts.length}</span></h2>
@@ -78,14 +80,14 @@ export default function StudyHistory() {
       <h1 className="text-2xl font-bold lg:mt-3">{t("学习记录")}</h1>
     </header>}
     {error && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{t(error)}</p>}
-    {modern && ready && data.attempts.length > 0 &&
+    {modern && !loading && data.attempts.length > 0 &&
       <nav className="jl-history-switch" aria-label={t("学习记录")}>
         <button type="button" aria-pressed={!showRecent} onClick={() => switchTab(false)}><LibraryIcon symbol="stats" />{t("学习概况")}</button>
         <button type="button" aria-pressed={showRecent} onClick={() => switchTab(true)}><LibraryIcon symbol="paper" />{t("最近作答")}</button>
       </nav>}
-    {(!modern || data.attempts.length > 0 || data.activityDays.length > 0) &&
+    {!loading && (!modern || data.attempts.length > 0 || data.activityDays.length > 0) &&
       <StudyStats data={data} ready={ready && now > 0} now={now} />}
-    {!modern ? <>{report}{feed}</> : !ready ? <LoadingSkeleton label="正在读取学习记录……" /> :
+    {!modern ? <>{report}{feed}</> : loading ? <HistorySkeleton /> :
       data.attempts.length ? <div className="jl-history-workspace">
         {report}
         <section className="jl-history-feed">{feed}</section>

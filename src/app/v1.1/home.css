@@ -435,10 +435,10 @@ html[data-theme="monochrome"] .jl-logo img {
   .jl-week {
     min-height: unset;
   }
+}
+@media (max-width: 840px), (max-width: 1023px) and (pointer: coarse) {
   .jl-hub footer {
-    padding-block: 10px;
-    gap: 14px;
-    flex-wrap: wrap;
+    display: none;
   }
 }
 @media (max-width: 600px) {

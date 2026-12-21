@@ -1,0 +1,148 @@
+/* Settings stay inside the answer sheet's popover. Keep the close action
+   visible when the controls need to scroll on a short screen. */
+.jl11 .answer-card-panel .floating-settings-window {
+  --controls-pad: clamp(16px, 4vw, 24px);
+  padding: 0 var(--controls-pad) calc(18px + env(safe-area-inset-bottom));
+  background: var(--jl-card);
+  color: var(--jl-ink);
+  border: 1px solid var(--jl-line);
+  scrollbar-width: thin;
+  scroll-padding-block-start: 74px;
+  text-align: left;
+}
+.jl11 .answer-card-panel .floating-settings-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 calc(-1 * var(--controls-pad)) 16px;
+  padding: 12px var(--controls-pad);
+  border-bottom: 1px solid var(--jl-line);
+  background: var(--jl-card);
+}
+.jl11 .answer-card-panel .floating-settings-heading h2 {
+  font-size: 18px;
+  font-weight: 720;
+  color: var(--jl-ink);
+}
+.jl11 .jl-session-controls {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.jl11 .jl-session-controls fieldset { min-width: 0; }
+.jl11 .jl-session-controls legend {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--jl-brand);
+  margin-bottom: 5px;
+}
+.jl11 .jl-session-controls label { min-height: 46px; }
+.jl11 .jl-session-controls p, .jl11 .answer-card-panel .floating-settings-window > p {
+  font-size: 12px;
+  line-height: 1.65;
+  text-wrap: pretty;
+  color: var(--jl-sub);
+}
+.jl11 .answer-card-panel .floating-settings-window > p[role=alert] { color: var(--accent-text); }
+.jl11 .jl-display-controls > label:has(input[type=range]) {
+  padding: 10px 0 0;
+  margin-top: 9px;
+  border-block: 1px solid var(--jl-line);
+}
+.jl11 .jl-display-controls output {
+  font-size: 13px;
+  padding: 2px 10px;
+  border-radius: 8px;
+  font-weight: 650;
+  color: var(--jl-brand);
+  background: var(--jl-tint);
+}
+.jl11 .jl-display-controls input[type=range] {
+  appearance: none;
+  margin: 0;
+  cursor: pointer;
+  border-radius: 8px;
+  background: linear-gradient(to right, var(--jl-brand) var(--font-progress), var(--jl-line) var(--font-progress)) center / 100% 5px no-repeat;
+}
+.jl11 .jl-display-controls input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid var(--jl-card);
+  background: var(--jl-brand);
+  box-shadow: 0 1px 6px #194aab47;
+}
+.jl11 .jl-display-controls input[type=range]::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border: 3px solid var(--jl-card);
+  background: var(--jl-brand);
+  box-shadow: 0 1px 6px #194aab47;
+}
+.jl11 .jl-display-controls select {
+  font-weight: 550;
+  border-radius: 10px;
+  color: var(--jl-brand);
+  background: var(--jl-tint);
+  border: 1px solid transparent;
+  padding-inline: 10px;
+  min-height: 40px;
+}
+.jl11 .jl-display-controls > div, .jl11 .jl-session-controls fieldset + fieldset > :is(label + label,div) {
+  border-top: 1px solid var(--jl-line);
+}
+@media (min-width: 1024px) {
+  .jl11 .answer-card-panel .floating-settings-window {
+    inset: 0;
+    margin: auto;
+    border-radius: 22px;
+    width: min(744px, calc(100vw - 64px));
+    max-height: calc(100dvh - 48px);
+    box-shadow: 0 20px 80px #07193433;
+  }
+  .jl11 .answer-card-panel .floating-settings-window::backdrop {
+    background: color-mix(in srgb, var(--overlay) 35%, transparent);
+  }
+  .jl11 .jl-session-controls {
+    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+  .jl11 .jl-session-controls fieldset + fieldset {
+    border-left: 1px solid var(--jl-line);
+    padding-left: 24px;
+  }
+  .jl11 .jl-shortcuts {
+    background: var(--jl-bg);
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    color: var(--subtle);
+  }
+  .jl11 .jl-shortcuts dl { display: grid; gap: 10px; margin-bottom: 12px; }
+  .jl11 .jl-shortcuts dl div, .jl11 .jl-shortcuts dd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .jl11 .jl-shortcuts kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 25px;
+    height: 26px;
+    border: 1px solid var(--jl-line);
+    border-bottom-width: 2px;
+    background: var(--jl-card);
+    border-radius: 6px;
+    font: 600 13px system-ui, sans-serif;
+    padding-inline: 5px;
+  }
+  .jl11 .answer-card-panel .floating-settings-window > p:not([role=alert]) {
+    padding-top: 12px;
+    border-top: 1px solid var(--jl-line);
+  }
+}

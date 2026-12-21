@@ -1,6 +1,6 @@
 "use client";
 
-import LoadingSkeleton from "@/components/loading-skeleton";
+import SessionLoading from "@/app/practice/session-loading";
 import { useI18n } from "@/lib/i18n";
 
 import { useEffect, useRef, useState } from "react";
@@ -31,7 +31,7 @@ export default function FavoritePracticeClient() {
   const { data, ready, error } = useFavorites();
   const history = useStudyHistory();
   const now = useStudyClock(history.data);
-  if (!ready || !history.ready || !now) return <LoadingSkeleton label="正在读取收藏……" variant="question" fullPage />;
+  if (!ready || !history.ready || !now) return <SessionLoading label="正在读取收藏……" />;
   const attemptId = params.get("attempt");
   const saved = history.data.attempts.find(a => a.id === attemptId && a.source === "favorites");
   if (attemptId && !saved) return <Feedback message={history.error ?? "找不到这次收藏题练习记录，请从学习记录重新选择。"} />;
@@ -106,6 +106,6 @@ function SelectedFavorites({ initialIds, initialInsights, folderName, category, 
   }, [ids, insights, label, category, level, retry, attemptId, view, order, limit, paperId, typeLabel]);
   if (state.paper) return <StudySession paper={state.paper} mode="practice" requestedQuestion={requestedQuestionId !== null}
     initialQuestionIndex={requestedQuestionId === null ? 0 : state.paper.questions.findIndex(question => question.id === requestedQuestionId)} />;
-  if (!state.message) return <LoadingSkeleton label="正在准备所选收藏题目……" variant="question" fullPage />;
+  if (!state.message) return <SessionLoading label="正在准备所选收藏题目……" />;
   return <Feedback message={state.message} retry={() => { setState({}); setRetry((value) => value + 1); }} />;
 }

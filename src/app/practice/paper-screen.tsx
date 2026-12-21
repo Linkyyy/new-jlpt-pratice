@@ -1,4 +1,4 @@
-import LoadingSkeleton from "@/components/loading-skeleton";
+import SessionLoading from "@/app/practice/session-loading";
 import LocalizedText from "@/components/localized-text";
 import Link from "@/components/v11-link";
 import { Suspense } from "react";
@@ -70,7 +70,7 @@ async function SelectedExercise({ searchParams, prefix }: PageProps<"/practice">
 
 export default function PracticePage({ prefix = "", ...props }: PageProps<"/practice"> & { prefix?: "" | "/v1.1" }) {
   return (
-    <Suspense fallback={<LoadingSkeleton label="正在准备练习卷……" variant="question" fullPage />}>
+    <Suspense fallback={<SessionLoading label="正在准备练习卷……" />}>
       <SelectedExercise {...props} prefix={prefix} />
     </Suspense>
   );

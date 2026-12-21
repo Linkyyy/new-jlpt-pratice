@@ -52,7 +52,6 @@ export default function SessionAnswerCard({ paper, mode, reviewing, trigger, que
   const labels = { empty: "未答", draft: "待提交", incorrect: "答错", correct: "答对", answered: "已作答" };
   const percent = total ? Math.floor(count * 100 / total) : 0;
   function jump(index: number, control: HTMLElement) {
-    if (!Number.isInteger(index) || index < first || index >= end) return;
     onSelect(index);
     control.closest<HTMLDialogElement>("dialog:modal")?.close();
   }
@@ -67,22 +66,29 @@ export default function SessionAnswerCard({ paper, mode, reviewing, trigger, que
   </span>;
 
   return <ResponsivePanel title={t("答题卡")} className="answer-card-panel" overviewIndex={modern ? questionIndex : undefined} trigger={modern ? mobileTrigger : trigger} overviewLabel={t("答题卡一览")} headerAction={
-    <FloatingSettings title={settingsTitle}>
-      <fieldset>
-        <legend className="sr-only">{t("答题与显示")}</legend>
-        <div className="grid gap-3">
-          {practicing && <SettingSwitch label={t("点击选项即显示答案")} name="instant-feedback" checked={instantFeedback}
-            onChange={value => setUserPreferences("practice", { instantFeedback: value })} />}
-          <FontSizeSetting value={fontSize} onChange={onFontSizeChange} />
-          <PassagePenSetting />
-          <DictionaryLookupSetting />
-        </div>
-        {practicing && <p className="mt-3 text-xs leading-6 text-slate-500">{t("文章题完成全部小题后统一提交，即时判定仅用于独立题。已提交答案保持锁定。")}</p>}
-      </fieldset>
-      <NavigationSettings swipeEnabled={swipeEnabled} buttonsEnabled={buttonsEnabled} keyboardEnabled={keyboardEnabled}
-        onSwipeChange={value => setUserPreferences("practice", { swipeEnabled: value })}
-        onButtonsChange={value => setUserPreferences("practice", { buttonsEnabled: value })}
-        onKeyboardChange={value => setUserPreferences("practice", { keyboardEnabled: value })} />
+    <FloatingSettings title={settingsTitle} icon={modern ? <Icon name="gear" size={19} /> : undefined}>
+      <div className={modern ? "jl-session-controls" : "contents"}>
+        <fieldset>
+          <legend className={modern ? undefined : "sr-only"}>
+            {modern && <Icon name="book" size={18} />}{t("答题与显示")}
+          </legend>
+          <div className={modern ? "jl-display-controls" : "grid gap-3"}>
+            {practicing && <>
+              <SettingSwitch label={t("点击选项即显示答案")} name="instant-feedback" checked={instantFeedback}
+                onChange={value => setUserPreferences("practice", { instantFeedback: value })} />
+              {modern && <p>{t("文章题完成全部小题后统一提交，即时判定仅用于独立题。已提交答案保持锁定。")}</p>}
+            </>}
+            <FontSizeSetting value={fontSize} onChange={onFontSizeChange} />
+            <PassagePenSetting />
+            <DictionaryLookupSetting />
+          </div>
+          {practicing && !modern && <p className="mt-3 text-xs leading-6 text-slate-500">{t("文章题完成全部小题后统一提交，即时判定仅用于独立题。已提交答案保持锁定。")}</p>}
+        </fieldset>
+        <NavigationSettings swipeEnabled={swipeEnabled} buttonsEnabled={buttonsEnabled} keyboardEnabled={keyboardEnabled}
+          onSwipeChange={value => setUserPreferences("practice", { swipeEnabled: value })}
+          onButtonsChange={value => setUserPreferences("practice", { buttonsEnabled: value })}
+          onKeyboardChange={value => setUserPreferences("practice", { keyboardEnabled: value })} />
+      </div>
       {preferences.error && <p role="alert" className="mt-2 text-xs text-amber-800">{t(preferences.error)}</p>}
       {(!practicing || excludedCount > 0) && <p className="mt-4 text-xs leading-6 text-slate-500">
         {!practicing && <>{t(paper.sourceLabel)} · {translatePeriod(paper.periodLabel ?? paper.year, paper.source, t)}。</>}
@@ -104,18 +110,6 @@ export default function SessionAnswerCard({ paper, mode, reviewing, trigger, que
           <span>{t("作答进度")}</span>
           <strong>{count} <small>/ {total}</small></strong>
         </div>
-        {total > 20 && <form className="jl-sheet-seek" onSubmit={event => {
-          event.preventDefault();
-          const form = event.currentTarget;
-          const field = form.querySelector("input")!;
-          field.blur();
-          jump(field.valueAsNumber - 1, form);
-          field.value = "";
-        }}>
-          <input type="number" inputMode="numeric" enterKeyHint="go" aria-label={t("题号")}
-            placeholder={t("题号…")} min={first + 1} max={end} required autoComplete="off" />
-          <button aria-label={t("跳转")} title={t("跳转")} type="submit"><Icon name="arrow" size={17} /></button>
-        </form>}
       </div>
       <div className="jl-sheet-jumps">
         {(Object.keys(byStatus) as QuestionStatus[]).map(status => {

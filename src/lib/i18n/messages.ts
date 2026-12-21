@@ -1,5 +1,8 @@
 export const messages: readonly (readonly [string, string, string])[] = [
-  ["题号…", "番号", "No."],
+  ["选择答案", "解答を選択", "Choose an answer"],
+  ["提交或继续", "提出・次へ", "Submit or continue"],
+  ["切换题目", "問題を移動", "Change question"],
+  ["输入文字或打开弹窗时，快捷键暂停。", "文字入力中やダイアログの表示中は無効です。", "Shortcuts pause while typing or using a dialog."],
   ["未答", "未解答", "Blank"],
   ["全部题目均曾练习", "全問練習済み", "All questions practiced before"],
   ["第 {0} 至 {1} 题", "第{0}～{1}問", "Questions {0}–{1}"],

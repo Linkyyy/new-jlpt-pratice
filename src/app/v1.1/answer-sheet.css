@@ -19,14 +19,14 @@
   border: none;
   background: var(--jl-card);
 }
-.jl11 .answer-card-panel .panel-heading h2 {
+.jl11 .answer-card-panel .panel-heading > h2 {
   font-size: 17px;
   display: flex;
   align-items: center;
   gap: 9px;
   color: var(--jl-ink);
 }
-.jl11 .answer-card-panel .panel-heading h2::before {
+.jl11 .answer-card-panel .panel-heading > h2::before {
   content: "";
   width: 7px;
   height: 7px;
@@ -62,12 +62,12 @@
   align-items: center;
   gap: 10px;
   border-radius: 14px;
-  padding: 12px;
+  padding: 9px 14px 9px 10px;
   background: var(--jl-tint);
 }
 .jl11 .jl-sheet-ring {
-  width: 50px;
-  height: 50px;
+  width: 44px;
+  height: 44px;
   flex: none;
   display: grid;
   place-items: center;
@@ -81,7 +81,17 @@
   inset: 0;
   transform: rotate(-90deg);
 }
-.jl11 .jl-sheet-count { font-size: 12px; font-weight: 540; }
+.jl11 .jl-sheet-count {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  color: var(--subtle);
+  font-size: 13px;
+  font-weight: 560;
+}
 .jl11 .jl-sheet-count strong {
   display: block;
   color: var(--jl-ink);
@@ -90,35 +100,6 @@
   white-space: nowrap;
 }
 .jl11 .jl-sheet-count small { color: var(--jl-sub); font-weight: 540; font-size: 14px; }
-.jl11 .jl-sheet-seek {
-  display: flex;
-  margin-left: auto;
-  border: 1px solid var(--accent-line);
-  border-radius: 10px;
-  background: var(--jl-card);
-}
-.jl11 .jl-sheet-seek:focus-within { border-color: var(--jl-brand); }
-.jl11 .jl-sheet-seek input {
-  font-size: 14px;
-  color: var(--jl-ink);
-  text-align: center;
-  appearance: textfield;
-  width: 44px;
-  min-width: 0;
-}
-.jl11 .jl-sheet-seek input::placeholder { color: var(--jl-sub); font-size: 12px; }
-.jl11 .jl-sheet-seek input::-webkit-inner-spin-button,
-.jl11 .jl-sheet-seek input::-webkit-outer-spin-button { appearance: none; margin: 0; }
-.jl11 .jl-sheet-seek button {
-  display: grid;
-  place-items: center;
-  background: var(--jl-brand);
-  color: var(--jl-on-brand);
-  border-radius: 9px;
-  width: 32px;
-  height: 32px;
-  margin: 2px;
-}
 .jl11 .jl-sheet-jumps {
   display: flex;
   align-items: center;
@@ -126,7 +107,8 @@
   gap: 6px;
 }
 .jl11 .jl-sheet-jumps button {
-  min-height: 34px;
+  flex: 1 0 auto;
+  min-height: 36px;
   background: var(--jl-bg);
   color: var(--subtle);
   border: none;
@@ -139,7 +121,7 @@
   padding-inline: 9px 6px;
   font-weight: 520;
 }
-.jl11 .jl-sheet-jumps b { font-size: 13px; }
+.jl11 .jl-sheet-jumps b { font-size: 14px; }
 .jl11 .jl-sheet-jumps button > svg { opacity: .74; }
 .jl11 .jl-sheet-jumps i, .jl11 .question-number .jl-result-mark {
   display: grid;
@@ -279,7 +261,8 @@ html[data-theme="dark"] .jl11 :is(.jl-sheet-jumps,.question-overview) :is(.quest
     grid-template-columns: repeat(10,minmax(0,1fr));
   }
   .jl11 .answer-card-panel .panel-dialog:modal .jl-sheet-progress { padding: 8px 12px; }
-  .jl11 .answer-card-panel .panel-dialog:modal .jl-sheet-jumps button { min-height: 38px; font-size: 13px; }
+  .jl11 .answer-card-panel .panel-dialog:modal .jl-sheet-jumps button { min-height: 40px; font-size: 13px; }
+  .jl11 .answer-card-panel .panel-dialog:modal .jl-sheet-jumps button:only-child { flex: none; padding-inline: 18px; }
   .jl11 .session-layout:has(.reading-workspace) .panel-dialog:not(:modal) {
     --sheet-pad: 14px;
   }
@@ -291,8 +274,6 @@ html[data-theme="dark"] .jl11 :is(.jl-sheet-jumps,.question-overview) :is(.quest
 @media (max-width: 1023px) {
   .jl11 .answer-card-panel .question-overview .question-number { height: 44px; }
   .jl11 .jl-sheet-jumps button { min-height: 42px; padding-inline: 11px 8px; }
-  .jl11 .jl-sheet-seek input { font-size: 16px; }
-  .jl11 .jl-sheet-seek button { width:40px; height:40px; }
 }
 @media (max-width: 359px) {
   .jl11 .answer-card-panel .panel-dialog { --sheet-pad: 13px; }

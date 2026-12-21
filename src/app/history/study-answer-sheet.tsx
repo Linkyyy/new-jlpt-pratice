@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useStudyRouter } from "@/components/v11-link";
+import { useStudyRouter, useV11 } from "@/components/v11-link";
 import LoadingSkeleton from "@/components/loading-skeleton";
 import type { OptionId, PracticeQuestion } from "@/data/practice-question";
 import { isCatalogQuestion, isRecord } from "@/data/question-validation";
 import { isRandomPeriod } from "@/data/random-practice";
 import { useI18n } from "@/lib/i18n";
 import { studyAttemptUrl, type StudyAttempt } from "@/lib/study-store";
+import { HistorySheetSkeleton } from "../v1.1/history/history-skeleton";
 import { QuestionOverviewGrid, submittedQuestionStatus } from "../practice/question-overview";
 import { questionOverviewFormat, type QuestionOverviewFormat } from "../practice/question-overview-format";
 
@@ -49,6 +50,7 @@ function displayedChoice(questionId: string, optionId: OptionId): string {
 export default function StudyAnswerSheet({ attempt }: { attempt: StudyAttempt }) {
   const { t } = useI18n();
   const router = useStudyRouter();
+  const modern = useV11();
   const [format, setFormat] = useState<QuestionOverviewFormat | null>(null);
   useEffect(() => {
     const controller = new AbortController();
@@ -60,14 +62,18 @@ export default function StudyAnswerSheet({ attempt }: { attempt: StudyAttempt })
     return () => controller.abort();
   }, [attempt]);
 
-  if (!format) return <LoadingSkeleton label="正在读取作答记录……" />;
   const complete = attempt.status === "completed";
+  const legend = complete && <p className="mt-2 text-xs leading-6 text-slate-500">{t("绿色为答对，红色为答错，灰色为未作答。点击题号查看答案与解析。")}</p>;
+  if (!format) return modern ? <>
+    {legend}
+    <HistorySheetSkeleton count={attempt.questions.length} grouped={!!savedFormat(attempt).groups} />
+  </> : <LoadingSkeleton label="正在读取作答记录……" />;
   const { groups } = format;
   // Older random draws were saved before the practice view sorted the subtypes.
   const questions = groups && isRandomPeriod(attempt.year)
     ? [...attempt.questions].sort((a, b) => (groups[a.id]?.order ?? 0) - (groups[b.id]?.order ?? 0)) : attempt.questions;
   return <>
-    {complete && <p className="mt-2 text-xs leading-6 text-slate-500">{t("绿色为答对，红色为答错，灰色为未作答。点击题号查看答案与解析。")}</p>}
+    {legend}
     <QuestionOverviewGrid questions={questions} format={format} label="作答足迹" results
       onSelect={index => router.push(studyAttemptUrl(attempt, questions[index].id))}
       getStatus={question => {

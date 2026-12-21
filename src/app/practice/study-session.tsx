@@ -1,6 +1,6 @@
 "use client";
 
-import LoadingSkeleton from "@/components/loading-skeleton";
+import SessionLoading from "@/app/practice/session-loading";
 import { useI18n } from "@/lib/i18n";
 
 import { useEffect, useRef, useState } from "react";
@@ -84,7 +84,7 @@ export default function StudySession({ paper, mode, examTiming = "timed", initia
     window.history.replaceState(null, "", url);
   }
   if (message) return <main className="mx-auto max-w-xl p-8"><p role="alert">{t(message)}</p><div className="mt-5 flex gap-5"><Link href="/history" className="text-indigo-600">{t("查看学习记录")}</Link><Link href="/" className="text-indigo-600">{t("返回首页")}</Link></div></main>;
-  if (!session || attemptId && session.attempt.id !== attemptId) return <LoadingSkeleton label="正在恢复学习进度……" variant="question" fullPage />;
+  if (!session || attemptId && session.attempt.id !== attemptId) return <SessionLoading label="正在恢复学习进度……" />;
   const props = { paper: session.paper, attempt: session.attempt, initialSaveError: session.error, initialQuestionIndex: session.index, initialReview: session.initialReview, onRestart: restart };
   return mode === "exam" ? <ExamSession key={session.attempt.id} {...props} /> : <PracticeExercise key={session.attempt.id} {...props} />;
 }
