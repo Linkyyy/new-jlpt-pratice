@@ -4,7 +4,7 @@ import LoadingSkeleton from "@/components/loading-skeleton";
 import { useI18n } from "@/lib/i18n";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/v11-link";
 import { useSearchParams } from "next/navigation";
 import { useFavorites } from "@/lib/favorites-store";
 import type { CatalogQuestion, PracticePaper } from "@/data/practice-papers";

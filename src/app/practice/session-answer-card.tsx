@@ -9,6 +9,7 @@ import type { PracticeMode } from "@/data/practice-modes";
 import type { PracticePaper } from "@/data/practice-papers";
 import type { PracticeQuestion } from "@/data/practice-question";
 import { useI18n } from "@/lib/i18n";
+import { useV11 } from "@/components/v11-link";
 import { translatePeriod } from "@/lib/i18n/translate";
 import { setUserPreferences, useUserPreferences } from "@/lib/user-preferences";
 import FontSizeSetting from "./font-size-setting";
@@ -30,6 +31,7 @@ interface SessionAnswerCardProps {
 
 export default function SessionAnswerCard({ paper, mode, reviewing, trigger, questionIndex, questionRange, getStatus, onSelect, fontSize, onFontSizeChange }: SessionAnswerCardProps) {
   const { t } = useI18n();
+  const modern = useV11();
   const preferences = useUserPreferences();
   const { instantFeedback, swipeEnabled, buttonsEnabled, keyboardEnabled } = preferences.data.practice;
   const practicing = mode === "practice" && !reviewing;
@@ -37,7 +39,28 @@ export default function SessionAnswerCard({ paper, mode, reviewing, trigger, que
   const excludedCount = paper.excludedCount ?? 0;
   const excludedMessage = mode === "exam" ? "{0} 题因资源缺失未计入本次考试。" : " {0} 题因资源缺失未计入本次练习。";
 
-  return <ResponsivePanel title={t("答题卡")} className="answer-card-panel" trigger={trigger} overviewLabel={t("答题卡一览")} headerAction={
+  // Only include the current exam stage. While an exam is in progress getStatus
+  // deliberately reports selected answers without grading them.
+  const [first, end] = questionRange ?? [0, paper.questions.length];
+  const total = end - first;
+  const byStatus: Record<QuestionStatus, number[]> = { empty: [], draft: [], incorrect: [], correct: [], answered: [] };
+  if (modern) {
+    for (let i = first; i < end; i++) byStatus[getStatus(paper.questions[i])].push(i);
+  }
+  const count = total - byStatus.empty.length - byStatus.draft.length;
+  const labels = { empty: "未作答", draft: "待提交", incorrect: "回答错误", correct: "回答正确", answered: "已作答" };
+  const mobileTrigger = <span className="jl-sheet-trigger">
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.8">
+      <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>
+      <rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>
+    </svg>
+    <span aria-hidden="true">{t("答题卡")}</span>
+    <progress aria-hidden="true" max={total} value={count}/>
+    <span aria-hidden="true">{count} / {total}</span>
+    <span className="sr-only">{trigger}</span>
+  </span>;
+
+  return <ResponsivePanel title={t("答题卡")} className="answer-card-panel" trigger={modern ? mobileTrigger : trigger} overviewLabel={t("答题卡一览")} headerAction={
     <FloatingSettings title={settingsTitle}>
       <fieldset>
         <legend className="sr-only">{t("答题与显示")}</legend>
@@ -62,6 +85,28 @@ export default function SessionAnswerCard({ paper, mode, reviewing, trigger, que
       {practicing && <p className="mt-4 hidden text-xs leading-6 text-slate-500 lg:block">{t("进度自动保存在当前浏览器，可从首页继续练习。")}</p>}
     </FloatingSettings>
   }>
+    {modern && <div className="jl-sheet-summary">
+      <div className="jl-sheet-count">
+        <span>{t("作答进度")}</span><strong>{count} / {total}</strong>
+      </div>
+      <progress aria-label={t("作答进度")} max={total} value={count} />
+      <div className="jl-sheet-jumps">
+        {(Object.keys(byStatus) as QuestionStatus[]).map(status => {
+          const indices = byStatus[status];
+          if (!indices.length) return null;
+          const target = indices.find(index => index > questionIndex) ?? indices[0];
+          return <button type="button" key={status} className={`question-${status}`}
+            aria-label={t("第 {0} 题，{1}{2}", { 0: target + 1, 1: t(labels[status]), 2: ` · ${indices.length}` })}
+            onClick={event => {
+              onSelect(target);
+              event.currentTarget.closest<HTMLDialogElement>("dialog:modal")?.close();
+            }}>
+            {t(labels[status])} {indices.length}
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m6 4 4 4-4 4"/></svg>
+          </button>;
+        })}
+      </div>
+    </div>}
     <QuestionOverview paper={paper} currentIndex={questionIndex} questionRange={questionRange} onSelect={onSelect} getStatus={getStatus} />
   </ResponsivePanel>;
 }

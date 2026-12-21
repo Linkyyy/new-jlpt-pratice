@@ -1,5 +1,6 @@
 "use client";
 
+import { useV11 } from "@/components/v11-link";
 import Form from "next/form";
 import { useState } from "react";
 import FloatingSettings from "@/components/floating-settings";
@@ -17,6 +18,7 @@ export default function CollectionPracticeOptions({ view, folder, category, leve
   level: string;
   count: number;
 }) {
+  const versioned = useV11();
   const { t } = useI18n();
   const [order, setOrder] = useState(() => collectionPracticeOrder(view, null));
   const [limit, setLimit] = useState<CollectionPracticeLimit>();
@@ -28,7 +30,7 @@ export default function CollectionPracticeOptions({ view, folder, category, leve
   return <FloatingSettings title={t(title)}
     triggerClassName="relative flex min-h-9 shrink-0 items-center gap-1 after:absolute after:inset-x-0 after:-inset-y-1 whitespace-nowrap rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-indigo-600"
     trigger={<><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="m9 5 11 7-11 7Z" /></svg>{t("练习")}</>}>
-    <Form action="/favorites/practice" prefetch={false} className="space-y-4">
+    <Form action={versioned ? "/v1.1/favorites/practice" : "/favorites/practice"} prefetch={false} className="space-y-4">
       <input type="hidden" name="view" value={view} />
       <input type="hidden" name="folder" value={folder} />
       <input type="hidden" name="category" value={category} />

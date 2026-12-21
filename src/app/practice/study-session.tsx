@@ -4,8 +4,9 @@ import LoadingSkeleton from "@/components/loading-skeleton";
 import { useI18n } from "@/lib/i18n";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import Link from "@/components/v11-link";
+import { useSearchParams } from "next/navigation";
+import { useStudyRouter } from "@/components/v11-link";
 import { createRandomPeriod, isRandomPeriod, orderPracticeQuestions } from "@/data/random-practice";
 import type { PracticePaper } from "@/data/practice-papers";
 import type { ExamTiming, PracticeMode } from "@/data/practice-modes";
@@ -18,7 +19,7 @@ interface Props { paper: PracticePaper; mode: PracticeMode; examTiming?: ExamTim
 export default function StudySession({ paper, mode, examTiming = "timed", initialQuestionIndex = 0, requestedQuestion }: Props) {
   const { t } = useI18n();
   const params = useSearchParams();
-  const router = useRouter();
+  const router = useStudyRouter();
   // Next preserves page state during back/forward navigation. The URL must select
   // the saved attempt even when a previous exercise component is being reused.
   const attemptId = params.get("attempt") ?? undefined;
@@ -31,6 +32,10 @@ export default function StudySession({ paper, mode, examTiming = "timed", initia
   useEffect(() => {
     const target = `${sessionKey}:${attemptId ?? (fresh ? "new" : "resume")}`;
     if (initialized.current === target) return;
+    // Strict Mode can replay this effect before useSearchParams catches up to
+    // replaceState. Reuse the just-created attempt instead of saving a second one.
+    const liveId = new URL(window.location.href).searchParams.get("attempt");
+    if (fresh && !attemptId && liveId && initialized.current === `${sessionKey}:${liveId}`) return;
     initialized.current = target;
     const snapshot = readStudySnapshot();
     const saved = attemptId ? snapshot.data.attempts.find(a => a.id === attemptId) : !fresh

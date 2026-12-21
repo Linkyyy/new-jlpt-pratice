@@ -1,0 +1,395 @@
+.jl11 {
+  --jl-card: var(--surface);
+  --jl-ink: var(--ink);
+  --jl-sub: var(--muted);
+  --jl-line: var(--line);
+  --jl-bg: var(--surface-muted);
+  --jl-brand: var(--accent-solid);
+  --jl-tint: var(--accent-surface);
+  --jl-on-brand: #fff;
+  --jl-accent: #d96322;
+  --jl-warm: #fff1df;
+  --jl-shadow: 0 3px 12px #253e3310;
+  background: var(--jl-bg);
+  color: var(--jl-ink);
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    Arial,
+    sans-serif;
+  min-height: 100dvh;
+  flex: 1;
+  font-variant-numeric: tabular-nums;
+}
+html:not([data-theme]),
+html[data-theme="light"],
+html[data-theme="dark"] {
+  .jl11,
+  body:has(.jl11) > dialog {
+    --surface-muted: #f5f7f7;
+    --line: #e2e9e8;
+    --line-strong: #cbd8d5;
+    --soft-surface: #edf2f1;
+    --ink: #182e31;
+    --muted: #637577;
+    --subtle: #41585a;
+    --accent-solid: #087e72;
+    --accent-hover: #05695f;
+    --accent-text: #066c61;
+    --accent-focus: #109a89;
+    --accent-surface: #e5f6f0;
+    --accent-soft: #d7f3ea;
+    --accent-line: #b1dfd3;
+    --accent-border: #65bcab;
+  }
+}
+html[data-theme="dark"] :is(.jl11, body:has(.jl11) > dialog) {
+  --surface-muted: #111b1d;
+  --surface: #1b2a2c;
+  --line: #304143;
+  --line-strong: #476360;
+  --soft-surface: #253636;
+  --ink: #edf6f6;
+  --muted: #a1b6b5;
+  --subtle: #c8dbd8;
+  --accent-solid: #14786c;
+  --accent-hover: #0e675f;
+  --accent-text: #77decc;
+  --accent-focus: #5cd7b5;
+  --accent-surface: #1c403d;
+  --accent-soft: #24534e;
+  --accent-line: #315b54;
+  --accent-border: #3c9181;
+  --jl-brand: #74dec7;
+  --jl-on-brand: #103331;
+  --jl-warm: #483429;
+  --jl-accent: #ffb782;
+}
+.jl11,
+body:has(.jl11) > dialog {
+  --color-white: var(--surface);
+  --color-slate-50: var(--surface-muted);
+  --color-slate-100: var(--soft-surface);
+  --color-slate-200: var(--line);
+  --color-slate-300: var(--line-strong);
+  --color-slate-400: var(--muted);
+  --color-slate-500: var(--muted);
+  --color-slate-600: var(--subtle);
+  --color-slate-700: var(--subtle);
+  --color-slate-800: var(--ink);
+  --color-slate-900: var(--ink);
+  --color-indigo-50: var(--accent-surface);
+  --color-indigo-100: var(--accent-soft);
+  --color-indigo-200: var(--accent-line);
+  --color-indigo-300: var(--accent-border);
+  --color-indigo-400: var(--accent-focus);
+  --color-indigo-500: var(--accent-focus);
+  --color-indigo-600: var(--accent-solid);
+  --color-indigo-700: var(--accent-hover);
+  --color-indigo-800: var(--accent-text);
+  --color-indigo-900: var(--accent-text);
+}
+.jl11-session {
+  height: 100dvh;
+  min-height: 0;
+}
+.jl11 :is(button, select, summary):not(:disabled) {
+  cursor: pointer;
+}
+.jl11 :focus-visible {
+  outline: 3px solid var(--accent-focus);
+  outline-offset: 3px;
+}
+.jl-wrap {
+  width: min(1160px, calc(100% - 64px));
+  margin-inline: auto;
+}
+.jl-top {
+  background: var(--jl-card);
+  border-bottom: 1px solid var(--jl-line);
+}
+.jl-bar,
+.jl-logo,
+.jl-actions,
+.jl-user,
+.jl-bar nav,
+.jl-bar nav a,
+.jl-theme {
+  display: flex;
+  align-items: center;
+}
+.jl-bar {
+  height: 74px;
+  gap: 46px;
+}
+.jl-logo {
+  color: var(--jl-brand);
+  gap: 10px;
+  white-space: nowrap;
+}
+.jl-logo span {
+  color: var(--jl-ink);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.85px;
+}
+.jl-logo b {
+  color: var(--jl-brand);
+  font-weight: 750;
+}
+.jl-actions {
+  margin-left: auto;
+  gap: 15px;
+  min-width: 0;
+}
+.jl-user {
+  background: var(--jl-tint);
+  color: var(--jl-brand);
+  height: 40px;
+  max-width: 155px;
+  padding: 0 18px;
+  gap: 7px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 650;
+  min-width: 0;
+}
+.jl-theme {
+  color: var(--jl-sub);
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+  border-radius: 50%;
+}
+.jl-theme > span + span,
+html[data-theme="dark"] .jl-theme > span:first-child {
+  display: none;
+}
+html[data-theme="dark"] .jl-theme > span + span {
+  display: block;
+}
+.jl-user:hover,
+.jl-theme:hover {
+  background: var(--accent-soft);
+}
+.jl-bar nav {
+  height: 100%;
+  gap: clamp(20px, 3vw, 40px);
+}
+.jl-bar nav a {
+  height: 100%;
+  font-size: 15px;
+  font-weight: 550;
+  gap: 8px;
+  position: relative;
+  color: var(--jl-sub);
+  white-space: nowrap;
+}
+.jl-bar nav a:hover,
+.jl-bar nav a[aria-current] {
+  color: var(--jl-brand);
+}
+.jl-bar nav a[aria-current] {
+  font-weight: 700;
+}
+.jl-bar nav a[aria-current]::after {
+  content: "";
+  height: 3px;
+  background: currentColor;
+  inset: auto 0 0;
+  position: absolute;
+  border-radius: 5px;
+}
+@media (max-width: 940px) {
+  .jl-bar {
+    gap: 22px;
+  }
+  .jl-bar nav {
+    gap: 18px;
+  }
+  .jl-bar nav a {
+    font-size: 14px;
+  }
+  .jl-actions {
+    gap: 5px;
+  }
+  .jl-wrap {
+    width: calc(100% - 40px);
+  }
+}
+@media (max-width: 840px) {
+  .jl11:not(.jl11-session) {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  .jl-bar {
+    height: 60px;
+    gap: 12px;
+  }
+  .jl-wrap {
+    width: calc(100% - 32px);
+  }
+  .jl-logo {
+    gap: 6px;
+  }
+  .jl-logo svg {
+    width: 33px;
+  }
+  .jl-logo span {
+    font-size: 19px;
+  }
+  .jl-user {
+    font-size: 13px;
+    height: 36px;
+    padding: 0 12px;
+    gap: 4px;
+    max-width: 112px;
+  }
+  .jl-user svg {
+    width: 17px;
+  }
+  .jl-bar nav {
+    position: fixed;
+    z-index: 35;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    height: auto;
+    padding: 4px 4px calc(5px + env(safe-area-inset-bottom));
+    background: var(--jl-card);
+    border-top: 1px solid var(--jl-line);
+    box-shadow: 0 -4px 14px #142c2905;
+  }
+  .jl-bar nav a {
+    gap: 3px;
+    padding-block: 7px;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 12px;
+    min-height: 55px;
+    white-space: normal;
+    text-align: center;
+  }
+  .jl-bar nav a svg {
+    width: 22px;
+    height: 22px;
+  }
+  .jl-bar nav a[aria-current]::after {
+    display: none;
+  }
+  .jl-bar nav a[aria-current] svg {
+    fill: var(--jl-tint);
+    stroke-width: 2;
+  }
+}
+@media (max-width: 370px) {
+  .jl-theme {
+    width: 31px;
+  }
+  .jl-user {
+    padding: 0 9px;
+  }
+  .jl-logo span {
+    font-size: 17px;
+  }
+}
+.jl-preferences {
+  padding-block: 30px;
+}
+.jl-preferences h1 {
+  font-weight: 750;
+  font-size: 28px;
+  margin-bottom: 22px;
+}
+.jl-config {
+  display: grid;
+  grid-template-columns: minmax(0, 2.04fr) minmax(270px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.jl-config > section,
+.jl-config > aside > *,
+.jl11-settings main:not(.jl-preferences) .space-y-4 {
+  background: var(--jl-card);
+  border: 1px solid var(--jl-line);
+  border-radius: 20px;
+  padding: 26px;
+}
+.jl-config h2,
+.jl-config legend {
+  font-size: 17px;
+  font-weight: 700;
+}
+.jl-config label {
+  cursor: pointer;
+}
+.jl-config fieldset + fieldset {
+  margin-top: 24px;
+}
+.jl-config .theme-preview {
+  height: 36px;
+}
+.jl-config aside {
+  display: grid;
+  gap: 20px;
+}
+.jl-config aside p {
+  color: var(--jl-sub);
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 10px 0 18px;
+}
+.jl-config aside nav {
+  padding-block: 10px;
+}
+.jl-config aside a {
+  min-height: 56px;
+  display: flex;
+  gap: 14px;
+  font-weight: 550;
+  align-items: center;
+  font-size: 15px;
+}
+.jl-config aside a + a {
+  border-top: 1px solid var(--jl-line);
+}
+.jl-config aside a:hover,
+.jl-config aside a svg {
+  color: var(--jl-brand);
+}
+.jl-config aside a svg:last-child {
+  margin-left: auto;
+}
+@media (max-width: 760px) {
+  .jl-config {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .jl-preferences {
+    padding-block: 20px;
+  }
+  .jl-preferences h1 {
+    font-size: 23px;
+    margin-bottom: 16px;
+  }
+  .jl-config > section,
+  .jl-config > aside > div {
+    padding: 16px;
+  }
+  .jl-config label > span {
+    padding-inline: 5px;
+  }
+}
+.jl-config [data-palette="light"] {
+  --accent-solid: #087e72;
+}
+.jl-config [data-palette="dark"] {
+  --accent-solid: #14786c;
+}
+.jl-bar nav a::first-letter {
+  text-transform: uppercase;
+}

@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import Link, { useStudyRouter, useV11 } from "@/components/v11-link";
+import { useSearchParams } from "next/navigation";
 import { useMemo, type FormEvent } from "react";
 import LoadingSkeleton from "@/components/loading-skeleton";
 import { StudyReport } from "@/components/study-report";
@@ -28,7 +28,8 @@ function PeriodStep({ href, label, previous = false }: { href?: string; label: s
 
 export default function StudyReportArchive() {
   const { t } = useI18n();
-  const router = useRouter();
+  const modern = useV11();
+  const router = useStudyRouter();
   const search = useSearchParams();
   const { data, ready, error } = useStudyHistory();
   const now = useStudyClock(data);
@@ -57,10 +58,13 @@ export default function StudyReportArchive() {
 
   return <main className="min-h-screen bg-slate-50 px-4 py-5 text-slate-900 sm:p-8">
     <div className="mx-auto max-w-5xl space-y-4">
-      <header>
+      {modern ? <header className="jl-library-heading">
+        <h1>{t("学习报告查询")}</h1>
+        <Link href="/history">{t("← 学习记录")}</Link>
+      </header> : <header>
         <Link href="/history" className="inline-flex min-h-11 items-center text-sm font-semibold text-indigo-600 hover:underline">{t("← 学习记录")}</Link>
         <h1 className="sr-only">{t("学习报告查询")}</h1>
-      </header>
+      </header>}
       {error && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{t(error)}</p>}
       {ready && now ? <>
         <section aria-label={t("报告时间范围")} className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
@@ -80,7 +84,8 @@ export default function StudyReportArchive() {
               </label>
               <button className="min-h-11 rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700">{t("查询")}</button>
             </form>
-            <nav aria-label={t("切换报告期间")} className="flex w-full gap-2 sm:w-auto">
+            <nav aria-label={t("切换报告期间")} className={modern ? "jl-period-steps" : "flex w-full gap-2 sm:w-auto"}>
+              {modern && showNext && <Link href={reportHref(kind)} className={dateClass + " inline-flex items-center justify-center text-indigo-700"} scroll={false}>{t(weekly ? "本周" : "本月")}</Link>}
               <PeriodStep previous href={showPrevious ? reportHref(kind, Math.max(previous.start, minimum)) : undefined} label={t(weekly ? "上周" : "上月")} />
               <PeriodStep href={showNext ? reportHref(kind, report.nextStart) : undefined} label={t(weekly ? "下周" : "下月")} />
             </nav>

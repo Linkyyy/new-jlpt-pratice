@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useStudyRouter } from "@/components/v11-link";
 import LoadingSkeleton from "@/components/loading-skeleton";
 import type { OptionId, PracticeQuestion } from "@/data/practice-question";
 import { isCatalogQuestion, isRecord } from "@/data/question-validation";
@@ -48,7 +48,7 @@ function displayedChoice(questionId: string, optionId: OptionId): string {
 
 export default function StudyAnswerSheet({ attempt }: { attempt: StudyAttempt }) {
   const { t } = useI18n();
-  const router = useRouter();
+  const router = useStudyRouter();
   const [format, setFormat] = useState<QuestionOverviewFormat | null>(null);
   useEffect(() => {
     const controller = new AbortController();

@@ -28,7 +28,7 @@ function revealCurrentQuestion(dialog: HTMLDialogElement) {
 }
 
 /** Share the sidebar controls with the modal version of the panel. */
-export default function ResponsivePanel({ title, trigger, children, className = "", headerAction, overviewLabel }: { title: string; trigger?: string; children: ReactNode; className?: string; headerAction?: ReactNode; overviewLabel?: string }) {
+export default function ResponsivePanel({ title, trigger, children, className = "", headerAction, overviewLabel }: { title: string; trigger?: ReactNode; children: ReactNode; className?: string; headerAction?: ReactNode; overviewLabel?: string }) {
   const { t } = useI18n();
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);

@@ -4,7 +4,7 @@ import LoadingSkeleton from "@/components/loading-skeleton";
 import { useI18n } from "@/lib/i18n";
 
 import ScoreReport from "@/components/score-report";
-import Link from "next/link";
+import Link from "@/components/v11-link";
 import { studyAttemptUrl, studyModeLabel, studyScore, useStudyHistory } from "@/lib/study-store";
 import { attemptTitle, studyDate } from "@/components/study-dashboard";
 import StudyAnswerSheet from "../study-answer-sheet";

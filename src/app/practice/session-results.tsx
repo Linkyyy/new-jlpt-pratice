@@ -6,7 +6,7 @@ import { translatePeriod } from "@/lib/i18n/translate";
 import ScoreReport from "@/components/score-report";
 import QuestionTypeReport from "@/components/question-type-report";
 import { calculatePracticeScore } from "@/lib/practice-scoring";
-import Link from "next/link";
+import Link from "@/components/v11-link";
 import QuestionOverview, { submittedQuestionStatus } from "./question-overview";
 import { useState, type RefObject } from "react";
 import { saveFavorites, useFavorites } from "@/lib/favorites-store";

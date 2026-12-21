@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/v11-link";
 import { useId, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useI18n } from "@/lib/i18n";
 import { getStudyReportPair, jstDay, type StudyPeriod, type StudyPeriodReport } from "@/lib/study-insights";

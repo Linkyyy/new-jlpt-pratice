@@ -9,8 +9,10 @@ export function proxy(request: NextRequest) {
   if (path === '/api/frequency' || path.startsWith('/api/frequency/')) {
     return checkFrequencyAccess(request) ?? NextResponse.next();
   }
-  if (!(path === '/frequency' || path.startsWith('/frequency/')) || hasFrequencyAccess(request)) return NextResponse.next();
-  const target = new URL('/access', request.url);
+  const prefix = path.startsWith('/v1.1/') ? '/v1.1' : '';
+  const tool = prefix + '/frequency';
+  if (!(path === tool || path.startsWith(tool + '/')) || hasFrequencyAccess(request)) return NextResponse.next();
+  const target = new URL(prefix + '/access', request.url);
   target.searchParams.set('returnTo', request.nextUrl.pathname + request.nextUrl.search);
   const response = NextResponse.redirect(target);
   response.headers.set('Cache-Control', 'private, no-store');

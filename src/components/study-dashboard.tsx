@@ -1,9 +1,10 @@
 "use client";
 
+import Link, { useV11 } from "@/components/v11-link";
+import { LibraryIcon } from "@/components/library-art";
 import { useI18n } from "@/lib/i18n";
 import { translatePeriod } from "@/lib/i18n/translate";
 
-import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/display-preferences";
 import { jstDay } from "@/lib/study-insights";
@@ -40,6 +41,7 @@ export function AttemptCard({ attempt, showProgress = false, children }: { attem
 }
 export function StudyStats({ data, ready, now }: { data: StudyData; ready: boolean; now: number }) {
   const { t, locale } = useI18n();
+  const modern = useV11();
   const number = new Intl.NumberFormat(locale === "zh" ? "zh-CN" : locale);
   const summary = studySummary(data, now);
   const exams = data.attempts.filter(attempt => attempt.status === "completed" && attempt.mode === "exam").length;
@@ -67,9 +69,10 @@ export function StudyStats({ data, ready, now }: { data: StudyData; ready: boole
       <p className={caption}>{t("近 7 天学习 {0} 天", { 0: activity.filter(date => activeDays.has(date)).length })}</p>
     </> },
   ];
-  return <section aria-label={t("学习概况")} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-    {stats.map(({ label, value, unit, graphic }) => <div key={label} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3 sm:p-5">
-      <p className="text-xs text-slate-500 sm:text-sm">{t(label)}</p>
+  const icons = ["paper", "completed", "target", "streak"] as const;
+  return <section aria-label={t("学习概况")} className={modern ? "jl-stat-grid" : "grid grid-cols-2 gap-3 sm:grid-cols-4"}>
+    {stats.map(({ label, value, unit, graphic }, index) => <div key={label} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3 sm:p-5">
+      <p className="text-xs text-slate-500 sm:text-sm">{t(label)}{modern && <LibraryIcon symbol={icons[index]} />}</p>
       <p className="mt-2 text-2xl font-bold tabular-nums text-slate-900">{ready ? number.format(value) : "—"}<span className="ml-1.5 text-xs font-normal text-slate-500">{t(unit)}</span></p>
       {ready && <div className="mt-3">{graphic}</div>}
     </div>)}

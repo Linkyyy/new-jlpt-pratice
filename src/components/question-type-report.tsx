@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/v11-link";
 import { useMemo } from "react";
 import type { PracticePaper } from "@/data/practice-papers";
 import { questionCategories, type OptionId } from "@/data/practice-question";

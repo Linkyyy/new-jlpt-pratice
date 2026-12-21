@@ -1,0 +1,756 @@
+.jl-hub {
+  padding-top: 26px;
+}
+.jl-landscape {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  padding: 30px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  background: #e0f5eb;
+  border-radius: 24px;
+  min-height: 218px;
+  color: #133e3b;
+}
+.jl-landscape::before,
+.jl-landscape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.jl-landscape::before {
+  background: url(/v1.1/coast.webp) right 44% / 76% auto no-repeat;
+}
+.jl-landscape::after {
+  background: linear-gradient(90deg, #e0f5eb 22%, #e0f5ebeb 29%, #e0f5eb72 40%, transparent 54%);
+}
+.jl-landscape p,
+.jl-landscape button,
+.jl-split,
+.jl-mode,
+.jl-selects label > span,
+.jl-types button,
+.jl-go,
+.jl-go button,
+.jl-tools a,
+.jl-notices a,
+.jl-hub footer,
+.jl-timing,
+.jl-timing label,
+.jl-split a {
+  display: flex;
+  align-items: center;
+}
+.jl-landscape p {
+  gap: 8px;
+  font-size: 14px;
+  color: #3e6c66;
+  font-weight: 550;
+}
+.jl-landscape h1 {
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 760;
+  letter-spacing: -1.4px;
+  line-height: 1.3;
+  max-width: 51%;
+  text-wrap: balance;
+}
+.jl-landscape button {
+  background: #fff;
+  box-shadow: 0 2px 6px #11504d14;
+  gap: 9px;
+  border-radius: 28px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 650;
+  min-height: 43px;
+  color: #11685e;
+  margin-top: 7px;
+  max-width: 46%;
+}
+.jl-landscape button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.jl-hub svg {
+  flex-shrink: 0;
+}
+.jl-landscape button:hover {
+  box-shadow: 0 3px 10px #11504d25;
+}
+html[data-theme="dark"] .jl-landscape {
+  background: #153836;
+  color: var(--jl-ink);
+}
+html[data-theme="dark"] .jl-landscape::before {
+  opacity: 0.7;
+}
+html[data-theme="dark"] .jl-landscape::after {
+  background: linear-gradient(90deg, #153836 23%, #153836ef 27%, transparent 64%);
+}
+html[data-theme="dark"] .jl-landscape p {
+  color: #bee2d9;
+}
+html[data-theme="dark"] .jl-landscape button {
+  color: #c0f3e9;
+  background: #245149;
+}
+html[data-theme="monochrome"] .jl-landscape {
+  filter: grayscale(1);
+}
+.jl-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2.04fr) minmax(315px, 1fr);
+  align-items: start;
+  gap: 24px;
+  margin-top: 24px;
+}
+.jl-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+}
+.jl-card {
+  background: var(--jl-card);
+  border: 1px solid var(--jl-line);
+  border-radius: 20px;
+  box-shadow: 0 3px 8px #23393304;
+  padding: 24px;
+}
+.jl-split {
+  justify-content: space-between;
+  gap: 8px;
+}
+.jl-split > a {
+  font-weight: 600;
+  font-size: 13px;
+  gap: 4px;
+  color: var(--jl-brand);
+  min-height: 28px;
+}
+.jl-card h2 {
+  font-size: 18px;
+  font-weight: 710;
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+}
+.jl-builder {
+  padding: 26px 30px 30px;
+  display: grid;
+  gap: 23px;
+  min-width: 0;
+}
+.jl-builder h2 {
+  font-size: 22px;
+}
+.jl-mode {
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--jl-bg);
+}
+.jl-mode button {
+  min-height: 34px;
+  font-size: 14px;
+  border-radius: 10px;
+  color: var(--jl-sub);
+  padding: 0 20px;
+  font-weight: 550;
+}
+.jl-mode button[aria-pressed="true"] {
+  background: var(--jl-card);
+  color: var(--jl-brand);
+  font-weight: 700;
+  box-shadow: 0 1px 4px #1d343322;
+}
+.jl-builder :is(fieldset, legend, label) {
+  min-width: 0;
+}
+.jl-builder legend,
+.jl-selects label {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--subtle);
+}
+.jl-builder legend {
+  margin-bottom: 10px;
+}
+.jl-five {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.jl-choice,
+.jl-selects label > span {
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  min-height: 46px;
+  color: var(--jl-ink);
+}
+.jl-choice {
+  position: relative;
+  background: var(--jl-card);
+  font-weight: 600;
+  font-size: 16px;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.jl-choice[aria-pressed="true"] {
+  color: var(--jl-brand);
+  background: var(--jl-tint);
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 0.6px currentColor;
+}
+.jl-levels .jl-choice[aria-pressed="true"] {
+  background: var(--jl-brand);
+  color: var(--jl-on-brand);
+  border-color: var(--jl-brand);
+  box-shadow: none;
+}
+.jl-choice:disabled,
+.jl-go button:disabled {
+  opacity: 0.45;
+}
+.jl-selects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.jl-selects label > span {
+  position: relative;
+  margin-top: 10px;
+}
+.jl-selects select {
+  border-radius: inherit;
+  width: 100%;
+  font-weight: 500;
+  min-height: 45px;
+  font-size: 15px;
+  appearance: none;
+  padding: 0 34px 0 42px;
+  text-overflow: ellipsis;
+}
+.jl-selects svg {
+  position: absolute;
+  left: 14px;
+  pointer-events: none;
+  color: var(--jl-sub);
+}
+.jl-selects svg:last-child {
+  left: auto;
+  right: 12px;
+}
+.jl-types button {
+  flex-direction: column;
+  padding: 18px 3px 12px;
+  gap: 6px;
+  justify-content: flex-start;
+}
+.jl-types strong {
+  font-size: 15px;
+  font-weight: 640;
+  line-height: 1.35;
+  margin-top: 3px;
+}
+.jl-types span {
+  font-weight: 500;
+  color: var(--jl-sub);
+  font-size: 13px;
+  line-height: 1.3;
+}
+.jl-types button > svg {
+  color: var(--jl-sub);
+}
+.jl-types button[aria-pressed="true"] :is(span, svg) {
+  color: inherit;
+}
+.jl-types i,
+.jl-tools i,
+.jl-days b {
+  display: grid;
+  place-items: center;
+}
+.jl-types i {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--jl-brand);
+  color: var(--jl-on-brand);
+}
+.jl-types i svg {
+  stroke-width: 3;
+}
+.jl-go {
+  gap: 18px;
+}
+.jl-go button {
+  padding: 12px;
+  min-height: 52px;
+  border-radius: 13px;
+  justify-content: center;
+  gap: 12px;
+  color: var(--jl-brand);
+  font-size: 15px;
+  font-weight: 600;
+}
+.jl-go button:first-child {
+  flex: 1;
+  color: var(--jl-on-brand);
+  font-size: 17px;
+  background: var(--jl-brand);
+  box-shadow: 0 3px 8px #006e5d17;
+}
+.jl-timing {
+  gap: 18px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.jl-timing label {
+  gap: 6px;
+  cursor: pointer;
+}
+.jl-timing input {
+  accent-color: var(--jl-brand);
+  width: 16px;
+  height: 16px;
+}
+.jl-timing span,
+.jl-builder p {
+  font-size: 13px;
+  color: var(--jl-sub);
+}
+.jl-builder p {
+  margin-top: -7px;
+}
+.jl-hub > [role="alert"] {
+  color: var(--jl-accent);
+  margin-top: 12px;
+}
+.jl-days {
+  margin: 20px -4px 22px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  font-size: 13px;
+  text-align: center;
+  color: var(--jl-sub);
+}
+.jl-days b {
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  width: min(86%, 34px);
+  margin: 8px auto 0;
+  background: var(--jl-bg);
+  color: var(--jl-ink);
+}
+.jl-days [aria-current] {
+  color: var(--jl-brand);
+  font-weight: 700;
+}
+.jl-days [aria-current] b {
+  border: 1.5px solid var(--jl-brand);
+  color: var(--jl-brand);
+  background: var(--jl-tint);
+}
+.jl-days [data-done="true"] b {
+  background: var(--jl-brand);
+  color: var(--jl-on-brand);
+}
+.jl-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-top: 19px;
+  border-top: 1px solid var(--jl-line);
+}
+.jl-numbers > div {
+  text-align: center;
+  font-size: 13px;
+  color: var(--jl-sub);
+  line-height: 1.4;
+}
+.jl-numbers strong {
+  display: block;
+  font-size: 25px;
+  color: var(--jl-ink);
+  margin-bottom: 3px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.jl-numbers small {
+  font-size: 13px;
+  font-weight: 500;
+  padding-left: 4px;
+}
+.jl-numbers > div + div {
+  border-left: 1px solid var(--jl-line);
+}
+.jl-tools,
+.jl-notices {
+  padding-bottom: 12px;
+}
+.jl-tools h2,
+.jl-notices h2 {
+  margin-bottom: 10px;
+}
+.jl-tools a,
+.jl-notices a {
+  gap: 13px;
+  font-size: 15px;
+  font-weight: 560;
+  min-height: 62px;
+}
+.jl-tools a + a,
+.jl-notices a + a {
+  border-top: 1px solid var(--jl-line);
+}
+.jl-tools span {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--jl-sub);
+  font-weight: 400;
+}
+.jl-tools i {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  color: var(--jl-brand);
+  background: var(--jl-tint);
+}
+.jl-tools a:nth-of-type(2) i {
+  background: var(--jl-warm);
+  color: var(--jl-accent);
+}
+.jl-tools a:nth-of-type(3) i {
+  background: color-mix(in srgb, #8a90fa 15%, var(--jl-card));
+  color: #7276d2;
+}
+.jl-tools a > svg,
+.jl-notices a > svg {
+  color: var(--jl-sub);
+}
+.jl-notices a {
+  padding-block: 12px;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--jl-sub);
+}
+.jl-notices strong,
+.jl-notices small {
+  display: block;
+}
+.jl-notices strong {
+  color: var(--jl-ink);
+  font-size: 17px;
+  margin-block: 4px;
+}
+.jl-notices small {
+  font-size: 12px;
+  font-weight: 400;
+}
+.jl-recent article {
+  margin-top: 12px;
+}
+.jl-hub footer {
+  color: var(--jl-sub);
+  padding-block: 27px 36px;
+  font-size: 13px;
+  gap: 22px;
+}
+.jl-hub footer a:last-child {
+  margin-left: auto;
+}
+@media (hover: hover) {
+  .jl-hub a:hover {
+    color: var(--jl-brand);
+  }
+  .jl-choice:not(:disabled):hover,
+  .jl-selects label:hover > span {
+    border-color: var(--jl-brand);
+  }
+  .jl-go button:hover {
+    filter: brightness(0.94);
+  }
+}
+@media (max-width: 1050px) {
+  .jl-columns {
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) 308px;
+  }
+  .jl-card {
+    padding: 20px;
+  }
+  .jl-tools {
+    padding-bottom: 10px;
+  }
+  .jl-five {
+    gap: 8px;
+  }
+  .jl-types i {
+    right: 4px;
+    top: 4px;
+  }
+}
+@media (max-width: 840px) {
+  .jl-columns {
+    grid-template-columns: 100%;
+    margin-top: 16px;
+  }
+  .jl-hub {
+    padding-top: 16px;
+  }
+  .jl-stack {
+    gap: 16px;
+  }
+  .jl-landscape {
+    border-radius: 18px;
+    min-height: 185px;
+    padding: 22px;
+  }
+  .jl-landscape::before {
+    background-size: auto 110%;
+    background-position: right center;
+  }
+  .jl-landscape::after {
+    background: linear-gradient(90deg, #e0f5eb 21%, #e0f5ebdc 36%, transparent 64%);
+  }
+  .jl-landscape button {
+    font-size: 13px;
+    max-width: 65%;
+  }
+  .jl-landscape h1 {
+    max-width: 65%;
+  }
+}
+@media (max-width: 570px) {
+  .jl-landscape {
+    min-height: 150px;
+    gap: 8px;
+    padding: 18px;
+  }
+  .jl-landscape p {
+    font-size: 12px;
+  }
+  .jl-landscape h1 {
+    font-size: 23px;
+    letter-spacing: -0.7px;
+  }
+  .jl-landscape button {
+    padding: 0 12px;
+    min-height: 38px;
+    max-width: 80%;
+    margin-top: 3px;
+    gap: 6px;
+  }
+  .jl-landscape::before {
+    background-size: auto 100%;
+    background-position: calc(100% + 65px) center;
+  }
+  .jl-landscape::after {
+    background: linear-gradient(90deg, #e0f5eb 3%, #e0f5ebdf 32%, transparent 67%);
+  }
+  .jl-card {
+    padding: 18px 16px;
+    border-radius: 17px;
+  }
+  .jl-builder {
+    gap: 18px;
+  }
+  .jl-builder h2 {
+    font-size: 18px;
+  }
+  .jl-builder legend,
+  .jl-selects label {
+    font-size: 13px;
+  }
+  .jl-mode button {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .jl-choice,
+  .jl-selects label > span {
+    min-height: 43px;
+    border-radius: 10px;
+  }
+  .jl-selects {
+    gap: 9px;
+  }
+  .jl-selects select {
+    padding: 0 24px 0 10px;
+    min-height: 42px;
+    font-size: 14px;
+  }
+  .jl-selects svg:first-child {
+    display: none;
+  }
+  .jl-selects svg:last-child {
+    right: 7px;
+    width: 14px;
+  }
+  .jl-five {
+    gap: 6px;
+  }
+  .jl-types button {
+    padding: 16px 0 10px;
+    gap: 5px;
+  }
+  .jl-types button > svg {
+    width: 21px;
+  }
+  .jl-types i {
+    width: 13px;
+    height: 13px;
+    top: 3px;
+    right: 3px;
+  }
+  .jl-types strong {
+    font-size: 13px;
+    letter-spacing: -0.4px;
+  }
+  .jl-types span {
+    font-size: 11px;
+  }
+  .jl-go button:first-child {
+    font-size: 16px;
+    min-height: 47px;
+  }
+  .jl-timing {
+    gap: 9px;
+  }
+  .jl-hub footer {
+    padding-block: 20px;
+  }
+  .jl-tools {
+    padding-bottom: 10px;
+  }
+  html[lang="en"] .jl-types {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html[lang="en"] .jl-builder .jl-split {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  html[lang="en"] .jl-mode {
+    width: 100%;
+  }
+  html[lang="en"] .jl-mode button {
+    flex: 1;
+  }
+}
+@media (max-width: 370px) {
+  .jl-card {
+    padding-inline: 12px;
+  }
+  .jl-builder h2 {
+    font-size: 16px;
+  }
+  .jl-mode button {
+    padding: 0 8px;
+  }
+  .jl-types strong {
+    font-size: 12px;
+    letter-spacing: -0.7px;
+  }
+  .jl-selects select {
+    font-size: 13px;
+  }
+  .jl-landscape h1 {
+    font-size: 20px;
+  }
+  .jl-landscape {
+    padding: 14px;
+    min-height: 136px;
+  }
+  .jl-landscape button {
+    font-size: 12px;
+    padding-inline: 10px;
+    gap: 5px;
+  }
+  .jl-landscape button svg:last-child {
+    display: none;
+  }
+}
+@media (min-width: 841px) and (max-height: 840px) {
+  .jl-hub {
+    padding-top: 18px;
+  }
+  .jl-landscape {
+    min-height: 180px;
+    padding: 20px 34px;
+    gap: 8px;
+  }
+  .jl-landscape::before {
+    background-size: 68% auto;
+  }
+  .jl-landscape::after {
+    background: linear-gradient(90deg, #e0f5eb 30%, #e0f5ebb0 45%, transparent 61%);
+  }
+  .jl-columns {
+    margin-top: 18px;
+  }
+  .jl-builder {
+    gap: 16px;
+    padding: 20px 25px;
+  }
+  .jl-types button {
+    padding: 13px 3px 10px;
+  }
+  .jl-card.jl-week,
+  .jl-card.jl-tools {
+    padding-top: 18px;
+  }
+  .jl-week {
+    padding-bottom: 18px;
+  }
+  .jl-days {
+    margin-block: 12px 16px;
+  }
+  .jl-numbers {
+    padding-top: 14px;
+  }
+  .jl-tools a {
+    min-height: 55px;
+  }
+}
+@media (min-width: 841px) and (max-width: 1080px) {
+  html[lang="en"] .jl-types strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 570px) {
+  html[lang="en"] .jl-landscape h1 {
+    font-size: 20px;
+  }
+  html[lang="ja"] .jl-landscape h1 {
+    font-size: 20px;
+  }
+  html[lang="ja"] .jl-types strong {
+    font-size: 12px;
+  }
+  html[lang="ja"] .jl-mode button {
+    padding-inline: 6px;
+  }
+  html[data-theme="dark"] .jl-landscape::after {
+    background: linear-gradient(90deg, #153836 10%, #153836cf 34%, transparent 74%);
+  }
+}
+.jl-trails {
+  font-size: 13px;
+  color: var(--jl-sub);
+  line-height: 1.8;
+}
+.jl-trails summary {
+  font-weight: 600;
+  color: var(--jl-brand);
+}

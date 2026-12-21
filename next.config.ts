@@ -15,12 +15,15 @@ const nextConfig: NextConfig = {
         { key: 'Content-Security-Policy', value: "base-uri 'self'; object-src 'none'; frame-ancestors 'none'" },
       ] },
       { source: '/api/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, nosnippet' }] },
+      { source: '/v1.1/frequency/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, nosnippet' }] },
+      { source: '/v1.1/access', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, nosnippet' }] },
       { source: '/frequency/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, nosnippet' }] },
     ];
   },
   serverExternalPackages: ["exceljs", "pdfkit"],
   partialPrefetching: true,
   outputFileTracingIncludes: {
+    "/v1.1/practice": ["./src/data/imported-bank/questions/*.json"],
     "/practice": ["./src/data/imported-bank/questions/*.json"],
     "/api/practice/passage-translation": ["./src/data/imported-bank/questions/*.json"],
     "/api/practice/favorites": ["./src/data/imported-bank/questions/*.json"],

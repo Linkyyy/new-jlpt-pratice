@@ -6,9 +6,9 @@ import { translatePeriod } from "@/lib/i18n/translate";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
 import type { QuestionStatus } from "./question-overview";
 import SessionAnswerCard from "./session-answer-card";
-import SessionTopline from "./session-topline";
+import SessionTopline, { QuestionHeading } from "./session-topline";
 import PenProvider from "@/components/pen-provider";
-import { useRouter } from "next/navigation";
+import { useStudyRouter, useV11 } from "@/components/v11-link";
 import type { OptionId, PracticeQuestion } from "@/data/practice-question";
 import type { PracticePaper } from "@/data/practice-papers";
 import PracticeConfirmDialog, { type ConfirmationAction } from "./practice-confirm-dialog";
@@ -50,7 +50,8 @@ const secondaryButton = "min-h-12 rounded-xl border border-slate-300 bg-white px
 
 export default function PracticeExercise({ paper, attempt, initialSaveError, onRestart, initialQuestionIndex = 0, initialReview = false }: PracticeExerciseProps) {
   const { t } = useI18n();
-  const router = useRouter();
+  const modern = useV11();
+  const router = useStudyRouter();
   const [questionIndex, setQuestionIndex] = useState(initialQuestionIndex);
   const [answers, setAnswers] = useState<Partial<Record<string, AnswerState>>>(attempt.answers);
   const [finished, setFinished] = useState(attempt.status === "completed");
@@ -92,6 +93,8 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
     return selected;
   }, {});
   const remainingQuestions = totalQuestions - completedQuestions;
+  // A skipped question may be the final answer, even in the middle of a paper.
+  const readyToFinish = modern && !finished && remainingQuestions === 0;
   const firstIncompleteIndex = paper.questions.findIndex((item) => !answers[item.id]?.submitted);
   const lastQuestion = questionIndex === totalQuestions - 1;
   const hasProgress = Object.keys(answers).length > 0 && !finished;
@@ -212,7 +215,8 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
       submitAnswers();
       return;
     }
-    if (nextQuestionIndex < totalQuestions) goToQuestion(nextQuestionIndex);
+    if (readyToFinish) finishPaper();
+    else if (nextQuestionIndex < totalQuestions) goToQuestion(nextQuestionIndex);
     else if (remainingQuestions > 0) goToQuestion(firstIncompleteIndex);
     else finishPaper();
   }
@@ -253,7 +257,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
         <section {...swipe} aria-labelledby="question-title" className="question-card relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
           <header className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <h1 ref={headingRef} tabIndex={-1} id="question-title" className="question-title scroll-mt-6 text-xl font-bold outline-none sm:text-2xl">{t("第 {0} 题 · {1}", { 0: questionIndex + 1, 1: t(question.category) })}{!followQuestionOrder && question.sourceQuestionNumber != null && !(mobile && article && question.sourceQuestionNumber === questionIndex + 1) && t(" · 原题号 {0}", { 0: question.sourceQuestionNumber })}</h1>
+              <h1 ref={headingRef} tabIndex={-1} id="question-title" className="question-title scroll-mt-6 text-xl font-bold outline-none sm:text-2xl"><QuestionHeading question={question} index={questionIndex} showSource={!followQuestionOrder && !(mobile && article && question.sourceQuestionNumber === questionIndex + 1)} /></h1>
               {sourcePeriod && <p className="mt-1 text-xs leading-5 text-slate-500">{t("题目来源：{0}", { 0: t(formatPeriod(sourcePeriod)) })}</p>}
             </div>
             <QuestionActions key={question.id} questionId={question.id} question={question} instructions={article ? undefined : instructions} />
@@ -279,6 +283,8 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
                   {instantFeedback && <p className="flex-1 self-center text-sm text-slate-500">{t("点击选项即可查看解析")}</p>}
                   {buttonsEnabled && !lastQuestion && <button type="button" onClick={() => goToQuestion(questionIndex + 1)} className={secondaryButton}>{t("跳过")}</button>}
                 </>
+              ) : readyToFinish ? (
+                <button type="button" onClick={finishPaper} className={`${primaryButton} flex-1`}>{t("完成并交卷")}</button>
               ) : nextQuestionIndex < totalQuestions ? (
                 buttonsEnabled && <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t(advanceByArticle ? "下一篇 →" : "下一题 →")}</button>
               ) : remainingQuestions > 0 ? (
@@ -290,7 +296,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
         </ReadingWorkspace>
         <div className="mt-5 hidden lg:flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm leading-6 text-slate-500">{t(finished ? "本次练习已完成，可切题回顾解析。" : remainingQuestions === 0 ? "所有题目已提交，可以交卷查看成绩汇总。" : `还有 ${remainingQuestions} 题未提交。已选择的题目提交后才计入进度。`)}</p>
-          {!lastQuestion && (finished ? <button type="button" onClick={() => setShowResults(true)} className={secondaryButton}>{t("返回结算")}</button> : remainingQuestions === 0 ? <button type="button" onClick={finishPaper} className={primaryButton}>{t("完成并交卷")}</button> : buttonsEnabled && submitted && firstIncompleteIndex !== questionIndex ? <button type="button" onClick={() => goToQuestion(firstIncompleteIndex)} className={secondaryButton}>{t("继续未完成题（")}{remainingQuestions}）</button> : null)}
+          {!lastQuestion && !readyToFinish && (finished ? <button type="button" onClick={() => setShowResults(true)} className={secondaryButton}>{t("返回结算")}</button> : remainingQuestions === 0 ? <button type="button" onClick={finishPaper} className={primaryButton}>{t("完成并交卷")}</button> : buttonsEnabled && submitted && firstIncompleteIndex !== questionIndex ? <button type="button" onClick={() => goToQuestion(firstIncompleteIndex)} className={secondaryButton}>{t("继续未完成题（")}{remainingQuestions}）</button> : null)}
         </div>
         </>
         )}

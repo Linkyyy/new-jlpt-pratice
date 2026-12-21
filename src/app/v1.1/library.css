@@ -1,0 +1,365 @@
+/* Review and reports share their working width and reading rhythm. */
+.jl11.jl11-library main {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  min-height: 0;
+  height: auto;
+  overflow: visible;
+  padding: 32px 40px 44px;
+  font-family: inherit;
+  color: var(--jl-ink);
+  background: transparent;
+}
+.jl11 .jl-history,
+.jl11 .favorites-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.jl11 .jl-library-heading,
+.jl11 .jl-history-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.jl11 .jl-library-heading h1 {
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  line-height: 1.35;
+}
+.jl11 .jl-library-heading :is(a,button),
+.jl11 .jl-history-toolbar select,
+.jl11 .collection-toolbar > .collection-toolbar-actions > .collection-icon-action,
+.jl11 .collection-toolbar .collection-filter-trigger {
+  background: var(--jl-card);
+  border: 1px solid var(--jl-line);
+  border-radius: 12px;
+  color: var(--jl-ink);
+  font-size: 14px;
+  font-weight: 550;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+}
+.jl11 .jl-library-heading :is(a,button):hover,
+.jl11 .collection-toolbar .collection-filter-trigger:hover,
+.jl11 .collection-toolbar > .collection-toolbar-actions > .collection-icon-action:hover {
+  background: var(--jl-tint);
+  color: var(--jl-brand);
+}
+.jl11 .jl-library-heading svg,
+.jl11 .jl-history-toolbar svg,
+.jl11 .collection-toolbar .collection-filter-trigger svg {
+  color: var(--jl-brand);
+  flex: none;
+}
+.jl11 .jl-library-empty {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  text-align: center;
+  padding: clamp(40px,6vh,76px) 24px;
+  border: 1px solid var(--jl-line);
+  background: var(--jl-card);
+  border-radius: 20px;
+}
+.jl11 .jl-library-empty .jl-library-art { color: var(--jl-brand); margin-bottom: 8px; }
+.jl11 .jl-library-empty h2 { font-size: 21px; }
+.jl11 .jl-library-empty p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 0;
+  color: var(--jl-sub);
+  font-size: 15px;
+  max-width: 38ch;
+  line-height: 1.75;
+  flex-wrap: wrap;
+}
+.jl11.jl11-library .jl-library-empty :is(a,button),
+.jl11 .collection-toolbar-actions > .floating-settings > button,
+.jl11 .favorite-question a[href*="/favorites/practice"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 0;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--jl-on-brand);
+  background: var(--jl-brand);
+  border-radius: 12px;
+}
+.jl11.jl11-library .jl-library-empty a + button,
+.jl11 .jl-clear-filter { background: var(--jl-tint); color: var(--jl-brand); }
+.jl11 .jl-clear-filter { margin-top: 16px; font-weight: 600; border-radius: 12px; padding: 12px; }
+.jl11 .jl-library-empty :is(a,button):hover,
+.jl11 .collection-toolbar-actions > .floating-settings > button:hover,
+.jl11 .favorite-question a[href*="/favorites/practice"]:hover { filter: brightness(.93); }
+
+/* Library tabs and shortcut filters. */
+.jl11 .favorites-shell { gap: 16px; height: auto; }
+.jl11 .collection-tabs,
+.jl11 .jl-history-switch {
+  display: flex;
+  border: 1px solid var(--jl-line);
+  border-radius: 16px;
+  background: var(--jl-card);
+  padding: 5px;
+  gap: 4px;
+}
+.jl11 .collection-tabs button,
+.jl11 .jl-history-switch button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 650;
+  font-size: 15px;
+  color: var(--jl-sub);
+  border-radius: 11px;
+}
+.jl11 .collection-tabs .counted-tab-count {
+  padding: 2px 7px;
+  background: var(--jl-bg);
+  border-radius: 8px;
+  color: var(--jl-sub);
+  font-weight: 650;
+}
+.jl11 .collection-tabs .collection-tab-current,
+.jl11 .jl-history-switch [aria-pressed=true] { background: var(--jl-tint); color: var(--jl-brand); }
+.jl11 .collection-tabs .collection-tab-current .counted-tab-count {
+  background: var(--jl-brand);
+  color: var(--jl-on-brand);
+}
+.jl11 .collection-toolbar .collection-filter-trigger { width: auto; max-width: 100%; }
+.jl11 .collection-toolbar > .collection-toolbar-actions > .collection-icon-action { padding: 0; }
+.jl11 .collection-toolbar .floating-settings-window,
+.jl11 .favorites-shell .collection-sheet[data-panel="settings"] {
+  inset: 0;
+  margin: auto;
+}
+.jl11 .jl-category-filter,
+.jl11 .jl-history-feed > nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.jl11 .jl-category-filter button,
+.jl11 .jl-history-feed > nav button {
+  flex-shrink: 0;
+  border: 1px solid var(--jl-line);
+  color: var(--jl-sub);
+  min-height: 38px;
+  background: var(--jl-card);
+  font-size: 14px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.jl11 .jl-category-filter button:hover,
+.jl11 .jl-history-feed > nav button:hover { border-color: var(--jl-brand); }
+.jl11 .jl-category-filter button[aria-pressed=true],
+.jl11 .jl-history-feed > nav button[aria-pressed=true] {
+  background: var(--jl-brand);
+  color: var(--jl-on-brand);
+  border-color: var(--jl-brand);
+}
+.jl11 .favorites-list,
+.jl11 .favorites-detail-pane { min-width: 0; padding: 0; scroll-margin-top: 84px; }
+.jl11 .favorite-preview {
+  color: var(--jl-ink);
+  background: var(--jl-card);
+  border-color: var(--jl-line);
+  border-radius: 16px;
+}
+.jl11 .favorite-preview:hover { border-color: var(--jl-brand); }
+.jl11 .favorite-preview-current { background: var(--jl-tint); border-color: var(--jl-brand); }
+.jl11 .favorite-preview-current > span:first-child { color: var(--jl-brand); }
+.jl11 .favorite-preview .jl-prompt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 7px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.jl11 .favorites-detail-pane > nav {
+  border-radius: 12px;
+  padding: 0 12px;
+  background: var(--jl-card);
+  border: 1px solid var(--jl-line);
+}
+.jl11 .favorite-question > header { border-bottom: 1px solid var(--jl-line); padding-bottom: 14px; }
+.jl11 .favorite-question .favorite-detail-title { font-size: 16px; }
+.jl11 .favorite-question details { background: var(--jl-tint); }
+.jl11 .favorite-question summary { color: var(--jl-brand); }
+
+/* Keep long lists and question reading independently scrollable on wide screens. */
+@media (min-width: 1024px) {
+  .jl11 .favorites-browser {
+    grid-template-columns: minmax(300px,34%) minmax(0,1fr);
+    flex: auto;
+    height: max(460px, calc(100dvh - 410px));
+  }
+  .jl11 .favorites-list,
+  .jl11 .favorites-detail-pane { scroll-padding-block: 4px; padding: 3px; }
+}
+
+/* Overview and recent attempts. */
+.jl11 .jl-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 16px;
+}
+.jl11 .jl-stat-grid > div,
+.jl11 .jl-history-workspace > section {
+  min-width: 0;
+  border: 1px solid var(--jl-line);
+  background: var(--jl-card);
+  padding: 20px;
+  border-radius: 18px;
+}
+.jl11 .jl-stat-grid > div > p:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  color: var(--jl-sub);
+  font-weight: 550;
+}
+.jl11 .jl-stat-grid svg { flex: none; color: var(--jl-brand); }
+.jl11 .jl-stat-grid > div:last-child svg { color: var(--jl-accent); }
+.jl11 .jl-stat-grid > div > p + p {
+  font-size: 30px;
+  font-weight: 750;
+  color: var(--jl-ink);
+  letter-spacing: -.03em;
+}
+.jl11 .jl-stat-grid [aria-hidden=true].h-2\.5,
+.jl11 .jl-stat-grid .grid-cols-7 > span { height: 6px; }
+.jl11 .jl-stat-grid .grid-cols-7 .bg-indigo-600 { background-color: var(--jl-accent); }
+.jl11 .jl-history-workspace {
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+  gap: 18px;
+  align-items: start;
+}
+.jl11 .jl-history-switch { display: none; }
+.jl11 .jl-history-toolbar h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.jl11 .jl-history-toolbar h2 span {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--jl-sub);
+}
+.jl11 .jl-history-feed { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; }
+.jl11 .jl-history-feed > nav button { padding-inline: 12px; font-size: 13px; }
+.jl11 .jl-history-cards article {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--jl-bg);
+  border-color: var(--jl-line);
+}
+.jl11 .jl-history-cards article a[href*="/history/"] { font-size: 15px; }
+.jl11 .jl-history-cards article a[href*="practice"] { padding: 3px 10px; border-radius: 9px; background: var(--jl-card); }
+.jl11 .jl-history-cards summary { padding-block: 6px; }
+.jl11 .jl-history-cards article details[open] summary { margin-bottom: 8px; }
+.jl11 .jl-history #weekly-report { scroll-margin-top: 92px; }
+.jl11 .jl-history-workspace [role=tabpanel] > div.grid > div { padding-inline: 10px; }
+.jl11 .jl-history-workspace [role=tabpanel] section a { font-size: 13px; }
+.jl11 .jl-history-workspace [role=tabpanel] > div.grid > div > p:first-child { line-height: 1.65; }
+.jl11 .jl-history-workspace [role=tabpanel] > div.grid > div > p + p { font-size: 23px; }
+.jl11.jl11-library main progress::-webkit-progress-value { background-color: var(--jl-brand); }
+.jl11.jl11-library main progress::-moz-progress-bar { background-color: var(--jl-brand); }
+
+@media (max-width: 1023px) {
+  .jl11.jl11-library main { padding: 24px 28px; }
+  .jl11 .jl-history-workspace { grid-template-columns: minmax(0,1fr); }
+  .jl11 .jl-history-switch { display: flex; }
+  .jl11 .jl-history-workspace[data-recent=false] .jl-history-feed,
+  .jl11 .jl-history-workspace[data-recent=true] #weekly-report { display: none; }
+  .jl11 .collection-toolbar .floating-settings-window,
+  .jl11 .favorites-shell .collection-sheet[data-panel="settings"] { inset: auto 0 var(--keyboard-gap,0px); }
+  .jl11 .favorite-preview-current { background: var(--jl-card); border-color: var(--jl-line); }
+}
+@media (max-width: 680px) {
+  .jl11.jl11-library main { padding: 20px 16px 28px; }
+  .jl11 .jl-library-heading h1 { font-size: 23px; }
+  .jl11 .jl-history, .jl11 .favorites-shell, .jl11 .jl-history-workspace { gap: 14px; }
+  .jl11 .jl-stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .jl11 .jl-stat-grid > div, .jl11 .jl-history-workspace > section { padding: 14px; border-radius: 16px; }
+  .jl11 .jl-stat-grid > div > p + p { font-size: 24px; }
+  .jl11 .jl-stat-grid > div > div { margin-top: 8px; }
+  .jl11 .jl-history-toolbar h2 { font-size: 15px; }
+  .jl11 .jl-history-switch button, .jl11 .collection-tabs button { gap: 4px; font-size: 14px; }
+  .jl11 .jl-library-heading :is(a,button), .jl11 .collection-toolbar .collection-filter-trigger,
+  .jl11 .collection-toolbar-actions > .floating-settings > button { padding-inline: 12px; font-size: 13px; }
+  .jl11 .jl-category-filter button, .jl11 .jl-history-feed > nav button {
+    flex-grow: 1;
+    padding-inline: 8px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+  .jl11 .jl-history-feed > nav button { padding-inline: 5px; }
+  .jl11 .jl-library-empty { padding: 36px 16px; }
+  .jl11 .jl-library-empty h2 { font-size: 18px; }
+  .jl11 .jl-library-empty p { font-size: 14px; }
+  .jl11 .jl-library-empty .jl-library-art { width: 144px; height: 100px; }
+}
+.jl11 .favorite-question [data-correct] {
+  border-color: var(--jl-brand);
+  background: var(--jl-tint);
+  flex-wrap: wrap;
+}
+.jl11 .favorite-question .jl-right-option { font-size: 13px; color: var(--jl-brand); font-weight: 650; }
+.jl11 .favorite-question [data-correct] .question-text { min-width: min(100%, 12ch); }
+@media (min-width: 1024px) and (min-height: 720px) {
+  .jl11 .jl-history-workspace #weekly-report { position: sticky; top: 18px; }
+}
+
+.jl11 .jl-period-steps { display: flex; gap: 8px; align-items: center; }
+.jl11.jl11-library main nav [aria-current=page],
+.jl11.jl11-library #weekly-report [role=tab][aria-selected=true] {
+  background: var(--jl-brand);
+  color: var(--jl-on-brand);
+}
+@media (max-width: 640px) {
+  .jl11 .jl-period-steps { flex-wrap: wrap; width: 100%; }
+  .jl11 .jl-period-steps :is(a,button) {
+    padding-inline: 5px;
+    font-size: 13px;
+    white-space: normal;
+    gap: 4px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .jl11 .jl-period-steps > a:first-child:nth-last-child(3) { max-width: 29%; }
+  .jl11 .jl-category-filter,
+  .jl11 .jl-history-feed > nav {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding: 3px;
+    margin: -3px;
+  }
+  .jl11 .jl-category-filter button,
+  .jl11 .jl-history-feed > nav button { min-width: 44px; }
+}

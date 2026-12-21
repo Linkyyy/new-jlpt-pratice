@@ -1,0 +1,321 @@
+/* The fixed reading sheet and the pen rail use the same geometry as the
+   original player. Keep the question scroller and bottom row independent. */
+.jl11 .session-page {
+  background: var(--jl-bg);
+  color: var(--jl-ink);
+  font-family: inherit;
+  --sheet-border: 1px solid var(--jl-line);
+  --sheet-shadow: 0 4px 15px color-mix(in srgb, var(--jl-ink) 4%, transparent);
+}
+.jl11 .session-page :is(button:not(:disabled), label.answer-option:has(:enabled)) { cursor: pointer; }
+.jl11 .session-page .jl-session-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--jl-sub);
+  font-weight: 550;
+  font-size: .875rem;
+  gap: 12px;
+}
+.jl11 .jl-session-bar > a, .jl11 .jl-session-bar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.jl11 .jl-session-bar > a {
+  min-height: 44px;
+  color: var(--jl-ink);
+  padding-inline: 10px;
+  margin-inline-start: -10px;
+  border-radius: 12px;
+}
+.jl11 .jl-session-bar > a:hover { background: var(--jl-tint); color: var(--jl-brand); }
+.jl11 .jl-session-bar > span { min-width: 0; }
+.jl11 .jl-session-bar .session-level {
+  background: var(--jl-tint);
+  color: var(--jl-brand);
+  border-radius: 8px;
+  padding: 4px 9px;
+}
+.jl11 .jl-session-type { border-inline-start: var(--sheet-border); padding-inline-start: 10px; }
+.jl11 .session-layout > .session-progress { display: none; }
+.jl11 .session-page .answer-card-panel > .panel-dialog,
+.jl11 .session-content > :is(.question-card,[aria-labelledby="results-title"]),
+.jl11 .session-layout > :is(.session-timer,.exam-ready,.session-review) {
+  border: var(--sheet-border);
+  box-shadow: var(--sheet-shadow);
+  background: var(--jl-card);
+}
+.jl11 .session-page .panel-heading { border-bottom: var(--sheet-border); margin-bottom: 14px; }
+.jl11 .session-page .panel-heading h2 { font-size: 17px; }
+.jl11 .answer-card-panel :is(.settings-toggle,.panel-overview,.panel-close) {
+  border: var(--sheet-border);
+  border-radius: 12px;
+  color: var(--jl-sub);
+}
+.jl11 .jl-sheet-summary {
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--jl-sub);
+  font-variant-numeric: tabular-nums;
+  padding: 0 4px 18px;
+  margin-bottom: 16px;
+  border-bottom: var(--sheet-border);
+}
+.jl11 .jl-sheet-count { display: flex; align-items: center; justify-content: space-between; }
+.jl11 .jl-sheet-count strong { font-size: 15px; color: var(--jl-brand); }
+.jl11 .jl-sheet-jumps { display: flex; flex-wrap: wrap; gap: 6px; }
+.jl11 .jl-sheet-jumps button {
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  gap: 3px;
+  padding: 6px 7px 6px 10px;
+  min-height: 36px;
+  align-items: center;
+  border-radius: 10px;
+  border-width: 1px;
+}
+.jl11 .jl-sheet-jumps button:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.jl11 :is(.jl-sheet-trigger,.jl-sheet-summary) progress {
+  height: 6px;
+  width: 100%;
+  appearance: none;
+  border: none;
+  border-radius: 8px;
+  background: var(--jl-line);
+  overflow: hidden;
+}
+.jl11 :is(.jl-sheet-trigger,.jl-sheet-summary) progress::-webkit-progress-bar { background: var(--jl-line); }
+.jl11 :is(.jl-sheet-trigger,.jl-sheet-summary) progress::-webkit-progress-value { background: var(--jl-brand); border-radius: 8px; }
+.jl11 :is(.jl-sheet-trigger,.jl-sheet-summary) progress::-moz-progress-bar { background: var(--jl-brand); border-radius: 8px; }
+.jl11 .session-page .question-current {
+  outline-color: var(--jl-brand);
+  outline-offset: 1px;
+}
+.jl11 .session-page .question-current.question-empty {
+  background: var(--jl-brand);
+  color: var(--jl-on-brand);
+  border-color: var(--jl-brand);
+}
+.jl11 .session-page .question-current.question-empty > span { background: var(--jl-on-brand); }
+.jl11 .session-page .question-overview .question-number { height: 40px; font-size: 14px; }
+.jl11 .session-page .overview-group-label { margin-block-end: 4px; }
+.jl11 .session-page .overview-category-title { color: var(--jl-ink); }
+.jl11 .session-page .question-title {
+  color: var(--jl-ink);
+  font-weight: 650;
+  letter-spacing: .01em;
+}
+.jl11 .jl-question-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; }
+.jl11 .jl-question-index {
+  font-family: system-ui, sans-serif;
+  letter-spacing: -.03em;
+  line-height: 1;
+  font-size: 1.2em;
+  font-weight: 750;
+  color: var(--jl-brand);
+}
+.jl11 .jl-question-meta small { font-size: .78em; color: var(--jl-sub); font-weight: 500; }
+.jl11 .session-page .question-actions > button { border-radius: 12px; }
+.jl11 .session-page .question-actions button.text-amber-500 { background: var(--color-amber-50); }
+.jl11 .session-page .question-instruction {
+  color: var(--jl-sub);
+  background: var(--jl-bg);
+  border-color: transparent;
+  border-inline-start: 3px solid var(--jl-brand);
+  border-radius: 3px 12px 12px 3px;
+}
+.jl11 .question-card .question-prompt { color: var(--jl-ink); font-weight: 550; }
+.jl11 .question-card .question-prompt u { text-underline-offset: .18em; }
+.jl11 .session-page .answer-option {
+  border-width: 1px;
+  gap: 12px;
+  background: var(--jl-card);
+  color: var(--jl-ink);
+  position: relative;
+  border-color: var(--jl-line);
+}
+.jl11 .session-page .answer-option > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.jl11 .session-page .answer-option > input + span {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  font: 650 .875rem/1 system-ui, sans-serif;
+  background: var(--jl-bg);
+  color: var(--jl-sub);
+  border: var(--sheet-border);
+}
+.jl11 .session-page .answer-option:has(:focus-visible) { outline: 2px solid var(--jl-brand); outline-offset: 2px; }
+@media (hover: hover) {
+  .jl11 .session-page .answer-option:has(input:enabled):hover { border-color: var(--jl-brand); }
+}
+.jl11 .session-page .answer-option:has(:checked) {
+  border-color: var(--jl-brand);
+  background-color: var(--jl-tint);
+  box-shadow: inset 0 0 0 1px var(--jl-brand);
+}
+.jl11 .session-page .answer-option:has(:checked) > input + span {
+  color: var(--jl-on-brand);
+  background: var(--jl-brand);
+  border-color: transparent;
+}
+.jl11 .session-page .answer-option.border-emerald-500 {
+  background-color: var(--color-emerald-50);
+  border-color: var(--color-emerald-500);
+  box-shadow: none;
+}
+.jl11 .session-page .answer-option.border-rose-400 {
+  background-color: var(--color-rose-50);
+  border-color: var(--color-rose-400);
+  box-shadow: none;
+}
+.jl11 .session-page .answer-option.border-rose-400 > input + span {
+  background-color: var(--color-rose-700);
+  color: var(--color-rose-50);
+}
+.jl11 .session-page .answer-option.border-emerald-500 > input + span {
+  background-color: var(--color-emerald-700);
+  color: var(--color-emerald-50);
+}
+.jl11 .session-page .answer-option > .question-text { min-width: min(50%, 220px); overflow-wrap: anywhere; }
+.jl11 .session-page .answer-option > .text-xs { margin-inline-start: auto; }
+.jl11 .session-page [aria-labelledby="result-title"] {
+  background: var(--jl-bg);
+  border: 0;
+  border-radius: 16px;
+}
+.jl11 .session-page .answer-actions > button { border-radius: 12px; font-weight: 600; }
+.jl11 .session-page .answer-actions > button.bg-indigo-600:disabled {
+  background: var(--jl-line); color: var(--jl-sub); opacity: 1;
+}
+.jl11 .session-page button.bg-indigo-600:enabled {
+  background: var(--jl-brand); color: var(--jl-on-brand);
+}
+.jl11 .session-page button.bg-indigo-600:enabled:hover { filter: brightness(.92); }
+.jl11 .session-page .session-timer { margin: 0; }
+.jl11 .session-timer [role="timer"] { font: 700 1.125rem/1.2 ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.jl11 .session-timer p:not(.text-rose-700) [role="timer"] { color: var(--jl-brand); }
+.jl11 .session-layout .exam-ready { max-width: 780px; width: 100%; margin: auto; padding: clamp(20px,4vw,40px); }
+.jl11 .exam-ready > p.text-lg { background: var(--jl-tint); color: var(--jl-brand); padding: 14px 18px; border-radius: 12px; }
+.jl11 .exam-ready li::marker { color: var(--jl-brand); }
+.jl11 .exam-ready .bg-indigo-600 { min-width: 170px; }
+.jl11 [aria-labelledby="results-title"] .overview-results .overview-numbers { grid-template-columns: repeat(auto-fill, minmax(40px,1fr)); }
+.jl11 [aria-labelledby="results-title"] > section > .bg-indigo-50 {
+  background: var(--jl-tint); border-color: var(--jl-line);
+}
+@media (min-width: 1024px) {
+  .jl11 .session-page { padding-block-start: 16px; }
+  .jl11 .session-page .session-layout:not(:has(.reading-workspace)) {
+    max-width: 1250px;
+    grid-template-columns: 300px minmax(0,1fr);
+  }
+  .jl11 .session-page .session-header { margin: 0; }
+  .jl11 .session-page .answer-card-panel .panel-dialog:not(:modal) .overview-numbers { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .jl11 .session-page .session-header > p:not(.session-save-error) { font-size: 13px; margin-bottom: 0; }
+  .jl11 .session-page .jl-session-bar { margin-bottom: 8px; font-size: 16px; }
+  .jl11 .session-page .question-card > header { align-items: center; }
+  .jl11 .session-page .question-card .question-title { font-size: 19px; }
+  .jl11 .session-content > .question-card {
+    border-radius: 20px;
+    padding: 22px clamp(22px, 3vw, 38px) 30px;
+  }
+  .jl11 .session-content > .question-card .question-prompt { margin-top: 24px; }
+  .jl11 .session-content > .question-card .question-answers { margin-top: 20px; }
+  .jl11 .session-content > .question-card .answer-option { padding: 12px 16px; min-height: 58px; }
+  .jl11 .session-page .answer-actions button { min-width: 106px; font-size: .95rem; }
+  .jl11 .session-layout:has(> .session-timer,> .session-review) > .answer-card-panel {
+    top: 98px;
+  }
+  .jl11 .session-layout:has(> .session-timer,> .session-review) .panel-dialog:not(:modal) {
+    max-height: calc(100dvh - 120px);
+  }
+  .jl11 .session-layout:not(:has(.reading-workspace)) > .passage-pen-tools {
+    right: max(32px, (100% - 1250px)/2);
+  }
+}
+@media (max-width: 1023px) {
+  .jl11 .session-page .jl-session-bar > span { font-size: 13px; }
+  .jl11 .session-page .jl-session-bar > a { font-size: 13px; gap: 6px; }
+  .jl11 .jl-session-bar > .article-tools { flex-shrink: 0; }
+  .jl11 .session-page .panel-trigger:has(.jl-sheet-trigger) {
+    padding-block: 0;
+    gap: 10px;
+    background: var(--jl-bg);
+    color: var(--jl-ink);
+  }
+  .jl11 .jl-sheet-trigger {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    color: var(--jl-ink);
+    font-weight: 600;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    gap: 10px;
+    min-width: 0;
+  }
+  .jl11 .jl-sheet-trigger :is(svg,progress) { color: var(--jl-brand); }
+  .jl11 .jl-sheet-trigger svg { flex: none; }
+  .jl11 .jl-sheet-trigger progress { min-width: 0; flex: 1; margin-inline: 4px; }
+  .jl11 .jl-sheet-trigger + span { font-size: 0; }
+  .jl11 .jl-sheet-trigger + span::after {
+    display: block;
+    content: "";
+    width: 8px; height: 8px;
+    border-top: 2px solid var(--jl-sub); border-left: 2px solid var(--jl-sub);
+    transform: translateY(2px) rotate(45deg);
+  }
+  .jl11 .session-page .session-content > .question-card { border-radius: 18px; }
+  .jl11 .session-page .session-content > .question-card .answer-option { min-height: 52px; }
+  .jl11 .session-page .question-card .answer-option { gap: 8px; }
+  .jl11 .session-page .session-content > .question-card .answer-actions {
+    position: sticky;
+    z-index: 3;
+    bottom: calc(-1 * var(--content-inset));
+    background: var(--jl-card);
+    padding-block: 9px;
+    margin-bottom: -9px;
+    border-top: var(--sheet-border);
+  }
+  .jl11 .session-page .session-content > .question-card .answer-actions:empty { display: none; }
+  .jl11 .session-page .answer-actions button { padding-inline: 9px; white-space: normal; flex-shrink: 1; }
+  .jl11 .session-page .session-content:not(:has(.reading-workspace)) { scroll-padding-block-end: 78px; }
+  .jl11 .session-page .session-layout > .session-timer { border: none; border-bottom: var(--sheet-border); }
+  .jl11 .session-page .session-layout > .exam-ready { margin: 0 auto; border-radius: 0; border: none; }
+  .jl11 .session-page .reading-workspace .answer-option > input + span { height: 24px; width: 24px; font-size: 12px; }
+}
+@media (max-width: 425px) {
+  .jl11 .jl-session-bar .jl-session-type { display: none; }
+}
+@media (max-width: 379px) {
+  .jl11 .jl-session-bar > a > span { display: none; }
+  .jl11 .session-page .jl-sheet-trigger svg { display: none; }
+}
+@media (min-height: 680px) {
+  /* Keep jump targets in reach on long papers. The pen and reading drawer
+     remain outside the scrolling answer sheet. */
+  .jl11 .session-page .answer-card-panel .panel-heading {
+    height: 76px;
+    margin-bottom: 0;
+    z-index: 3;
+  }
+  .jl11 .jl-sheet-summary {
+    position: sticky;
+    top: 76px;
+    z-index: 2;
+    background: var(--jl-card);
+    padding-top: 12px;
+  }
+  .jl11 .answer-card-panel .panel-dialog { scroll-padding-block-start: 252px; }
+}

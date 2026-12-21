@@ -3,11 +3,11 @@
 import { useI18n } from "@/lib/i18n";
 import { translatePeriod } from "@/lib/i18n/translate";
 
-import SessionTopline from "./session-topline";
+import SessionTopline, { QuestionHeading } from "./session-topline";
 import type { QuestionStatus } from "./question-overview";
 import SessionAnswerCard from "./session-answer-card";
 import PenProvider from "@/components/pen-provider";
-import { useRouter } from "next/navigation";
+import { useStudyRouter } from "@/components/v11-link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import type { OptionId, PracticeQuestion } from "@/data/practice-question";
 import type { PracticePaper } from "@/data/practice-papers";
@@ -39,7 +39,7 @@ const secondaryButton = "min-h-12 rounded-xl border border-slate-300 bg-white px
 
 export default function ExamSession({ paper, attempt, initialSaveError, initialQuestionIndex = 0, initialReview = false, onRestart }: { paper: PracticePaper; attempt: StudyAttempt; initialSaveError: string | null; initialQuestionIndex?: number; initialReview?: boolean; onRestart: () => void }) {
   const { t } = useI18n();
-  const router = useRouter();
+  const router = useStudyRouter();
   const listeningStart = paper.questions.findIndex(question => question.category === "听力");
   const [status, setStatus] = useState(attempt.status);
   const [examStage, setExamStage] = useState<ExamStage | undefined>(() => {
@@ -294,7 +294,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
             <section {...swipe} aria-labelledby="question-title" className="question-card relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
               <header className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <h1 ref={headingRef} tabIndex={-1} id="question-title" className="question-title scroll-mt-24 text-xl font-bold outline-none sm:text-2xl">{t("第 {0} 题 · {1}", { 0: questionIndex + 1, 1: t(question.category) })}{!random && question.sourceQuestionNumber != null && !(mobile && article && question.sourceQuestionNumber === questionIndex + 1) && t(" · 原题号 {0}", { 0: question.sourceQuestionNumber })}</h1>
+                  <h1 ref={headingRef} tabIndex={-1} id="question-title" className="question-title scroll-mt-24 text-xl font-bold outline-none sm:text-2xl"><QuestionHeading question={question} index={questionIndex} showSource={!random && !(mobile && article && question.sourceQuestionNumber === questionIndex + 1)} /></h1>
                   {sourcePeriod && <p className="mt-1 text-xs leading-5 text-slate-500">{t("题目来源：{0}", { 0: t(formatPeriod(sourcePeriod)) })}</p>}
                 </div>
                 <QuestionActions key={question.id} questionId={question.id} question={question} instructions={article ? undefined : instructions} />
