@@ -9,7 +9,7 @@ import { isRandomPeriod } from "@/data/random-practice";
 import { useI18n } from "@/lib/i18n";
 import { studyAttemptUrl, type StudyAttempt } from "@/lib/study-store";
 import { HistorySheetSkeleton } from "../(study)/history/history-skeleton";
-import { QuestionOverviewGrid, submittedQuestionStatus } from "../practice/question-overview";
+import { QuestionOverviewGrid, submittedQuestionStatus, type ResultFilter } from "../practice/question-overview";
 import { questionOverviewFormat, type QuestionOverviewFormat } from "../practice/question-overview-format";
 
 function savedFormat(attempt: StudyAttempt): QuestionOverviewFormat {
@@ -47,12 +47,17 @@ function displayedChoice(questionId: string, optionId: OptionId): string {
   return questionId.startsWith("imported:") ? String(optionId.charCodeAt(0) - 64) : optionId;
 }
 
-export default function StudyAnswerSheet({ attempt }: { attempt: StudyAttempt }) {
+export default function StudyAnswerSheet({ attempt, resultFilter }: { attempt: StudyAttempt; resultFilter?: ResultFilter }) {
   const { t } = useI18n();
   const router = useStudyRouter();
   const modern = useV11();
-  const [format, setFormat] = useState<QuestionOverviewFormat | null>(null);
+  // The compact results grid only needs the saved order. Old random sets
+  // still need the subtype order recovered by loadFormat.
+  const useSavedOrder = !!resultFilter && !isRandomPeriod(attempt.year);
+  const [loaded, setFormat] = useState<QuestionOverviewFormat | null>(null);
+  const format = useSavedOrder ? savedFormat(attempt) : loaded;
   useEffect(() => {
+    if (useSavedOrder) return;
     const controller = new AbortController();
     loadFormat(attempt, controller.signal).then(value => {
       if (!controller.signal.aborted) setFormat(value);
@@ -60,10 +65,10 @@ export default function StudyAnswerSheet({ attempt }: { attempt: StudyAttempt })
       if (!controller.signal.aborted) setFormat(savedFormat(attempt));
     });
     return () => controller.abort();
-  }, [attempt]);
+  }, [attempt, useSavedOrder]);
 
   const complete = attempt.status === "completed";
-  const legend = complete && <p className="mt-2 text-xs leading-6 text-slate-500">{t("绿色为答对，红色为答错，灰色为未作答。点击题号查看答案与解析。")}</p>;
+  const legend = complete && !resultFilter && <p className="mt-2 text-xs leading-6 text-slate-500">{t("绿色为答对，红色为答错，灰色为未作答。点击题号查看答案与解析。")}</p>;
   if (!format) return modern ? <>
     {legend}
     <HistorySheetSkeleton count={attempt.questions.length} grouped={!!savedFormat(attempt).groups} />
@@ -74,7 +79,7 @@ export default function StudyAnswerSheet({ attempt }: { attempt: StudyAttempt })
     ? [...attempt.questions].sort((a, b) => (groups[a.id]?.order ?? 0) - (groups[b.id]?.order ?? 0)) : attempt.questions;
   return <>
     {legend}
-    <QuestionOverviewGrid questions={questions} format={format} label="作答足迹" results
+    <QuestionOverviewGrid resultFilter={resultFilter} questions={questions} format={format} label="作答足迹" results
       onSelect={index => router.push(studyAttemptUrl(attempt, questions[index].id))}
       getStatus={question => {
         const answer = attempt.answers[question.id];

@@ -11,6 +11,7 @@ import type { PracticePaper } from "@/data/practice-papers";
 import { overviewProblemGroup, questionOverviewFormat, type QuestionOverviewFormat } from "./question-overview-format";
 
 export type QuestionStatus = "empty" | "draft" | "correct" | "incorrect" | "answered";
+export type ResultFilter = "all" | Exclude<QuestionStatus, "draft">;
 const statusLabels: Record<QuestionStatus, string> = { empty: "未作答", draft: "已选择，未提交", correct: "回答正确", incorrect: "回答错误", answered: "已作答" };
 
 export function submittedQuestionStatus(correctOptionId: OptionId | null, selectedOptionId: OptionId | undefined): QuestionStatus {
@@ -19,7 +20,7 @@ export function submittedQuestionStatus(correctOptionId: OptionId | null, select
   return selectedOptionId === correctOptionId ? "correct" : "incorrect";
 }
 
-type OverviewQuestion = Pick<PracticeQuestion, "id" | "level" | "category" | "sourceQuestionNumber">;
+type OverviewQuestion = Pick<PracticeQuestion, "id" | "level" | "category" | "sourceQuestionNumber" | "correctOptionId">;
 interface OverviewGridProps<Question extends OverviewQuestion> {
   questions: readonly Question[];
   format: QuestionOverviewFormat;
@@ -30,6 +31,7 @@ interface OverviewGridProps<Question extends OverviewQuestion> {
   getDescription?: (question: Question) => string;
   label?: string;
   results?: boolean;
+  resultFilter?: ResultFilter;
 }
 
 export default function QuestionOverview({ paper, ...props }: Omit<OverviewGridProps<PracticeQuestion>, "questions" | "format"> & { paper: PracticePaper }) {
@@ -37,7 +39,7 @@ export default function QuestionOverview({ paper, ...props }: Omit<OverviewGridP
   return <QuestionOverviewGrid questions={paper.questions} format={format} {...props} />;
 }
 
-export function QuestionOverviewGrid<Question extends OverviewQuestion>({ questions: allQuestions, format, currentIndex, questionRange, onSelect, getStatus, getDescription, label = "题目导航", results = false }: OverviewGridProps<Question>) {
+export function QuestionOverviewGrid<Question extends OverviewQuestion>({ questions: allQuestions, format, currentIndex, questionRange, onSelect, getStatus, getDescription, label = "题目导航", results = false, resultFilter }: OverviewGridProps<Question>) {
   const { t } = useI18n();
   const modern = useV11();
   const { data } = useStudyHistory();
@@ -51,7 +53,7 @@ export function QuestionOverviewGrid<Question extends OverviewQuestion>({ questi
 
   function renderNumber(question: Question, index: number) {
     const status = getStatus(question);
-    const visited = (status === "empty" || status === "draft") && trails.has(question.id);
+    const visited = !resultFilter && (status === "empty" || status === "draft") && trails.has(question.id);
     const description = getDescription?.(question);
     const accessibleName = t("第 {0} 题，{1}{2}", { 0: index + 1, 1: t(statusLabels[status]), 2: visited ? t("，曾练习") : "" });
     const title = t(`${format.showSourceNumber && question.sourceQuestionNumber != null ? `原题号 ${question.sourceQuestionNumber}` : ""}${visited ? " · 曾练习" : ""}`);
@@ -67,6 +69,24 @@ export function QuestionOverviewGrid<Question extends OverviewQuestion>({ questi
 
   const className = `question-overview${format.stacked ? " overview-stacked" : ""}${results ? " overview-results" : ""}`;
   const { groups: questionGroups } = format;
+  if (resultFilter) {
+    // Filter after numbering so even a sparse view opens the original question.
+    const items = questions.map((question, index) => ({ question, index: firstIndex + index, status: getStatus(question) }));
+    return <nav data-question-overview aria-label={t(label)} className={className}>
+      {questionCategories.map(category => {
+        const group = items.filter(item => item.question.category === category);
+        const visible = resultFilter === "all" ? group : group.filter(item => item.status === resultFilter);
+        if (!visible.length) return null;
+        const graded = group.filter(item => item.question.correctOptionId !== null);
+        return <section key={category} className="overview-category">
+          <h3 className="overview-category-title">{t(category)}
+            {!!graded.length && <small>{t("答对 {0}/{1} 题", {0: graded.filter(item => item.status === "correct").length, 1: graded.length})}</small>}
+          </h3>
+          <div className="overview-numbers">{visible.map(item => renderNumber(item.question, item.index))}</div>
+        </section>;
+      })}
+    </nav>;
+  }
   const historyNote = !results && allSeen && <p className="jl-sheet-history"><Icon name="back" size={14}/>{t("全部题目均曾练习")}</p>;
   if (modern && !questionGroups && questions.length > 20) {
     const blockSize = 20;

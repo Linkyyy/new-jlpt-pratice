@@ -23,6 +23,7 @@ function loadTs(filename){
     if(!name.startsWith('@/')&&!name.startsWith('.'))return require(name);
     const id=name.startsWith('@/')?name.replace('@/','src/'):path.posix.join(path.posix.dirname(filename),name);
     switch(id){
+      case 'src/app/(study)/icons':return loadTs(id+'.tsx');
       case 'src/lib/i18n':return {useI18n(){
         const locale=React.useContext(testLocale);
         const {translate}=loadTs('src/lib/i18n/translate.ts');
@@ -437,6 +438,26 @@ test('feedback and score UI show pending answer keys without red wrong-answer st
   const result=scoring.calculatePracticeScore({level:'N1',questions:[question]},{[question.id]:'B'});
   const summary=renderToStaticMarkup(React.createElement(report.default,{result}));
   assert.match(summary,/未计分/);assert.doesNotMatch(summary,/得分 0\/60|待补充|待核对/);
+  const {ResultScore}=loadTs('src/app/(study)/result-report.tsx');
+  const modern=renderToStaticMarkup(React.createElement(ResultScore,{result,title:'N1'}));
+  assert.match(modern,/未计分/);
+  assert.doesNotMatch(modern,/得分 0\/60/);
+  assert.match(modern,/<dt>答错<\/dt><dd>0<\/dd>/);
+});
+
+test('completed exam report separates blanks from mistakes and shows the elapsed time',()=>{
+  const {calculatePracticeScore}=loadTs('src/lib/practice-scoring.ts');
+  const {ResultScore}=loadTs('src/app/(study)/result-report.tsx');
+  const questions=['a','b','c'].map(id=>({id,category:'听力',correctOptionId:'A'}));
+  const result=calculatePracticeScore({level:'N1',questions},{a:'A',b:'B'});
+  const html=renderToStaticMarkup(React.createElement(ResultScore,{
+    title:'N1',result,exam:{timedOut:true,elapsedSeconds:3723},
+  }));
+  assert.match(html,/得分 20\/60/);
+  assert.match(html,/<dt>正确率<\/dt><dd>33%<\/dd>/);
+  for(const label of ['答对','答错','未答']) assert.ok(html.includes(`<dt>${label}</dt><dd>1</dd>`));
+  assert.match(html,/1:02:03/);
+  assert.match(html,/自动交卷/);
 });
 
 test('July 2026 listening reviews display every current answer even with null keys in a prior attempt',()=>{

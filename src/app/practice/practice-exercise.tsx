@@ -19,6 +19,7 @@ import { articleGroup, usesArticleDrawer } from "./article-questions";
 import ReviewToolbar from "./review-toolbar";
 import { useQuestionSwipe } from "./use-question-swipe";
 import { useQuestionKeyboard } from "./use-question-keyboard";
+import { useResultView } from "../(study)/result-report";
 import SessionResults, { type SelectedAnswers } from "./session-results";
 import QuestionActions from "@/components/question-actions";
 import QuestionBody from "@/components/question-body";
@@ -55,6 +56,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
   const [questionIndex, setQuestionIndex] = useState(initialQuestionIndex);
   const [answers, setAnswers] = useState<Partial<Record<string, AnswerState>>>(attempt.answers);
   const [finished, setFinished] = useState(attempt.status === "completed");
+  const resultView = useResultView();
   const [showResults, setShowResults] = useState(attempt.status === "completed" && !initialReview);
   const preferences = useUserPreferences();
   const { instantFeedback, swipeEnabled, buttonsEnabled, keyboardEnabled } = preferences.data.practice;
@@ -259,6 +261,12 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
     </div>
   );
 
+  const results = showResults && <SessionResults paper={paper} view={resultView} saveError={saveError}
+    answers={selectedAnswers} headingRef={headingRef} onReview={goToQuestion} onRestart={() => requestConfirmation("restart")} />;
+  const confirmation = <PracticeConfirmDialog dialogRef={dialogRef} action={confirmationAction} onConfirm={confirmAction} onClose={() => setConfirmationAction(null)} progressSaved={!saveError} />;
+
+  if (modern && results) return <>{results}{confirmation}</>;
+
   return (
     <main className="session-page min-h-screen bg-slate-50 px-4 py-4 font-sans text-slate-900 sm:px-8 sm:py-6">
       <div className="session-layout" style={{ "--practice-font-size": `${fontSize}px` } as CSSProperties}>
@@ -278,7 +286,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
           questionIndex={questionIndex} getStatus={questionStatus} onSelect={goToQuestion} fontSize={fontSize} onFontSizeChange={setFontSize} />
         <div className="session-content">
         {showResults ? (
-          <SessionResults paper={paper} answers={selectedAnswers} headingRef={headingRef} onReview={goToQuestion} onRestart={() => requestConfirmation("restart")} />
+          results
         ) : (
           <>
         <ReadingWorkspace mobile={mobile} articleTools={articleTools} instructions={instructions} question={question} questions={paper.questions} questionIndex={questionIndex} reviewing={finished} onNavigate={goToQuestion} getStatus={questionStatus} translateInline={finished || group.every(({ item }) => answers[item.id]?.submitted)}>
@@ -327,7 +335,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
           {t(paper.level)} · {translatePeriod(paper.periodLabel ?? `${paper.year} 原创版`, paper.source, t)} · {t(paper.sourceLabel ?? "原创模拟题库")} · {t(paper.typeLabel)}{t("。进度与成绩保存在当前浏览器。")}</p>
         </PenProvider>
       </div>
-      <PracticeConfirmDialog dialogRef={dialogRef} action={confirmationAction} onConfirm={confirmAction} onClose={() => setConfirmationAction(null)} progressSaved={!saveError} />
+      {confirmation}
     </main>
   );
 }

@@ -5,6 +5,7 @@ import "./shell.css";
 import "./library.css";
 import "./answer.css";
 import "./answer-sheet.css";
+import "./result-report.css";
 import "./session-controls.css";
 
 export const metadata = {

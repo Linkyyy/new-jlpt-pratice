@@ -6,11 +6,14 @@ import { translatePeriod } from "@/lib/i18n/translate";
 import ScoreReport from "@/components/score-report";
 import QuestionTypeReport from "@/components/question-type-report";
 import { calculatePracticeScore } from "@/lib/practice-scoring";
-import Link from "@/components/v11-link";
-import QuestionOverview, { submittedQuestionStatus } from "./question-overview";
+import Link, { useV11 } from "@/components/v11-link";
+import { ResultReview, ResultScore, type useResultView } from "../(study)/result-report";
+import { Icon } from "../(study)/icons";
+import QuestionOverview, { submittedQuestionStatus, type ResultFilter } from "./question-overview";
 import { useState, type RefObject } from "react";
 import { saveFavorites, useFavorites } from "@/lib/favorites-store";
-import { type OptionId } from "@/data/practice-question";
+import { plainQuestionText } from "@/data/grammar-answers";
+import { optionLabel, type OptionId } from "@/data/practice-question";
 import type { PracticePaper } from "@/data/practice-papers";
 import { formatDuration } from "@/data/practice-modes";
 import { collectionReturnHref } from "../favorites/review-selection";
@@ -20,19 +23,23 @@ export type SelectedAnswers = Partial<Record<string, OptionId>>;
 interface SessionResultsProps {
   paper: PracticePaper;
   answers: SelectedAnswers;
+  view: ReturnType<typeof useResultView>;
+  saveError: string | null;
   headingRef: RefObject<HTMLHeadingElement | null>;
   onReview: (index: number) => void;
   onRestart: () => void;
   exam?: { elapsedSeconds: number; timedOut: boolean };
 }
 
-export default function SessionResults({ paper, answers, headingRef, onReview, onRestart, exam }: SessionResultsProps) {
+export default function SessionResults({ paper, answers, view, saveError, headingRef, onReview, onRestart, exam }: SessionResultsProps) {
   const { t } = useI18n();
+  const modern = useV11();
   const { data, ready, error: storageError } = useFavorites();
   const [favoriteMessage, setFavoriteMessage] = useState("");
   const [favoriteError, setFavoriteError] = useState<string | null>(null);
   const wrongIds = paper.questions.filter((question) => question.correctOptionId !== null && answers[question.id] !== undefined && answers[question.id] !== question.correctOptionId).map((question) => question.id);
-  const unsavedWrong = wrongIds.filter((id) => !data.entries.some((entry) => entry.questionId === id));
+  const savedIds = new Set(data.entries.map(entry => entry.questionId));
+  const unsavedWrong = wrongIds.filter(id => !savedIds.has(id));
 
   function favoriteWrongQuestions() {
     const result = saveFavorites(wrongIds);
@@ -44,6 +51,54 @@ export default function SessionResults({ paper, answers, headingRef, onReview, o
   const result = calculatePracticeScore({ ...paper, fullPaper: paper.source !== "favorites" && paper.id.endsWith("-all") }, answers);
   const { total, correct, unanswered } = result;
   const wrong = total - correct - unanswered - result.pendingSubmitted;
+
+  if (modern) {
+    const collection = paper.source === "favorites";
+    const period = translatePeriod(paper.periodLabel ?? `${paper.year} 原创版`, paper.source, t);
+    const first = wrong ? paper.questions.findIndex(q => q.id === wrongIds[0])
+      : unanswered ? paper.questions.findIndex(q => answers[q.id] === undefined) : 0;
+    const saved = ready && !storageError && unsavedWrong.length === 0;
+    const saveLabel = t(saved ? "错题已全部收藏" : "一键收藏错题（{0}）", {0: unsavedWrong.length});
+    const save = wrong > 0 && <button type="button" className="jl-result-save" onClick={favoriteWrongQuestions}
+      disabled={!ready || !!storageError || saved} aria-label={saveLabel}
+      title={t("新收藏放入默认收藏夹，已收藏题目保留原有收藏夹。未作答题目不计入错题收藏。")}>
+      <Icon name={saved ? "check" : "bookmark"} size={17}/>
+      <span>{t(saved ? "已收藏" : "收藏错题")}</span>
+    </button>;
+    return <main className="jl-results" aria-labelledby="results-title">
+      <header className="jl-results-top">
+        <Link href={collection ? collectionReturnHref(paper.id) : "/"}>
+          <Icon name="arrow"/><span>{t(collection ? "返回收藏题库" : "返回首页")}</span>
+        </Link>
+        <h1 id="results-title" ref={headingRef} tabIndex={-1}>
+          <Icon name="check"/>{t(exam ? "考试已交卷" : "练习已完成")}
+        </h1>
+        <Link href="/history"><Icon name="chart" size={18}/><span>{t("学习记录")}</span></Link>
+      </header>
+      {saveError && <p role="alert">{t(saveError)} {t("当前作答尚未保存，请勿关闭页面。")}</p>}
+      <div className="jl-results-layout">
+        <ResultScore result={result} title={`${t(paper.level)} · ${period} · ${t(exam && paper.typeLabel === "整卷练习" ? "整卷考试" : paper.typeLabel)}`}
+          source={t(paper.sourceLabel ?? "原创模拟题库")} excluded={paper.excludedCount} exam={exam}/>
+        <ResultReview view={view} result={result} save={save} analysis={result.gradedTotal > 0 &&
+          <QuestionTypeReport paper={paper} answers={answers} onReview={onReview} />}>
+          {filter => filter === "incorrect" || filter === "empty" || total <= 5
+            ? <ReviewList paper={paper} answers={answers} filter={filter} onReview={onReview}/>
+            : <QuestionOverview paper={paper} onSelect={onReview} label="逐题回顾" results resultFilter={filter}
+              getStatus={question => submittedQuestionStatus(question.correctOptionId, answers[question.id])}/>}
+        </ResultReview>
+        <div className="jl-results-actions">
+          <button type="button" onClick={onRestart}>
+            <Icon name="back" size={18}/>{t(exam ? "重新考试" : collection ? "再练一遍" : "重新练习")}
+          </button>
+          <button type="button" className="jl-result-primary" onClick={() => onReview(first)}>
+            {t(wrong ? "回顾错题" : unanswered ? "回顾未答题" : "查看解析")} <Icon name="arrow" size={18}/>
+          </button>
+        </div>
+      </div>
+      {(favoriteError || storageError) && <p role="alert">{t(favoriteError ?? storageError)}</p>}
+      {favoriteMessage && <p className="sr-only" role="status">{t(favoriteMessage)}</p>}
+    </main>;
+  }
 
   return (
     <section aria-labelledby="results-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
@@ -69,4 +124,27 @@ export default function SessionResults({ paper, answers, headingRef, onReview, o
       </div>
     </section>
   );
+}
+
+function ReviewList({ paper, answers, filter, onReview }: Pick<SessionResultsProps, "paper" | "answers" | "onReview"> & {filter: ResultFilter}) {
+  const { t } = useI18n();
+  return <nav className="jl-review-list" aria-label={t("逐题回顾")}>
+    {paper.questions.map((question, index) => {
+      const selected = answers[question.id];
+      const status = submittedQuestionStatus(question.correctOptionId, selected);
+      if (filter !== "all" && status !== filter) return null;
+      const prompt = plainQuestionText(question.prompt, question.richText).slice(0, 140);
+      return <button key={question.id} type="button" onClick={() => onReview(index)}>
+        <b data-tone={status}>{index + 1}</b>
+        <span>
+          <strong lang={prompt ? "ja" : undefined}>{prompt || t("第 {0} 题 · {1}", {0: index + 1, 1: t(question.category)})}</strong>
+          <small>{t(question.category)}
+            <span data-tone={status}>{selected ? t("你的选择：") + optionLabel(question, selected) : t("未作答")}</span>
+            {question.correctOptionId && <span>{t("正确答案：")}{optionLabel(question, question.correctOptionId)}</span>}
+          </small>
+        </span>
+        <Icon name="next" size={17}/>
+      </button>;
+    })}
+  </nav>;
 }

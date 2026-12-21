@@ -19,6 +19,7 @@ import { usesArticleDrawer } from "./article-questions";
 import ReviewToolbar from "./review-toolbar";
 import { useQuestionSwipe } from "./use-question-swipe";
 import { useQuestionKeyboard } from "./use-question-keyboard";
+import { useResultView } from "../(study)/result-report";
 import SessionResults, { type SelectedAnswers } from "./session-results";
 import { useExamTimer } from "./use-exam-timer";
 import QuestionActions from "@/components/question-actions";
@@ -55,6 +56,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
     return Math.max(listeningStart, initialQuestionIndex);
   });
   const [answers, setAnswers] = useState<SelectedAnswers>(() => Object.fromEntries(Object.entries(attempt.answers).filter(([, a]) => a).map(([id, a]) => [id, a!.selectedOptionId])));
+  const resultView = useResultView();
   const [showResults, setShowResults] = useState(attempt.status === "completed" && !initialReview);
   const [timedOut, setTimedOut] = useState(attempt.timedOut);
   const [elapsedSeconds, setElapsedSeconds] = useState(attempt.elapsedSeconds);
@@ -241,6 +243,12 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
     </div>
   );
 
+  const results = showResults && <SessionResults paper={paper} view={resultView} saveError={saveError}
+    answers={answers} headingRef={headingRef} onReview={goToQuestion} onRestart={() => requestConfirmation("restart")} exam={{ elapsedSeconds, timedOut }} />;
+  const confirmation = <PracticeConfirmDialog dialogRef={dialogRef} action={confirmationAction} onConfirm={confirmAction} onClose={() => setConfirmationAction(null)} sessionLabel="考试" countdownContinues={timed && phase === "running"} unansweredCount={unansweredCount} progressSaved={!saveError} />;
+
+  if (modern && results) return <>{results}{confirmation}</>;
+
   return (
     <main className="session-page min-h-screen bg-slate-50 px-4 py-4 font-sans text-slate-900 sm:px-8 sm:py-6">
       <div className="session-layout" style={{ "--practice-font-size": `${fontSize}px` } as CSSProperties}>
@@ -297,7 +305,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
             <button type="button" onClick={startListening} className={`${primaryButton} mt-6 w-full sm:w-auto`}>{t("开始听力")}</button>
           </section>
         ) : showResults ? (
-          <div className="session-content exam-results"><SessionResults paper={paper} answers={answers} headingRef={headingRef} onReview={goToQuestion} onRestart={() => requestConfirmation("restart")} exam={{ elapsedSeconds, timedOut }} /></div>
+          <div className="session-content exam-results">{results}</div>
         ) : (
             <div className="session-content">
         <ReadingWorkspace mobile={mobile} articleTools={articleTools} instructions={instructions} question={question} questions={paper.questions} questionIndex={questionIndex} reviewing={finished} onNavigate={goToQuestion} getStatus={questionStatus} translateInline={finished}>
@@ -336,7 +344,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
         </footer>
         </PenProvider>
       </div>
-      <PracticeConfirmDialog dialogRef={dialogRef} action={confirmationAction} onConfirm={confirmAction} onClose={() => setConfirmationAction(null)} sessionLabel="考试" countdownContinues={timed && phase === "running"} unansweredCount={unansweredCount} progressSaved={!saveError} />
+      {confirmation}
     </main>
   );
 }

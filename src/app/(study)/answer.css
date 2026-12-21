@@ -39,7 +39,7 @@
 .jl11 .jl-session-type { border-inline-start: var(--sheet-border); padding-inline-start: 10px; }
 .jl11 .session-layout > .session-progress { display: none; }
 .jl11 .session-page .answer-card-panel > .panel-dialog,
-.jl11 .session-content > :is(.question-card,[aria-labelledby="results-title"]),
+.jl11 .session-content > .question-card,
 .jl11 .session-layout > :is(.session-timer,.exam-ready,.session-review) {
   border: var(--sheet-border);
   box-shadow: var(--sheet-shadow);
@@ -161,9 +161,6 @@
 .jl11 .exam-ready > p.text-lg { background: var(--jl-tint); color: var(--jl-brand); padding: 14px 18px; border-radius: 12px; }
 .jl11 .exam-ready li::marker { color: var(--jl-brand); }
 .jl11 .exam-ready .bg-indigo-600 { min-width: 170px; }
-.jl11 [aria-labelledby="results-title"] > section > .bg-indigo-50 {
-  background: var(--jl-tint); border-color: var(--jl-line);
-}
 @media (min-width: 1024px) {
   .jl11 .session-page { padding-block-start: 16px; }
   .jl11 .session-page .session-layout:not(:has(.reading-workspace)) {

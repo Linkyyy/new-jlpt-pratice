@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "@/components/v11-link";
+import Link, { useV11 } from "@/components/v11-link";
+import { Icon } from "@/app/(study)/icons";
 import { useMemo } from "react";
 import type { PracticePaper } from "@/data/practice-papers";
 import { questionCategories, type OptionId } from "@/data/practice-question";
@@ -13,6 +14,7 @@ export default function QuestionTypeReport({ paper, answers, onReview }: {
   onReview: (index: number) => void;
 }) {
   const { t } = useI18n();
+  const modern = useV11();
   const groups = useMemo(() => analyzeQuestionTypes(paper.questions, answers), [paper.questions, answers]);
   const suggestions = useMemo(() => suggestedQuestionTypes(groups), [groups]);
   if (!groups.length) return null;
@@ -22,6 +24,32 @@ export default function QuestionTypeReport({ paper, answers, onReview }: {
       ? `${mixedLevels ? `${group.level} · ` : ""}${group.label !== group.category ? `${t(group.label)} · ` : ""}${t("问题{0}", { 0: group.problemNumber })}`
       : t(group.label);
   }
+  if (modern) return <section className="jl-result-analysis" aria-label={t("题型分析")}>
+    {suggestions.length > 0 && <section className="jl-result-suggest">
+      <h3><Icon name="target" size={19}/>{t("下一步练什么")}</h3>
+      {suggestions.map(group => <div key={group.key}>
+        <button type="button" onClick={() => onReview(group.firstReviewIndex!)}>
+          <span>{t(group.category)}{label(group) !== t(group.category) && ` · ${label(group)}`}</span>
+          <small>{t(group.wrong ? "回顾错题" : "回顾未答题")}<Icon name="next" size={14}/></small>
+        </button>
+        <Link href={questionTypePracticeHref(paper, group)}>{t("练习{0}", {0: t(group.category)})}<Icon name="arrow" size={16}/></Link>
+      </div>)}
+    </section>}
+    {questionCategories.map(category => {
+      const items = groups.filter(group => group.category === category);
+      if (!items.length) return null;
+      return <section className="jl-result-type" key={category}>
+        <h3 className="overview-category-title">{t(category)}</h3>
+        {items.map(group => <div key={group.key} className="jl-score-row">
+          <div><span>{label(group)}</span><strong>{group.percent}%</strong></div>
+          <progress aria-label={t("{0}正确率", {0: label(group)})} value={group.correct} max={group.total}/>
+          <small>{t("对 {0} · 错 {1} · 未答 {2} · 共 {3} 题", {0: group.correct, 1: group.wrong, 2: group.unanswered, 3: group.total})}</small>
+        </div>)}
+      </section>;
+    })}
+    <p>{t("按本次作答统计；题量较少时，建议结合多次练习判断。")}</p>
+  </section>;
+
   return <section aria-labelledby="question-type-report-title" className="mt-7 border-t border-slate-200 pt-6">
     <h2 id="question-type-report-title" className="font-bold">{t("题型分析")}</h2>
     <p className="mt-1 text-xs leading-6 text-slate-500">{t("按本次作答统计；题量较少时，建议结合多次练习判断。")}</p>
