@@ -117,48 +117,47 @@ export default function PracticeHub() {
   // One launch action drives all four layouts. Only the Tokyo cover needs the wind animation.
   const Cover = design === "10" ? SkyFlight : "section";
   const count = quantity(total, !last && !dueNow && focus.approximate);
+  const recentSection = showRecentAttempts && recent.length > 0 && (
+    <section className="jl-card jl-recent">
+      <div className="jl-split">
+        <h2>{t("最近作答")}</h2>
+        <Link href="/history">{t("全部记录 →")}</Link>
+      </div>
+      {recent.map((attempt) => {
+        const completed = attempt.status === "completed";
+        const { done, total } = studyProgress(attempt);
+        return (
+          <article key={attempt.id}>
+            <Link href={`/history/${encodeURIComponent(attempt.id)}`}>
+              <strong>{attemptTitle(attempt, t)}</strong>
+              <small>{studyDate(attempt.completedAt ?? attempt.updatedAt, locale)} · {t(studyModeLabel(attempt))} · {done}/{total}</small>
+            </Link>
+            <Link href={studyAttemptUrl(attempt)}>{t(completed ? "复习 →" : "继续 →")}</Link>
+          </article>
+        );
+      })}
+    </section>
+  );
+
   return (
     <main className="jl-wrap jl-hub">
       {(error || prefs.error) && <p role="alert">{t(error ?? prefs.error)}</p>}
-      <div className="jl-columns">
+      <div className="jl-columns" data-suggestions={showStudySuggestions}>
         <div className="jl-stack jl-primary">
-          <div className="jl-stack jl-lead">
-            <Cover className="jl-sky">
-              <Mountain />
-              <p className="jl-today">
-                {now ? dateFormat.format(now) + "　" + dayName.format(now) : "JLPT Practice"}
-              </p>
-              <p className="jl-kicker">{last ? t("上次练习") : title}</p>
-              <h1><span className="jl-title">{title}</span><span className="jl-topic">{topic}</span></h1>
-              <p className="jl-sky-note">{topic}　·　{last ? `${answered} / ${total}` : count}</p>
-              <ProgressRing done={answered} total={total} label={last ? undefined : count} />
-              <button className="jl-launch" type="button" disabled={!readyToStart} onClick={launch}>
-                {t(last ? (last.mode === "exam" ? "继续考试" : "继续作答") : dueNow ? "开始复习" : "开始练习")}
-                <Icon name="arrow" size={18} />
-              </button>
-            </Cover>
-            {showRecentAttempts && recent.length > 0 && (
-              <section className="jl-card jl-recent">
-                <div className="jl-split">
-                  <h2>{t("最近作答")}</h2>
-                  <Link href="/history">{t("全部记录 →")}</Link>
-                </div>
-                {recent.map((attempt) => {
-                  const completed = attempt.status === "completed";
-                  const { done, total } = studyProgress(attempt);
-                  return (
-                    <article key={attempt.id}>
-                      <Link href={`/history/${encodeURIComponent(attempt.id)}`}>
-                        <strong>{attemptTitle(attempt, t)}</strong>
-                        <small>{studyDate(attempt.completedAt ?? attempt.updatedAt, locale)} · {t(studyModeLabel(attempt))} · {done}/{total}</small>
-                      </Link>
-                      <Link href={studyAttemptUrl(attempt)}>{t(completed ? "复习 →" : "继续 →")}</Link>
-                    </article>
-                  );
-                })}
-              </section>
-            )}
-          </div>
+          <Cover className="jl-sky">
+            <Mountain />
+            <p className="jl-today">
+              {now ? dateFormat.format(now) + "　" + dayName.format(now) : "JLPT Practice"}
+            </p>
+            <p className="jl-kicker">{last ? t("上次练习") : title}</p>
+            <h1><span className="jl-title">{title}</span><span className="jl-topic">{topic}</span></h1>
+            <p className="jl-sky-note">{topic}　·　{last ? `${answered} / ${total}` : count}</p>
+            <ProgressRing done={answered} total={total} label={last ? undefined : count} />
+            <button className="jl-launch" type="button" disabled={!readyToStart} onClick={launch}>
+              {t(last ? (last.mode === "exam" ? "继续考试" : "继续作答") : dueNow ? "开始复习" : "开始练习")}
+              <Icon name="arrow" size={18} />
+            </button>
+          </Cover>
           <section className="jl-practice">
             <div className="jl-levels" role="group" aria-label={t("日语等级")}>
               {levels.map((l) => (
@@ -226,6 +225,7 @@ export default function PracticeHub() {
               ))}
             </div>
           </section>
+          {design !== "7" && recentSection}
         </div>
         <aside className="jl-stack jl-sidebar">
           <section className="jl-card jl-week">
@@ -333,6 +333,7 @@ export default function PracticeHub() {
             </section>
           )}
         </aside>
+        {design === "7" && recentSection}
       </div>
       <footer>
         <Link href="/settings/help">{t("说明与帮助")}</Link>

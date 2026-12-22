@@ -21,7 +21,6 @@
   flex-direction: column;
   gap: var(--home-gap);
 }
-.jl-lead { display: contents; }
 .jl-recent { order: 1; }
 .jl-card {
   background: var(--jl-card);
@@ -214,7 +213,7 @@ html:is([data-design="1"], [data-design="7"]) {
     background: var(--jl-card);
   }
   .jl-card { border-radius: 0; padding: 0; background: transparent; }
-  .jl-stack .jl-card + .jl-card, .jl-lead .jl-card { padding-top: 24px; border-top: 1px solid var(--jl-line); }
+  .jl-stack .jl-card + .jl-card, .jl-recent { padding-top: 24px; border-top: 1px solid var(--jl-line); }
   .jl-columns { gap: clamp(30px, 4vw, 64px); }
 }
 html:is([data-design="1"], [data-design="7"])[data-theme="dark"] .jl11-home {
@@ -359,19 +358,76 @@ html[data-design="7"] {
 }
 @media (min-width: 841px) {
   html[data-design="7"] .jl-hub { padding-top: 24px; }
+  html[data-design="7"] .jl-recent { grid-column: 1 / -1; }
 }
 @media (min-width: 1000px) {
   html[data-design="7"] {
-    .jl-primary { display: contents; }
-    .jl-lead { display: flex; }
-    .jl-columns { grid-template-columns: minmax(0, .98fr) minmax(0, 1.22fr) minmax(0, 1fr); gap: 3.3%; }
-    .jl-drills { grid-template-columns: 1fr 1fr; gap: 16px; }
-    .jl-drills button { min-height: 138px; }
-    .jl-papers { grid-template-columns: 1fr; }
-    .jl-papers button { padding-block: 14px; }
-    .jl-tools a { min-height: 76px; }
-    .jl-days { margin-block: 25px; }
-    .jl-numbers { padding-top: 26px; }
+    /* The three columns share a common divider. Recent attempts occupy their own row. */
+    .jl-columns {
+      grid-template-columns: minmax(0, .98fr) minmax(0, 1.22fr) minmax(0, 1fr);
+      grid-template-areas:
+        "focus levels tools"
+        "focus topic  tools"
+        "focus drills tools"
+        "week  title  dates"
+        "week  papers dates";
+      grid-template-rows: auto auto auto auto 1fr;
+      gap: 0 3.3%;
+      align-items: stretch;
+      reading-flow: grid-rows;
+    }
+    .jl-primary, .jl-practice, .jl-sidebar { display: contents; }
+    .jl-sky { grid-area: focus; }
+    .jl-ring { margin-block: auto; }
+    .jl-launch:lang(en) { width: min(100%, 236px); gap: 10px; }
+    .jl-levels { grid-area: levels; }
+    .jl-practice > .jl-split { grid-area: topic; margin-block: 18px 6px; }
+    .jl-drills { grid-area: drills; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+
+    .jl-stack .jl-card + .jl-tools {
+      grid-area: tools;
+      display: flex;
+      flex-direction: column;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .jl-tools a { flex: 1; }
+
+    .jl-week, .jl-practice > h2, .jl-notices {
+      margin: 24px 0 0;
+      border-top: 1px solid var(--jl-line);
+      padding-top: 24px;
+    }
+    .jl-week { grid-area: week; display: flex; flex-direction: column; justify-content: space-between; }
+    .jl-practice > h2 { grid-area: title; }
+    .jl-papers { grid-area: papers; grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; margin-top: 14px; }
+    .jl-papers button { padding-block: 12px; }
+    .jl-notices { grid-area: dates; display: flex; flex-direction: column; }
+    .jl-notices a { flex: 1; }
+    .jl-notices:has(a:nth-of-type(3)) a { padding-block: 7px; line-height: 1.35; }
+
+    .jl-columns[data-suggestions="false"] {
+      .jl-practice > h2, .jl-papers { grid-column: 2 / -1; }
+      .jl-papers { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    }
+
+    .jl-recent {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 16px;
+      margin-top: 28px;
+    }
+    .jl-recent .jl-split { width: 100%; margin-bottom: 14px; }
+    .jl-recent article {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 16px;
+      border: 1px solid var(--jl-line);
+      border-radius: 14px;
+    }
+    .jl-recent article a:first-child { min-width: 0; overflow-wrap: anywhere; }
+    .jl-recent article:only-of-type a:first-child { display: flex; align-items: center; gap: 16px; }
+    .jl-recent article:only-of-type strong { margin-bottom: 0; }
   }
 }
 
