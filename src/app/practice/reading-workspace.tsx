@@ -48,7 +48,7 @@ function Subquestions({ group, listening, questionIndex, getStatus, onNavigate }
       {group.map(({ item, index }) => {
         const status = getStatus(item);
         const current = index === questionIndex;
-        return <button key={item.id} type="button" onClick={() => onNavigate(index)} aria-current={current ? "step" : undefined}
+        return <button data-feature="practice.article" key={item.id} type="button" onClick={() => onNavigate(index)} aria-current={current ? "step" : undefined}
           aria-label={t(`本篇第 ${index + 1} 题，${statusLabels[status]}`)}
           className={`question-number question-${status}${current ? " question-current" : ""}`}>{index + 1}</button>;
       })}
@@ -309,7 +309,7 @@ function ReadingSheet({ question, questions, questionIndex, reviewing = false, o
 
   const action = <span className="text-xs text-indigo-600">{t(expanded ? "收起题目 ↓" : "展开题目 ↑")}</span>;
   const handle = (
-    <button ref={handleRef} type="button" className="reading-sheet-handle" title={t("上下拖动调整高度；点击展开或收起；方向键微调高度")} aria-expanded={expanded} aria-controls={id}
+    <button data-feature="practice.resize" ref={handleRef} type="button" className="reading-sheet-handle" title={t("上下拖动调整高度；点击展开或收起；方向键微调高度")} aria-expanded={expanded} aria-controls={id}
       onKeyDown={resizeWithKeyboard} onClick={toggle}>
       <span aria-hidden="true" className="reading-grip" />
       {listening ? <span className="flex w-full items-center justify-between gap-3">

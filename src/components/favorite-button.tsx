@@ -45,7 +45,7 @@ export default function FavoriteButton({ questionId }: { questionId: string }) {
 
   return (
     <>
-      <button type="button" onClick={openDialog} disabled={!ready || storageError !== null} aria-label={t(entry ? `管理收藏：${folderName}` : "收藏本题")} title={t(storageError ?? (entry ? `已收藏 · ${folderName}` : "收藏本题"))} className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-50 ${entry ? "text-amber-500" : "text-slate-400 hover:text-amber-500"}`}>
+      <button data-feature={entry ? "collection.edit" : "collection.add"} type="button" onClick={openDialog} disabled={!ready || storageError !== null} aria-label={t(entry ? `管理收藏：${folderName}` : "收藏本题")} title={t(storageError ?? (entry ? `已收藏 · ${folderName}` : "收藏本题"))} className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-50 ${entry ? "text-amber-500" : "text-slate-400 hover:text-amber-500"}`}>
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill={entry ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="m12 3 2.78 5.63L21 9.54l-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.93 1.06-6.2L3 9.54l6.22-.91L12 3Z" /></svg>
       </button>
       <p role="status" className="sr-only">{t(storageError ?? message)}</p>
@@ -68,9 +68,9 @@ export default function FavoriteButton({ questionId }: { questionId: string }) {
           {error && <p role="alert" className="text-sm text-rose-700">{t(error)}</p>}
           <div className="flex flex-col gap-3 sm:flex-row">
             <button type="button" onClick={() => dialogRef.current?.close()} className="min-h-12 flex-1 rounded-xl border border-slate-300 px-4 py-3 font-semibold hover:bg-slate-50">{t("取消")}</button>
-            <button type="submit" className="min-h-12 flex-1 rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white hover:bg-indigo-700">{t("保存收藏")}</button>
+            <button data-feature="collection.save" type="submit" className="min-h-12 flex-1 rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white hover:bg-indigo-700">{t("保存收藏")}</button>
           </div>
-          {entry && <button type="button" onClick={remove} className="min-h-11 w-full rounded-lg px-3 py-2 text-sm font-medium text-rose-700 hover:bg-rose-50">{t("取消收藏")}</button>}
+          {entry && <button data-feature="collection.remove" type="button" onClick={remove} className="min-h-11 w-full rounded-lg px-3 py-2 text-sm font-medium text-rose-700 hover:bg-rose-50">{t("取消收藏")}</button>}
         </form>
       </dialog>
     </>

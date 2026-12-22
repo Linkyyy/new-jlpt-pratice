@@ -37,18 +37,18 @@ export default function CollectionPracticeOptions({ view, folder, category, leve
       <input type="hidden" name="level" value={level} />
       <input type="hidden" name="fresh" value="1" />
       <label className="block text-sm font-semibold">{t("出题顺序")}
-        <select name="order" value={order} onChange={event => setOrder(collectionPracticeOrder(view, event.target.value))} className={selectClass}>
+        <select data-feature="collection.filter" name="order" value={order} onChange={event => setOrder(collectionPracticeOrder(view, event.target.value))} className={selectClass}>
           {collectionPracticeOrders.map(item => <option key={item.value} value={item.value}>{t(item.label)}</option>)}
         </select>
       </label>
       <label className="block text-sm font-semibold">{t("练习题量")}
-        <select name="limit" value={selectedLimit} onChange={event => setLimit(collectionPracticeLimit(order, event.target.value))} className={selectClass}>
+        <select data-feature="collection.filter" name="limit" value={selectedLimit} onChange={event => setLimit(collectionPracticeLimit(order, event.target.value))} className={selectClass}>
           {collectionPracticeLimits.map(value => <option key={value} value={value}>{value === "all" ? t("全部") : t("约 {0} 题", { 0: value })}</option>)}
         </select>
       </label>
       <p className="text-xs leading-5 text-slate-600">{t("当前筛选有 {0} 道可练题。", { 0: count })} {target < count && t("共用文章或音频的题目整组纳入，实际题量可能略多。")}</p>
       {order === "wrong" && <p className="text-xs leading-5 text-slate-600">{t("共用文章或音频时，按组内最高错误次数排序。")}</p>}
-      <button type="submit" className="min-h-11 w-full rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">{t("开始新练习")}</button>
+      <button data-feature={view === "due" ? "collection.review" : "collection.start"} type="submit" className="min-h-11 w-full rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">{t("开始新练习")}</button>
     </Form>
   </FloatingSettings>;
 }

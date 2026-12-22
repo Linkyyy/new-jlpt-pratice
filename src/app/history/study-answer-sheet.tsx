@@ -114,7 +114,7 @@ export function StudyAnswerSheetDisclosure({ attempt, open, onOpenChange }: { at
       feed.scrollTop += row.getBoundingClientRect().top - feed.getBoundingClientRect().top;
     });
   }} className="mt-3 border-t border-slate-200 pt-2">
-    <summary className="cursor-pointer rounded py-2 text-sm font-semibold text-indigo-600">{t("答题卡")}</summary>
+    <summary data-feature="history.sheet" className="cursor-pointer rounded py-2 text-sm font-semibold text-indigo-600">{t("答题卡")}</summary>
     {open && <StudyAnswerSheet attempt={attempt} />}
   </details>;
 }

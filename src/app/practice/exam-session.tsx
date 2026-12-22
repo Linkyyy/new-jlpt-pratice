@@ -239,7 +239,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
   const actions = (
     <div className="answer-actions mt-5">
       {buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex - 1)} disabled={questionIndex === firstIndex} className={`${secondaryButton} jl-previous`}>{t("← 上一题")}</button>}
-      {!lastQuestion ? buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex + 1)} className={`${primaryButton} flex-1`}>{t("下一题 →")}</button> : finished ? <button type="button" onClick={() => setShowResults(true)} className={`${primaryButton} flex-1`}>{t("返回结算")}</button> : <button type="button" onClick={() => requestConfirmation(submitAction)} className={`${primaryButton} flex-1`}>{t(submitLabel)}</button>}
+      {!lastQuestion ? buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex + 1)} className={`${primaryButton} flex-1`}>{t("下一题 →")}</button> : finished ? <button data-feature="result.summary" type="button" onClick={() => setShowResults(true)} className={`${primaryButton} flex-1`}>{t("返回结算")}</button> : <button data-feature="exam.submit" type="button" onClick={() => requestConfirmation(submitAction)} className={`${primaryButton} flex-1`}>{t(submitLabel)}</button>}
     </div>
   );
 
@@ -268,7 +268,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
             {examStage && `${t(examStage === "written" ? "笔试" : "听力")} · `}<span>{t(timed ? "剩余时间" : "不限时")}</span>
             {timed && <span role="timer" aria-live="off" data-remaining-seconds={timer.remainingSeconds} className="ml-1 font-mono text-lg tabular-nums">{formatDuration(timer.remainingSeconds)}</span>}
           </p>
-          <button type="button" onClick={() => requestConfirmation(submitAction)} className={primaryButton}>{t(submitLabel)}</button>
+          <button data-feature="exam.submit" type="button" onClick={() => requestConfirmation(submitAction)} className={primaryButton}>{t(submitLabel)}</button>
         </div>}
 
         {(phase === "running" || finished) && <SessionAnswerCard paper={paper} mode="exam" reviewing={finished}
@@ -290,7 +290,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
               <li>{t(timed ? "刷新或离开后可从首页续考，考试仍按原截止时间计时；到期恢复时自动交卷。" : "刷新或离开后可从首页续考。")}</li>
             </ul>
             <p className="mt-5 text-xs leading-6 text-slate-500">{t(paper.source === "imported" ? "本卷来自用户提供题库；未接入的媒体题不计入本次作答。" : "这是原创精简文字卷，不含听力。")} {timed && t(scaleToQuestionCount ? "时长按题型和本卷题量折算。" : "时长参照 JLPT 整卷时间分配。")}</p>
-            <button type="button" onClick={startExam} className={`${primaryButton} mt-6 w-full sm:w-auto`}>{t("开始考试")}</button>
+            <button data-feature="exam.start" type="button" onClick={startExam} className={`${primaryButton} mt-6 w-full sm:w-auto`}>{t("开始考试")}</button>
           </section>
         ) : phase === "break" ? (
           <section className={examPanel} aria-labelledby="exam-break-title">
@@ -302,7 +302,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
               {timer.remainingSeconds === 0 && <p role="status" className="mt-2 text-sm text-slate-600">{t("休息时间已到，可以开始听力。")}</p>}
             </div>
             {timed && <p className="mt-4 text-sm text-slate-600">{t("听力作答时间 {0} 分钟", { 0: durations.listening / 60 })}</p>}
-            <button type="button" onClick={startListening} className={`${primaryButton} mt-6 w-full sm:w-auto`}>{t("开始听力")}</button>
+            <button data-feature="exam.listening" type="button" onClick={startListening} className={`${primaryButton} mt-6 w-full sm:w-auto`}>{t("开始听力")}</button>
           </section>
         ) : showResults ? (
           <div className="session-content exam-results">{results}</div>
@@ -328,7 +328,7 @@ export default function ExamSession({ paper, attempt, initialSaveError, initialQ
         </ReadingWorkspace>
             <div className="mt-5 hidden lg:flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm leading-6 text-slate-500">{t(finished ? "已交卷，可查看每道题的答案和解析。" : `已作答 ${answeredCount} 题，未作答 ${unansweredCount} 题。`)}</p>
-              {finished ? !lastQuestion && <button type="button" onClick={() => setShowResults(true)} className={secondaryButton}>{t("返回结算")}</button> : buttonsEnabled && nextUnanswered >= 0 && <button type="button" onClick={() => goToQuestion(firstIndex + nextUnanswered)} className={secondaryButton}>{t("定位未作答题")}</button>}
+              {finished ? !lastQuestion && <button data-feature="result.summary" type="button" onClick={() => setShowResults(true)} className={secondaryButton}>{t("返回结算")}</button> : buttonsEnabled && nextUnanswered >= 0 && <button data-feature="practice.incomplete" type="button" onClick={() => goToQuestion(firstIndex + nextUnanswered)} className={secondaryButton}>{t("定位未作答题")}</button>}
             </div>
             </div>
         )}

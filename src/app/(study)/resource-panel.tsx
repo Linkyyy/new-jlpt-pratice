@@ -27,7 +27,7 @@ export function useResourcePanel(placement: "home" | "settings") {
   }, [resource]);
 
   const buttons = resources.map((item) => (
-    <button
+    <button data-feature={`tools.${item.icon}`}
       key={item.icon}
       type="button"
       aria-haspopup="dialog"

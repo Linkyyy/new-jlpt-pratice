@@ -78,7 +78,7 @@ export function StudyReport({ kind, ready, report, id, tabPanel, actions }: {
             </div>}
             <div className="mt-2 grid grid-cols-7 gap-0.5">
               {!weekly && Array.from({ length: monthOffset }, (_, index) => <span key={index} aria-hidden="true" />)}
-              {metrics.days.map(day => <button type="button" key={day.date} aria-label={day.date <= end ? dayLabel(day) : format(day.date)} aria-pressed={selectedDate === day.date}
+              {metrics.days.map(day => <button data-feature="history.date" type="button" key={day.date} aria-label={day.date <= end ? dayLabel(day) : format(day.date)} aria-pressed={selectedDate === day.date}
                 disabled={day.date > end} onClick={() => setSelectedDate(day.date)} className="flex min-w-0 flex-col items-center gap-1 rounded-lg px-0.5 py-1 text-xs hover:bg-slate-50 aria-pressed:bg-indigo-50 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-indigo-500">
                 {weekly && <span aria-hidden="true" className="tabular-nums text-slate-600">{day.date <= end ? day.answered : "–"}</span>}
                 <span aria-hidden="true" className={`flex w-full max-w-6 flex-col-reverse overflow-hidden rounded-t bg-slate-100 ${weekly ? "h-18" : "h-7"}`}>

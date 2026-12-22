@@ -17,7 +17,7 @@ export function TranslationToggle({ entry, bySentence, lang = "zh-CN" }: {
   const label = t(bySentence ? (open ? "隐藏本句译文" : "显示本句译文") : (open ? "隐藏本段译文" : "显示本段译文"));
 
   return <span data-passage-insert="">
-    <button type="button" className="passage-inline-translate" aria-label={label} aria-expanded={open} aria-controls={id}
+    <button data-feature="practice.sentence" type="button" className="passage-inline-translate" aria-label={label} aria-expanded={open} aria-controls={id}
       title={entry.combined ? t("这几句原文合在一起对照。") : label} onClick={() => setOpen(value => !value)}>{t("译")}</button>
     <span hidden={!open} id={id} lang={lang} className="passage-inline-translation">{open && entry.translation}</span>
   </span>;

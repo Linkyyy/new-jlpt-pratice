@@ -32,7 +32,7 @@ export default function QuestionFeedback({ question }: { question: PracticeQuest
     finally { setBusy(false); }
   }
   return <>
-    <button type="button" onClick={open} title={label} aria-label={label} aria-haspopup="dialog" aria-controls={id} className="flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-indigo-50 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+    <button data-feature="practice.feedback" type="button" onClick={open} title={label} aria-label={label} aria-haspopup="dialog" aria-controls={id} className="flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-indigo-50 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M5 21V4m0 0c5-4 9 4 14 0v10c-5 4-9-4-14 0" /></svg>
     </button>
     <dialog ref={dialog} id={id} aria-labelledby={`${id}-title`} onCancel={event => { if (busy) event.preventDefault(); }} className="mobile-drawer m-auto max-h-[calc(100dvh-32px)] w-[calc(100vw-32px)] max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-900/40 sm:p-6">
@@ -42,7 +42,7 @@ export default function QuestionFeedback({ question }: { question: PracticeQuest
         <div className="block text-sm font-semibold"><label htmlFor={`${id}-type`}>{t("问题类型")}</label><select id={`${id}-type`} value={issueType} onChange={event => setIssueType(event.target.value as FeedbackIssueType)} className={field}>{feedbackIssueTypes.map(type => <option key={type} value={type}>{t(feedbackIssueLabels[type])}</option>)}</select></div>
         <div className="block text-sm font-semibold"><label htmlFor={`${id}-description`}>{t("问题说明")}</label><textarea id={`${id}-description`} value={description} onChange={event => setDescription(event.target.value)} required minLength={5} maxLength={2000} rows={5} placeholder={t("请描述具体问题，不要填写密码或个人敏感信息。")} className={`${field} resize-y`} /></div>
         <p className="text-xs leading-6 text-slate-500">{t("将自动附上题目编号，反馈不会修改你的作答记录。")}</p>
-        <button type="submit" disabled={busy} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-40">{busy && <LoadingSpinner />}{t(busy ? "正在提交反馈……" : "提交反馈")}</button>
+        <button data-feature="practice.report" type="submit" disabled={busy} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-40">{busy && <LoadingSpinner />}{t(busy ? "正在提交反馈……" : "提交反馈")}</button>
       </fieldset>{error && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-sm leading-6 text-rose-700">{t(error)}</p>}</form>}
     </dialog>
   </>;

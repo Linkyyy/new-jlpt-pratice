@@ -45,7 +45,7 @@ export function ResultScore({ result, title, source, excluded, exam }: ScoreProp
   return <section className="jl-score" aria-label={t("成绩报告")}>
     <div className="jl-score-sky">
       <h2>{title}</h2>
-      <button type="button" aria-label={t("估分说明")} aria-haspopup="dialog" onClick={() => info.current?.showModal()}>
+      <button data-feature="result.estimate" type="button" aria-label={t("估分说明")} aria-haspopup="dialog" onClick={() => info.current?.showModal()}>
         {t("练习估分")} <Icon name="help" size={16} />
       </button>
       {pendingAnswers > 0
@@ -141,8 +141,8 @@ export function ResultReview({ result, progress, headerAction, analysis, view, c
     <div className="jl-review-head">
       <header>
         {analysis ? <div className="jl-result-switch">
-          <button type="button" aria-pressed={!showAnalysis} onClick={() => switchView(filter)}>{t("逐题回顾")}</button>
-          <button type="button" aria-pressed={showAnalysis} onClick={() => switchView("analysis")}>{t("题型分析")}</button>
+          <button data-feature="result.review" type="button" aria-pressed={!showAnalysis} onClick={() => switchView(filter)}>{t("逐题回顾")}</button>
+          <button data-feature="result.analysis" type="button" aria-pressed={showAnalysis} onClick={() => switchView("analysis")}>{t("题型分析")}</button>
         </div> : <h2>{title}</h2>}
         {headerAction}
       </header>

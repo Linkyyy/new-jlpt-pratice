@@ -241,10 +241,10 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
       {buttonsEnabled && <button type="button" onClick={() => goToQuestion(questionIndex - 1)} disabled={questionIndex === 0} className={`${secondaryButton} jl-previous`}>{t("← 上一题")}</button>}
       {finished ? (
         docked && lastQuestion
-          ? <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t("返回结算")}</button>
+          ? <button data-feature="result.summary" type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t("返回结算")}</button>
           : !lastQuestion && buttonsEnabled && <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t("下一题 →")}</button>
       ) : article && !submitted ? (
-        !groupComplete && buttonsEnabled && selectedOptionId !== null && nextGroupDraft ? <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t("下一小题 →")}</button> : <button type="submit" form={docked ? "jl-practice-form" : undefined} disabled={!groupComplete} className={`${primaryButton} flex-1`}>{t(question.category === "听力" ? "提交本组答案" : "提交本篇答案")}{!groupComplete && group.length > 1 && <span className="lg:hidden"> · {groupAnswered}/{group.length}</span>}</button>
+        !groupComplete && buttonsEnabled && selectedOptionId !== null && nextGroupDraft ? <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t("下一小题 →")}</button> : <button data-feature="practice.group" type="submit" form={docked ? "jl-practice-form" : undefined} disabled={!groupComplete} className={`${primaryButton} flex-1`}>{t(question.category === "听力" ? "提交本组答案" : "提交本篇答案")}{!groupComplete && group.length > 1 && <span className="lg:hidden"> · {groupAnswered}/{group.length}</span>}</button>
       ) : !submitted ? (
         <>
           {!instantFeedback && <button type="submit" form={docked ? "jl-practice-form" : undefined} disabled={selectedOptionId === null} className={`${primaryButton} flex-1`}>{t("提交答案")}</button>}
@@ -252,12 +252,12 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
           {buttonsEnabled && !lastQuestion && <button type="button" onClick={() => goToQuestion(questionIndex + 1)} className={`${secondaryButton} jl-skip`}>{t("跳过")}</button>}
         </>
       ) : readyToFinish ? (
-        <button type="button" onClick={finishPaper} className={`${primaryButton} flex-1`}>{t("完成并交卷")}</button>
+        <button data-feature="practice.finish" type="button" onClick={finishPaper} className={`${primaryButton} flex-1`}>{t("完成并交卷")}</button>
       ) : nextQuestionIndex < totalQuestions ? (
         buttonsEnabled && <button type="button" onClick={advanceQuestion} className={`${primaryButton} flex-1`}>{t(advanceByArticle ? "下一篇 →" : "下一题 →")}</button>
       ) : remainingQuestions > 0 ? (
-        buttonsEnabled && <button type="button" onClick={() => goToQuestion(firstIncompleteIndex)} className={`${primaryButton} flex-1`}>{t("继续未完成题（")}{remainingQuestions}）</button>
-      ) : <button type="button" onClick={finishPaper} className={`${primaryButton} flex-1`}>{t("完成并交卷")}</button>}
+        buttonsEnabled && <button data-feature="practice.incomplete" type="button" onClick={() => goToQuestion(firstIncompleteIndex)} className={`${primaryButton} flex-1`}>{t("继续未完成题（")}{remainingQuestions}）</button>
+      ) : <button data-feature="practice.finish" type="button" onClick={finishPaper} className={`${primaryButton} flex-1`}>{t("完成并交卷")}</button>}
     </div>
   );
 
@@ -313,7 +313,7 @@ export default function PracticeExercise({ paper, attempt, initialSaveError, onR
         </ReadingWorkspace>
         <div className="mt-5 hidden lg:flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm leading-6 text-slate-500">{t(finished ? "本次练习已完成，可切题回顾解析。" : remainingQuestions === 0 ? "所有题目已提交，可以交卷查看成绩汇总。" : `还有 ${remainingQuestions} 题未提交。已选择的题目提交后才计入进度。`)}</p>
-          {!lastQuestion && !readyToFinish && (finished ? <button type="button" onClick={() => setShowResults(true)} className={secondaryButton}>{t("返回结算")}</button> : remainingQuestions === 0 ? <button type="button" onClick={finishPaper} className={primaryButton}>{t("完成并交卷")}</button> : buttonsEnabled && submitted && firstIncompleteIndex !== questionIndex ? <button type="button" onClick={() => goToQuestion(firstIncompleteIndex)} className={secondaryButton}>{t("继续未完成题（")}{remainingQuestions}）</button> : null)}
+          {!lastQuestion && !readyToFinish && (finished ? <button data-feature="result.summary" type="button" onClick={() => setShowResults(true)} className={secondaryButton}>{t("返回结算")}</button> : remainingQuestions === 0 ? <button data-feature="practice.finish" type="button" onClick={finishPaper} className={primaryButton}>{t("完成并交卷")}</button> : buttonsEnabled && submitted && firstIncompleteIndex !== questionIndex ? <button data-feature="practice.incomplete" type="button" onClick={() => goToQuestion(firstIncompleteIndex)} className={secondaryButton}>{t("继续未完成题（")}{remainingQuestions}）</button> : null)}
         </div>
         </>
         )}

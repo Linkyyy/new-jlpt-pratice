@@ -60,7 +60,7 @@ export default function StudyHistory() {
         {data.attempts.some(item => item.level === "混合") && <option value="混合">{t("混合")}</option>}
       </select>
     </div>}
-    <nav aria-label={t("记录筛选")} className="flex flex-wrap gap-2">{[["all", "全部"], ["active", "未完成"], ["completed", "已完成"], ["practice", "练习"], ["exam", "考试"]].map(([value, label]) => <button key={value} aria-pressed={filter === value} onClick={() => setFilter(value)} className={`min-h-10 rounded-full px-4 text-sm font-semibold ${filter === value ? "bg-indigo-600 text-white" : "bg-white text-slate-600 border border-slate-200"}`}>{t(label)}</button>)}</nav>
+    <nav aria-label={t("记录筛选")} className="flex flex-wrap gap-2">{[["all", "全部"], ["active", "未完成"], ["completed", "已完成"], ["practice", "练习"], ["exam", "考试"]].map(([value, label]) => <button data-feature="history.filter" key={value} aria-pressed={filter === value} onClick={() => setFilter(value)} className={`min-h-10 rounded-full px-4 text-sm font-semibold ${filter === value ? "bg-indigo-600 text-white" : "bg-white text-slate-600 border border-slate-200"}`}>{t(label)}</button>)}</nav>
     {!ready ? <LoadingSkeleton label="正在读取学习记录……" /> : attempts.length ? <div key={modern ? `${level}-${filter}` : undefined} className={modern ? "jl-history-cards" : "grid items-start gap-3 md:grid-cols-2"}>{columns.map((column, index) => (
       <div key={index} className="grid min-w-0 gap-3">
         {column.map(attempt => <AttemptCard key={attempt.id} attempt={attempt} showProgress>
@@ -82,8 +82,8 @@ export default function StudyHistory() {
     {error && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{t(error)}</p>}
     {modern && !loading && data.attempts.length > 0 &&
       <nav className="jl-history-switch" aria-label={t("学习记录")}>
-        <button type="button" aria-pressed={!showRecent} onClick={() => switchTab(false)}><LibraryIcon symbol="stats" />{t("学习概况")}</button>
-        <button type="button" aria-pressed={showRecent} onClick={() => switchTab(true)}><LibraryIcon symbol="paper" />{t("最近作答")}</button>
+        <button data-feature="history.overview" type="button" aria-pressed={!showRecent} onClick={() => switchTab(false)}><LibraryIcon symbol="stats" />{t("学习概况")}</button>
+        <button data-feature="history.recent" type="button" aria-pressed={showRecent} onClick={() => switchTab(true)}><LibraryIcon symbol="paper" />{t("最近作答")}</button>
       </nav>}
     {!loading && (!modern || data.attempts.length > 0 || data.activityDays.length > 0) &&
       <StudyStats data={data} ready={ready && now > 0} now={now} />}

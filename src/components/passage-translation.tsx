@@ -64,7 +64,7 @@ function PassageTranslationReader({ questionId, segmentOriginal }: TranslationBu
   }
 
   return <>
-    <button type="button" aria-haspopup="dialog" aria-controls={id} className="mt-2 min-h-11 rounded-xl border border-indigo-200 bg-indigo-50 px-4 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500" onClick={open}>{t("逐段翻译")}</button>
+    <button data-feature="practice.translation" type="button" aria-haspopup="dialog" aria-controls={id} className="mt-2 min-h-11 rounded-xl border border-indigo-200 bg-indigo-50 px-4 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500" onClick={open}>{t("逐段翻译")}</button>
     <dialog ref={dialog} id={id} aria-labelledby={`${id}-title`} className="mobile-drawer mobile-drawer-framed passage-translation-dialog">
       <div className="passage-translation-frame">
         <header className="border-b border-slate-200 px-4 py-2">
@@ -87,7 +87,7 @@ function PassageTranslationReader({ questionId, segmentOriginal }: TranslationBu
             <p lang="ja" data-ja-lookup="" className="mt-1 whitespace-pre-line break-words text-base leading-8">
               {segmentOriginal ? <JapaneseWordText text={entry.completedOriginal ?? entry.original} /> : entry.completedOriginal ?? entry.original}
             </p>
-            <button type="button" aria-expanded={revealed} aria-controls={`${id}-zh`} className={`mt-4 ${control}`} onClick={() => setRevealed(!revealed)}>
+            <button data-feature="practice.sentence" type="button" aria-expanded={revealed} aria-controls={`${id}-zh`} className={`mt-4 ${control}`} onClick={() => setRevealed(!revealed)}>
               {t(bySentence ? (revealed ? "隐藏本句译文" : "显示本句译文") : (revealed ? "隐藏本段译文" : "显示本段译文"))}
             </button>
             <div hidden={!revealed} id={`${id}-zh`} className="mt-3 rounded-xl bg-slate-50 p-3 sm:p-4">
@@ -102,9 +102,9 @@ function PassageTranslationReader({ questionId, segmentOriginal }: TranslationBu
           ) : <p role="status" className="text-sm text-slate-600">{t("正在加载文章译文…")}</p>}
         </div>
         {entries && <footer className="flex items-center justify-between gap-2 border-t border-slate-200 px-4 py-2">
-          <button type="button" className={control} disabled={index === 0} onClick={() => showEntry(index - 1)}>{t(bySentence ? "上一句" : "上一段")}</button>
+          <button data-feature="practice.sentence" type="button" className={control} disabled={index === 0} onClick={() => showEntry(index - 1)}>{t(bySentence ? "上一句" : "上一段")}</button>
           <output aria-live="polite" className="text-center text-sm tabular-nums">{t(bySentence ? "第 {0} / {1} 条" : "第 {0} / {1} 段", { 0: index + 1, 1: entries.length })}</output>
-          <button type="button" className={control} disabled={index === entries.length - 1} onClick={() => showEntry(index + 1)}>{t(bySentence ? "下一句" : "下一段")}</button>
+          <button data-feature="practice.sentence" type="button" className={control} disabled={index === entries.length - 1} onClick={() => showEntry(index + 1)}>{t(bySentence ? "下一句" : "下一段")}</button>
         </footer>}
       </div>
     </dialog>

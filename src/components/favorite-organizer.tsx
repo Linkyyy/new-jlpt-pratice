@@ -151,11 +151,11 @@ export default function FavoriteOrganizer({ catalog, initialFolderId = "all" }: 
         <p className="mt-1 text-xs leading-5 text-slate-600">{t("将取消 {0} 道题的全部收藏归属，做题记录和错题记录保留。", { 0: pending.length })}</p>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <button autoFocus type="button" onClick={() => setPending([])} className={`${button} border border-slate-300`}>{t("取消")}</button>
-          <button type="button" onClick={() => apply("unfavorite")} className={`${button} bg-rose-50 text-rose-700`}>{t("确认取消收藏")}</button>
+          <button data-feature="collection.removeMany" type="button" onClick={() => apply("unfavorite")} className={`${button} bg-rose-50 text-rose-700`}>{t("确认取消收藏")}</button>
         </div>
       </div> : chosen.length > 0 && (creating ? <form onSubmit={createTarget} className="flex items-center gap-2">
         <input autoFocus required maxLength={40} name="name" aria-label={t("新收藏夹名称")} placeholder={t("新收藏夹名称")} className={field} />
-        <button type="submit" className={`${button} shrink-0 bg-indigo-600 px-3 text-white`}>{t("新建")}</button>
+        <button data-feature="collection.create" type="submit" className={`${button} shrink-0 bg-indigo-600 px-3 text-white`}>{t("新建")}</button>
         <button type="button" onClick={() => { setCreating(false); setError(null); }} className={`${button} shrink-0`}>{t("取消")}</button>
       </form> : <>
         <div className="flex items-center gap-2">
@@ -165,15 +165,15 @@ export default function FavoriteOrganizer({ catalog, initialFolderId = "all" }: 
               <option value="" disabled>{t("选择收藏夹")}</option>{options}
             </select>
           </label>
-          <button type="button" onClick={() => setCreating(true)} aria-label={t("新建收藏夹")} title={t("新建收藏夹")}
+          <button data-feature="collection.create" type="button" onClick={() => setCreating(true)} aria-label={t("新建收藏夹")} title={t("新建收藏夹")}
             className="grid size-10 shrink-0 place-items-center rounded-xl bg-indigo-50 text-xl text-indigo-700">＋</button>
         </div>
         <div className="mt-2 grid grid-cols-3 gap-2">
-          <button type="button" disabled={!targetExists || Boolean(storageError)} onClick={() => apply("add-to-folder")} aria-label={t("批量加入收藏夹")}
+          <button data-feature="collection.move" type="button" disabled={!targetExists || Boolean(storageError)} onClick={() => apply("add-to-folder")} aria-label={t("批量加入收藏夹")}
             className={`${button} bg-indigo-600 text-white hover:bg-indigo-700`}>{t("加入")}</button>
-          <button type="button" disabled={!targetExists || Boolean(storageError)} onClick={() => apply("remove-from-folder")} aria-label={t("批量移出收藏夹")}
+          <button data-feature="collection.move" type="button" disabled={!targetExists || Boolean(storageError)} onClick={() => apply("remove-from-folder")} aria-label={t("批量移出收藏夹")}
             title={t("移出仅调整归属，无其他归属的题目保留在默认收藏夹。")} className={`${button} border border-slate-300 text-slate-700 hover:bg-slate-50`}>{t("移出")}</button>
-          <button type="button" disabled={Boolean(storageError)} onClick={() => { setPending(chosen); setError(null); }}
+          <button data-feature="collection.removeMany" type="button" disabled={Boolean(storageError)} onClick={() => { setPending(chosen); setError(null); }}
             className={`${button} text-rose-700 hover:bg-rose-50`}>{t("取消收藏")}</button>
         </div>
       </>)}

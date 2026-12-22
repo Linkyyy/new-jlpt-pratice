@@ -29,13 +29,13 @@ export default function Pagination({ label, page, pageCount, onPageChange, class
   return (
     <nav aria-label={t(label)} className={`flex flex-wrap items-center gap-3 ${className}`}>
       <div className="flex min-w-0 flex-1 basis-60 items-center justify-between gap-2">
-        <button type="button" disabled={page <= 1} onClick={() => onPageChange(page - 1)} className={buttonClass}>{t("上一页")}</button>
+        <button data-feature="list.paginate" type="button" disabled={page <= 1} onClick={() => onPageChange(page - 1)} className={buttonClass}>{t("上一页")}</button>
         <p aria-live="polite" className="text-center text-xs tabular-nums text-slate-500">{t("第 {0} / {1} 页", { 0: page, 1: pageCount })}{summarySuffix && ` · ${summarySuffix}`}</p>
-        <button type="button" disabled={page >= pageCount} onClick={() => onPageChange(page + 1)} className={buttonClass}>{t("下一页")}</button>
+        <button data-feature="list.paginate" type="button" disabled={page >= pageCount} onClick={() => onPageChange(page + 1)} className={buttonClass}>{t("下一页")}</button>
       </div>
       {pageCount >= 5 && <form className="ml-auto flex items-center gap-2" onSubmit={jump}>
         <input name="page" type="number" inputMode="numeric" required min={1} max={pageCount} step={1} aria-label={t("页码")} placeholder={t("页码")} className="min-h-11 w-24 rounded-xl border border-slate-200 bg-white px-2 text-center text-sm tabular-nums text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500" />
-        <button type="submit" className={buttonClass}>{t("跳转")}</button>
+        <button data-feature="list.paginate" type="submit" className={buttonClass}>{t("跳转")}</button>
       </form>}
     </nav>
   );

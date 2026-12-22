@@ -2,7 +2,7 @@ import { decodeTermFeedback } from "./frequency-term-feedback";
 import { loadFrequencyCorpus } from './bank-frequency.server';
 import { randomUUID } from "node:crypto";
 import { loadFavoriteQuestions } from "@/data/imported-papers.server";
-import { applyCloudRateLimit, checkCloudRateLimit, cloudJson, CloudServiceError, getCloudSession, handleCloudRequest, queryCloudDatabase, requireCloudSameOrigin } from "./cloud-backup.server";
+import { feedbackAdminUsers, applyCloudRateLimit, checkCloudRateLimit, cloudJson, CloudServiceError, getCloudSession, handleCloudRequest, queryCloudDatabase, requireCloudSameOrigin } from "./cloud-backup.server";
 import { checkApiRateLimit, HttpRequestError, readLimitedJson, requestClientIp } from "./request-limits";
 import { isFeedbackIssueType, isFeedbackQuestionId, isFeedbackStatus, type QuestionFeedbackRecord } from "./question-feedback";
 
@@ -19,7 +19,7 @@ export async function feedbackInput(request: Request, maxBytes: number): Promise
 }
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 export async function requireFeedbackAdmin(request: Request) {
-  const allowed = (process.env.FEEDBACK_ADMIN_USERS ?? "").split(",").map(value => value.trim().toLowerCase()).filter(value => /^[a-z0-9_]{3,32}$/.test(value));
+  const allowed = feedbackAdminUsers();
   if (!allowed.length) throw new CloudServiceError(403, "反馈管理尚未配置，请设置管理员账号。");
   const user = await getCloudSession(request);
   if (!user) throw new CloudServiceError(401, "请先登录允许查看反馈的云备份账号。");

@@ -81,7 +81,7 @@ export default function FolderManager() {
     <form onSubmit={save} className="flex items-center gap-2">
       <input name="name" required maxLength={40} aria-label={t("新收藏夹名称")} placeholder={t("新收藏夹名称")}
         className={field} onChange={() => changeAction(null)} />
-      <button type="submit" aria-label={t("新建收藏夹")} className={`${button} bg-indigo-600 text-white hover:bg-indigo-700`}>
+      <button data-feature="collection.create" type="submit" aria-label={t("新建收藏夹")} className={`${button} bg-indigo-600 text-white hover:bg-indigo-700`}>
         <Icon name="add" />{t("新建")}
       </button>
     </form>
@@ -111,14 +111,14 @@ export default function FolderManager() {
           {active === "rename" ? <form className="flex items-center gap-1 py-1" onSubmit={event => save(event, id)}>
             <input autoFocus name="name" aria-label={rename} className={field} maxLength={40} required defaultValue={name}
               onFocus={event => event.currentTarget.select()} onChange={() => setError(null)} />
-            <button type="submit" aria-label={t("保存名称")} title={t("保存名称")} className={`${iconButton} bg-indigo-600 text-white hover:bg-indigo-700`}><Icon name="save" /></button>
+            <button data-feature="collection.rename" type="submit" aria-label={t("保存名称")} title={t("保存名称")} className={`${iconButton} bg-indigo-600 text-white hover:bg-indigo-700`}><Icon name="save" /></button>
             <button type="button" aria-label={t("取消编辑")} title={t("取消编辑")} className={`${iconButton} text-slate-600 hover:bg-slate-100`} onClick={event => cancel(event.currentTarget)}><Icon name="cancel" /></button>
           </form> : active === "delete" ? <div role="group" aria-labelledby={confirmationId} className="my-1 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm">
             <p id={confirmationId} className="font-semibold">{t("删除收藏夹？")} <span className="mt-1 block font-normal wrap-anywhere">{name} · {count}{t("题")}</span></p>
             {count > 0 && <p id={`${confirmationId}-note`} className="mt-1 text-xs leading-5 text-slate-600">{t("题目会保留在其他收藏夹。没有其他归属的题目会移到默认收藏夹。")}</p>}
             <div className="mt-2 flex flex-wrap justify-end gap-2">
               <button autoFocus type="button" className={`${button} border border-slate-200 bg-white hover:bg-slate-50`} onClick={event => cancel(event.currentTarget)}>{t("取消")}</button>
-              <button type="button" aria-describedby={count ? `${confirmationId}-note` : undefined} className={`${button} bg-rose-600 text-white hover:brightness-95`} onClick={event => remove(id, event.currentTarget.closest("li"))}>{t("确认删除收藏夹")}</button>
+              <button data-feature="collection.delete" type="button" aria-describedby={count ? `${confirmationId}-note` : undefined} className={`${button} bg-rose-600 text-white hover:brightness-95`} onClick={event => remove(id, event.currentTarget.closest("li"))}>{t("确认删除收藏夹")}</button>
             </div>
           </div> : <div className="flex min-h-11 items-center gap-2">
             <span className="text-slate-500"><Icon name="folder" /></span>
@@ -126,8 +126,8 @@ export default function FolderManager() {
             <span className="shrink-0 whitespace-nowrap rounded-lg bg-slate-100 px-2 py-1 text-xs tabular-nums text-slate-600">{count}{t("题")}</span>
             <div className="flex w-22 shrink-0 justify-end">
               {fixed ? <span role="img" title={t("默认收藏夹 · 系统保留，不可删除或重命名")} aria-label={t("默认收藏夹 · 系统保留，不可删除或重命名")} className="grid size-11 place-items-center text-slate-500"><Icon name="lock" /></span> : <>
-                <button type="button" title={rename} aria-label={rename} onClick={() => changeAction({ id, type: "rename" })} className={`${iconButton} text-slate-600 hover:bg-indigo-50 hover:text-indigo-700`}><Icon name="rename" /></button>
-                <button type="button" title={t("删除收藏夹")} aria-label={`${t("删除收藏夹")} ${name}`} onClick={() => changeAction({ id, type: "delete" })} className={`${iconButton} text-rose-700 hover:bg-rose-50`}><Icon name="delete" /></button>
+                <button data-feature="collection.rename" type="button" title={rename} aria-label={rename} onClick={() => changeAction({ id, type: "rename" })} className={`${iconButton} text-slate-600 hover:bg-indigo-50 hover:text-indigo-700`}><Icon name="rename" /></button>
+                <button data-feature="collection.delete" type="button" title={t("删除收藏夹")} aria-label={`${t("删除收藏夹")} ${name}`} onClick={() => changeAction({ id, type: "delete" })} className={`${iconButton} text-rose-700 hover:bg-rose-50`}><Icon name="delete" /></button>
               </>}
             </div>
           </div>}

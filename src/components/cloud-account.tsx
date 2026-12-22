@@ -1,18 +1,19 @@
 "use client";
 
-import { createContext, useContext, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useI18n } from "@/lib/i18n";
-import { useFavorites } from "@/lib/favorites-store";
+import Link from "next/link";
 import { useStudyHistory } from "@/lib/study-store";
-import { createLearningBackup, importLearningBackup } from "@/lib/learning-backup";
+import { CloudSync, SESSION_EVENT } from "@/lib/cloud-sync";
 import { requestCloudBackup as api, CloudRequestError as RequestError, type CloudState } from "@/lib/cloud-backup-client";
-import ActionLabel from "./action-label";
+import { CloudSyncPanel, SyncWatcher } from "./cloud-sync-panel";
+import { LibraryIcon } from "./library-art";
 import HistoryDeletion, { type HistoryDeletionHandle } from "./history-deletion";
 import { LoadingSpinner } from "./loading-skeleton";
 import type { FeedbackMessage } from "./message-toast";
 
 type AccountMode = "login" | "register";
-const AccountContext = createContext<{ id: string; username: string | undefined; open: () => void } | null>(null);
+const AccountContext = createContext<{ id: string; username: string | undefined; sync: CloudSync | null; admin?: boolean; open: () => void } | null>(null);
 const field = "mt-1.5 block min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-normal text-slate-900 placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-indigo-500";
 const button = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:opacity-45";
 const primary = `${button} bg-indigo-600 text-white hover:bg-indigo-700`;
@@ -32,15 +33,33 @@ export function CloudAccountButton({ className, beforeOpen, icon }: {
   const { t } = useI18n();
   const account = useContext(AccountContext);
   if (!account) return null;
-  return <button type="button" aria-haspopup="dialog" aria-controls={account.id}
+  return <button type="button" data-feature="account.open" aria-haspopup="dialog" aria-controls={account.id}
     onClick={() => { beforeOpen?.(); account.open(); }}
     className={className ?? "inline-flex min-h-11 min-w-0 max-w-52 items-center justify-center gap-2 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"}>
     {icon ?? <AccountIcon />}<span className="truncate">{account.username ?? t("登录")}</span>
   </button>;
 }
 
+export function CloudSyncCard() {
+  const { t } = useI18n();
+  const account = useContext(AccountContext);
+  if (!account) return null;
+  return <div className="jl-backup-card space-y-3">
+    {account.sync ? <CloudSyncPanel key={account.username} sync={account.sync} /> : <>
+      <h2 className="flex items-center gap-2 font-semibold"><LibraryIcon symbol="cloud" />{t("云端同步")}</h2>
+      <p className="text-sm leading-6 text-slate-600">{t("进度保存在本机。登录后自动同步收藏、学习记录和设置。")}</p>
+    </>}
+    <CloudAccountButton className="jl-user inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-indigo-50 px-3 text-sm font-semibold text-indigo-700" />
+    {account.admin && <Link href="/feedback/analytics" prefetch={false} className="flex min-h-11 items-center justify-center text-sm font-semibold text-indigo-600">{t("管理后台 · 站点数据")} →</Link>}
+  </div>;
+}
+
+function announceSession() {
+  try { localStorage.setItem(SESSION_EVENT, String(Date.now())); } catch { /* Session checks also run at the next request. */ }
+}
+
 export default function CloudAccountProvider({ children }: { children: ReactNode }) {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const historyDeletion = useRef<HistoryDeletionHandle>(null);
@@ -49,28 +68,55 @@ export default function CloudAccountProvider({ children }: { children: ReactNode
   const password = useRef<HTMLInputElement>(null);
   const confirmPassword = useRef<HTMLInputElement>(null);
   const sessionRequest = useRef<Promise<CloudState> | null>(null);
-  const favorites = useFavorites();
   const study = useStudyHistory();
-  const disabled = !favorites.ready || !study.ready || Boolean(favorites.error || study.error);
   const [state, setState] = useState<CloudState | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<FeedbackMessage | null>(null);
   const [mode, setMode] = useState<AccountMode>("login");
   const [showPassword, setShowPassword] = useState(false);
-  const [confirm, setConfirm] = useState<"backup" | "restore" | null>(null);
-
+  const sync = useMemo(() => state?.user ? new CloudSync(state.user.username, state.backup, setState) : null, [state]);
+  const generation = useRef(0);
+  const [reconnect, setReconnect] = useState(0);
   useEffect(() => {
-    let active = true;
-    const request = sessionRequest.current ?? api("/auth");
-    sessionRequest.current = request;
-    void request.then(next => { if (active) setState(next); }, () => {
-      // The dialog offers a retry when the initial status request fails.
-    }).finally(() => { if (sessionRequest.current === request) sessionRequest.current = null; });
-    return () => { active = false; };
-  }, []);
+    let active = true, delay = 15_000;
+    let retry: ReturnType<typeof setTimeout> | undefined;
+    function load() {
+      clearTimeout(retry);
+      retry = undefined;
+      const current = generation.current;
+      const request = sessionRequest.current ?? api("/auth");
+      sessionRequest.current = request;
+      void request.then(next => {
+        if (active && current === generation.current) { delay = 15_000; setState(next); }
+      }, () => {
+        if (active && current === generation.current) {
+          retry = setTimeout(load, delay);
+          delay = Math.min(300_000, delay * 2);
+        }
+      }).finally(() => { if (sessionRequest.current === request) sessionRequest.current = null; });
+    }
+    function changed(event: StorageEvent) {
+      if (event.key !== SESSION_EVENT && event.key !== null) return;
+      generation.current++;
+      sessionRequest.current = null;
+      setState(null);
+      load();
+    }
+    function online() { if (retry && !sessionRequest.current) load(); }
+    window.addEventListener("storage", changed);
+    window.addEventListener("online", online);
+    load();
+    return () => {
+      active = false;
+      clearTimeout(retry);
+      window.removeEventListener("storage", changed);
+      window.removeEventListener("online", online);
+    };
+  }, [reconnect]);
 
   async function run(label: string, action: () => Promise<void>) {
     if (busy) return;
+    generation.current++;
     setBusy(label);
     setMessage(null);
     try { await action(); }
@@ -78,10 +124,8 @@ export default function CloudAccountProvider({ children }: { children: ReactNode
       setMessage({ text: error instanceof RequestError ? error.message : "连接失败，请检查网络后重试。", error: true });
       if (error instanceof RequestError && error.status === 401) {
         setState({ configured: true, user: null, backup: null });
-        setConfirm(null);
       }
       if (error instanceof RequestError && error.status === 409) {
-        setConfirm(null);
         try { setState(await api("/auth")); } catch { /* Keep the original conflict message. */ }
       }
     } finally { setBusy(null); }
@@ -94,10 +138,9 @@ export default function CloudAccountProvider({ children }: { children: ReactNode
   }
 
   async function refresh(feedback: FeedbackMessage | null = null) {
-    setConfirm(null);
     await run("正在连接账号……", async () => {
       try { setState(await (sessionRequest.current ?? api("/auth"))); }
-      catch (error) { setState(null); throw error; }
+      catch (error) { setReconnect(index => index + 1); throw error; }
       if (feedback) setMessage(feedback);
     });
   }
@@ -129,37 +172,18 @@ export default function CloudAccountProvider({ children }: { children: ReactNode
       const next = await api("/auth", credentials);
       clearPasswords();
       setState(next);
+      announceSession();
       setMessage({ text: mode === "login" ? "登录成功。" : "账号已创建并登录。", error: false });
-    });
-  }
-
-  function upload() {
-    void run("正在备份……", async () => {
-      const backup = createLearningBackup();
-      if (!backup.ok) throw new RequestError(400, backup.error);
-      const result = await api("", { data: backup.data, expectedRevision: state?.backup?.revision ?? null, expectedUsername: state?.user?.username });
-      setState(previous => previous ? { ...previous, backup: result.backup } : null);
-      setConfirm(null);
-      setMessage({ text: "云备份成功，收藏、学习记录和设置已保存。", error: false });
-    });
-  }
-
-  function restore() {
-    void run("正在恢复……", async () => {
-      const result = await api(`?account=${encodeURIComponent(state?.user?.username ?? "")}`);
-      const merged = importLearningBackup(result.data);
-      if (!merged.ok) throw new RequestError(422, merged.error);
-      setState(previous => previous ? { ...previous, backup: result.backup } : null);
-      setConfirm(null);
-      setMessage({ text: "云备份已导入，收藏和学习记录已合并，设置已恢复。", error: false });
     });
   }
 
   function logout() {
     void run("正在退出……", async () => {
-      await api("/auth", { action: "logout" });
+      sync?.stop();
+      try { await api("/auth", { action: "logout" }); }
+      catch (error) { sync?.start(); throw error; }
+      announceSession();
       setState({ configured: true, user: null, backup: null });
-      setConfirm(null);
       setMode("login");
       setMessage({ text: "已退出云备份账号，本地记录保留。", error: false });
     });
@@ -168,7 +192,8 @@ export default function CloudAccountProvider({ children }: { children: ReactNode
   const signedIn = state?.user;
   const canAuthenticate = state?.configured === true && !busy;
   const close = t("关闭");
-  return <AccountContext.Provider value={{ id, username: signedIn?.username, open }}>
+  return <AccountContext.Provider value={{ id, username: signedIn?.username, admin: signedIn?.admin, sync, open }}>
+    {sync && <SyncWatcher sync={sync} />}
     {children}
     <dialog ref={dialog} id={id} aria-labelledby={`${id}-title`} onCancel={event => { if (busy) event.preventDefault(); }}
       onClose={() => { if (!dialog.current?.open) clearPasswords(); }}
@@ -180,7 +205,7 @@ export default function CloudAccountProvider({ children }: { children: ReactNode
             className="grid size-11 place-items-center rounded-full bg-slate-50 text-xl text-slate-600 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-500 disabled:opacity-45">×</button>
         </div>
         <h2 id={`${id}-title`} className="text-2xl font-bold tracking-tight">{t(signedIn ? "我的账号" : mode === "login" ? "登录 JLPT Practice" : "注册 JLPT Practice")}</h2>
-        {!signedIn && <p className="mt-1.5 text-sm leading-6 text-slate-600">{t("登录后可备份收藏和学习记录，并在其他设备导入。")}</p>}
+        {!signedIn && <p className="mt-1.5 text-sm leading-6 text-slate-600">{t("进度保存在本机。登录后自动同步收藏、学习记录和设置。")}</p>}
       </header>
       {busy && <p role="status" className="mb-3 flex items-center gap-2 text-sm text-indigo-600"><LoadingSpinner />{t(busy)}</p>}
       {message && <p role={message.error ? "alert" : "status"} className={`mb-4 rounded-xl px-3 py-2.5 text-sm leading-6 ${message.error ? "bg-rose-50 text-rose-800" : "bg-emerald-50 text-emerald-800"}`}>{t(message.text)}</p>}
@@ -210,29 +235,18 @@ export default function CloudAccountProvider({ children }: { children: ReactNode
             </label>
             <p id={`${id}-help`} className="text-xs leading-5 text-slate-500">{t("账号需为 3–32 位字母、数字或下划线，密码需为 8–128 位。")}</p>
           </>}
-          <button type="submit" className={`${primary} min-h-12 w-full`}>{t(mode === "login" ? "登录" : "创建账号")} <span aria-hidden="true">→</span></button>
+          <button type="submit" data-feature={mode === "login" ? "account.login" : "account.register"} className={`${primary} min-h-12 w-full`}>{t(mode === "login" ? "登录" : "创建账号")} <span aria-hidden="true">→</span></button>
         </fieldset>
       </form> : <>
-        <div className="rounded-xl bg-slate-50 p-4">
-          <p className="break-all text-sm font-semibold">{signedIn.username}</p>
-          <p className="mt-2 text-xs leading-6 text-slate-500">{state.backup ? `${t("上次备份")} · ${new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : locale, { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Tokyo" }).format(state.backup.savedAt)} (JST)` : t("这个账号还没有云备份。")}</p>
+        <div className="rounded-2xl bg-slate-50 p-4">
+          <div className="mb-2 break-all text-sm font-semibold text-slate-600">{signedIn.username}</div>
+          {sync && <CloudSyncPanel key={signedIn.username} sync={sync} disabled={Boolean(busy)} />}
         </div>
-        {confirm ? <div className="mt-4 rounded-xl border border-indigo-200 bg-indigo-50 p-4">
-          <p className="text-sm leading-7">{t(confirm === "backup" ? "将用当前设备的收藏、学习记录和个人设置替换云备份。建议先导入合并其他设备的记录。" : "将云备份合并到当前浏览器，保留本地已有收藏和已完成成绩，个人设置采用备份中的设置。")}</p>
-          <div className="mt-4 grid gap-2 sm:flex">
-            <button type="button" disabled={Boolean(busy) || disabled} onClick={confirm === "backup" ? upload : restore} className={primary}>{t(confirm === "backup" ? "确认备份" : "确认导入")}</button>
-            <button type="button" disabled={Boolean(busy)} onClick={() => setConfirm(null)} className={secondary}>{t("取消")}</button>
-          </div>
-        </div> : <div className="mt-4 grid gap-2 sm:grid-cols-2">
-          <button type="button" disabled={Boolean(busy) || disabled} onClick={() => state.backup ? setConfirm("backup") : upload()} className={primary}><ActionLabel icon="import" alwaysShowText>{t("备份到云端")}</ActionLabel></button>
-          <button type="button" disabled={Boolean(busy) || disabled || !state.backup} onClick={() => setConfirm("restore")} className={secondary}><ActionLabel icon="export" alwaysShowText>{t("从云端导入")}</ActionLabel></button>
-        </div>}
         <p className="mt-3 text-xs leading-6 text-slate-500">{t("云备份包含收藏题、词条收藏与复习进度、学习记录和个人设置；每个账号保留一份最新备份。")}</p>
-        {disabled && <p className="mt-3 text-xs leading-6 text-amber-800">{t("本地记录尚未就绪或无法读取，请检查存储权限后重试。")}</p>}
       </>}
       <div className="mt-3 flex items-center justify-between gap-4">
-        {signedIn && <button type="button" disabled={Boolean(busy)} onClick={logout} className="min-h-11 text-start text-sm font-semibold text-slate-600 hover:underline focus-visible:outline-2 focus-visible:outline-indigo-500 disabled:opacity-45">{t("退出账号")}</button>}
-        <button ref={historyButton} type="button" disabled={Boolean(busy) || !study.ready || Boolean(study.error)} onClick={() => historyDeletion.current?.open()}
+        {signedIn && <button type="button" data-feature="account.logout" disabled={Boolean(busy)} onClick={logout} className="min-h-11 text-start text-sm font-semibold text-slate-600 hover:underline focus-visible:outline-2 focus-visible:outline-indigo-500 disabled:opacity-45">{t("退出账号")}</button>}
+        <button data-feature="history.clear" ref={historyButton} type="button" disabled={Boolean(busy) || !study.ready || Boolean(study.error)} onClick={() => { sync?.stop(); historyDeletion.current?.open(); }}
           className="ms-auto min-h-11 rounded-lg text-end text-sm font-semibold text-rose-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:opacity-45">{t("清空做题记录")}</button>
       </div>
     </dialog>

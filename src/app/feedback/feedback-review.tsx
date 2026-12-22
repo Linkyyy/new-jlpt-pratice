@@ -4,6 +4,7 @@ import ExternalLinkIcon from "@/components/external-link-icon";
 
 import { termFeedbackLabels } from "@/lib/frequency-term-feedback";
 import type {TermFeedbackResolution} from '@/lib/frequency-term-feedback';
+import { Icon } from "../(study)/icons";
 import QualityReview from './quality-review';
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -59,7 +60,7 @@ export default function FeedbackReview() {
     } catch (cause) { if (generation.current === current) { if (cause instanceof FeedbackError && (cause.status === 401 || cause.status === 403)) setResult(null); setError(cause instanceof FeedbackError ? cause.message : "连接失败，请检查网络后重试。"); } }
     finally { if (generation.current === current) setBusy(null); }
   }
-  return <main className="min-h-screen bg-slate-50 px-4 py-6 text-slate-900 sm:p-8"><div className="mx-auto max-w-4xl space-y-5"><header className="flex flex-wrap items-center justify-between gap-4"><div><Link href="/" className="text-sm font-semibold text-indigo-600">{t("← 首页")}</Link><h1 className="mt-3 text-2xl font-bold">{t("题目与词条反馈")}</h1></div><div className="flex items-center gap-2"><button type="button" onClick={() => refresh()} disabled={loading || Boolean(busy)} className={button}>{t("刷新")}</button></div></header>
+  return <main className="min-h-screen bg-slate-50 px-4 py-6 text-slate-900 sm:p-8"><div className="mx-auto max-w-4xl space-y-5"><header className="flex flex-wrap items-center justify-between gap-4"><div><Link href="/" className="text-sm font-semibold text-indigo-600">{t("← 首页")}</Link><h1 className="mt-3 text-2xl font-bold">{t("题目与词条反馈")}</h1></div><div className="flex items-center gap-2"><Link href="/feedback/analytics" className={button}><Icon name="chart" size={17} /><span className="ml-2">{({zh:"站点数据",ja:"サイト統計",en:"Analytics"})[locale]}</span></Link><button type="button" onClick={() => refresh()} disabled={loading || Boolean(busy)} className={button}>{t("刷新")}</button></div></header>
     <p className="text-sm leading-6 text-slate-500">{t("仅站点管理员可以处理反馈。请先在首页登录管理员账号，再返回此页。")}</p>
     <details onToggle={event=>setQualityOpen(event.currentTarget.open)} className="rounded-2xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-indigo-600">{t('词条质量复核')}</summary>{qualityOpen&&<div className="mt-4"><QualityReview key={reload}/></div>}</details>
     <nav aria-label={t("反馈状态筛选")} className="flex flex-wrap gap-2">{(["all", ...feedbackStatuses] as const).map(value => <button key={value} type="button" aria-pressed={status === value} disabled={Boolean(busy)} onClick={() => refresh(value)} className={`min-h-10 rounded-full px-4 text-sm font-semibold ${status === value ? "bg-indigo-600 text-white" : "border border-slate-200 bg-white text-slate-600"}`}>{t(value === "all" ? "全部" : feedbackStatusLabels[value])}</button>)}</nav>

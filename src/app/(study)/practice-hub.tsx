@@ -165,7 +165,7 @@ export default function PracticeHub() {
             <h1><span className="jl-title">{title}</span><span className="jl-topic">{topic}</span></h1>
             <p className="jl-sky-note">{topic}　·　{last ? `${answered} / ${total}` : count}</p>
             <ProgressRing done={answered} total={total} label={last ? undefined : count} />
-            <button className="jl-launch" type="button" disabled={!readyToStart} onClick={launch}>
+            <button data-feature={last ? "home.continue" : dueNow ? "home.review" : "home.start"} className="jl-launch" type="button" disabled={!readyToStart} onClick={launch}>
               {t(last ? (last.mode === "exam" ? "继续考试" : "继续作答") : dueNow ? "开始复习" : "开始练习")}
               <Icon name="arrow" size={18} />
             </button>
@@ -220,7 +220,7 @@ export default function PracticeHub() {
             <h2>{t("试卷练习")}</h2>
             <div className="jl-papers">
               {(["practice", "exam"] as const).map((mode) => (
-                <button
+                <button data-feature={`home.${mode}`}
                   key={mode}
                   type="button"
                   disabled={!readyToStart}

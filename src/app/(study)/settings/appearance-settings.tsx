@@ -105,7 +105,7 @@ export default function AppearanceSettings() {
           <div className="jl-appearance-designs">
             {designOptions.map(([value, label]) => (
               <label key={value}>
-                <input type="radio" name={`${id}-design`} className="sr-only" value={value}
+                <input type="radio" data-feature="settings.design" name={`${id}-design`} className="sr-only" value={value}
                   checked={design === value} onChange={() => setStorageError(!setDisplayPreferences({ design: value }))} />
                 <span className="jl-appearance-card">
                   <DesignPreview design={value} mode={modes[value]} dayColor={dayColors[value]} />
@@ -124,7 +124,7 @@ export default function AppearanceSettings() {
           <div className="jl-appearance-modes">
             {modeOptions.map(([value, label]) => (
               <label key={value}>
-                <input type="radio" name={`${id}-mode`} className="sr-only" value={value}
+                <input type="radio" data-feature="settings.mode" name={`${id}-mode`} className="sr-only" value={value}
                   checked={modes[design] === value} onChange={() => setStorageError(!setDisplayMode(value))} />
                 <span className="jl-appearance-mode">
                   <ModeIcon mode={value} />
@@ -139,6 +139,7 @@ export default function AppearanceSettings() {
               <input
                 id={`${id}-day-color`}
                 type="range"
+                data-feature="settings.color"
                 min={1}
                 max={dayColorOptions.length}
                 step={1}

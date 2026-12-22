@@ -51,7 +51,7 @@ export default function PracticeConfirmDialog({
       </p>
       <form method="dialog" className="mt-6 flex flex-col gap-3 sm:flex-row">
         <button autoFocus className="min-h-12 flex-1 rounded-xl border border-slate-300 px-4 py-3 font-semibold hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">{t(submitting ? "继续作答" : restarting ? "保留成绩" : `继续${sessionLabel}`)}</button>
-        <button type="button" onClick={onConfirm} className="min-h-12 flex-1 rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">{t(submitting ? submittingWritten ? "确认提交笔试" : "确认交卷" : restarting ? `确认重新${sessionLabel}` : progressSaved ? "返回首页" : "放弃并返回首页")}</button>
+        <button data-feature={submittingWritten ? "exam.written" : submitting ? "practice.confirm" : restarting ? "result.restart" : "nav.home"} type="button" onClick={onConfirm} className="min-h-12 flex-1 rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">{t(submitting ? submittingWritten ? "确认提交笔试" : "确认交卷" : restarting ? `确认重新${sessionLabel}` : progressSaved ? "返回首页" : "放弃并返回首页")}</button>
       </form>
     </dialog>
   );

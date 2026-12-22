@@ -117,13 +117,19 @@ async function metadata(userId: string) {
   const rows = await query("SELECT revision, saved_at AS savedAt, bytes FROM cloud_backups WHERE user_id = ?", [userId]);
   return rows[0] ?? null;
 }
+export function feedbackAdminUsers() {
+  return (process.env.FEEDBACK_ADMIN_USERS ?? "").split(",").map(value => value.trim().toLowerCase()).filter(value => /^[a-z0-9_]{3,32}$/.test(value));
+}
+function publicUser(username: string) {
+  return feedbackAdminUsers().includes(username) ? { username, admin: true } : { username };
+}
 export function cloudStatus(request: Request) {
   return handle(async () => {
     const limited = limitCloudRequest(request, "cloud-status", 120, 60);
     if (limited) return limited;
     if (!config()) return json({ configured: false, user: null, backup: null });
     const user = await session(request);
-    return json({ configured: true, user: user ? { username: user.username } : null, backup: user ? await metadata(user.id) : null });
+    return json({ configured: true, user: user ? publicUser(user.username) : null, backup: user ? await metadata(user.id) : null });
   });
 }
 export function cloudAuth(request: Request) {
@@ -166,7 +172,7 @@ export function cloudAuth(request: Request) {
     const token = randomBytes(32).toString("base64url");
     await query("DELETE FROM cloud_sessions WHERE expires_at <= ?", [Date.now()]);
     await query("INSERT INTO cloud_sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)", [hash(token), user.id, Date.now() + SESSION_SECONDS * 1000]);
-    return json({ configured: true, user: { username: user.username }, backup: await metadata(user.id) }, 200, { "Set-Cookie": `${COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_SECONDS}${new URL(request.url).protocol === "https:" ? "; Secure" : ""}` });
+    return json({ configured: true, user: publicUser(user.username), backup: await metadata(user.id) }, 200, { "Set-Cookie": `${COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_SECONDS}${new URL(request.url).protocol === "https:" ? "; Secure" : ""}` });
   });
 }
 export function cloudRead(request: Request) {

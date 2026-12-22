@@ -82,7 +82,7 @@ export function AppPreferenceFields() {
       <legend className="text-sm font-semibold">{t("主题")}</legend>
       <div className="mt-2 grid grid-cols-3 gap-2">
         {themeOptions.map(([value, label]) => <label key={value} className="min-w-0 cursor-pointer">
-          <input type="radio" className="peer sr-only" name={`${fieldId}-theme`} value={value} checked={preferences.theme === value}
+          <input type="radio" className="peer sr-only" data-feature="settings.mode" name={`${fieldId}-theme`} value={value} checked={preferences.theme === value}
             onChange={() => setStorageError(!setDisplayPreferences({ theme: value }))} />
           <span className={choiceClass}>
             <span className="flex w-full max-w-14 gap-0.5" aria-hidden="true">
@@ -97,7 +97,7 @@ export function AppPreferenceFields() {
       <legend className="text-sm font-semibold">{t("界面语言")}</legend>
       <div className="mt-2 grid grid-cols-3 gap-2">
         {languages.map(({ value, label, glyph, lang }) => <label key={value} className="min-w-0 cursor-pointer" lang={lang}>
-          <input type="radio" className="peer sr-only" name={`${fieldId}-locale`} value={value} checked={preferences.locale === value}
+          <input type="radio" className="peer sr-only" data-feature="settings.locale" name={`${fieldId}-locale`} value={value} checked={preferences.locale === value}
             onChange={() => setStorageError(!setDisplayPreferences({ locale: value }))} />
           <span className={choiceClass}><span aria-hidden="true" className="grid h-7 min-w-8 place-items-center rounded-md bg-slate-100 text-base font-bold text-slate-800">{glyph}</span>{label}</span>
         </label>)}

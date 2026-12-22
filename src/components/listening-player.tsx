@@ -205,7 +205,7 @@ function AudioControls({ url, source, children }: { url: string | null; source?:
     className={source ? "listening-bar listening-bar-pinned" : "listening-bar mt-5"}>
     {url ? <>
       <div className="flex h-12 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2 sm:gap-3 sm:px-3">
-        <button type="button" aria-label={t(playing ? "暂停听力" : "播放听力")} aria-pressed={playing}
+        <button data-feature={playing ? "audio.pause" : "audio.play"} type="button" aria-label={t(playing ? "暂停听力" : "播放听力")} aria-pressed={playing}
           onClick={() => { if (playing) audioRef.current?.pause(); else void play(Boolean(error)); }}
           title={t(playing ? "暂停" : "播放")}
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-indigo-600 hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">

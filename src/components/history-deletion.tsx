@@ -2,6 +2,7 @@
 
 import { useId, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { useI18n } from "@/lib/i18n";
+import { clearSyncHistory } from "@/lib/cloud-sync";
 import { deleteStudyHistory, readStudySnapshot } from "@/lib/study-store";
 import { requestCloudBackup as api, CloudRequestError, type CloudState } from "@/lib/cloud-backup-client";
 import { LoadingSpinner } from "./loading-skeleton";
@@ -56,6 +57,7 @@ export default function HistoryDeletion({ ref, onClose }: { ref: Ref<HistoryDele
         setError(cloudDeleted ? "云端记录已删除，本地记录保留。请重新检查后重试。" : result.error);
         return;
       }
+      clearSyncHistory();
       completedMessage.current = { text: cloudDeleted ? "本地和云备份中的做题记录已删除，收藏已保留。" : "做题记录已删除，收藏已保留。", error: false };
       dialog.current?.close();
     } catch (cause) {

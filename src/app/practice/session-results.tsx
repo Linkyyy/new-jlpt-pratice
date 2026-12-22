@@ -87,10 +87,10 @@ export default function SessionResults({ paper, answers, view, saveError, headin
               getStatus={question => submittedQuestionStatus(question.correctOptionId, answers[question.id])}/>}
         </ResultReview>
         <div className="jl-results-actions">
-          <button type="button" onClick={onRestart}>
+          <button data-feature="result.restart" type="button" onClick={onRestart}>
             <Icon name="back" size={18}/>{t(exam ? "重新考试" : collection ? "再练一遍" : "重新练习")}
           </button>
-          <button type="button" className="jl-result-primary" onClick={() => onReview(first)}>
+          <button data-feature="result.review" type="button" className="jl-result-primary" onClick={() => onReview(first)}>
             {t(wrong ? "回顾错题" : unanswered ? "回顾未答题" : "查看解析")} <Icon name="arrow" size={18}/>
           </button>
         </div>
@@ -109,7 +109,7 @@ export default function SessionResults({ paper, answers, view, saveError, headin
       <p className="mt-4 text-sm leading-6 text-slate-600">{t("答对 {0} 题，答错 {1} 题，未作答 {2} 题，共 {3} 题。", { 0: correct, 1: wrong, 2: unanswered, 3: total })}{result.pendingSubmitted > 0 && <> · {t("已作答但未计分 {0} 题", {0: result.pendingSubmitted})}</>}{result.gradedTotal > 0 && <> · {t("正确率")} {result.percent}%</>}</p>
       <QuestionTypeReport paper={paper} answers={answers} onReview={onReview} />
       <div className="mt-5">
-        <button type="button" onClick={favoriteWrongQuestions} disabled={!ready || storageError !== null || unsavedWrong.length === 0} className="min-h-11 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-900 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50">{t(wrongIds.length === 0 ? "暂无错题可收藏" : unsavedWrong.length === 0 ? "错题已全部收藏" : `一键收藏错题（${unsavedWrong.length}）`)}</button>
+        <button data-feature="result.save" type="button" onClick={favoriteWrongQuestions} disabled={!ready || storageError !== null || unsavedWrong.length === 0} className="min-h-11 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-900 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50">{t(wrongIds.length === 0 ? "暂无错题可收藏" : unsavedWrong.length === 0 ? "错题已全部收藏" : `一键收藏错题（${unsavedWrong.length}）`)}</button>
         <p className="mt-2 text-xs leading-6 text-slate-500">{t("新收藏放入默认收藏夹，已收藏题目保留原有收藏夹。未作答题目不计入错题收藏。")}</p>
         <p role="status" className="mt-1 text-sm text-slate-600">{t(favoriteMessage)}</p>
         {(favoriteError || storageError) && <p role="alert" className="mt-1 text-sm text-rose-700">{t(favoriteError ?? storageError)}</p>}
@@ -118,7 +118,7 @@ export default function SessionResults({ paper, answers, view, saveError, headin
       <p className="mt-2 text-xs leading-6 text-slate-500">{t("绿色为答对，红色为答错，灰色为未作答。点击题号查看答案与解析。")}</p>
       <QuestionOverview paper={paper} onSelect={onReview} label="逐题回顾" results getStatus={(question) => submittedQuestionStatus(question.correctOptionId, answers[question.id])} />
       <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-        <button type="button" onClick={onRestart} className="min-h-12 rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">{t(exam ? "重新考试" : paper.source === "favorites" ? "再练一遍" : "重新练习")}</button>
+        <button data-feature="result.restart" type="button" onClick={onRestart} className="min-h-12 rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">{t(exam ? "重新考试" : paper.source === "favorites" ? "再练一遍" : "重新练习")}</button>
         <Link href={paper.source === "favorites" ? collectionReturnHref(paper.id) : "/"} className="min-h-12 rounded-xl border border-slate-300 bg-white px-5 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">{t(paper.source === "favorites" ? "返回收藏题库" : "选择其他练习")}</Link>
         <Link href="/history" className="min-h-12 rounded-xl px-5 py-3 text-center text-sm font-semibold text-indigo-600 hover:bg-indigo-50">{t("查看学习记录")}</Link>
       </div>
@@ -134,7 +134,7 @@ function ReviewList({ paper, answers, filter, onReview }: Pick<SessionResultsPro
       const status = submittedQuestionStatus(question.correctOptionId, selected);
       if (filter !== "all" && status !== filter) return null;
       const prompt = plainQuestionText(question.prompt, question.richText).slice(0, 140);
-      return <button key={question.id} type="button" onClick={() => onReview(index)}>
+      return <button data-feature="result.review" key={question.id} type="button" onClick={() => onReview(index)}>
         <b data-tone={status}>{index + 1}</b>
         <span>
           <strong lang={prompt ? "ja" : undefined}>{prompt || t("第 {0} 题 · {1}", {0: index + 1, 1: t(question.category)})}</strong>

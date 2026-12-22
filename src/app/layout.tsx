@@ -11,6 +11,7 @@ import { DisplaySync } from "@/components/display-settings";
 import {startupBootScript} from "@/lib/startup-check";
 import StartupStatus from "@/components/startup-status";
 import CloudAccountProvider from "@/components/cloud-account";
+import AnalyticsObserver from "@/components/analytics-observer";
 
 export const metadata: Metadata = {
   title: "JLPT Practice",
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <StartupStatus />
         <CloudAccountProvider>
           <Suspense fallback={null}><DisplaySync /></Suspense>
+          <Suspense fallback={null}><AnalyticsObserver /></Suspense>
           <PopupPositioning />
           <JapaneseDictionary>{children}</JapaneseDictionary>
         </CloudAccountProvider>

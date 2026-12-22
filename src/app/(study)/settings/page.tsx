@@ -4,8 +4,8 @@ import { useState } from "react";
 import ClassicLink from "next/link";
 import { useResourcePanel } from "../resource-panel";
 import { AppPreferenceFields } from "@/components/display-settings";
-import { CloudAccountButton } from "@/components/cloud-account";
-import { LibraryIcon } from "@/components/library-art";
+import { CloudSyncCard } from "@/components/cloud-account";
+import AnalyticsPreference from "@/components/analytics-preference";
 import { useI18n } from "@/lib/i18n";
 import { useDisplayPreferences } from "@/lib/display-preferences";
 import { Icon } from "../icons";
@@ -43,11 +43,8 @@ export default function Settings() {
           </div>
         </section>
         <aside>
-          <div className="jl-backup-card">
-            <h2><LibraryIcon symbol="cloud" />{t("云备份")}</h2>
-            <p>{t("进度与收藏保存在当前浏览器，登录后可手动备份。")}</p>
-            <CloudAccountButton className="jl-user" />
-          </div>
+          <CloudSyncCard />
+          <AnalyticsPreference />
           <nav>
             {resources.buttons}
             <ClassicLink href="/old" prefetch={false}>

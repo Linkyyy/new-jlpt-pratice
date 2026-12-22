@@ -17,7 +17,7 @@ function ResourceDialog({ title, children }: { title: string; children: ReactNod
   }, []);
 
   return <>
-    <button type="button" aria-haspopup="dialog" aria-controls={id} onClick={() => dialog.current?.showModal()}
+    <button type="button" data-feature={title === "说明与帮助" ? "tools.help" : "tools.tools"} aria-haspopup="dialog" aria-controls={id} onClick={() => dialog.current?.showModal()}
       className="flex min-h-12 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm font-semibold text-indigo-600 hover:bg-indigo-50">
       {t(title)} <span aria-hidden="true">›</span>
     </button>

@@ -250,7 +250,7 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
         {loadingLocal ? <LoadingSkeleton label="正在读取本地收藏……" /> : error ? <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm leading-7 text-rose-700">{t(error)}</p> : <>
           <nav aria-label={t("收藏与复习分类")} className="collection-tabs">
             {([["favorites", "收藏", data.entries.length], ["mistakes", "错题本", mistakes.length], ["due", "待复习", due.length]] as const).map(([value, label, count]) => (
-              <CountedTab key={value} label={t(label)} count={count} aria-pressed={view === value} onClick={() => changeView(value)} className={view === value ? "collection-tab-current" : ""} />
+              <CountedTab data-feature={`collection.${value}`} key={value} label={t(label)} count={count} aria-pressed={view === value} onClick={() => changeView(value)} className={view === value ? "collection-tab-current" : ""} />
             ))}
           </nav>
           {history.error && <p role="alert" className="text-sm text-rose-700">{t(history.error)}</p>}
@@ -262,7 +262,7 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
                 <label className="text-xs font-semibold text-slate-500">{t("题型")}<select aria-label={t("筛选题型")} value={category} onChange={event => { setCategory(questionCategories.find(item => item === event.target.value) ?? "all"); resetSelection(); }} className={selectClass}><option value="all">{t("全部题型")}</option>{questionCategories.map(value => <option key={value} value={value}>{t(value)}</option>)}</select></label>
                 <label className="text-xs font-semibold text-slate-500">{t("排序")}<select aria-label={t("复习排序")} value={sort} onChange={event => { setSort(event.target.value); resetSelection(); }} className={selectClass}><option value="recent">{t(view === "favorites" ? "最近收藏" : "最近作答时间")}</option><option value="wrong">{t("错误次数最多")}</option><option value="due">{t("复习时间最早")}</option><option value="paper">{t("场次、等级与题号")}</option></select></label>
               </div>
-              <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-4"><p role="status" className="text-xs text-slate-500">{filtered.length} {t("题")}</p><div className="flex items-center gap-3"><button type="button" onClick={clearFilters} className="min-h-11 text-sm font-semibold text-slate-500 hover:text-indigo-600">{t("清除筛选")}</button><button type="button" onClick={event => event.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover()} className="min-h-11 rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700">{t("完成")}</button></div></div>
+              <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-4"><p role="status" className="text-xs text-slate-500">{filtered.length} {t("题")}</p><div className="flex items-center gap-3"><button data-feature="collection.filter" type="button" onClick={clearFilters} className="min-h-11 text-sm font-semibold text-slate-500 hover:text-indigo-600">{t("清除筛选")}</button><button data-feature="collection.filter" type="button" onClick={event => event.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover()} className="min-h-11 rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700">{t("完成")}</button></div></div>
             </FloatingSettings>}
             {desktop && categoryFilter}
             <div className="collection-toolbar-actions">
@@ -305,9 +305,9 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
                 <p className="mt-3 text-sm leading-7 text-slate-500">{t(emptyHelp)}</p>}
               <div className="mt-4 flex flex-wrap justify-center gap-4">
                 {modern && filteredByUser ? null : <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-indigo-600">{t("去选择练习 →")}</Link>}
-                {filteredByUser && <button type="button" onClick={clearFilters} className="min-h-11 px-4 font-semibold text-indigo-600">{t("清除筛选")}</button>}
+                {filteredByUser && <button data-feature="collection.filter" type="button" onClick={clearFilters} className="min-h-11 px-4 font-semibold text-indigo-600">{t("清除筛选")}</button>}
                 {modern && !filteredByUser && mistakes.length > 0 && view !== "mistakes" &&
-                  <button type="button" onClick={() => changeView("mistakes")}>{t("查看错题 →")}</button>}
+                  <button data-feature="collection.mistakes" type="button" onClick={() => changeView("mistakes")}>{t("查看错题 →")}</button>}
               </div>
             </section> : <div className="favorites-browser" data-mobile-detail={detailOpen} data-view-mode={viewMode}>
             <nav ref={listRef} aria-label={t("收藏题目一览")} className="favorites-list">
@@ -326,18 +326,18 @@ export default function FavoritesClient({ catalog }: { catalog: readonly Catalog
             {(desktop || detailOpen || showCards) && <div ref={paneRef} className="favorites-detail-pane">
               {reading ? (
                 <nav className="jl-reader-controls" aria-label={t("切换收藏题目")}>
-                  <button type="button" onClick={() => selectQuestion(filtered[currentIndex - 1].questionId)} disabled={currentIndex <= 0}>
+                  <button data-feature="practice.previous" type="button" onClick={() => selectQuestion(filtered[currentIndex - 1].questionId)} disabled={currentIndex <= 0}>
                     {t("← 上一题")}
                   </button>
-                  <button type="button" onClick={() => returnToList(reading)} aria-label={t("← 返回一览")}>
+                  <button data-feature="collection.favorites" type="button" onClick={() => returnToList(reading)} aria-label={t("← 返回一览")}>
                     <LibraryIcon symbol="list" />
                     <span>{currentIndex + 1} / {filtered.length}</span>
                   </button>
-                  <button type="button" onClick={() => selectQuestion(filtered[currentIndex + 1].questionId)} disabled={currentIndex >= filtered.length - 1}>
+                  <button data-feature="practice.next" type="button" onClick={() => selectQuestion(filtered[currentIndex + 1].questionId)} disabled={currentIndex >= filtered.length - 1}>
                     {t("下一题 →")}
                   </button>
                 </nav>
-              ) : !showCards && filtered.length > 1 && <nav aria-label={t("切换收藏题目")} className="mb-3 flex items-center justify-between gap-3 text-sm"><button type="button" onClick={() => selectQuestion(filtered[currentIndex - 1].questionId)} disabled={currentIndex <= 0} className="min-h-11 px-2 font-semibold text-indigo-600 disabled:opacity-30">{t(modern ? "← 上一题" : "← 上一道收藏")}</button><span className="text-xs tabular-nums text-slate-400">{currentIndex + 1} / {filtered.length}</span><button type="button" onClick={() => selectQuestion(filtered[currentIndex + 1].questionId)} disabled={currentIndex >= filtered.length - 1} className="min-h-11 px-2 font-semibold text-indigo-600 disabled:opacity-30">{t(modern ? "下一题 →" : "下一道收藏 →")}</button></nav>}
+              ) : !showCards && filtered.length > 1 && <nav aria-label={t("切换收藏题目")} className="mb-3 flex items-center justify-between gap-3 text-sm"><button data-feature="practice.previous" type="button" onClick={() => selectQuestion(filtered[currentIndex - 1].questionId)} disabled={currentIndex <= 0} className="min-h-11 px-2 font-semibold text-indigo-600 disabled:opacity-30">{t(modern ? "← 上一题" : "← 上一道收藏")}</button><span className="text-xs tabular-nums text-slate-400">{currentIndex + 1} / {filtered.length}</span><button data-feature="practice.next" type="button" onClick={() => selectQuestion(filtered[currentIndex + 1].questionId)} disabled={currentIndex >= filtered.length - 1} className="min-h-11 px-2 font-semibold text-indigo-600 disabled:opacity-30">{t(modern ? "下一题 →" : "下一道收藏 →")}</button></nav>}
               {detailEntries.map(entry => <FavoriteQuestion key={entry.questionId} questionId={entry.questionId} item={catalogById.get(entry.questionId)} folderName={data.folders.filter(folder => entry.folderIds.includes(folder.id)).map(folder => folder.id === "default" ? t("默认收藏夹") : folder.name).join("、")} loading={loadingImported}
                 onOpen={detailOpen || (modern && desktop) ? undefined : () => selectQuestion(entry.questionId)}
                 current={entry.questionId === selectedId} onBack={() => returnToList(entry.questionId)}

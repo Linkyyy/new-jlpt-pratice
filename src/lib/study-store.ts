@@ -6,6 +6,7 @@ import { withoutStudyHistory } from "./study-history-data";
 import { isStudyData } from "./backup-validation";
 import { readUserPreferences } from "./user-preferences";
 export { isStudyData } from "./backup-validation";
+import type { AnalyticsAnswer } from "./analytics";
 import type { JLPTLevel, OptionId, QuestionCategory } from "@/data/practice-question";
 import type { PracticePaper, QuestionType } from "@/data/practice-papers";
 import type { ExamTiming, PracticeMode } from "@/data/practice-modes";
@@ -133,6 +134,13 @@ function withNewListeningKeys(attempt: StudyAttempt, paper?: PracticePaper) {
   });
 }
 
+// Observe only successful, local draft → submitted transitions. Restoring a
+// backup or receiving changes from another tab must not replay earlier answers.
+const submissionListeners = new Set<(answers: AnalyticsAnswer[]) => void>();
+export function subscribeSubmissions(listener: (answers: AnalyticsAnswer[]) => void) {
+  submissionListeners.add(listener);
+  return () => { submissionListeners.delete(listener); };
+}
 export function updateStudyAttempt(id: string, patch: StudyPatch, paper?: PracticePaper): StudyResult {
   const snapshot = readStudySnapshot();
   const current = snapshot.data.attempts.find(a => a.id === id);
@@ -152,7 +160,8 @@ export function updateStudyAttempt(id: string, patch: StudyPatch, paper?: Practi
     return question.category !== "听力" && answer !== undefined && answer.selectedOptionId !== current.answers[question.id]?.selectedOptionId;
   })) return { ok: false, error: "笔试已提交，请刷新后继续。" };
   if (current.mode === "practice" && Object.entries(patch.answers).some(([key, answer]) => current.answers[key]?.submitted && answer && (answer.selectedOptionId !== current.answers[key]?.selectedOptionId || !answer.submitted))) return { ok: false, error: "这道题已在其他页面提交，请刷新以同步记录。" };
-  return commit(data => {
+  const submitted: AnalyticsAnswer[] = [];
+  const saved = commit(data => {
     const latest = data.attempts.find(a => a.id === id)!;
     if (latest.status === "completed") return data;
     const now = Math.max(Date.now(), latest.updatedAt);
@@ -164,9 +173,21 @@ export function updateStudyAttempt(id: string, patch: StudyPatch, paper?: Practi
       };
     }
     const next: StudyAttempt = { ...latest, ...patch, questions: withNewListeningKeys(latest, paper), answers, updatedAt: now, completedAt: patch.status === "completed" ? now : null };
+    if (submissionListeners.size && (next.mode === "practice" || next.status === "completed")) {
+      for (const question of next.questions) {
+        const answer = next.answers[question.id];
+        if (answer?.submitted && !latest.answers[question.id]?.submitted) {
+          submitted.push({ attemptId: next.id, mode: next.mode, questionId: question.id, selectedOptionId: answer.selectedOptionId });
+        }
+      }
+    }
     const meaningful = Object.keys(patch.answers).length > 0 || patch.status === "completed";
     return { ...data, attempts: data.attempts.map(a => a.id === id ? next : a), activityDays: meaningful ? [...new Set([...data.activityDays, studyDay()])].sort() : data.activityDays };
   });
+  if (saved.ok && submitted.length) {
+    for (const listener of submissionListeners) listener(submitted);
+  }
+  return saved;
 }
 export function matchesStudyPaper(attempt: StudyAttempt, paper: PracticePaper, mode: PracticeMode): boolean {
   return attempt.paperId === paper.id && attempt.mode === mode && attempt.questions.length === paper.questions.length && attempt.questions.every((q, i) => {

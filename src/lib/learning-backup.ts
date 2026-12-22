@@ -37,22 +37,40 @@ function backupParts(value: unknown): { favorites?: FavoritesData; study?: Study
 export function importLearningBackup(value: unknown): StudyResult {
   const incoming = backupParts(value);
   if (!incoming) return { ok: false, error: "备份格式无效，收藏和学习记录均未修改。" };
+  return writeBackup(incoming, "import");
+}
+
+// A sync snapshot has already been merged against its common ancestor. Importing
+// it a second time would union deleted favorites and cleared attempts back in.
+export function applySyncBackup(backup: LearningBackup): StudyResult {
+  if (!isLearningBackup(backup)) return { ok: false, error: "云备份格式无效，本地记录未修改。" };
+  const preferences = readUserPreferences();
+  if (preferences.error) return { ok: false, error: preferences.error };
+  return writeBackup(backup, "sync");
+}
+
+function writeBackup(incoming: NonNullable<ReturnType<typeof backupParts>>, mode: "import" | "sync"): StudyResult {
   const favorites = readFavoritesSnapshot(), study = readStudySnapshot();
   if (incoming.favorites && favorites.error || incoming.study && study.error) return { ok: false, error: favorites.error ?? study.error! };
   const terms = readTermStudySnapshot();
   if (incoming.terms && terms.error) return {ok: false, error: terms.error};
   const writes: { key: string; value: string; old: string | null }[] = [];
   const written: typeof writes = [];
+  function stage(key: string, data: unknown) {
+    const value = JSON.stringify(data), old = window.localStorage.getItem(key);
+    if (mode === "import" || old !== value) writes.push({ key, value, old });
+  }
   try {
-    if (incoming.favorites) writes.push({ key: FAVORITES_STORAGE_KEY, value: JSON.stringify(mergeFavoritesData(favorites.data, incoming.favorites)), old: window.localStorage.getItem(FAVORITES_STORAGE_KEY) });
-    if (incoming.study) writes.push({ key: STUDY_STORAGE_KEY, value: JSON.stringify(mergeStudyData(study.data, incoming.study)), old: window.localStorage.getItem(STUDY_STORAGE_KEY) });
-    if (incoming.preferences) writes.push({ key: PREFERENCES_STORAGE_KEY, value: JSON.stringify(incoming.preferences), old: window.localStorage.getItem(PREFERENCES_STORAGE_KEY) });
-    if (incoming.display) writes.push({ key: DISPLAY_STORAGE_KEY, value: JSON.stringify(incoming.display), old: window.localStorage.getItem(DISPLAY_STORAGE_KEY) });
+    if (incoming.favorites) stage(FAVORITES_STORAGE_KEY, mode === "sync" ? incoming.favorites : mergeFavoritesData(favorites.data, incoming.favorites));
+    if (incoming.study) stage(STUDY_STORAGE_KEY, mode === "sync" ? incoming.study : mergeStudyData(study.data, incoming.study));
+    if (incoming.preferences) stage(PREFERENCES_STORAGE_KEY, incoming.preferences);
+    if (incoming.display) stage(DISPLAY_STORAGE_KEY, incoming.display);
     if (incoming.terms) {
-      const merged = mergeTermStudyData(terms.data, incoming.terms);
+      const merged = mode === "sync" ? incoming.terms : mergeTermStudyData(terms.data, incoming.terms);
       if (!isTermStudyData(merged)) throw new Error("Term collection exceeds import limits");
-      writes.push({key: TERM_STUDY_STORAGE_KEY, value: JSON.stringify(merged), old: window.localStorage.getItem(TERM_STUDY_STORAGE_KEY)});
+      stage(TERM_STUDY_STORAGE_KEY, merged);
     }
+    if (!writes.length) return { ok: true };
     for (const write of writes) { window.localStorage.setItem(write.key, write.value); written.push(write); }
   } catch {
     let restored = true;

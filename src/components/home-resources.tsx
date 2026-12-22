@@ -25,7 +25,7 @@ export function BankHelp({ compact = false }: { compact?: boolean }) {
   return <div className={compact ? "space-y-2 text-xs leading-6" : "space-y-4 text-sm leading-7 text-slate-600"}>
     <section>
       <h3 className={heading}>{t("记录与备份")}</h3>
-      <p>{t("进度、历史成绩与做题足迹自动保存在当前浏览器。登录后可备份到云端，并在其他设备导入。学习天数按日本时间计算。")}</p>
+      <p>{t("练习进度先保存在本机。登录后每 5 分钟合并上传改动，交卷时立即同步。可在设置中手动同步或关闭自动同步。学习天数按日本时间计算。")}</p>
     </section>
     <section>
       <h3 className={heading}>{t("成绩估算")}</h3>

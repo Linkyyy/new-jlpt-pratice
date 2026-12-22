@@ -45,9 +45,9 @@ export default function FavoriteQuestion({ questionId, item, folderName, loading
   return <article data-question-id={questionId} data-ja-lookup-disabled={preview || undefined} className="favorite-question relative rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
     <header>
       <div className="mb-2 flex items-center justify-between gap-2">
-        {onOpen ? <button type="button" data-open-question aria-current={current || undefined} onClick={onOpen}
+        {onOpen ? <button data-feature="collection.detail" type="button" data-open-question aria-current={current || undefined} onClick={onOpen}
           className="min-h-11 text-sm font-semibold text-indigo-600">{t("查看详情 →")}</button>
-          : <button type="button" onClick={onBack} className="min-h-11 text-sm font-semibold text-indigo-600">{t("← 返回一览")}</button>}
+          : <button data-feature="collection.favorites" type="button" onClick={onBack} className="min-h-11 text-sm font-semibold text-indigo-600">{t("← 返回一览")}</button>}
         <QuestionActions questionId={questionId} question={q} />
       </div>
       <h2 tabIndex={-1} className="favorite-detail-title text-sm font-semibold leading-6 text-slate-700 outline-none">{t(item ? favoriteTitle(item) : loading ? "正在读取收藏题目" : "收藏的题目暂不可用")}</h2>
@@ -65,7 +65,7 @@ export default function FavoriteQuestion({ questionId, item, folderName, loading
             panel.getBoundingClientRect().top > window.innerHeight / 2) {
             panel.scrollIntoView({ block: "start", behavior: "instant" });
           }
-        }} className="mt-4 rounded-xl bg-slate-50 p-4"><summary className="cursor-pointer text-sm font-semibold text-indigo-700">{t("查看答案与解析")}</summary><div className="mt-3">{explanation}</div></details>
+        }} className="mt-4 rounded-xl bg-slate-50 p-4"><summary data-feature="practice.explanation" className="cursor-pointer text-sm font-semibold text-indigo-700">{t("查看答案与解析")}</summary><div className="mt-3">{explanation}</div></details>
       </QuestionBody>
       <div className="mt-4 flex flex-wrap items-center gap-4"><Link href={`/favorites/practice?${new URLSearchParams({ view: collectionView, question: q.id, ...(collectionView !== "favorites" ? { fresh: "1" } : {}) })}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-indigo-600">{t("练习本题 →")}</Link></div>
     </>}
