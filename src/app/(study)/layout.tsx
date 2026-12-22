@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Suspense } from "react";
 import Shell from "./shell";
 import "./shell.css";
+import "./mobile-nav.css";
 import "./library.css";
 import "./answer.css";
 import "./answer-sheet.css";

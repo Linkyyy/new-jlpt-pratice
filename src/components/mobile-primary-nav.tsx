@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, type ComponentProps } from "react";
 import { useI18n } from "@/lib/i18n";
 import ActionLabel from "./action-label";
 import { CloudAccountButton } from "./cloud-account";
+import { MenuMark, MobileNavArt } from "./mobile-nav-art";
 
 export default function MobilePrimaryNav({ home = "/", onReselect }: {
   home?: string;
@@ -68,21 +69,28 @@ export default function MobilePrimaryNav({ home = "/", onReselect }: {
 
   return <div key={path} className="mobile-primary-nav">
     <button ref={trigger} type="button" className="mobile-nav-trigger" popoverTarget={menuId} aria-controls={menuId} aria-label={t("主导航")}>
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+      {modern ? <MenuMark /> : <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
         <path d="M5 6h14" />
         <path d="M5 12h14" />
         <path d="M5 18h14" />
-      </svg>
+      </svg>}
     </button>
     <nav ref={menu} id={menuId} popover="auto" className="mobile-nav-menu" aria-label={t("主导航")}>
-      <p className="mobile-nav-brand text-sm font-bold tracking-widest text-indigo-600">JLPT Practice</p>
+      {!modern && <p className="mobile-nav-brand text-sm font-bold tracking-widest text-indigo-600">JLPT Practice</p>}
       {tabs.map(tab => <Link key={tab.href} href={tab.href} className="mobile-nav-item"
+        data-section={modern ? tab.icon : undefined}
         aria-current={activeTab === tab ? "page" : undefined}
         onNavigate={path === tab.href ? onReselect : undefined}
         onClick={() => menu.current?.hidePopover?.()}>
-        <ActionLabel icon={tab.icon} alwaysShowText>{t(tab.label)}</ActionLabel>
+        {modern ? <>
+          <MobileNavArt name={tab.icon} />
+          <span>{t(tab.label)}</span>
+          {activeTab === tab && <svg aria-hidden="true" className="jl-menu-check" viewBox="0 0 16 16" width="16" height="16">
+            <path d="m4.5 8 2.3 2.4 4.9-5" stroke="currentColor" fill="none" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>}
+        </> : <ActionLabel icon={tab.icon} alwaysShowText>{t(tab.label)}</ActionLabel>}
       </Link>)}
-      <CloudAccountButton className="mobile-nav-item" beforeOpen={() => {
+      <CloudAccountButton className="mobile-nav-item" icon={modern ? <MobileNavArt name="account" /> : undefined} beforeOpen={() => {
         menu.current?.hidePopover?.();
         trigger.current?.focus({ preventScroll: true });
       }} />

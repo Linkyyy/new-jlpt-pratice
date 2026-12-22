@@ -30,6 +30,13 @@ function checkMenu(html, home, prefix = "") {
   const links = [...menu.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => match[1]);
   assert.deepEqual(links, [home, prefix + "/history", prefix + "/favorites", prefix + "/settings"]);
   assert.match(menu, /<button [^>]*aria-haspopup="dialog"/);
+  if (prefix === "/old") {
+    assert.doesNotMatch(html, /class="jl-menu-(?:mark|art)"/);
+  } else {
+    assert.match(html, /class="jl-menu-mark"/);
+    assert.equal(menu.match(/class="jl-menu-art"/g)?.length, 5);
+    assert.equal(menu.match(/class="jl-menu-check"/g)?.length ?? 0, menu.includes('aria-current="page"') ? 1 : 0);
+  }
 }
 for (const [home, href] of [[hub, "/"], [variant, "/v1"]]) {
   checkMenu(home, href);

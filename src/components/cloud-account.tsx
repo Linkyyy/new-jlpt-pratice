@@ -24,14 +24,18 @@ function AccountIcon() {
   </svg>;
 }
 
-export function CloudAccountButton({ className, beforeOpen }: { className?: string; beforeOpen?: () => void }) {
+export function CloudAccountButton({ className, beforeOpen, icon }: {
+  className?: string;
+  beforeOpen?: () => void;
+  icon?: ReactNode;
+}) {
   const { t } = useI18n();
   const account = useContext(AccountContext);
   if (!account) return null;
   return <button type="button" aria-haspopup="dialog" aria-controls={account.id}
     onClick={() => { beforeOpen?.(); account.open(); }}
     className={className ?? "inline-flex min-h-11 min-w-0 max-w-52 items-center justify-center gap-2 rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"}>
-    <AccountIcon /><span className="truncate">{account.username ?? t("登录")}</span>
+    {icon ?? <AccountIcon />}<span className="truncate">{account.username ?? t("登录")}</span>
   </button>;
 }
 
