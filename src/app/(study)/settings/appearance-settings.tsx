@@ -2,7 +2,7 @@ import { useId, useState } from "react";
 import { DEFAULT_DESIGN, designOptions, modeOptions, type Design, type DisplayMode } from "@/lib/display-config";
 import { setDisplayMode, setDisplayPreferences, useDisplayPreferences } from "@/lib/display-preferences";
 import { useI18n } from "@/lib/i18n";
-import { Icon } from "../icons";
+import { Icon, ModeIcon } from "../icons";
 import "./appearance-settings.css";
 
 function ProgressRing({ x, y, radius }: { x: number; y: number; radius: number }) {
@@ -95,11 +95,7 @@ export default function AppearanceSettings() {
               <input type="radio" name={`${id}-mode`} className="sr-only" value={value}
                 checked={modes[design] === value} onChange={() => setStorageError(!setDisplayMode(value))} />
               <span className="jl-appearance-mode">
-                {value === "green" ? (
-                  <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M6 18C1 8 12 6 20 3c1 10-2 20-14 15Zm-3 3 11-11" />
-                  </svg>
-                ) : <Icon name={value === "light" ? "sun" : "moon"} size={19} />}
+                <ModeIcon mode={value} />
                 {t(label)}
               </span>
             </label>

@@ -1,13 +1,14 @@
 "use client";
 import { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import Link, { V11Context } from "@/components/v11-link";
 import { CloudAccountButton } from "@/components/cloud-account";
 import MobilePrimaryNav from "@/components/mobile-primary-nav";
 import { useI18n } from "@/lib/i18n";
+import { modeOptions } from "@/lib/display-config";
 import { setDisplayMode, useDisplayPreferences } from "@/lib/display-preferences";
-import { Icon } from "./icons";
+import { Icon, ModeIcon } from "./icons";
 
 const tabs = (home: string) => [
   [home, "练习"],
@@ -27,17 +28,39 @@ function scrollToTop(event: { preventDefault(): void }) {
   window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
 }
 
-function Navigation({ route }: { route: string }) {
+function ModePicker() {
+  const id = useId();
   const { t } = useI18n();
   const { design, modes } = useDisplayPreferences();
-  const home = route === "/v1" ? route : "/";
   const mode = modes[design];
-  const [previous, setPrevious] = useState<Partial<typeof modes>>({});
-  const brightMode = previous[design] ?? "light";
-  function switchMode() {
-    if (mode !== "dark") setPrevious({ ...previous, [design]: mode });
-    setDisplayMode(mode === "dark" ? brightMode : "dark");
-  }
+  return (
+    <>
+      <button type="button" className="jl-theme" popoverTarget={id} aria-controls={id} title={t("显示模式")}>
+        <span className="sr-only">{t("显示模式")}</span>
+        {modeOptions.map(([value, label]) => (
+          <span key={value} data-mode={value}>
+            <ModeIcon mode={value} size={21} />
+            <span className="sr-only">{t(label)}</span>
+          </span>
+        ))}
+      </button>
+      <div id={id} popover="auto" data-centered role="group" aria-label={t("显示模式")} className="jl-mode-menu">
+        {modeOptions.map(([value, label]) => (
+          <button key={value} type="button" data-mode={value} aria-pressed={mode === value}
+            popoverTarget={id} popoverTargetAction="hide" onClick={() => setDisplayMode(value)}>
+            <ModeIcon mode={value} />
+            {t(label)}
+            {mode === value && <Icon name="check" size={17} />}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function Navigation({ route }: { route: string }) {
+  const { t } = useI18n();
+  const home = route === "/v1" ? route : "/";
   return (
     <header className="jl-top">
       <div className="jl-wrap jl-bar">
@@ -63,16 +86,7 @@ function Navigation({ route }: { route: string }) {
           ))}
         </nav>
         <div className="jl-actions">
-          <button type="button" className="jl-theme" onClick={switchMode}>
-            <span title={t("夜间")}>
-              <Icon name="moon" size={21} />
-              <span className="sr-only">{t("夜间")}</span>
-            </span>
-            <span title={t(brightMode === "green" ? "护眼" : "日间")}>
-              <Icon name="sun" size={21} />
-              <span className="sr-only">{t(brightMode === "green" ? "护眼" : "日间")}</span>
-            </span>
-          </button>
+          <ModePicker key={route} />
           <CloudAccountButton className="jl-user" />
         </div>
       </div>

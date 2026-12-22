@@ -1,3 +1,5 @@
+import type { DisplayMode } from "@/lib/display-config";
+
 const symbols = {
   paper: "M6 3h8l5 5v11q0 2-2 2H6q-2 0-2-2V5q0-2 2-2Zm8 0v6h5M8 12h7m-7 4h5",
   timer: "M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 8v5l3 2M10 1h4",
@@ -9,6 +11,7 @@ const symbols = {
   bookmark: "M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5-7 5Z",
   gear: "M9 5 10 2h4l1 3 2 1 3-.3 2 3.6-2 2v1.6l2 2-2 3.5-3-.3-2 1-1 3h-4l-1-3-2-1-3 .3-2-3.5 2-2v-1.6l-2-2 2-3.6 3 .3ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z",
   moon: "M21 14a9 9 0 0 1-11-11 9.5 9.5 0 1 0 11 11Z",
+  leaf: "M6 18C1 8 12 6 20 3c1 10-2 20-14 15Zm-3 3 11-11",
   sun: "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6 20 4",
   arrow: "M4 12h16m-7-7 7 7-7 7",
   down: "m6 9 6 6 6-6",
@@ -34,6 +37,12 @@ const symbols = {
   flame: "M12 2C11 8 5 9 5 15a7 7 0 0 0 14 0c0-3-1-5-3-7l-1 4c-2-3 0-6-3-10Z",
 };
 export type SymbolName = keyof typeof symbols;
+const modeIcons = { light: "sun", dark: "moon", green: "leaf" } as const;
+
+export function ModeIcon({ mode, size = 19 }: { mode: DisplayMode; size?: number }) {
+  return <Icon name={modeIcons[mode]} size={size} />;
+}
+
 export function Icon({ name, size = 20 }: { name: SymbolName; size?: number }) {
   return (
     <svg

@@ -23,6 +23,7 @@ async function redirect(path, target, status = 308) {
 const hub = await page("/");
 const variant = await page("/v1");
 const notice = "网站所有功能永久开源免费，禁止拿来出售盈利。";
+const displayModes = ["light", "dark", "green"];
 function checkMenu(html, home, prefix = "") {
   assert.match(html, /<button [^>]*class="mobile-nav-trigger"[^>]*popoverTarget=/i);
   const menu = html.match(/<nav [^>]*class="mobile-nav-menu"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
@@ -33,6 +34,9 @@ function checkMenu(html, home, prefix = "") {
   if (prefix === "/old") {
     assert.doesNotMatch(html, /class="jl-menu-(?:mark|art)"/);
   } else {
+    const picker = html.match(/<div [^>]*class="jl-mode-menu"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(picker, "Missing header display mode picker");
+    assert.deepEqual([...picker.matchAll(/<button [^>]*data-mode="([^"]+)"/g)].map(match => match[1]), displayModes);
     assert.match(html, /class="jl-menu-mark"/);
     assert.equal(menu.match(/class="jl-menu-art"/g)?.length, 5);
     assert.equal(menu.match(/class="jl-menu-check"/g)?.length ?? 0, menu.includes('aria-current="page"') ? 1 : 0);
@@ -57,7 +61,7 @@ for (const [home, href] of [[hub, "/"], [variant, "/v1"]]) {
 assert.match(await page("/v1.1/flight.svg"), /<svg/);
 const settings = await page("/settings");
 checkMenu(settings, "/");
-for (const [name, choices] of [["design", ["1", "2", "7", "10"]], ["mode", ["light", "dark", "green"]]]) {
+for (const [name, choices] of [["design", ["1", "2", "7", "10"]], ["mode", displayModes]]) {
   const group = settings.match(new RegExp('<fieldset [^>]*data-appearance="' + name + '"[^>]*>([\\s\\S]*?)</fieldset>'))?.[1];
   assert.ok(group, "Missing display choices: " + name);
   const choiceClass = name === "design" ? "jl-appearance-card" : "jl-appearance-mode";
