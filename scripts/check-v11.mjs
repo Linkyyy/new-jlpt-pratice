@@ -78,8 +78,12 @@ const appearance = settings.match(/<button [^>]*class="jl-appearance-toggle"[^>]
 assert.ok(appearance && appearance.includes('aria-expanded="false"'), "Missing collapsed appearance toggle");
 const panelId = appearance.match(/aria-controls="([^"]+)"/)?.[1];
 assert.ok(panelId && settings.includes(`class="jl-appearance" id="${panelId}"`));
-assert.deepEqual([...settings.matchAll(/<input [^>]*name="[^"]+-day-color"[^>]*value="([^"]+)"/g)].map(m => m[1]), ["lake", "sky", "indigo", "navy"]);
-assert.match(settings, /<input [^>]*name="[^"]+-day-color"[^>]*checked=""[^>]*value="indigo"/);
+const slider = settings.match(/<input [^>]*id="([^"]+-day-color)"[^>]*>/);
+assert.ok(slider && settings.includes(`<label for="${slider[1]}">日间配色</label>`), "Missing day color slider label");
+for (const attr of ['type="range"', 'min="1"', 'max="4"', 'step="1"', 'value="3"', 'aria-valuetext="靛蓝色"']) {
+  assert.ok(slider[0].includes(attr), "Missing slider attribute " + attr);
+}
+assert.deepEqual([...settings.matchAll(/<i [^>]*data-day-color="([^"]+)"/g)].map(m => m[1]), ["lake", "sky", "indigo", "navy"]);
 for (const [name, choices] of [["design", ["1", "2", "7", "10"]], ["mode", displayModes]]) {
   const group = settings.match(new RegExp('<fieldset [^>]*data-appearance="' + name + '"[^>]*>([\\s\\S]*?)</fieldset>'))?.[1];
   assert.ok(group, "Missing display choices: " + name);

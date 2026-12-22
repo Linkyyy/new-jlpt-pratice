@@ -70,7 +70,8 @@ export default function AppearanceSettings() {
   const id = useId();
   const themeLabel = designOptions.find(([value]) => value === design)?.[1];
   const modeLabel = modeOptions.find(([value]) => value === modes[design])?.[1];
-  const colorLabel = dayColorOptions.find(([value]) => value === dayColors[design])?.[1];
+  const colorIndex = dayColorOptions.findIndex(([color]) => color === dayColors[design]);
+  const colorLabel = t(dayColorOptions[colorIndex][1]);
 
   // Next keeps hidden routes mounted. Only the color and theme should persist.
   useLayoutEffect(() => () => setExpanded(false), []);
@@ -94,7 +95,7 @@ export default function AppearanceSettings() {
         <Icon name="palette" size={22} />
         <span>
           <strong>{t("主题与配色")}</strong>
-          <small>{t(themeLabel)} · {t(modeLabel)}{modes[design] === "light" && ` · ${t(colorLabel)}`}</small>
+          <small>{t(themeLabel)} · {t(modeLabel)}{modes[design] === "light" && ` · ${colorLabel}`}</small>
         </span>
         <Icon name="down" />
       </button>
@@ -132,20 +133,31 @@ export default function AppearanceSettings() {
               </label>
             ))}
           </div>
-          <div className="jl-day-colors" role="radiogroup" aria-labelledby={`${id}-day-color`}>
-            <span id={`${id}-day-color`}>{t("日间配色")}</span>
-            {dayColorOptions.map(([value, label]) => (
-              <label key={value}>
-                <input type="radio" name={`${id}-day-color`} className="sr-only" value={value}
-                  checked={dayColors[design] === value} onChange={() => setStorageError(!setDayColor(value))} />
-                <span className="jl-day-choice">
-                  <span className="jl-swatch" data-palette="light" data-day-color={value}>
-                    <Icon name="check" size={14} />
-                  </span>
+          <div className="jl-day-colors">
+            <label htmlFor={`${id}-day-color`}>{t("日间配色")}</label>
+            <div className="jl-day-slider">
+              <input
+                id={`${id}-day-color`}
+                type="range"
+                min={1}
+                max={dayColorOptions.length}
+                step={1}
+                value={colorIndex + 1}
+                aria-valuetext={colorLabel}
+                aria-describedby={`${id}-note`}
+                onChange={event => setStorageError(!setDayColor(dayColorOptions[event.currentTarget.valueAsNumber - 1][0]))}
+              />
+              <div className="jl-day-track" aria-hidden="true">
+                <span data-palette="light" data-day-color={dayColors[design]}
+                  style={{ width: `${colorIndex / (dayColorOptions.length - 1) * 100}%` }} />
+              </div>
+              {dayColorOptions.map(([value, label], index) => (
+                <span key={value} aria-hidden="true" className="jl-day-stop" data-selected={index === colorIndex}>
+                  <i data-palette="light" data-day-color={value} />
                   {t(label)}
                 </span>
-              </label>
-            ))}
+              ))}
+            </div>
           </div>
           <p id={`${id}-note`} className="jl-appearance-note">
             {modes[design] === "light" ? t("各主题单独保存模式和配色。") : t("切回日间后，所选配色生效。")}

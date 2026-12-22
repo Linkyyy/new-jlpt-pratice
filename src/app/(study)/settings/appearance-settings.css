@@ -2,7 +2,7 @@
   container-type: inline-size;
   margin-bottom: 24px;
 }
-.jl-appearance-designs, .jl-appearance-modes, .jl-day-colors {
+.jl-appearance-designs, .jl-appearance-modes {
   display: grid;
   gap: 10px;
   margin-top: 12px;
@@ -15,7 +15,7 @@
   position: relative;
   min-width: 0;
 }
-.jl-appearance label > :is(.jl-appearance-card, .jl-appearance-mode, .jl-day-choice) {
+.jl-appearance label > :is(.jl-appearance-card, .jl-appearance-mode) {
   display: flex;
   align-items: center;
   border: 1px solid var(--jl-line);
@@ -97,33 +97,87 @@
   font-size: 14px;
   font-weight: 600;
 }
-.jl-day-colors {
-  margin-top: 22px;
+.jl-day-colors { margin-top: 22px; }
+.jl-day-colors > label { font-size: 17px; font-weight: 700; }
+.jl-day-slider {
+  --stop-width: min(25cqi, 80px);
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  border-radius: 10px;
   font-size: 14px;
-  font-weight: 600;
+  user-select: none;
 }
-.jl-day-colors > span {
-  grid-column: 1 / -1;
-  font-size: 17px;
-  font-weight: 700;
+/* The native range covers both the rail and captions. Match its thumb width
+   to the captions so each step lands at the center of its tap target. */
+.jl-day-slider input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
 }
-.jl-day-choice {
-  justify-content: center;
-  gap: 7px;
-  min-height: 44px;
-  padding-inline: 10px;
+.jl-day-slider input:active { cursor: grabbing; }
+.jl-day-slider input::-webkit-slider-thumb { appearance: none; width: var(--stop-width); height: 44px; }
+.jl-day-slider input::-moz-range-thumb { border: 0; width: var(--stop-width); height: 44px; }
+.jl-day-slider:has(input:focus-visible) {
+  outline: 2px solid var(--accent-focus);
+  outline-offset: 3px;
 }
-.jl-swatch {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
+.jl-day-track {
+  position: absolute;
+  inset: 17px calc(var(--stop-width) / 2) auto;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--line-strong);
+}
+.jl-day-track span {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: inherit;
   background: var(--accent-solid);
-  color: white;
 }
-.jl-day-colors input:not(:checked) + span svg { visibility: hidden; }
+.jl-day-track span::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 100%;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 4px solid white;
+  background: var(--accent-solid);
+  box-shadow: 0 0 0 2px var(--accent-solid), 0 3px 9px #102a5033;
+}
+.jl-day-stop {
+  display: grid;
+  justify-items: center;
+  width: var(--stop-width);
+  color: var(--jl-sub);
+  font-weight: 500;
+}
+.jl-day-stop i {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-block: 13px;
+  background: var(--accent-solid);
+  box-shadow: 0 0 0 2px var(--jl-card);
+}
+.jl-day-stop[data-selected="true"] { color: var(--accent-text); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .jl-day-track span { transition: width 140ms ease-out; }
+}
 .jl-appearance-note {
   margin-top: 9px;
   font-size: 13px;
@@ -139,7 +193,7 @@
     margin-bottom: 0;
     border-top: 1px solid var(--jl-line);
   }
-  .jl-appearance fieldset legend, .jl-day-colors > span { font-size: 15px; }
+  .jl-appearance fieldset legend, .jl-day-colors > label { font-size: 15px; }
 }
 @container (max-width: 536px) {
   .jl-appearance-designs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -147,12 +201,10 @@
   .jl-appearance-caption { padding: 7px 4px 3px; }
   .jl-appearance-modes { gap: 6px; }
   .jl-appearance-mode { flex-direction: column; gap: 4px; min-height: 63px; font-size: 13px; }
-  .jl-day-colors { gap: 6px; font-size: 13px; }
-  .jl-day-choice { flex-direction: column; gap: 4px; min-height: 63px; padding-inline: 2px; }
+  .jl-day-slider { font-size: 13px; }
 }
 @container (max-width: 350px) {
-  .jl-day-colors:lang(en), .jl-appearance-mode:lang(en) { font-size: 12px; }
-  .jl-config .jl-appearance .jl-day-choice { padding-inline: 1px; }
+  .jl-day-slider:lang(en), .jl-appearance-mode:lang(en) { font-size: 12px; }
   .jl-appearance-caption { gap: 4px; }
   .jl-appearance-caption small { padding-inline: 3px; }
   .jl-appearance-caption strong:lang(ja) { font-size: 13px; }
@@ -165,5 +217,5 @@
   .jl-appearance-designs, .jl-appearance-modes { margin-top: 8px; }
   .jl-day-colors { margin-top: 14px; }
   .jl-appearance-preview { max-height: clamp(40px, 50svh - 250px, 92px); }
-  .jl-appearance-mode, .jl-day-choice { min-height: 50px; gap: 2px; }
+  .jl-appearance-mode { min-height: 50px; gap: 2px; }
 }
