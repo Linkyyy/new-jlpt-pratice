@@ -46,17 +46,11 @@
 .jl-appearance-preview[data-palette="dark"] image { filter: brightness(.68); }
 .jl-appearance-preview[data-palette="green"] image { filter: saturate(.62); }
 .jl-appearance-caption {
-  display: grid;
-  gap: 2px;
-  padding: 9px 5px 4px;
-}
-.jl-appearance-caption > span {
   display: flex;
-  gap: 6px;
-  color: var(--jl-sub);
-  font-size: 12px;
   align-items: center;
   flex-wrap: wrap;
+  gap: 6px;
+  padding: 9px 5px 4px;
 }
 .jl-appearance-caption small {
   font-size: 10px;
@@ -129,7 +123,7 @@
 }
 @container (max-width: 350px) {
   .jl-appearance-mode:lang(en) { font-size: 12px; }
-  .jl-appearance-caption > span { gap: 4px; }
+  .jl-appearance-caption { gap: 4px; }
   .jl-appearance-caption small { padding-inline: 3px; }
   .jl-appearance-caption strong:lang(ja) { font-size: 13px; }
 }

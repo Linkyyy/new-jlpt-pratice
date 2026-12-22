@@ -801,7 +801,6 @@ export const messages: readonly (readonly [string, string, string])[] = [
   ["显示做题建议", "学習の提案を表示", "Show study suggestions"],
   ["显示最近作答", "最近の解答を表示", "Show recent attempts"],
   ["主题", "テーマ", "Theme"],
-  ["方案 {0}", "テーマ {0}", "Design {0}"],
   ["留白清单", "シンプルリスト", "Simple list"],
   ["远山", "遠い山", "Mountains"],
   ["专注模式", "集中モード", "Focus"],

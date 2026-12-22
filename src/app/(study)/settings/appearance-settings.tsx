@@ -78,8 +78,8 @@ export default function AppearanceSettings() {
               <span className="jl-appearance-card">
                 <DesignPreview design={value} mode={modes[value]} />
                 <span className="jl-appearance-caption">
-                  <span>{t("方案 {0}", { 0: value })}{value === DEFAULT_DESIGN && <small>{t("默认")}</small>}</span>
                   <strong>{t(label)}</strong>
+                  {value === DEFAULT_DESIGN && <small>{t("默认")}</small>}
                 </span>
                 <span className="jl-appearance-check"><Icon name="check" size={15} /></span>
               </span>
