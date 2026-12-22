@@ -104,10 +104,12 @@ export function isLearningBackup(value: unknown): value is LearningBackup {
 export function isDisplayPreferences(value: unknown): value is SavedDisplay {
   if (!isRecord(value) || (value.locale !== "zh" && value.locale !== "ja" && value.locale !== "en")
     || typeof value.theme !== "string" || !["system", "light", "dark", "green", "warm", "monochrome"].includes(value.theme)) return false;
-  // Version 1 backups written before the layout selector contain neither field.
+  // Older backups may omit layout, mode or daytime color preferences.
   const designs = ["1", "2", "7", "10"];
-  const { modes, design } = value;
+  const { modes, design, dayColors } = value;
   return (design === undefined || typeof design === "string" && designs.includes(design))
+    && (dayColors === undefined || isRecord(dayColors) && Object.keys(dayColors).length === designs.length
+      && designs.every(key => dayColors[key] === "sky" || dayColors[key] === "navy"))
     && (modes === undefined || isRecord(modes) && Object.keys(modes).length === designs.length
       && designs.every(key => modes[key] === "light" || modes[key] === "dark" || modes[key] === "green"));
 }

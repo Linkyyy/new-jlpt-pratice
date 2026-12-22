@@ -13,6 +13,7 @@ export const displayBootScript = `(function () {
     var design = ${JSON.stringify(designOptions.map(([v]) => v))}.includes(saved.design) ? saved.design : "${DEFAULT_DESIGN}";
     var mode = saved.modes && saved.modes[design];
     root.dataset.design = design;
+    root.dataset.dayColor = saved.dayColors && saved.dayColors[design] === "navy" ? "navy" : "sky";
     theme = ${JSON.stringify(modeOptions.map(([v]) => v))}.includes(mode) ? mode :
       theme === "dark" ? "dark" : theme === "green" || theme === "warm" ? "green" : "light";
   }

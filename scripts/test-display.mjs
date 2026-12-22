@@ -39,6 +39,7 @@ test("preferences validate supported locales/themes and do not alter learning da
   assert.deepEqual(saved, {
     locale: "en", theme: "dark", design: "7",
     modes: { 1: "light", 2: "light", 7: "light", 10: "light" },
+    dayColors: { 1: "sky", 2: "sky", 7: "sky", 10: "sky" },
   });
   for (const theme of ["green", "warm", "monochrome"]) {
     assert.equal(p.setDisplayPreferences({ theme }), true);
@@ -94,6 +95,12 @@ test("pre-paint bootstrap respects saved themes, follows system, and tolerates b
   assert.equal(boot(null, true).dataset.theme, "dark");
   assert.equal(boot(null, false).dataset.theme, "light");
   assert.equal(boot(null, false).dataset.design, "7");
+  assert.equal(boot(null, false).dataset.dayColor, "sky");
+  const navy = JSON.stringify({ design: "2", modes: { 2: "light" }, dayColors: { 2: "navy" } });
+  assert.equal(boot(navy, true).dataset.dayColor, "navy");
+  assert.equal(boot(navy, true).dataset.theme, "light");
+  assert.equal(boot(navy, true, false, "/old").dataset.dayColor, undefined);
+  assert.equal(boot('{"dayColors":{"7":"bad"}}', false).dataset.dayColor, "sky");
   const custom = JSON.stringify({ theme: "light", design: "2", modes: { 2: "green", 7: "dark" } });
   assert.equal(boot(custom, false).dataset.design, "2");
   assert.equal(boot(custom, false).dataset.theme, "green");
@@ -114,7 +121,7 @@ test("the four designs remember their modes independently of the classic palette
     assert.ok(p.setDisplayMode(mode));
   }
   const stored = JSON.parse(e.values.get(p.DISPLAY_STORAGE_KEY));
-  assert.deepEqual(stored, { locale: "ja", theme: "dark", design: "10", modes });
+  assert.deepEqual(stored, { locale: "ja", theme: "dark", design: "10", modes, dayColors: { 1: "sky", 2: "sky", 7: "sky", 10: "sky" } });
   p.refreshDisplayPreferences();
   assert.equal(p.readDisplayPreferences().modes["7"], "light");
   const invalid = p.parseDisplayPreferences('{"design":"3","modes":{"1":"green","2":"unknown"}}');
@@ -124,4 +131,25 @@ test("the four designs remember their modes independently of the classic palette
   const blocked = environment(true).load("display-preferences");
   assert.equal(blocked.setDisplayMode("green"), false);
   assert.equal(blocked.readDisplayPreferences().modes["7"], "green");
+});
+
+test("day colors persist per design without adding a fourth header mode", () => {
+  const e = environment(), p = e.load("display-preferences");
+  const modes = Array.from(e.load("display-config").modeOptions, ([mode]) => mode);
+  assert.deepEqual(modes, ["light", "dark", "green"]);
+  assert.ok(p.setDayColor("navy"));
+  for (const mode of ["dark", "green", "light"]) {
+    assert.ok(p.setDisplayMode(mode));
+    p.refreshDisplayPreferences();
+    assert.equal(p.readDisplayPreferences().modes["7"], mode);
+    assert.equal(p.readDisplayPreferences().dayColors["7"], "navy");
+  }
+  p.setDisplayPreferences({ design: "2" });
+  assert.equal(p.readDisplayPreferences().dayColors["2"], "sky");
+  p.setDisplayMode("green");
+  p.setDayColor("navy");
+  assert.equal(p.readDisplayPreferences().modes["2"], "green");
+  p.setDayColor("sky");
+  assert.equal(p.readDisplayPreferences().dayColors["7"], "navy");
+  assert.equal(p.parseDisplayPreferences('{"dayColors":{"7":"bad"}}').dayColors["7"], "sky");
 });

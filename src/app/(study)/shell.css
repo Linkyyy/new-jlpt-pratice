@@ -47,6 +47,14 @@ html[data-theme="dark"] {
     --accent-border: #80aaff;
   }
 }
+html[data-theme="light"][data-day-color="navy"] :is(.jl11, body:has(.jl11) > dialog),
+.jl-config [data-palette="light"][data-day-color="navy"] {
+  --accent-solid: #314fc0;
+  --accent-text: #2946af;
+  --accent-hover: #253f9d;
+  --accent-surface: #edf1ff;
+  --ink: #1c2543;
+}
 html[data-theme="dark"] :is(.jl11, body:has(.jl11) > dialog) {
   --surface-muted: #0d1425;
   --surface: #172239;

@@ -34,6 +34,13 @@ export const modeOptions = [
 ] as const;
 export type DisplayMode = (typeof modeOptions)[number][0];
 
+// The daytime color is independent of the three modes in the header.
+export const dayColorOptions = [
+  ["sky", "天蓝色"],
+  ["navy", "暗蓝色"],
+] as const;
+export type DayColor = (typeof dayColorOptions)[number][0];
+
 export function isDesign(value: unknown): value is Design {
   return designOptions.some(([design]) => design === value);
 }

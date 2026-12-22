@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import {
   DEFAULT_DESIGN, DEFAULT_THEME, DISPLAY_STORAGE_KEY, isDesign, isDisplayMode, isTheme,
-  type Design, type DisplayMode, type Theme,
+  type DayColor, type Design, type DisplayMode, type Theme,
 } from "./display-config";
 
 export { DISPLAY_STORAGE_KEY, type Theme } from "./display-config";
@@ -14,12 +14,14 @@ export interface DisplayPreferences {
   readonly theme: Theme;
   readonly design: Design;
   readonly modes: Readonly<Record<Design, DisplayMode>>;
+  readonly dayColors: Readonly<Record<Design, DayColor>>;
 }
-export type SavedDisplay = Pick<DisplayPreferences, "locale" | "theme"> & Partial<Pick<DisplayPreferences, "design" | "modes">>;
+export type SavedDisplay = Pick<DisplayPreferences, "locale" | "theme"> & Partial<Pick<DisplayPreferences, "design" | "modes" | "dayColors">>;
 
 export const defaultDisplay: DisplayPreferences = {
   locale: "zh", theme: DEFAULT_THEME, design: DEFAULT_DESIGN,
   modes: { "1": "light", "2": "light", "7": "light", "10": "light" },
+  dayColors: { "1": "sky", "2": "sky", "7": "sky", "10": "sky" },
 };
 const listeners = new Set<() => void>();
 let rawCache: string | null | undefined, snapshot = defaultDisplay;
@@ -34,10 +36,14 @@ export function parseDisplayPreferences(raw: string | null): DisplayPreferences 
     const saved = value.modes?.[key];
     return isDisplayMode(saved) ? saved : fallback;
   }
+  function dayColor(key: Design): DayColor {
+    return value.dayColors?.[key] === "navy" ? "navy" : "sky";
+  }
   return {
     locale: value.locale === "ja" || value.locale === "en" ? value.locale : "zh",
     theme, design: isDesign(value.design) ? value.design : DEFAULT_DESIGN,
     modes: { "1": mode("1"), "2": mode("2"), "7": mode("7"), "10": mode("10") },
+    dayColors: { "1": dayColor("1"), "2": dayColor("2"), "7": dayColor("7"), "10": dayColor("10") },
   };
 }
 function read() {
@@ -71,4 +77,9 @@ export function setDisplayPreferences(patch: Partial<DisplayPreferences>): boole
 export function setDisplayMode(mode: DisplayMode): boolean {
   const { design, modes } = read();
   return setDisplayPreferences({ modes: { ...modes, [design]: mode } });
+}
+
+export function setDayColor(color: DayColor): boolean {
+  const { design, dayColors } = read();
+  return setDisplayPreferences({ dayColors: { ...dayColors, [design]: color } });
 }

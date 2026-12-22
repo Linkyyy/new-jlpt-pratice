@@ -21,13 +21,12 @@
   flex-direction: column;
   gap: var(--home-gap);
 }
-.jl-recent { order: 1; }
 .jl-card {
   background: var(--jl-card);
   border-radius: var(--home-radius);
   padding: var(--home-pad);
 }
-.jl-hub h2 {
+.jl-columns h2 {
   font-size: 20px;
   line-height: 1.45;
   font-weight: 680;
@@ -195,10 +194,10 @@ html[lang="en"] .jl-ring span:not(:has(small)) { font-size: 13cqi; }
 .jl-recent article a:last-child { color: var(--jl-brand); padding-block: 12px; }
 .jl-hub footer { color: var(--jl-sub); padding-block: 27px 14px; font-size: 13px; gap: 22px; }
 .jl-hub footer a:last-child { margin-left: auto; }
-.jl-hub footer a { padding-block: 14px; }
+.jl-hub footer :is(a, button) { padding-block: 14px; }
 
 @media (hover: hover) {
-  .jl-hub a:hover, .jl-hub a:hover strong { color: var(--jl-brand); }
+  .jl-hub a:hover, .jl-hub a:hover strong, .jl-hub footer button:hover { color: var(--jl-brand); }
   .jl-levels button[aria-pressed="false"]:hover { color: var(--jl-brand); }
   .jl-practice :is(.jl-drills,.jl-papers) button:enabled:hover {
     box-shadow: inset 0 0 0 2px var(--accent-line);
@@ -469,7 +468,7 @@ html[data-design="10"] {
   .jl11-home { --home-gap: 20px; --home-pad: 17px; }
   .jl-practice strong { font-size: 16px; }
   .jl-papers button { gap: 10px; padding: 15px 12px; }
-  .jl-hub h2 { font-size: 18px; }
+  .jl-columns h2 { font-size: 18px; }
 }
 @media (max-width: 840px) {
   .jl-hub { padding-block: 8px 30px; }

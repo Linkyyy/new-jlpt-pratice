@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
-import { DEFAULT_DESIGN, designOptions, modeOptions, type Design, type DisplayMode } from "@/lib/display-config";
-import { setDisplayMode, setDisplayPreferences, useDisplayPreferences } from "@/lib/display-preferences";
+import { DEFAULT_DESIGN, dayColorOptions, designOptions, modeOptions, type DayColor, type Design, type DisplayMode } from "@/lib/display-config";
+import { setDayColor, setDisplayMode, setDisplayPreferences, useDisplayPreferences } from "@/lib/display-preferences";
 import { useI18n } from "@/lib/i18n";
 import { Icon, ModeIcon } from "../icons";
 import "./appearance-settings.css";
@@ -17,9 +17,9 @@ function ProgressRing({ x, y, radius }: { x: number; y: number; radius: number }
 }
 
 // Use the mode saved for each design so switching back has a predictable result.
-function DesignPreview({ design, mode }: { design: Design; mode: DisplayMode }) {
+function DesignPreview({ design, mode, dayColor }: { design: Design; mode: DisplayMode; dayColor: DayColor }) {
   return (
-    <svg className="jl-appearance-preview" data-palette={mode} aria-hidden="true" viewBox="0 0 128 78" fill="currentColor">
+    <svg className="jl-appearance-preview" data-palette={mode} data-day-color={dayColor} aria-hidden="true" viewBox="0 0 128 78" fill="currentColor">
       {design === "1" && <>
         <rect x="10" y="11" width="38" height="5" rx="2" fill="var(--ink)" />
         <rect x="10" y="23" width="27" height="10" rx="3" />
@@ -63,7 +63,7 @@ function DesignPreview({ design, mode }: { design: Design; mode: DisplayMode }) 
 
 export default function AppearanceSettings() {
   const { t } = useI18n();
-  const { design, modes } = useDisplayPreferences();
+  const { design, modes, dayColors } = useDisplayPreferences();
   const [storageError, setStorageError] = useState(false);
   const id = useId();
   return (
@@ -76,7 +76,7 @@ export default function AppearanceSettings() {
               <input type="radio" name={`${id}-design`} className="sr-only" value={value}
                 checked={design === value} onChange={() => setStorageError(!setDisplayPreferences({ design: value }))} />
               <span className="jl-appearance-card">
-                <DesignPreview design={value} mode={modes[value]} />
+                <DesignPreview design={value} mode={modes[value]} dayColor={dayColors[value]} />
                 <span className="jl-appearance-caption">
                   <strong>{t(label)}</strong>
                   {value === DEFAULT_DESIGN && <small>{t("默认")}</small>}
@@ -101,7 +101,24 @@ export default function AppearanceSettings() {
             </label>
           ))}
         </div>
-        <p id={`${id}-note`} className="jl-appearance-note">{t("每个主题会记住上次使用的显示模式。")}</p>
+        <div className="jl-day-colors" role="radiogroup" aria-labelledby={`${id}-day-color`}>
+          <span id={`${id}-day-color`}>{t("日间配色")}</span>
+          {dayColorOptions.map(([value, label]) => (
+            <label key={value}>
+              <input type="radio" name={`${id}-day-color`} className="sr-only" value={value}
+                checked={dayColors[design] === value} onChange={() => setStorageError(!setDayColor(value))} />
+              <span className="jl-day-choice">
+                <span className="jl-swatch" data-palette="light" data-day-color={value}>
+                  <Icon name="check" size={14} />
+                </span>
+                {t(label)}
+              </span>
+            </label>
+          ))}
+        </div>
+        <p id={`${id}-note`} className="jl-appearance-note">
+          {modes[design] === "light" ? t("各主题单独保存模式和配色。") : t("切回日间后，所选配色生效。")}
+        </p>
       </fieldset>
       {storageError && <p role="status" className="mt-2 text-xs text-amber-800">{t("当前设置已生效，但浏览器未允许保存。")}</p>}
     </div>

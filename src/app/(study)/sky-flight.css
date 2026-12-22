@@ -10,7 +10,7 @@ html[data-design="10"] .jl-sky .jl-launch {
   color: #164abb;
   border-radius: 11px;
 }
-html[data-design="10"][data-theme="light"] .jl-sky .jl-launch { color: #154ee1; }
+html[data-design="10"][data-theme="light"]:not([data-day-color="navy"]) .jl-sky .jl-launch { color: #154ee1; }
 html[data-theme="green"] .jl-sky:has(.jl-flight)::before { box-shadow: inset 0 0 0 100vmax #163c3745; }
 .jl-sky:has(.jl-flight)::before {
   content: "";

@@ -24,6 +24,15 @@ const hub = await page("/");
 const variant = await page("/v1");
 const notice = "网站所有功能永久开源免费，禁止拿来出售盈利。";
 const displayModes = ["light", "dark", "green"];
+function checkResourcePanel(html) {
+  const id = html.match(/<dialog [^>]*id="(jl-resource-[^"]+)"/)?.[1];
+  assert.ok(id, "Missing the shared resources dialog");
+  const buttons = [...html.matchAll(/<button [^>]*aria-controls="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g)]
+    .filter(match => match[1] === id);
+  assert.equal(buttons.length, 2);
+  assert.match(buttons[0][2], /说明与帮助/);
+  assert.match(buttons[1][2], /更多的工具/);
+}
 function checkMenu(html, home, prefix = "") {
   assert.match(html, /<button [^>]*class="mobile-nav-trigger"[^>]*popoverTarget=/i);
   const menu = html.match(/<nav [^>]*class="mobile-nav-menu"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
@@ -46,6 +55,8 @@ function checkMenu(html, home, prefix = "") {
 }
 for (const [home, href] of [[hub, "/"], [variant, "/v1"]]) {
   checkMenu(home, href);
+  checkResourcePanel(home);
+  assert.doesNotMatch(home, /href="\/settings\/(help|tools)"/);
   assert.equal(home.match(/class="jl-symbol"/g)?.length, 6);
   assert.match(home, /class="jl-ring"/);
   assert.match(home, /class="jl-mountain"/);
@@ -63,16 +74,17 @@ for (const [home, href] of [[hub, "/"], [variant, "/v1"]]) {
 assert.match(await page("/v1.1/flight.svg"), /<svg/);
 const settings = await page("/settings");
 checkMenu(settings, "/");
+assert.deepEqual([...settings.matchAll(/<input [^>]*name="[^"]+-day-color"[^>]*value="([^"]+)"/g)].map(m => m[1]), ["sky", "navy"]);
 for (const [name, choices] of [["design", ["1", "2", "7", "10"]], ["mode", displayModes]]) {
   const group = settings.match(new RegExp('<fieldset [^>]*data-appearance="' + name + '"[^>]*>([\\s\\S]*?)</fieldset>'))?.[1];
   assert.ok(group, "Missing display choices: " + name);
   const choiceClass = name === "design" ? "jl-appearance-card" : "jl-appearance-mode";
   assert.equal(group.match(new RegExp('class="' + choiceClass + '"', "g"))?.length, choices.length, "Unstyled appearance options");
-  assert.deepEqual([...group.matchAll(/<input [^>]*value="([^"]+)"/g)].map(m => m[1]), choices);
+  const choicesInGroup = new RegExp('<input [^>]*name="[^"]+-' + name + '"[^>]*value="([^"]+)"', 'g');
+  assert.deepEqual([...group.matchAll(choicesInGroup)].map(m => m[1]), choices);
 }
 assert.ok(settings.includes('href="/old"'));
-assert.equal(settings.match(/<button[^>]+aria-controls="jl-resource-panel"/g)?.length, 2);
-assert.match(settings, /<dialog[^>]+id="jl-resource-panel"/);
+checkResourcePanel(settings);
 const help = await page("/settings/help");
 assert.match(help, /href="mailto:/);
 assert.ok(help.indexOf(notice) > help.indexOf("mailto:"), "Missing free-use notice after contact info");

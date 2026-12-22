@@ -22,13 +22,15 @@ export function DisplaySync() {
   useEffect(() => {
     const root = document.documentElement;
     // During hydration the hook still has the server snapshot.
-    const { theme, design, modes } = readDisplayPreferences();
+    const { theme, design, modes, dayColors } = readDisplayPreferences();
     if (!classic) {
       root.dataset.design = design;
+      root.dataset.dayColor = dayColors[design];
       root.dataset.theme = modes[design];
       return;
     }
     delete root.dataset.design;
+    delete root.dataset.dayColor;
     if (theme !== "system") {
       root.dataset.theme = theme;
       return;

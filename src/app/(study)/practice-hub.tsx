@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useState, useSyncExternalStore, useTransition } from "react";
 import { useStudyRouter } from "@/components/v11-link";
 import ClassicLink from "next/link";
 import Link from "@/components/v11-link";
@@ -18,14 +18,24 @@ import { Icon } from "./icons";
 import { freshPaper, matchesPaper, resolveSelection, type Selection } from "./selection";
 import PaperPicker from "./paper-picker";
 import { Mountain, ProgressRing } from "./study-art";
+import { useResourcePanel } from "./resource-panel";
 import { useDisplayPreferences } from "@/lib/display-preferences";
 import SkyFlight from "./sky-flight";
 import "./home.css";
 import "./paper-picker.css";
 
+const singleColumn = "(max-width: 840px)";
+function subscribeToLayout(listener: () => void) {
+  const media = window.matchMedia(singleColumn);
+  media.addEventListener("change", listener);
+  return () => media.removeEventListener("change", listener);
+}
+
 export default function PracticeHub() {
   const { t, locale } = useI18n();
   const { design } = useDisplayPreferences();
+  const resources = useResourcePanel("home");
+  const mobile = useSyncExternalStore(subscribeToLayout, () => window.matchMedia(singleColumn).matches, () => false);
   const router = useStudyRouter();
   const [starting, start] = useTransition();
   const prefs = useUserPreferences();
@@ -117,6 +127,8 @@ export default function PracticeHub() {
   // One launch action drives all four layouts. Only the Tokyo cover needs the wind animation.
   const Cover = design === "10" ? SkyFlight : "section";
   const count = quantity(total, !last && !dueNow && focus.approximate);
+  // Keep keyboard and reading order in sync with the visible sections.
+  const recentPlacement = mobile ? "sidebar" : design === "7" ? "bottom" : "primary";
   const recentSection = showRecentAttempts && recent.length > 0 && (
     <section className="jl-card jl-recent">
       <div className="jl-split">
@@ -225,7 +237,7 @@ export default function PracticeHub() {
               ))}
             </div>
           </section>
-          {design !== "7" && recentSection}
+          {recentPlacement === "primary" && recentSection}
         </div>
         <aside className="jl-stack jl-sidebar">
           <section className="jl-card jl-week">
@@ -317,6 +329,7 @@ export default function PracticeHub() {
               <Icon name="external" size={17} />
             </a>
           </section>
+          {recentPlacement === "sidebar" && recentSection}
           {showStudySuggestions && notices.length > 0 && (
             <section className="jl-card jl-notices">
               <h2>{t("考试日程")}</h2>
@@ -333,15 +346,15 @@ export default function PracticeHub() {
             </section>
           )}
         </aside>
-        {design === "7" && recentSection}
+        {recentPlacement === "bottom" && recentSection}
       </div>
       <footer>
-        <Link href="/settings/help">{t("说明与帮助")}</Link>
-        <Link href="/settings/tools">{t("更多的工具")}</Link>
+        {resources.buttons}
         <ClassicLink href="/old" prefetch={false}>
           {t("返回旧版")}
         </ClassicLink>
       </footer>
+      {resources.panel}
       {picker && (
         <PaperPicker
           data={data}
