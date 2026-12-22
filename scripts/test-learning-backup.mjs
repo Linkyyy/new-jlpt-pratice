@@ -262,7 +262,10 @@ test("display backups support classic settings, independent design modes and rej
   const source = environment(), target = environment();
   source.display.setDayColor("navy");
   source.display.setDisplayMode("green");
+  source.display.setDisplayPreferences({ design: "1" });
+  source.display.setDayColor("sky");
   source.display.setDisplayPreferences({ design: "2" });
+  source.display.setDayColor("lake");
   source.display.setDisplayMode("dark");
   const backup = JSON.parse(JSON.stringify(source.backup.createLearningBackup().data));
   assert.ok(target.backup.importLearningBackup(backup).ok);
@@ -271,14 +274,16 @@ test("display backups support classic settings, independent design modes and rej
   assert.equal(value.modes["7"], "green");
   assert.equal(value.modes["2"], "dark");
   assert.equal(value.dayColors["7"], "navy");
-  assert.equal(value.dayColors["2"], "sky");
+  assert.equal(value.dayColors["1"], "sky");
+  assert.equal(value.dayColors["2"], "lake");
+  assert.equal(value.dayColors["10"], "indigo");
   for (const invalid of [{ design: "5" }, { modes: { ...value.modes, 7: "bad" } }, { modes: null },
     { dayColors: { ...value.dayColors, 7: "bad" } }, { dayColors: { 7: "sky" } }, { dayColors: null }]) {
     assert.equal(target.backup.importLearningBackup({ ...backup, display: { ...value, ...invalid } }).ok, false);
   }
   delete backup.display.dayColors;
   assert.ok(target.backup.importLearningBackup(backup).ok);
-  assert.equal(target.display.readDisplayPreferences().dayColors["7"], "sky");
+  assert.equal(target.display.readDisplayPreferences().dayColors["7"], "indigo");
   assert.equal(target.display.readDisplayPreferences().modes["2"], "dark");
   assert.ok(target.backup.importLearningBackup({ ...backup, display: { theme: "warm", locale: "en" } }).ok);
   assert.equal(target.display.readDisplayPreferences().design, "7");

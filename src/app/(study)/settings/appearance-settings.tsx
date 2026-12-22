@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { DEFAULT_DESIGN, dayColorOptions, designOptions, modeOptions, type DayColor, type Design, type DisplayMode } from "@/lib/display-config";
 import { setDayColor, setDisplayMode, setDisplayPreferences, useDisplayPreferences } from "@/lib/display-preferences";
 import { useI18n } from "@/lib/i18n";
@@ -64,63 +64,95 @@ function DesignPreview({ design, mode, dayColor }: { design: Design; mode: Displ
 export default function AppearanceSettings() {
   const { t } = useI18n();
   const { design, modes, dayColors } = useDisplayPreferences();
+  const [expanded, setExpanded] = useState(false);
   const [storageError, setStorageError] = useState(false);
+  const section = useRef<HTMLDivElement>(null);
   const id = useId();
+  const themeLabel = designOptions.find(([value]) => value === design)?.[1];
+  const modeLabel = modeOptions.find(([value]) => value === modes[design])?.[1];
+  const colorLabel = dayColorOptions.find(([value]) => value === dayColors[design])?.[1];
+
+  // Next keeps hidden routes mounted. Only the color and theme should persist.
+  useLayoutEffect(() => () => setExpanded(false), []);
+
+  useEffect(() => {
+    if (!expanded) return;
+    // Use the page's bottom scroll padding to keep the choices above the floating menu.
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    section.current?.scrollIntoView({ block: "nearest", behavior: reduced ? "instant" : "smooth" });
+  }, [expanded]);
+
   return (
-    <div className="jl-appearance">
-      <fieldset data-appearance="design">
-        <legend>{t("主题")}</legend>
-        <div className="jl-appearance-designs">
-          {designOptions.map(([value, label]) => (
-            <label key={value}>
-              <input type="radio" name={`${id}-design`} className="sr-only" value={value}
-                checked={design === value} onChange={() => setStorageError(!setDisplayPreferences({ design: value }))} />
-              <span className="jl-appearance-card">
-                <DesignPreview design={value} mode={modes[value]} dayColor={dayColors[value]} />
-                <span className="jl-appearance-caption">
-                  <strong>{t(label)}</strong>
-                  {value === DEFAULT_DESIGN && <small>{t("默认")}</small>}
+    <div ref={section}>
+      <button
+        type="button"
+        className="jl-appearance-toggle"
+        aria-controls={`${id}-appearance`}
+        aria-expanded={expanded}
+        onClick={() => setExpanded(open => !open)}
+      >
+        <Icon name="palette" size={22} />
+        <span>
+          <strong>{t("主题与配色")}</strong>
+          <small>{t(themeLabel)} · {t(modeLabel)}{modes[design] === "light" && ` · ${t(colorLabel)}`}</small>
+        </span>
+        <Icon name="down" />
+      </button>
+      <div className="jl-appearance" id={`${id}-appearance`}>
+        <fieldset data-appearance="design">
+          <legend>{t("主题")}</legend>
+          <div className="jl-appearance-designs">
+            {designOptions.map(([value, label]) => (
+              <label key={value}>
+                <input type="radio" name={`${id}-design`} className="sr-only" value={value}
+                  checked={design === value} onChange={() => setStorageError(!setDisplayPreferences({ design: value }))} />
+                <span className="jl-appearance-card">
+                  <DesignPreview design={value} mode={modes[value]} dayColor={dayColors[value]} />
+                  <span className="jl-appearance-caption">
+                    <strong>{t(label)}</strong>
+                    {value === DEFAULT_DESIGN && <small>{t("默认")}</small>}
+                  </span>
+                  <span className="jl-appearance-check"><Icon name="check" size={15} /></span>
                 </span>
-                <span className="jl-appearance-check"><Icon name="check" size={15} /></span>
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <fieldset data-appearance="mode" aria-describedby={`${id}-note`}>
-        <legend>{t("显示模式")}</legend>
-        <div className="jl-appearance-modes">
-          {modeOptions.map(([value, label]) => (
-            <label key={value}>
-              <input type="radio" name={`${id}-mode`} className="sr-only" value={value}
-                checked={modes[design] === value} onChange={() => setStorageError(!setDisplayMode(value))} />
-              <span className="jl-appearance-mode">
-                <ModeIcon mode={value} />
-                {t(label)}
-              </span>
-            </label>
-          ))}
-        </div>
-        <div className="jl-day-colors" role="radiogroup" aria-labelledby={`${id}-day-color`}>
-          <span id={`${id}-day-color`}>{t("日间配色")}</span>
-          {dayColorOptions.map(([value, label]) => (
-            <label key={value}>
-              <input type="radio" name={`${id}-day-color`} className="sr-only" value={value}
-                checked={dayColors[design] === value} onChange={() => setStorageError(!setDayColor(value))} />
-              <span className="jl-day-choice">
-                <span className="jl-swatch" data-palette="light" data-day-color={value}>
-                  <Icon name="check" size={14} />
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset data-appearance="mode" aria-describedby={`${id}-note`}>
+          <legend>{t("显示模式")}</legend>
+          <div className="jl-appearance-modes">
+            {modeOptions.map(([value, label]) => (
+              <label key={value}>
+                <input type="radio" name={`${id}-mode`} className="sr-only" value={value}
+                  checked={modes[design] === value} onChange={() => setStorageError(!setDisplayMode(value))} />
+                <span className="jl-appearance-mode">
+                  <ModeIcon mode={value} />
+                  {t(label)}
                 </span>
-                {t(label)}
-              </span>
-            </label>
-          ))}
-        </div>
-        <p id={`${id}-note`} className="jl-appearance-note">
-          {modes[design] === "light" ? t("各主题单独保存模式和配色。") : t("切回日间后，所选配色生效。")}
-        </p>
-      </fieldset>
-      {storageError && <p role="status" className="mt-2 text-xs text-amber-800">{t("当前设置已生效，但浏览器未允许保存。")}</p>}
+              </label>
+            ))}
+          </div>
+          <div className="jl-day-colors" role="radiogroup" aria-labelledby={`${id}-day-color`}>
+            <span id={`${id}-day-color`}>{t("日间配色")}</span>
+            {dayColorOptions.map(([value, label]) => (
+              <label key={value}>
+                <input type="radio" name={`${id}-day-color`} className="sr-only" value={value}
+                  checked={dayColors[design] === value} onChange={() => setStorageError(!setDayColor(value))} />
+                <span className="jl-day-choice">
+                  <span className="jl-swatch" data-palette="light" data-day-color={value}>
+                    <Icon name="check" size={14} />
+                  </span>
+                  {t(label)}
+                </span>
+              </label>
+            ))}
+          </div>
+          <p id={`${id}-note`} className="jl-appearance-note">
+            {modes[design] === "light" ? t("各主题单独保存模式和配色。") : t("切回日间后，所选配色生效。")}
+          </p>
+        </fieldset>
+        {storageError && <p role="status" className="mt-2 text-xs text-amber-800">{t("当前设置已生效，但浏览器未允许保存。")}</p>}
+      </div>
     </div>
   );
 }

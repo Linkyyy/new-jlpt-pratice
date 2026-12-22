@@ -2,7 +2,7 @@
   container-type: inline-size;
   margin-bottom: 24px;
 }
-.jl-appearance-designs, .jl-appearance-modes {
+.jl-appearance-designs, .jl-appearance-modes, .jl-day-colors {
   display: grid;
   gap: 10px;
   margin-top: 12px;
@@ -98,13 +98,14 @@
   font-weight: 600;
 }
 .jl-day-colors {
-  display: grid;
-  grid-template-columns: 1fr repeat(2, minmax(max-content, 120px));
-  align-items: center;
-  gap: 8px;
-  margin-top: 14px;
+  margin-top: 22px;
   font-size: 14px;
   font-weight: 600;
+}
+.jl-day-colors > span {
+  grid-column: 1 / -1;
+  font-size: 17px;
+  font-weight: 700;
 }
 .jl-day-choice {
   justify-content: center;
@@ -132,13 +133,13 @@
 @media (hover: hover) {
   .jl-appearance label:hover input:not(:checked) + span { border-color: var(--accent-border); }
 }
-@media (max-width: 760px) {
+@media (max-width: 840px) {
   .jl-appearance {
     padding: 16px;
     margin-bottom: 0;
-    border-bottom: 1px solid var(--jl-line);
+    border-top: 1px solid var(--jl-line);
   }
-  .jl-appearance fieldset legend { font-size: 15px; }
+  .jl-appearance fieldset legend, .jl-day-colors > span { font-size: 15px; }
 }
 @container (max-width: 536px) {
   .jl-appearance-designs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -146,26 +147,23 @@
   .jl-appearance-caption { padding: 7px 4px 3px; }
   .jl-appearance-modes { gap: 6px; }
   .jl-appearance-mode { flex-direction: column; gap: 4px; min-height: 63px; font-size: 13px; }
-  .jl-day-colors { grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 13px; }
-  .jl-day-choice { gap: 5px; padding-inline: 4px; }
+  .jl-day-colors { gap: 6px; font-size: 13px; }
+  .jl-day-choice { flex-direction: column; gap: 4px; min-height: 63px; padding-inline: 2px; }
 }
 @container (max-width: 350px) {
-  .jl-day-colors:lang(en) { grid-template-columns: 1fr 1.4fr 1.4fr; font-size: 12px; }
-  .jl-appearance-mode:lang(en) { font-size: 12px; }
+  .jl-day-colors:lang(en), .jl-appearance-mode:lang(en) { font-size: 12px; }
+  .jl-config .jl-appearance .jl-day-choice { padding-inline: 1px; }
   .jl-appearance-caption { gap: 4px; }
   .jl-appearance-caption small { padding-inline: 3px; }
   .jl-appearance-caption strong:lang(ja) { font-size: 13px; }
 }
-/* Keep the color choices clear of the floating menu on short phone screens. */
-@media (max-width: 760px) and (max-height: 760px) {
+@media (max-width: 840px) and (max-height: 760px) {
   .jl11 .jl-preferences { padding-top: 10px; }
   .jl11 .jl-preferences h1 { margin-bottom: 10px; }
   .jl-appearance { padding-top: 12px; }
   .jl-appearance fieldset + fieldset { margin-top: 14px; }
-  .jl-appearance-designs, .jl-appearance-modes, .jl-day-colors { margin-top: 8px; }
+  .jl-appearance-designs, .jl-appearance-modes { margin-top: 8px; }
+  .jl-day-colors { margin-top: 14px; }
   .jl-appearance-preview { max-height: clamp(40px, 50svh - 250px, 92px); }
-  .jl-appearance-mode { min-height: 48px; gap: 2px; }
-}
-@media (max-width: 380px) and (max-height: 650px) {
-  .jl-appearance-note:not(:lang(zh)) { padding-inline-end: 100px; text-wrap: balance; }
+  .jl-appearance-mode, .jl-day-choice { min-height: 50px; gap: 2px; }
 }

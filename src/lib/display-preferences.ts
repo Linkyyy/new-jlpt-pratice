@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import {
-  DEFAULT_DESIGN, DEFAULT_THEME, DISPLAY_STORAGE_KEY, isDesign, isDisplayMode, isTheme,
+  DEFAULT_DAY_COLOR, DEFAULT_DESIGN, DEFAULT_THEME, DISPLAY_STORAGE_KEY, isDayColor, isDesign, isDisplayMode, isTheme,
   type DayColor, type Design, type DisplayMode, type Theme,
 } from "./display-config";
 
@@ -21,7 +21,7 @@ export type SavedDisplay = Pick<DisplayPreferences, "locale" | "theme"> & Partia
 export const defaultDisplay: DisplayPreferences = {
   locale: "zh", theme: DEFAULT_THEME, design: DEFAULT_DESIGN,
   modes: { "1": "light", "2": "light", "7": "light", "10": "light" },
-  dayColors: { "1": "sky", "2": "sky", "7": "sky", "10": "sky" },
+  dayColors: { "1": DEFAULT_DAY_COLOR, "2": DEFAULT_DAY_COLOR, "7": DEFAULT_DAY_COLOR, "10": DEFAULT_DAY_COLOR },
 };
 const listeners = new Set<() => void>();
 let rawCache: string | null | undefined, snapshot = defaultDisplay;
@@ -37,7 +37,8 @@ export function parseDisplayPreferences(raw: string | null): DisplayPreferences 
     return isDisplayMode(saved) ? saved : fallback;
   }
   function dayColor(key: Design): DayColor {
-    return value.dayColors?.[key] === "navy" ? "navy" : "sky";
+    const saved = value.dayColors?.[key];
+    return isDayColor(saved) ? saved : DEFAULT_DAY_COLOR;
   }
   return {
     locale: value.locale === "ja" || value.locale === "en" ? value.locale : "zh",

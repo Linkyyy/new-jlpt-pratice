@@ -1,4 +1,4 @@
-import { DEFAULT_DESIGN, DISPLAY_STORAGE_KEY, designOptions, modeOptions, themeOptions } from "./display-config";
+import { DEFAULT_DAY_COLOR, DEFAULT_DESIGN, DISPLAY_STORAGE_KEY, dayColorOptions, designOptions, modeOptions, themeOptions } from "./display-config";
 
 // Before hydration, match the saved design and palette on either site.
 export const displayBootScript = `(function () {
@@ -12,8 +12,9 @@ export const displayBootScript = `(function () {
   if (!/^\\/old(?:\\/|$)/.test(location.pathname)) {
     var design = ${JSON.stringify(designOptions.map(([v]) => v))}.includes(saved.design) ? saved.design : "${DEFAULT_DESIGN}";
     var mode = saved.modes && saved.modes[design];
+    var dayColor = saved.dayColors && saved.dayColors[design];
     root.dataset.design = design;
-    root.dataset.dayColor = saved.dayColors && saved.dayColors[design] === "navy" ? "navy" : "sky";
+    root.dataset.dayColor = ${JSON.stringify(dayColorOptions.map(([v]) => v))}.includes(dayColor) ? dayColor : "${DEFAULT_DAY_COLOR}";
     theme = ${JSON.stringify(modeOptions.map(([v]) => v))}.includes(mode) ? mode :
       theme === "dark" ? "dark" : theme === "green" || theme === "warm" ? "green" : "light";
   }

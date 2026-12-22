@@ -109,7 +109,7 @@ export function isDisplayPreferences(value: unknown): value is SavedDisplay {
   const { modes, design, dayColors } = value;
   return (design === undefined || typeof design === "string" && designs.includes(design))
     && (dayColors === undefined || isRecord(dayColors) && Object.keys(dayColors).length === designs.length
-      && designs.every(key => dayColors[key] === "sky" || dayColors[key] === "navy"))
+      && designs.every(key => dayColors[key] === "lake" || dayColors[key] === "sky" || dayColors[key] === "indigo" || dayColors[key] === "navy"))
     && (modes === undefined || isRecord(modes) && Object.keys(modes).length === designs.length
       && designs.every(key => modes[key] === "light" || modes[key] === "dark" || modes[key] === "green"));
 }

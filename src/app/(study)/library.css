@@ -563,7 +563,7 @@ html[data-theme="dark"] .jl11-library :is(.favorite-preview, .favorite-question)
   .jl11 .jl-history-feed > nav button { min-width: 44px; }
 }
 
-.jl11 .jl-pref-toggle { display: none; }
+.jl11 :is(.jl-appearance-toggle, .jl-pref-toggle) { display: none; }
 .jl11 .jl-config select { min-height: 44px; }
 .jl11 .jl-config [role=switch] + span { padding: 0; }
 .jl11 .jl-backup-card h2 { display: flex; align-items: center; gap: 12px; }
@@ -669,23 +669,24 @@ html[data-theme="dark"] .jl11-library :is(.favorite-preview, .favorite-question)
   .jl11 .favorite-question a[href*="/favorites/practice"] { width: 100%; min-height: 48px; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 840px) {
   .jl11 .jl-config,
   .jl11 .jl-config aside { gap: 14px; }
   .jl11 .jl-config > section { padding: 0; }
-  .jl11 .jl-pref-toggle {
+  .jl11 :is(.jl-appearance-toggle, .jl-pref-toggle) {
     display: flex;
     width: 100%;
     padding: 18px;
     text-align: left;
     align-items: center;
     gap: 12px;
+    > svg { color: var(--jl-brand); flex: none; }
+    > svg:last-child { margin-left: auto; }
+    &[aria-expanded=true] > svg:last-child { transform: rotate(180deg); }
+    small { display: block; color: var(--jl-sub); margin-top: 4px; }
+    &[aria-expanded=false] + div { display: none; }
   }
-  .jl11 .jl-pref-toggle svg { color: var(--jl-brand); flex: none; }
-  .jl11 .jl-pref-toggle svg:last-child { margin-left: auto; }
-  .jl11 .jl-pref-toggle[aria-expanded=true] svg:last-child { transform: rotate(180deg); }
-  .jl11 .jl-pref-toggle small { display: block; color: var(--jl-sub); margin-top: 4px; }
-  .jl11 .jl-pref-toggle[aria-expanded=false] + #jl-pref-fields { display: none; }
+  .jl11 .jl-pref-toggle { border-top: 1px solid var(--jl-line); }
   .jl11 #jl-pref-fields { padding: 16px; border-top: 1px solid var(--jl-line); }
   .jl11 #jl-pref-fields legend { font-size: 15px; }
   .jl11 #jl-pref-fields fieldset + fieldset { margin-top: 18px; }

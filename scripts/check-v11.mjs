@@ -74,7 +74,12 @@ for (const [home, href] of [[hub, "/"], [variant, "/v1"]]) {
 assert.match(await page("/v1.1/flight.svg"), /<svg/);
 const settings = await page("/settings");
 checkMenu(settings, "/");
-assert.deepEqual([...settings.matchAll(/<input [^>]*name="[^"]+-day-color"[^>]*value="([^"]+)"/g)].map(m => m[1]), ["sky", "navy"]);
+const appearance = settings.match(/<button [^>]*class="jl-appearance-toggle"[^>]*>/)?.[0];
+assert.ok(appearance && appearance.includes('aria-expanded="false"'), "Missing collapsed appearance toggle");
+const panelId = appearance.match(/aria-controls="([^"]+)"/)?.[1];
+assert.ok(panelId && settings.includes(`class="jl-appearance" id="${panelId}"`));
+assert.deepEqual([...settings.matchAll(/<input [^>]*name="[^"]+-day-color"[^>]*value="([^"]+)"/g)].map(m => m[1]), ["lake", "sky", "indigo", "navy"]);
+assert.match(settings, /<input [^>]*name="[^"]+-day-color"[^>]*checked=""[^>]*value="indigo"/);
 for (const [name, choices] of [["design", ["1", "2", "7", "10"]], ["mode", displayModes]]) {
   const group = settings.match(new RegExp('<fieldset [^>]*data-appearance="' + name + '"[^>]*>([\\s\\S]*?)</fieldset>'))?.[1];
   assert.ok(group, "Missing display choices: " + name);

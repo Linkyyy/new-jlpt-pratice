@@ -37,15 +37,30 @@ html[data-theme="dark"] {
     --ink: #152238;
     --muted: #5e6f8a;
     --subtle: #364867;
-    --accent-solid: #235af3;
-    --accent-hover: #1748d4;
-    --accent-text: #1a4ed6;
-    --accent-focus: #3974ff;
-    --accent-surface: #ecf3ff;
-    --accent-soft: #dbe8ff;
-    --accent-line: #bdd4ff;
-    --accent-border: #80aaff;
   }
+}
+/* Indigo (#4f46e5) inherits the light palette in themes.css. */
+html[data-theme="light"][data-day-color="lake"] :is(.jl11, body:has(.jl11) > dialog),
+.jl-config [data-palette="light"][data-day-color="lake"] {
+  --accent-solid: #0077be;
+  --accent-hover: #005e9b;
+  --accent-text: #0068aa;
+  --accent-focus: #138bc9;
+  --accent-surface: #eaf7ff;
+  --accent-soft: #d8efff;
+  --accent-line: #b4def7;
+  --accent-border: #6fb8e5;
+}
+html[data-theme="light"][data-day-color="sky"] :is(.jl11, body:has(.jl11) > dialog),
+.jl-config [data-palette="light"][data-day-color="sky"] {
+  --accent-solid: #235af3;
+  --accent-hover: #1748d4;
+  --accent-text: #1a4ed6;
+  --accent-focus: #3974ff;
+  --accent-surface: #ecf3ff;
+  --accent-soft: #dbe8ff;
+  --accent-line: #bdd4ff;
+  --accent-border: #80aaff;
 }
 html[data-theme="light"][data-day-color="navy"] :is(.jl11, body:has(.jl11) > dialog),
 .jl-config [data-palette="light"][data-day-color="navy"] {
@@ -53,6 +68,10 @@ html[data-theme="light"][data-day-color="navy"] :is(.jl11, body:has(.jl11) > dia
   --accent-text: #2946af;
   --accent-hover: #253f9d;
   --accent-surface: #edf1ff;
+  --accent-focus: #516fd8;
+  --accent-soft: #dce4ff;
+  --accent-line: #becdfb;
+  --accent-border: #869ee9;
   --ink: #1c2543;
 }
 html[data-theme="dark"] :is(.jl11, body:has(.jl11) > dialog) {
@@ -291,7 +310,7 @@ html:is([data-design="1"], [data-design="7"]) .jl-bar nav a[aria-current]::after
 .jl-config aside nav svg:last-child {
   margin-left: auto;
 }
-@media (max-width: 760px) {
+@media (max-width: 840px) {
   .jl-config {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -310,9 +329,6 @@ html:is([data-design="1"], [data-design="7"]) .jl-bar nav a[aria-current]::after
   .jl-config label > span {
     padding-inline: 5px;
   }
-}
-.jl-config [data-palette="light"] {
-  --accent-solid: #235af3;
 }
 .jl-config [data-palette="dark"] {
   --accent-solid: #275add;

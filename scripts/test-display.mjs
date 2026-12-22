@@ -39,7 +39,7 @@ test("preferences validate supported locales/themes and do not alter learning da
   assert.deepEqual(saved, {
     locale: "en", theme: "dark", design: "7",
     modes: { 1: "light", 2: "light", 7: "light", 10: "light" },
-    dayColors: { 1: "sky", 2: "sky", 7: "sky", 10: "sky" },
+    dayColors: { 1: "indigo", 2: "indigo", 7: "indigo", 10: "indigo" },
   });
   for (const theme of ["green", "warm", "monochrome"]) {
     assert.equal(p.setDisplayPreferences({ theme }), true);
@@ -95,12 +95,14 @@ test("pre-paint bootstrap respects saved themes, follows system, and tolerates b
   assert.equal(boot(null, true).dataset.theme, "dark");
   assert.equal(boot(null, false).dataset.theme, "light");
   assert.equal(boot(null, false).dataset.design, "7");
-  assert.equal(boot(null, false).dataset.dayColor, "sky");
-  const navy = JSON.stringify({ design: "2", modes: { 2: "light" }, dayColors: { 2: "navy" } });
-  assert.equal(boot(navy, true).dataset.dayColor, "navy");
-  assert.equal(boot(navy, true).dataset.theme, "light");
-  assert.equal(boot(navy, true, false, "/old").dataset.dayColor, undefined);
-  assert.equal(boot('{"dayColors":{"7":"bad"}}', false).dataset.dayColor, "sky");
+  assert.equal(boot(null, false).dataset.dayColor, "indigo");
+  for (const color of ["lake", "sky", "indigo", "navy"]) {
+    const saved = JSON.stringify({ design: "2", modes: { 2: "light" }, dayColors: { 2: color } });
+    assert.equal(boot(saved, true).dataset.dayColor, color);
+    assert.equal(boot(saved, true).dataset.theme, "light");
+    assert.equal(boot(saved, true, false, "/old").dataset.dayColor, undefined);
+  }
+  assert.equal(boot('{"dayColors":{"7":"bad"}}', false).dataset.dayColor, "indigo");
   const custom = JSON.stringify({ theme: "light", design: "2", modes: { 2: "green", 7: "dark" } });
   assert.equal(boot(custom, false).dataset.design, "2");
   assert.equal(boot(custom, false).dataset.theme, "green");
@@ -121,7 +123,7 @@ test("the four designs remember their modes independently of the classic palette
     assert.ok(p.setDisplayMode(mode));
   }
   const stored = JSON.parse(e.values.get(p.DISPLAY_STORAGE_KEY));
-  assert.deepEqual(stored, { locale: "ja", theme: "dark", design: "10", modes, dayColors: { 1: "sky", 2: "sky", 7: "sky", 10: "sky" } });
+  assert.deepEqual(stored, { locale: "ja", theme: "dark", design: "10", modes, dayColors: { 1: "indigo", 2: "indigo", 7: "indigo", 10: "indigo" } });
   p.refreshDisplayPreferences();
   assert.equal(p.readDisplayPreferences().modes["7"], "light");
   const invalid = p.parseDisplayPreferences('{"design":"3","modes":{"1":"green","2":"unknown"}}');
@@ -145,11 +147,13 @@ test("day colors persist per design without adding a fourth header mode", () => 
     assert.equal(p.readDisplayPreferences().dayColors["7"], "navy");
   }
   p.setDisplayPreferences({ design: "2" });
-  assert.equal(p.readDisplayPreferences().dayColors["2"], "sky");
+  assert.equal(p.readDisplayPreferences().dayColors["2"], "indigo");
   p.setDisplayMode("green");
   p.setDayColor("navy");
   assert.equal(p.readDisplayPreferences().modes["2"], "green");
   p.setDayColor("sky");
+  p.refreshDisplayPreferences();
+  assert.equal(p.readDisplayPreferences().dayColors["2"], "sky");
   assert.equal(p.readDisplayPreferences().dayColors["7"], "navy");
-  assert.equal(p.parseDisplayPreferences('{"dayColors":{"7":"bad"}}').dayColors["7"], "sky");
+  assert.equal(p.parseDisplayPreferences('{"dayColors":{"7":"bad"}}').dayColors["7"], "indigo");
 });
