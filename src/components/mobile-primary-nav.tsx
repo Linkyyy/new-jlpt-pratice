@@ -67,6 +67,11 @@ export default function MobilePrimaryNav({ home = "/", onReselect }: {
   // The study shell also provides navigation on pages without a tab, such as /frequency.
   if (!modern && !activeTab) return null;
 
+  const account = <CloudAccountButton className="mobile-nav-item" icon={modern ? <MobileNavArt name="account" /> : undefined} beforeOpen={() => {
+    menu.current?.hidePopover?.();
+    trigger.current?.focus({ preventScroll: true });
+  }} />;
+
   return <div key={path} className="mobile-primary-nav">
     <button ref={trigger} type="button" className="mobile-nav-trigger" popoverTarget={menuId} aria-controls={menuId} aria-label={modern ? t("菜单") : t("主导航")}>
       {modern ? <MenuMark label={t("菜单")} /> : <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
@@ -76,7 +81,7 @@ export default function MobilePrimaryNav({ home = "/", onReselect }: {
       </svg>}
     </button>
     <nav ref={menu} id={menuId} popover="auto" className="mobile-nav-menu" aria-label={t("主导航")}>
-      {!modern && <p className="mobile-nav-brand text-sm font-bold tracking-widest text-indigo-600">JLPT Practice</p>}
+      {modern ? account : <p className="mobile-nav-brand text-sm font-bold tracking-widest text-indigo-600">JLPT Practice</p>}
       {tabs.map(tab => <Link key={tab.href} href={tab.href} className="mobile-nav-item"
         data-section={modern ? tab.icon : undefined}
         aria-current={activeTab === tab ? "page" : undefined}
@@ -85,13 +90,9 @@ export default function MobilePrimaryNav({ home = "/", onReselect }: {
         {modern ? <>
           <MobileNavArt name={tab.icon} />
           <span>{t(tab.label)}</span>
-          {activeTab === tab && <span aria-hidden="true" className="jl-menu-check" />}
         </> : <ActionLabel icon={tab.icon} alwaysShowText>{t(tab.label)}</ActionLabel>}
       </Link>)}
-      <CloudAccountButton className="mobile-nav-item" icon={modern ? <MobileNavArt name="account" /> : undefined} beforeOpen={() => {
-        menu.current?.hidePopover?.();
-        trigger.current?.focus({ preventScroll: true });
-      }} />
+      {!modern && account}
     </nav>
   </div>;
 }

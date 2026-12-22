@@ -40,7 +40,8 @@ function checkMenu(html, home, prefix = "") {
     assert.deepEqual([...toggle.matchAll(/data-mode="([^"]+)"/g)].map(match => match[1]), displayModes);
     assert.match(html, /class="jl-menu-mark"/);
     assert.equal(menu.match(/class="jl-menu-art"/g)?.length, 5);
-    assert.equal(menu.match(/class="jl-menu-check"/g)?.length ?? 0, menu.includes('aria-current="page"') ? 1 : 0);
+    assert.ok(menu.indexOf("<button ") < menu.indexOf("<a "), "The account row should precede the four navigation links");
+    assert.deepEqual([...menu.matchAll(/data-section="([^"]+)"/g)].map(match => match[1]), ["practice", "history", "favorites", "settings"]);
   }
 }
 for (const [home, href] of [[hub, "/"], [variant, "/v1"]]) {

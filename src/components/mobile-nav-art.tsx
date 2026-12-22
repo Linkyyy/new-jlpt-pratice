@@ -1,22 +1,8 @@
-// CSS chooses the mark from the saved design before hydration.
 export function MenuMark({ label }: { label: string }) {
   return (
     <span className="jl-menu-mark" aria-hidden="true">
-      <span>{label}</span>
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <polyline className="jl-menu-up" points="6 15 12 9 18 15" />
-        <g className="jl-menu-bars">
-          <line x1="4" y1="6" x2="20" y2="6" />
-          <line x1="4" y1="12" x2="20" y2="12" />
-          <line x1="4" y1="18" x2="20" y2="18" />
-        </g>
-        <g className="jl-menu-grid">
-          <rect x="4" y="4" width="6" height="6" />
-          <rect x="14" y="4" width="6" height="6" />
-          <rect x="4" y="14" width="6" height="6" />
-          <rect x="14" y="14" width="6" height="6" />
-        </g>
         <g className="jl-menu-lines">
           <line x1="4" y1="8.5" x2="20" y2="8.5" />
           <line x1="10" y1="15.5" x2="20" y2="15.5" />
@@ -26,6 +12,7 @@ export function MenuMark({ label }: { label: string }) {
           <line x1="18" y1="6" x2="6" y2="18" />
         </g>
       </svg>
+      <span>{label}</span>
     </span>
   );
 }

@@ -37,9 +37,9 @@ html[data-theme="dark"] {
     --ink: #152238;
     --muted: #5e6f8a;
     --subtle: #364867;
-    --accent-solid: #245ac8;
+    --accent-solid: #235af3;
     --accent-hover: #1748d4;
-    --accent-text: #1b52bd;
+    --accent-text: #1a4ed6;
     --accent-focus: #3974ff;
     --accent-surface: #ecf3ff;
     --accent-soft: #dbe8ff;
@@ -107,13 +107,6 @@ body:has(.jl11) > dialog {
 .jl-wrap {
   width: min(1140px, calc(100% - 64px));
   margin-inline: auto;
-}
-html[data-design="7"][data-theme="light"] .jl11 {
-  --accent-solid: #314fc0;
-  --accent-text: #2946af;
-  --accent-hover: #253f9d;
-  --accent-surface: #edf1ff;
-  --ink: #1c2543;
 }
 .jl-top {
   background: var(--jl-card);
@@ -311,7 +304,7 @@ html:is([data-design="1"], [data-design="7"]) .jl-bar nav a[aria-current]::after
   }
 }
 .jl-config [data-palette="light"] {
-  --accent-solid: #245ac8;
+  --accent-solid: #235af3;
 }
 .jl-config [data-palette="dark"] {
   --accent-solid: #275add;
