@@ -1,29 +1,45 @@
-/* The negative spaces follow the button surface across themes and hover. */
+/* Keep the layout and touch targets shared with the default home page. */
 .jl11[data-home="v1"] {
-  --mark-ink: #2151dc;
-  --mark-accent: #45a8fa;
-  --mark-paper: var(--jl-card);
+  --jl-shadow: 0 2px 4px #14294f05, 0 8px 22px #14294f06;
+  --tile-light: 10%;
+  --tile-edge: 18%;
+  --tile-base: 2%;
 }
-html[data-theme="dark"] [data-home="v1"] {
-  --mark-ink: #a4caff;
-  --mark-accent: #508fff;
+html[data-theme="dark"] .jl11[data-home="v1"] {
+  --tile-light: 20%;
+  --tile-edge: 29%;
+  --tile-base: 5%;
 }
-html:is([data-theme="green"], [data-theme="warm"], [data-theme="monochrome"]) [data-home="v1"] {
-  --mark-ink: var(--jl-brand);
-  --mark-accent: color-mix(in srgb, var(--jl-brand) 62%, var(--jl-card));
+[data-home="v1"] .jl-drills button {
+  --art: #347df8;
+  --tint: color-mix(in srgb, var(--art) var(--tile-light), var(--jl-card));
+  --base: color-mix(in srgb, var(--art) var(--tile-base), var(--jl-card));
+  background: linear-gradient(160deg, var(--tint), var(--base) 74%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--art) var(--tile-edge), var(--jl-card));
 }
-[data-home="v1"] :is(.jl-drills, .jl-papers) button {
-  background: var(--mark-paper);
-  border-color: transparent;
-  box-shadow: inset 0 0 0 1px var(--jl-line);
+[data-home="v1"] .jl-drills [data-kind="grammar"] { --art: #8063ef; }
+[data-home="v1"] .jl-drills [data-kind="reading"] { --art: #0bb4aa; }
+[data-home="v1"] .jl-drills [data-kind="listening"] { --art: #408adf; }
+[data-home="v1"] .jl-papers button {
+  --art: #347df8;
+  background: linear-gradient(105deg, color-mix(in srgb, var(--art) 7%, var(--jl-card)), var(--jl-card) 58%);
 }
-[data-home="v1"] .jl-illustration,
-.jl11[data-home="v1"] .jl-tools a i {
-  color: var(--mark-ink);
+[data-home="v1"] .jl-papers button + button { --art: #7364ec; }
+[data-home="v1"] .jl-illustration {
+  filter: drop-shadow(0 4px 3px color-mix(in srgb, var(--art) 16%, transparent));
 }
-.jl11[data-home="v1"] .jl-tools a i {
-  --mark-paper: var(--jl-tint);
-  background: var(--mark-paper);
+html[data-theme="monochrome"] [data-home="v1"] :is(.jl-drills, .jl-papers, .jl-tools i) {
+  filter: grayscale(1);
+}
+[data-home="v1"] .jl-tools i {
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 8%, transparent);
+}
+[data-home="v1"] .jl-tools a:nth-of-type(3) i { color: #7363d4; }
+html[data-theme="dark"] [data-home="v1"] .jl-tools a:nth-of-type(3) i { color: #b4a6ff; }
+html[data-theme="dark"] [data-home="v1"] .jl-tools a:nth-of-type(4) i { color: #5ce1d6; }
+[data-home="v1"] .jl-bar nav a svg {
+  fill: color-mix(in srgb, currentColor 9%, transparent);
 }
 [data-home="v1"] .jl-bar nav a[aria-current] svg {
   fill: currentColor;
@@ -31,21 +47,22 @@ html:is([data-theme="green"], [data-theme="warm"], [data-theme="monochrome"]) [d
 }
 @media (hover: hover) {
   [data-home="v1"] :is(.jl-drills, .jl-papers) button:enabled:hover {
-    --mark-paper: var(--jl-tint);
-    box-shadow: inset 0 0 0 1px var(--accent-border);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--art) 42%, transparent),
+      0 6px 16px color-mix(in srgb, var(--art) 12%, transparent);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-home="v1"] .jl-illustration,
-  [data-home="v1"] .jl-audio-bars path {
-    transform-box: fill-box;
+  [data-home="v1"] :is(.jl-illustration, .jl-pen, .jl-card-back, .jl-wave path) {
     transform-origin: center;
-    transition: transform .18s ease;
+    transform-box: fill-box;
+    transition: transform .25s ease-out;
   }
-  [data-home="v1"] button:active .jl-illustration { transform: scale(.92); }
+  [data-home="v1"] button:active .jl-illustration { transform: scale(.94); }
   @media (hover: hover) {
-    [data-home="v1"] button:enabled:hover:not(:active) .jl-illustration { transform: scale(1.06); }
-    [data-home="v1"] button:enabled:hover .jl-audio-bars path:nth-child(odd) { transform: scaleY(.65); }
-    [data-home="v1"] button:enabled:hover .jl-audio-bars path:nth-child(even) { transform: scaleY(1.35); }
+    [data-home="v1"] button:enabled:hover:not(:active) .jl-illustration { transform: translateY(-2px) scale(1.045); }
+    [data-home="v1"] button:hover .jl-pen { transform: translate(3px, -4px); }
+    [data-home="v1"] button:hover .jl-card-back { transform: translateX(3px) rotate(8deg); }
+    [data-home="v1"] button:hover .jl-wave path { transform: scaleY(1.75); }
+    [data-home="v1"] button:hover .jl-wave path:nth-child(2) { transform: scaleY(.62); }
   }
 }
