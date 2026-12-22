@@ -10,21 +10,35 @@ import ActionLabel, { actionButtonClass } from "./action-label";
 import DictionaryLookupSetting from "./dictionary-lookup-setting";
 import FloatingSettings from "./floating-settings";
 import SettingSwitch from "./setting-switch";
+import { useV11 } from "./v11-link";
 
 export function DisplaySync() {
-  const { theme, locale } = useDisplayPreferences();
+  const preferences = useDisplayPreferences();
+  const { locale } = preferences;
   const { t } = useI18n();
-  const path = usePathname().replace(/^\/old(?=\/|$)/, "") || "/";
+  const pathname = usePathname();
+  const classic = /^\/old(?:\/|$)/.test(pathname);
+  const path = pathname.replace(/^\/old(?=\/|$)/, "") || "/";
   useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    function apply() {
-      // Hydration starts with the server snapshot. Apply the browser's saved choice directly.
-      const activeTheme = readDisplayPreferences().theme;
-      document.documentElement.dataset.theme = activeTheme === "system" ? (media.matches ? "dark" : "light") : activeTheme;
+    const root = document.documentElement;
+    // During hydration the hook still has the server snapshot.
+    const { theme, design, modes } = readDisplayPreferences();
+    if (!classic) {
+      root.dataset.design = design;
+      root.dataset.theme = modes[design];
+      return;
     }
-    apply(); media.addEventListener("change", apply);
+    delete root.dataset.design;
+    if (theme !== "system") {
+      root.dataset.theme = theme;
+      return;
+    }
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    function apply() { root.dataset.theme = media.matches ? "dark" : "light"; }
+    apply();
+    media.addEventListener("change", apply);
     return () => media.removeEventListener("change", apply);
-  }, [theme]);
+  }, [classic, preferences]);
   useEffect(() => {
     document.documentElement.lang = locale === "zh" ? "zh-CN" : locale;
     const name = path === "/frequency" ? "题库词频统计" : path === "/settings/help" ? "说明与帮助" : path === "/settings/tools" ? "更多的工具" : path === "/settings" ? "设置" : path.startsWith("/favorites") ? "收藏" : path === "/history/reports" ? "学习报告查询" : path.startsWith("/history") ? "学习记录" : path.startsWith("/practice") ? "日语题库练习" : "";
@@ -56,12 +70,13 @@ const choiceClass = "flex h-full min-h-11 flex-col items-center justify-center g
 
 export function AppPreferenceFields() {
   const fieldId = useId();
+  const modern = useV11();
   const preferences = useDisplayPreferences();
   const homePreferences = useUserPreferences();
   const { t } = useI18n();
   const [storageError, setStorageError] = useState(false);
   return <>
-    <fieldset>
+    {!modern && <fieldset>
       <legend className="text-sm font-semibold">{t("主题")}</legend>
       <div className="mt-2 grid grid-cols-3 gap-2">
         {themeOptions.map(([value, label]) => <label key={value} className="min-w-0 cursor-pointer">
@@ -75,8 +90,8 @@ export function AppPreferenceFields() {
           </span>
         </label>)}
       </div>
-    </fieldset>
-    <fieldset className="mt-5">
+    </fieldset>}
+    <fieldset className={modern ? undefined : "mt-5"}>
       <legend className="text-sm font-semibold">{t("界面语言")}</legend>
       <div className="mt-2 grid grid-cols-3 gap-2">
         {languages.map(({ value, label, glyph, lang }) => <label key={value} className="min-w-0 cursor-pointer" lang={lang}>

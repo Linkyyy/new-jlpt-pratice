@@ -1,0 +1,113 @@
+import { useId, useState } from "react";
+import { DEFAULT_DESIGN, designOptions, modeOptions, type Design, type DisplayMode } from "@/lib/display-config";
+import { setDisplayMode, setDisplayPreferences, useDisplayPreferences } from "@/lib/display-preferences";
+import { useI18n } from "@/lib/i18n";
+import { Icon } from "../icons";
+import "./appearance-settings.css";
+
+function ProgressRing({ x, y, radius }: { x: number; y: number; radius: number }) {
+  return (
+    <g fill="none" strokeWidth="2.5">
+      <circle cx={x} cy={y} r={radius} stroke="var(--line)" />
+      <circle cx={x} cy={y} r={radius} stroke="currentColor" pathLength="100" strokeDasharray="40 60"
+        strokeLinecap="round" transform={`rotate(-90 ${x} ${y})`} />
+      <path d={`M${x - 4} ${y}h8`} stroke="var(--ink)" strokeLinecap="round" />
+    </g>
+  );
+}
+
+// Use the mode saved for each design so switching back has a predictable result.
+function DesignPreview({ design, mode }: { design: Design; mode: DisplayMode }) {
+  return (
+    <svg className="jl-appearance-preview" data-palette={mode} aria-hidden="true" viewBox="0 0 128 78" fill="currentColor">
+      {design === "1" && <>
+        <rect x="10" y="11" width="38" height="5" rx="2" fill="var(--ink)" />
+        <rect x="10" y="23" width="27" height="10" rx="3" />
+        <ProgressRing x={101} y={22} radius={13} />
+        {[44, 55, 66].map(y => (
+          <g key={y} transform={`translate(10 ${y})`}>
+            <rect width="6" height="6" rx="2" />
+            <rect x="11" y="1" width="38" height="4" rx="2" fill="var(--line-strong)" />
+            <rect x="92" y="1" width="16" height="4" rx="2" fill="var(--line)" />
+          </g>
+        ))}
+      </>}
+      {design === "7" && <>
+        <rect x="49" y="7" width="30" height="4" rx="2" fill="var(--ink)" />
+        <ProgressRing x={64} y={31} radius={13} />
+        <rect x="44" y="50" width="40" height="10" rx="5" />
+        {[23, 47, 71, 95].map(x => <rect key={x} x={x} y="67" width="10" height="4" rx="2" fill="var(--line-strong)" />)}
+      </>}
+      {design === "2" && <>
+        <rect width="128" height="45" fill="currentColor" opacity=".11" />
+        <path d="m48 45 41-27 6-1 33 20v8Z" opacity=".24" />
+        <path d="m76 27 13-9 6-1 16 10-13-3 1 4-8-5-9 6 2-5Z" fill="var(--surface)" />
+        <path d="m39 26q12 0 22-9" stroke="currentColor" strokeDasharray="2 2" fill="none" />
+        <path d="m60 12 14-6-5 13-3-5 5-6-7 5Z" />
+        {[16, 44, 72, 100].map(x => <rect key={x} x={x} y="62" width="12" height="10" rx="3" opacity=".68" />)}
+      </>}
+      {design === "10" && <>
+        <image href="/v1.1/tokyo.webp" width="128" height="45" preserveAspectRatio="xMidYMid slice" />
+        <path d="M12 63h46v9H12zM70 63h46v9H70z" opacity=".16" />
+        <path d="M15 65h5v5h-5zM73 65h5v5h-5z" />
+      </>}
+      {(design === "2" || design === "10") && <>
+        <rect x="10" y="12" width="36" height="5" rx="2" fill={design === "10" ? "white" : "var(--ink)"} />
+        <rect x="10" y="25" width="25" height="10" rx="4" fill={design === "10" ? "white" : "currentColor"} />
+        <rect x="10" y="50" width="108" height="7" rx="3.5" fill="var(--line)" />
+        <rect x="32" y="50" width="21" height="7" rx="3.5" />
+      </>}
+    </svg>
+  );
+}
+
+export default function AppearanceSettings() {
+  const { t } = useI18n();
+  const { design, modes } = useDisplayPreferences();
+  const [storageError, setStorageError] = useState(false);
+  const id = useId();
+  return (
+    <div className="jl-appearance">
+      <fieldset data-appearance="design">
+        <legend>{t("主题")}</legend>
+        <div className="jl-appearance-designs">
+          {designOptions.map(([value, label]) => (
+            <label key={value}>
+              <input type="radio" name={`${id}-design`} className="sr-only" value={value}
+                checked={design === value} onChange={() => setStorageError(!setDisplayPreferences({ design: value }))} />
+              <span className="jl-appearance-card">
+                <DesignPreview design={value} mode={modes[value]} />
+                <span className="jl-appearance-caption">
+                  <span>{t("方案 {0}", { 0: value })}{value === DEFAULT_DESIGN && <small>{t("默认")}</small>}</span>
+                  <strong>{t(label)}</strong>
+                </span>
+                <span className="jl-appearance-check"><Icon name="check" size={15} /></span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset data-appearance="mode" aria-describedby={`${id}-note`}>
+        <legend>{t("显示模式")}</legend>
+        <div className="jl-appearance-modes">
+          {modeOptions.map(([value, label]) => (
+            <label key={value}>
+              <input type="radio" name={`${id}-mode`} className="sr-only" value={value}
+                checked={modes[design] === value} onChange={() => setStorageError(!setDisplayMode(value))} />
+              <span className="jl-appearance-mode">
+                {value === "green" ? (
+                  <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M6 18C1 8 12 6 20 3c1 10-2 20-14 15Zm-3 3 11-11" />
+                  </svg>
+                ) : <Icon name={value === "light" ? "sun" : "moon"} size={19} />}
+                {t(label)}
+              </span>
+            </label>
+          ))}
+        </div>
+        <p id={`${id}-note`} className="jl-appearance-note">{t("每个主题会记住上次使用的显示模式。")}</p>
+      </fieldset>
+      {storageError && <p role="status" className="mt-2 text-xs text-amber-800">{t("当前设置已生效，但浏览器未允许保存。")}</p>}
+    </div>
+  );
+}

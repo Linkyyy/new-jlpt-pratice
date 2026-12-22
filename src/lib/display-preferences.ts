@@ -1,22 +1,44 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { DEFAULT_THEME, DISPLAY_STORAGE_KEY, isTheme, type Theme } from "./display-config";
+import {
+  DEFAULT_DESIGN, DEFAULT_THEME, DISPLAY_STORAGE_KEY, isDesign, isDisplayMode, isTheme,
+  type Design, type DisplayMode, type Theme,
+} from "./display-config";
 
 export { DISPLAY_STORAGE_KEY, type Theme } from "./display-config";
 
 export type Locale = "zh" | "ja" | "en";
-export interface DisplayPreferences { readonly locale: Locale; readonly theme: Theme }
-export const defaultDisplay: DisplayPreferences = { locale: "zh", theme: DEFAULT_THEME };
+export interface DisplayPreferences {
+  readonly locale: Locale;
+  readonly theme: Theme;
+  readonly design: Design;
+  readonly modes: Readonly<Record<Design, DisplayMode>>;
+}
+export type SavedDisplay = Pick<DisplayPreferences, "locale" | "theme"> & Partial<Pick<DisplayPreferences, "design" | "modes">>;
+
+export const defaultDisplay: DisplayPreferences = {
+  locale: "zh", theme: DEFAULT_THEME, design: DEFAULT_DESIGN,
+  modes: { "1": "light", "2": "light", "7": "light", "10": "light" },
+};
 const listeners = new Set<() => void>();
 let rawCache: string | null | undefined, snapshot = defaultDisplay;
 export function parseDisplayPreferences(raw: string | null): DisplayPreferences {
-  try {
-    const value: unknown = JSON.parse(raw ?? "null");
-    if (!value || typeof value !== "object") return defaultDisplay;
-    const v = value as Record<string, unknown>;
-    return { locale: v.locale === "ja" || v.locale === "en" ? v.locale : "zh", theme: isTheme(v.theme) ? v.theme : defaultDisplay.theme };
-  } catch { return defaultDisplay; }
+  let value: Partial<DisplayPreferences> = {};
+  try { value = JSON.parse(raw ?? "{}") ?? {}; } catch { /* Ignore unreadable preferences. */ }
+  const theme = isTheme(value.theme) ? value.theme : DEFAULT_THEME;
+  // Migrate an existing palette only for designs with no explicit choice.
+  const dark = theme === "dark" || (theme === "system" && typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches);
+  const fallback = dark ? "dark" : theme === "green" || theme === "warm" ? "green" : "light";
+  function mode(key: Design): DisplayMode {
+    const saved = value.modes?.[key];
+    return isDisplayMode(saved) ? saved : fallback;
+  }
+  return {
+    locale: value.locale === "ja" || value.locale === "en" ? value.locale : "zh",
+    theme, design: isDesign(value.design) ? value.design : DEFAULT_DESIGN,
+    modes: { "1": mode("1"), "2": mode("2"), "7": mode("7"), "10": mode("10") },
+  };
 }
 function read() {
   if (typeof window === "undefined") return defaultDisplay;
@@ -43,4 +65,10 @@ export function setDisplayPreferences(patch: Partial<DisplayPreferences>): boole
   snapshot = next;
   listeners.forEach(listener => listener());
   return saved;
+}
+
+
+export function setDisplayMode(mode: DisplayMode): boolean {
+  const { design, modes } = read();
+  return setDisplayPreferences({ modes: { ...modes, [design]: mode } });
 }

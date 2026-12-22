@@ -68,8 +68,8 @@ export default function MobilePrimaryNav({ home = "/", onReselect }: {
   if (!modern && !activeTab) return null;
 
   return <div key={path} className="mobile-primary-nav">
-    <button ref={trigger} type="button" className="mobile-nav-trigger" popoverTarget={menuId} aria-controls={menuId} aria-label={t("主导航")}>
-      {modern ? <MenuMark /> : <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+    <button ref={trigger} type="button" className="mobile-nav-trigger" popoverTarget={menuId} aria-controls={menuId} aria-label={modern ? t("菜单") : t("主导航")}>
+      {modern ? <MenuMark label={t("菜单")} /> : <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
         <path d="M5 6h14" />
         <path d="M5 12h14" />
         <path d="M5 18h14" />
@@ -85,9 +85,7 @@ export default function MobilePrimaryNav({ home = "/", onReselect }: {
         {modern ? <>
           <MobileNavArt name={tab.icon} />
           <span>{t(tab.label)}</span>
-          {activeTab === tab && <svg aria-hidden="true" className="jl-menu-check" viewBox="0 0 16 16" width="16" height="16">
-            <path d="m4.5 8 2.3 2.4 4.9-5" stroke="currentColor" fill="none" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>}
+          {activeTab === tab && <span aria-hidden="true" className="jl-menu-check" />}
         </> : <ActionLabel icon={tab.icon} alwaysShowText>{t(tab.label)}</ActionLabel>}
       </Link>)}
       <CloudAccountButton className="mobile-nav-item" icon={modern ? <MobileNavArt name="account" /> : undefined} beforeOpen={() => {

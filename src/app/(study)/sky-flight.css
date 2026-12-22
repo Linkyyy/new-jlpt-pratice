@@ -1,0 +1,97 @@
+/* Keep the printed airplane and its animated overlay aligned at every aspect ratio. */
+html[data-design="10"] .jl-sky {
+  --sky-x: 53%;
+  --sky-shade: linear-gradient(90deg, #063dbe70, transparent 70%);
+  background: #1665ed url(/v1.1/tokyo.webp) var(--sky-x) center / cover no-repeat;
+  color: #fff;
+}
+html[data-design="10"] .jl-sky .jl-launch {
+  background: #fff;
+  color: #164abb;
+  border-radius: 11px;
+}
+html[data-theme="green"] .jl-sky:has(.jl-flight)::before { box-shadow: inset 0 0 0 100vmax #163c3745; }
+.jl-sky:has(.jl-flight)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--sky-shade);
+}
+.jl-flight,
+.jl-breeze {
+  display: none;
+}
+@supports (width: 1cqh) {
+  @media (prefers-reduced-motion: no-preference) {
+    .jl-flight,
+    .jl-breeze {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      overflow: hidden;
+    }
+    .jl-sky {
+      touch-action: pan-y pinch-zoom;
+    }
+    .jl-flight {
+      container-type: size;
+      z-index: -2;
+    }
+    .jl-breeze {
+      z-index: -1;
+      pointer-events: none;
+    }
+    /* Match background-size: cover at each aspect ratio and crop position. */
+    .jl-flight svg {
+      position: absolute;
+      left: var(--sky-x);
+      top: 50%;
+      width: max(100%, 300cqh);
+      max-width: none;
+      translate: calc(-1 * var(--sky-x)) -50%;
+      pointer-events: none;
+    }
+    .jl-flight-fold {
+      filter: drop-shadow(0 4px 5px #0857ac63);
+      animation: jl-float 4.8s ease-in-out infinite;
+    }
+    @keyframes jl-float {
+      0%, 100% { transform: translateY(9px) rotate(1.2deg); }
+      50% { transform: translateY(-12px) rotate(-1.5deg); }
+    }
+    .jl-sakura use {
+      opacity: 0;
+      animation: jl-drift 12s ease-in-out infinite;
+    }
+    .jl-sakura g:nth-child(2) use { animation-delay: 0.8s; }
+    .jl-sakura g:nth-child(3) use { animation-delay: 1.7s; }
+    .jl-sakura g:nth-child(4) use { animation-delay: 6.5s; }
+    @keyframes jl-drift {
+      0% { opacity: 0; transform: translate(0, -20px) rotate(10deg); }
+      6% { opacity: .95; transform: translate(-98px, 51px) rotate(-64deg) scaleY(.62); }
+      13% { transform: translate(-202px, 87px) rotate(-148deg); }
+      20% { transform: translate(-344px, 72px) rotate(-230deg) scaleY(.5); }
+      28% { opacity: .9; transform: translate(-457px, 183px) rotate(-315deg); }
+      36%, 100% { opacity: 0; transform: translate(-605px, 230px) rotate(-402deg) scaleY(.6); }
+    }
+    .jl-sky[data-offscreen] :is(.jl-flight-fold, .jl-sakura use) {
+      animation-play-state: paused;
+    }
+    .jl-flight:active {
+      opacity: 1;
+    }
+    .jl-flight:focus-visible {
+      outline: 3px solid white;
+      outline-offset: -6px;
+    }
+  }
+}
+html[data-theme="dark"] .jl-sky:has(.jl-flight)::before {
+  box-shadow: inset 0 0 0 100vmax #08144142;
+}

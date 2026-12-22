@@ -3,6 +3,7 @@
 import { type ReactNode, useEffect, useRef } from "react";
 import { useI18n } from "@/lib/i18n";
 import { watchBreeze } from "./sky-breeze";
+import "./sky-flight.css";
 
 // All coordinates follow the 1800 × 600 Tokyo illustration.
 const route = "M1139 291 C1300 233 1427 84 1820 84";

@@ -5,25 +5,27 @@ import { useStudyRouter } from "@/components/v11-link";
 import ClassicLink from "next/link";
 import Link from "@/components/v11-link";
 import { wohiDictionaryLink } from "@/components/home-resources";
-import { AttemptCard } from "@/components/study-dashboard";
+import { attemptTitle, studyDate } from "@/components/study-dashboard";
 import { useJlptCards } from "@/components/jlpt-cards";
 import { useI18n } from "@/lib/i18n";
 import { useStudyClock } from "@/lib/use-study-clock";
 import { getStudyRecommendations, getStudyWeeklyReport, jstDay } from "@/lib/study-insights";
-import { studyAttemptUrl, studyScore, studySummary, useStudyHistory } from "@/lib/study-store";
+import { studyAttemptUrl, studyProgress, studySummary, useStudyHistory, studyModeLabel } from "@/lib/study-store";
 import { setUserPreferences, useUserPreferences } from "@/lib/user-preferences";
 import { RANDOM_PERIOD } from "@/data/random-practice";
 import { importedBankSummary } from "@/data/bank-catalog";
 import { Icon } from "./icons";
 import { freshPaper, matchesPaper, resolveSelection, type Selection } from "./selection";
 import PaperPicker from "./paper-picker";
-import { StudyArt, ToolIcon } from "./study-art";
+import { Mountain, ProgressRing } from "./study-art";
+import { useDisplayPreferences } from "@/lib/display-preferences";
 import SkyFlight from "./sky-flight";
 import "./home.css";
 import "./paper-picker.css";
 
 export default function PracticeHub() {
   const { t, locale } = useI18n();
+  const { design } = useDisplayPreferences();
   const router = useStudyRouter();
   const [starting, start] = useTransition();
   const prefs = useUserPreferences();
@@ -78,8 +80,10 @@ export default function PracticeHub() {
     drills.find((d) => d.count) ??
     drills[0];
   const readyToStart = ready && prefs.ready && !starting;
-  const answered =
-    last && (last.mode === "exam" ? Object.keys(last.answers).length : studyScore(last).answered);
+  const answered = last ? studyProgress(last).done : 0;
+  const total = last ? last.questions.length : dueNow ? due : focus.count;
+  const title = t(last ? "继续学习" : dueNow ? "今日复习" : "今日速练");
+  const topic = last ? `${t(last.level)} ${t(last.typeLabel)}` : dueNow ? t("待复习") : `${level} ${t(focus.label)}`;
   const quantity = (count: number, approx = false) => t(approx ? "约 {0} 题" : "{0} 题", { 0: count });
   const localeTag = locale === "zh" ? "zh-CN" : locale;
   const dateFormat = new Intl.DateTimeFormat(localeTag, {
@@ -110,35 +114,66 @@ export default function PracticeHub() {
     else practice(focus);
   }
 
+  // One launch action drives all four layouts. Only the Tokyo cover needs the wind animation.
+  const Cover = design === "10" ? SkyFlight : "section";
+  const count = quantity(total, !last && !dueNow && focus.approximate);
   return (
     <main className="jl-wrap jl-hub">
       {(error || prefs.error) && <p role="alert">{t(error ?? prefs.error)}</p>}
       <div className="jl-columns">
-        <div className="jl-stack">
-          <SkyFlight>
-            <p className="jl-today">
-              <Icon name="calendar" size={16} />
-              {now ? dateFormat.format(now) + "  " + dayName.format(now) : "JLPT Practice"}
-            </p>
-            <h1>{t(last ? "继续学习" : dueNow ? "今日复习" : "今日速练")}</h1>
-            <p className="jl-sky-note">
-              {last ? (
-                <>
-                  {t(last.level)} {t(last.typeLabel)} · {answered}/{last.questions.length}
-                </>
-              ) : dueNow ? (
-                t("待复习") + " · " + quantity(due)
-              ) : (
-                <>
-                  {level} {t(focus.label)} · {quantity(focus.count, focus.approximate)}
-                </>
-              )}
-            </p>
-            <button className="jl-launch" type="button" disabled={!readyToStart} onClick={launch}>
-              {t(last ? (last.mode === "exam" ? "继续考试" : "继续作答") : dueNow ? "开始复习" : "开始练习")}
-              <Icon name="arrow" size={19} />
-            </button>
-          </SkyFlight>
+        <div className="jl-stack jl-primary">
+          <div className="jl-stack jl-lead">
+            <Cover className="jl-sky">
+              <Mountain />
+              <p className="jl-today">
+                {now ? dateFormat.format(now) + "　" + dayName.format(now) : "JLPT Practice"}
+              </p>
+              <p className="jl-kicker">{last ? t("上次练习") : title}</p>
+              <h1><span className="jl-title">{title}</span><span className="jl-topic">{topic}</span></h1>
+              <p className="jl-sky-note">{topic}　·　{last ? `${answered} / ${total}` : count}</p>
+              <ProgressRing done={answered} total={total} label={last ? undefined : count} />
+              <button className="jl-launch" type="button" disabled={!readyToStart} onClick={launch}>
+                {t(last ? (last.mode === "exam" ? "继续考试" : "继续作答") : dueNow ? "开始复习" : "开始练习")}
+                <Icon name="arrow" size={18} />
+              </button>
+            </Cover>
+            {showRecentAttempts && recent.length > 0 && (
+              <section className="jl-card jl-recent">
+                <div className="jl-split">
+                  <h2>{t("最近作答")}</h2>
+                  <Link href="/history">{t("全部记录 →")}</Link>
+                </div>
+                {recent.map((attempt) => {
+                  const completed = attempt.status === "completed";
+                  const { done, total } = studyProgress(attempt);
+                  return (
+                    <article key={attempt.id}>
+                      <Link href={`/history/${encodeURIComponent(attempt.id)}`}>
+                        <strong>{attemptTitle(attempt, t)}</strong>
+                        <small>{studyDate(attempt.completedAt ?? attempt.updatedAt, locale)} · {t(studyModeLabel(attempt))} · {done}/{total}</small>
+                      </Link>
+                      <Link href={studyAttemptUrl(attempt)}>{t(completed ? "复习 →" : "继续 →")}</Link>
+                    </article>
+                  );
+                })}
+              </section>
+            )}
+            {showStudySuggestions && notices.length > 0 && (
+              <section className="jl-card jl-notices">
+                <h2>{t("考试日程")}</h2>
+                {notices.map((n) => (
+                  <a key={n.label} target="_blank" rel="noreferrer" href={n.href}>
+                    <span>
+                      {n.label}
+                      <strong>{n.title}</strong>
+                      <small>{n.detail}</small>
+                    </span>
+                    <Icon name="external" size={17} />
+                  </a>
+                ))}
+              </section>
+            )}
+          </div>
           <section className="jl-practice">
             <div className="jl-levels" role="group" aria-label={t("日语等级")}>
               {levels.map((l) => (
@@ -168,18 +203,21 @@ export default function PracticeHub() {
                   disabled={!readyToStart || !d.count}
                   onClick={() => practice(d)}
                 >
-                  <StudyArt name={d.type} />
+                  <span className="jl-symbol">
+                    <Icon name={d.type === "vocabulary" ? "cards" : d.type === "reading" ? "book" : d.type} size={23} />
+                  </span>
                   <strong>{t(d.label)}</strong>
                   <small>
                     {d.attempt
                       ? t("继续 {0}/{1}", {
-                          0: studyScore(d.attempt).answered,
+                          0: studyProgress(d.attempt).done,
                           1: d.attempt.questions.length,
                         })
                       : d.count
                         ? quantity(d.count, d.approximate)
                         : "—"}
                   </small>
+                  <Icon name="next" size={16} />
                 </button>
               ))}
             </div>
@@ -193,7 +231,7 @@ export default function PracticeHub() {
                   aria-haspopup="dialog"
                   onClick={() => setPicker(mode)}
                 >
-                  <StudyArt name={mode === "practice" ? "paper" : "exam"} />
+                  <span className="jl-symbol"><Icon name={mode === "practice" ? "paper" : "timer"} size={23} /></span>
                   <span>
                     <strong>{t(mode === "practice" ? "按卷练习" : "模拟考试")}</strong>
                     <small>{t(mode === "practice" ? "逐题解析" : "交卷评分")}</small>
@@ -203,19 +241,8 @@ export default function PracticeHub() {
               ))}
             </div>
           </section>
-          {showRecentAttempts && recent.length > 0 && (
-            <section className="jl-card jl-recent">
-              <div className="jl-split">
-                <h2>{t("最近作答")}</h2>
-                <Link href="/history">{t("全部记录 →")}</Link>
-              </div>
-              {recent.map((attempt) => (
-                <AttemptCard key={attempt.id} attempt={attempt} />
-              ))}
-            </section>
-          )}
         </div>
-        <aside className="jl-stack">
+        <aside className="jl-stack jl-sidebar">
           <section className="jl-card jl-week">
             <div className="jl-split">
               <h2>{t("本周学习")}</h2>
@@ -274,7 +301,7 @@ export default function PracticeHub() {
             <h2>{t("复习与工具")}</h2>
             <Link href="/favorites?view=due">
               <i>
-                <ToolIcon name="time" />
+                <Icon name="back" />
               </i>
               {t("待复习")}
               <span>{quantity(due, false)}</span>
@@ -282,7 +309,7 @@ export default function PracticeHub() {
             </Link>
             <Link href="/favorites?view=mistakes">
               <i>
-                <ToolIcon name="back" />
+                <Icon name="bookmark" />
               </i>
               {t("错题本")}
               <span>{t("查看错题")}</span>
@@ -290,7 +317,7 @@ export default function PracticeHub() {
             </Link>
             <Link href="/frequency" prefetch={false}>
               <i>
-                <ToolIcon name="chart" />
+                <Icon name="chart" />
               </i>
               {t("题库词频统计")}
               <span />
@@ -298,28 +325,13 @@ export default function PracticeHub() {
             </Link>
             <a href={wohiDictionaryLink.href} target="_blank" rel="noopener noreferrer">
               <i>
-                <ToolIcon name="vocabulary" />
+                <Icon name="book" />
               </i>
               {t(wohiDictionaryLink.label)}
               <span />
               <Icon name="external" size={17} />
             </a>
           </section>
-          {showStudySuggestions && notices.length > 0 && (
-            <section className="jl-card jl-notices">
-              <h2>{t("考试日程")}</h2>
-              {notices.map((n) => (
-                <a key={n.label} target="_blank" rel="noreferrer" href={n.href}>
-                  <span>
-                    {n.label}
-                    <strong>{n.title}</strong>
-                    <small>{n.detail}</small>
-                  </span>
-                  <Icon name="external" size={17} />
-                </a>
-              ))}
-            </section>
-          )}
         </aside>
       </div>
       <footer>

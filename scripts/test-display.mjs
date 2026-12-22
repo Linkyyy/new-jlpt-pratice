@@ -36,7 +36,10 @@ test("preferences validate supported locales/themes and do not alter learning da
   assert.equal(p.setDisplayPreferences({ locale: "ja", theme: "dark" }), true);
   assert.equal(p.setDisplayPreferences({ locale: "en" }), true);
   const saved = JSON.parse(e.values.get(p.DISPLAY_STORAGE_KEY));
-  assert.deepEqual(saved, { locale: "en", theme: "dark" });
+  assert.deepEqual(saved, {
+    locale: "en", theme: "dark", design: "7",
+    modes: { 1: "light", 2: "light", 7: "light", 10: "light" },
+  });
   for (const theme of ["green", "warm", "monochrome"]) {
     assert.equal(p.setDisplayPreferences({ theme }), true);
     assert.equal(p.parseDisplayPreferences(e.values.get(p.DISPLAY_STORAGE_KEY)).theme, theme);
@@ -73,15 +76,16 @@ test("named values preserve custom folder names and source question text", () =>
 
 test("pre-paint bootstrap respects saved themes, follows system, and tolerates bad storage", () => {
   const { displayBootScript } = environment().load("display-boot");
-  function boot(raw, dark, blocked = false) {
+  function boot(raw, dark, blocked = false, pathname = "/") {
     const element = { dataset: {}, lang: "zh-CN" };
-    vm.runInNewContext(displayBootScript, { document: { documentElement: element }, matchMedia: () => ({ matches: dark }), localStorage: { getItem: () => { if (blocked) throw new Error("Denied"); return raw; } } });
+    vm.runInNewContext(displayBootScript, { location: { pathname }, document: { documentElement: element }, matchMedia: () => ({ matches: dark }), localStorage: { getItem: () => { if (blocked) throw new Error("Denied"); return raw; } } });
     return element;
   }
   assert.equal(boot('{"theme":"dark","locale":"en"}', false).dataset.theme, "dark");
   assert.equal(boot('{"theme":"light","locale":"ja"}', true).dataset.theme, "light");
   for (const theme of ["green", "warm", "monochrome"]) {
-    assert.equal(boot(JSON.stringify({ theme }), true).dataset.theme, theme);
+    assert.equal(boot(JSON.stringify({ theme }), true, false, "/old/settings").dataset.theme, theme);
+    assert.equal(boot(JSON.stringify({ theme }), true).dataset.theme, theme === "monochrome" ? "light" : "green");
   }
   assert.equal(boot('{"theme":"system"}', true).dataset.theme, "dark");
   assert.equal(boot('{"theme":"system"}', false).dataset.theme, "light");
@@ -89,5 +93,35 @@ test("pre-paint bootstrap respects saved themes, follows system, and tolerates b
   assert.equal(boot(null, true, true).dataset.theme, "dark");
   assert.equal(boot(null, true).dataset.theme, "dark");
   assert.equal(boot(null, false).dataset.theme, "light");
+  assert.equal(boot(null, false).dataset.design, "7");
+  const custom = JSON.stringify({ theme: "light", design: "2", modes: { 2: "green", 7: "dark" } });
+  assert.equal(boot(custom, false).dataset.design, "2");
+  assert.equal(boot(custom, false).dataset.theme, "green");
+  assert.equal(boot(custom, false, false, "/old").dataset.theme, "light");
+  assert.equal(boot(custom, false, false, "/old").dataset.design, undefined);
+  assert.equal(boot('{"design":"4","modes":{"7":"invalid"}}', true).dataset.design, "7");
   assert.equal(boot('{"locale":"ja"}', false).lang, "ja");
+});
+
+test("the four designs remember their modes independently of the classic palette and locale", () => {
+  const e = environment(), p = e.load("display-preferences");
+  e.values.set(p.DISPLAY_STORAGE_KEY, JSON.stringify({ locale: "ja", theme: "dark" }));
+  assert.equal(p.readDisplayPreferences().design, "7");
+  assert.equal(p.readDisplayPreferences().modes["7"], "dark");
+  const modes = { 1: "green", 2: "dark", 7: "light", 10: "green" };
+  for (const [design, mode] of Object.entries(modes)) {
+    p.setDisplayPreferences({ design });
+    assert.ok(p.setDisplayMode(mode));
+  }
+  const stored = JSON.parse(e.values.get(p.DISPLAY_STORAGE_KEY));
+  assert.deepEqual(stored, { locale: "ja", theme: "dark", design: "10", modes });
+  p.refreshDisplayPreferences();
+  assert.equal(p.readDisplayPreferences().modes["7"], "light");
+  const invalid = p.parseDisplayPreferences('{"design":"3","modes":{"1":"green","2":"unknown"}}');
+  assert.equal(invalid.design, "7");
+  assert.equal(invalid.modes["1"], "green");
+  assert.equal(invalid.modes["2"], "light");
+  const blocked = environment(true).load("display-preferences");
+  assert.equal(blocked.setDisplayMode("green"), false);
+  assert.equal(blocked.readDisplayPreferences().modes["7"], "green");
 });

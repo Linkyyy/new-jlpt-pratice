@@ -257,3 +257,22 @@ test('cloud backup round-trips filter presets, custom groups, saved examples and
  destination.terms.deleteFrequencyPreset(data.presets[0].id);destination.terms.deleteTermGroup(group.id);destination.terms.updateTermStudy(term,'remove');assert.equal(destination.backup.importLearningBackup(backup.data).ok,true);data=destination.terms.readTermStudySnapshot().data;assert.equal(data.entries.length,0);assert.ok(data.presets[0].deleted);assert.ok(data.groups[0].deleted);
  const invalid=structuredClone(backup.data);invalid.terms.presets[0].query='returnTo=https%3A%2F%2Fevil.example';const before=[...destination.raw];assert.equal(destination.backup.importLearningBackup(invalid).ok,false);assert.deepEqual([...destination.raw],before);
 });
+
+test("display backups support classic settings, independent design modes and reject corrupt choices", () => {
+  const source = environment(), target = environment();
+  source.display.setDisplayMode("green");
+  source.display.setDisplayPreferences({ design: "2" });
+  source.display.setDisplayMode("dark");
+  const backup = JSON.parse(JSON.stringify(source.backup.createLearningBackup().data));
+  assert.ok(target.backup.importLearningBackup(backup).ok);
+  const value = target.display.readDisplayPreferences();
+  assert.equal(value.design, "2");
+  assert.equal(value.modes["7"], "green");
+  assert.equal(value.modes["2"], "dark");
+  for (const invalid of [{ design: "5" }, { modes: { ...value.modes, 7: "bad" } }, { modes: null }]) {
+    assert.equal(target.backup.importLearningBackup({ ...backup, display: { ...value, ...invalid } }).ok, false);
+  }
+  assert.ok(target.backup.importLearningBackup({ ...backup, display: { theme: "warm", locale: "en" } }).ok);
+  assert.equal(target.display.readDisplayPreferences().design, "7");
+  assert.equal(target.display.readDisplayPreferences().modes["7"], "green");
+});

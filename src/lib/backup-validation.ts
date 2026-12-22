@@ -4,7 +4,7 @@ import type { FavoriteFolder, FavoriteEntry, FavoritesData } from "./favorites-s
 import type { StudyQuestion, StudyAnswer, StudyAttempt, StudyData } from "./study-store";
 import type { LearningBackup } from "./learning-backup";
 import type { UserPreferences } from "./user-preferences";
-import type { DisplayPreferences } from "./display-preferences";
+import type { SavedDisplay } from "./display-preferences";
 
 // Pure validators shared by local import and the server; never read browser storage.
 export function isRecord(value: unknown): value is Record<string, unknown> {
@@ -101,8 +101,15 @@ export function isLearningBackup(value: unknown): value is LearningBackup {
     && (value.display === undefined || isDisplayPreferences(value.display));
 }
 
-export function isDisplayPreferences(value: unknown): value is DisplayPreferences {
-  return isRecord(value) && ["zh", "ja", "en"].includes(String(value.locale)) && ["system", "light", "dark", "green", "warm", "monochrome"].includes(String(value.theme));
+export function isDisplayPreferences(value: unknown): value is SavedDisplay {
+  if (!isRecord(value) || (value.locale !== "zh" && value.locale !== "ja" && value.locale !== "en")
+    || typeof value.theme !== "string" || !["system", "light", "dark", "green", "warm", "monochrome"].includes(value.theme)) return false;
+  // Version 1 backups written before the layout selector contain neither field.
+  const designs = ["1", "2", "7", "10"];
+  const { modes, design } = value;
+  return (design === undefined || typeof design === "string" && designs.includes(design))
+    && (modes === undefined || isRecord(modes) && Object.keys(modes).length === designs.length
+      && designs.every(key => modes[key] === "light" || modes[key] === "dark" || modes[key] === "green"));
 }
 export function isUserPreferences(value: unknown): value is UserPreferences {
   if (!isRecord(value) || value.version !== 1 || !isRecord(value.home) || !isRecord(value.practice) || !isRecord(value.favorites)) return false;

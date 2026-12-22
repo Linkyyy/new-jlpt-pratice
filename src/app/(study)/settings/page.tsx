@@ -8,8 +8,8 @@ import { CloudAccountButton } from "@/components/cloud-account";
 import { LibraryIcon } from "@/components/library-art";
 import { useI18n } from "@/lib/i18n";
 import { useDisplayPreferences } from "@/lib/display-preferences";
-import { themeOptions } from "@/lib/display-config";
 import { Icon } from "../icons";
+import AppearanceSettings from "./appearance-settings";
 import "./resources.css";
 
 const resources = [
@@ -19,12 +19,11 @@ const resources = [
 
 export default function Settings() {
   const { t } = useI18n();
-  const { theme, locale } = useDisplayPreferences();
+  const { locale } = useDisplayPreferences();
   const [expanded, setExpanded] = useState(false);
   const [resource, setResource] = useState<(typeof resources)[number] | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const dragStart = useRef<number | null>(null);
-  const themeLabel = themeOptions.find(([value]) => value === theme)?.[1];
   const language = { zh: "中文", ja: "日本語", en: "English" }[locale];
 
   useEffect(() => {
@@ -39,6 +38,7 @@ export default function Settings() {
       <h1>{t("设置")}</h1>
       <div className="jl-config">
         <section>
+          <AppearanceSettings />
           <button
             type="button"
             className="jl-pref-toggle"
@@ -49,7 +49,7 @@ export default function Settings() {
             <Icon name="gear" size={22} />
             <span>
               <strong>{t("学习偏好")}</strong>
-              <small>{themeLabel && t(themeLabel)} · {language}</small>
+              <small>{t("界面语言")} · {language}</small>
             </span>
             <Icon name="down" />
           </button>

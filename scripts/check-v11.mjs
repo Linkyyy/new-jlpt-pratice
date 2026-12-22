@@ -40,14 +40,15 @@ function checkMenu(html, home, prefix = "") {
 }
 for (const [home, href] of [[hub, "/"], [variant, "/v1"]]) {
   checkMenu(home, href);
-  assert.equal(home.match(/class="jl-illustration"/g)?.length, 6);
-  assert.match(home, /<linearGradient [^>]*id="[^"]+-cover"/);
+  assert.equal(home.match(/class="jl-symbol"/g)?.length, 6);
+  assert.match(home, /class="jl-ring"/);
+  assert.match(home, /class="jl-mountain"/);
   assert.equal(home.match(/<a [^>]*aria-current="page"[^>]*href="([^"]+)"/)?.[1], href);
   assert.match(home, /class="jl11 jl11-home"/);
   assert.match(home, /class="jl-papers"/);
   assert.ok(!home.includes(notice), "The free-use notice belongs in Help");
   assert.ok(home.includes('href="https://wohi.applicat.cloud/"'), "Missing Wohi dictionary link");
-  assert.match(home, /src="\/v1\.1\/flight\.svg"/);
+  assert.match(home, /class="jl-logo"/);
   for (const kind of ["vocabulary", "grammar", "reading", "listening"]) {
     assert.ok(home.includes(`data-kind="${kind}"`), "Missing drill: " + kind);
   }
@@ -56,6 +57,13 @@ for (const [home, href] of [[hub, "/"], [variant, "/v1"]]) {
 assert.match(await page("/v1.1/flight.svg"), /<svg/);
 const settings = await page("/settings");
 checkMenu(settings, "/");
+for (const [name, choices] of [["design", ["1", "2", "7", "10"]], ["mode", ["light", "dark", "green"]]]) {
+  const group = settings.match(new RegExp('<fieldset [^>]*data-appearance="' + name + '"[^>]*>([\\s\\S]*?)</fieldset>'))?.[1];
+  assert.ok(group, "Missing display choices: " + name);
+  const choiceClass = name === "design" ? "jl-appearance-card" : "jl-appearance-mode";
+  assert.equal(group.match(new RegExp('class="' + choiceClass + '"', "g"))?.length, choices.length, "Unstyled appearance options");
+  assert.deepEqual([...group.matchAll(/<input [^>]*value="([^"]+)"/g)].map(m => m[1]), choices);
+}
 assert.ok(settings.includes('href="/old"'));
 assert.equal(settings.match(/<button[^>]+aria-controls="jl-resource-panel"/g)?.length, 2);
 assert.match(settings, /<dialog[^>]+id="jl-resource-panel"/);

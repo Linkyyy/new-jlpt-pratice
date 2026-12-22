@@ -6,7 +6,7 @@ import { isLearningBackup } from "./backup-validation";
 import { FAVORITES_STORAGE_KEY, isFavoritesData, mergeFavoritesData, readFavoritesSnapshot, refreshFavorites, type FavoritesData } from "./favorites-store";
 import { STUDY_STORAGE_KEY, isStudyData, mergeStudyData, readStudySnapshot, refreshStudyHistory, type StudyData, type StudyResult } from "./study-store";
 import { PREFERENCES_STORAGE_KEY, readUserPreferences, refreshUserPreferences, type UserPreferences } from "./user-preferences";
-import { DISPLAY_STORAGE_KEY, readDisplayPreferences, refreshDisplayPreferences, type DisplayPreferences } from "./display-preferences";
+import { DISPLAY_STORAGE_KEY, readDisplayPreferences, refreshDisplayPreferences, type SavedDisplay } from "./display-preferences";
 
 export interface LearningBackup {
   readonly format: "jlpt-practice-backup";
@@ -16,7 +16,7 @@ export interface LearningBackup {
   readonly study: StudyData;
   readonly terms?: TermStudyData;
   readonly preferences?: UserPreferences;
-  readonly display?: DisplayPreferences;
+  readonly display?: SavedDisplay;
 }
 export function createLearningBackup(): { ok: true; data: LearningBackup } | { ok: false; error: string } {
   const favorites = readFavoritesSnapshot(), study = readStudySnapshot();
@@ -27,7 +27,7 @@ export function createLearningBackup(): { ok: true; data: LearningBackup } | { o
   if (!preferences.ready || preferences.error) return { ok: false, error: preferences.error ?? "正在读取本地记录，请稍后重试。" };
   return { ok: true, data: { format: "jlpt-practice-backup", version: 1, exportedAt: new Date().toISOString(), favorites: favorites.data, study: study.data, terms: terms.data, preferences: preferences.data, display: readDisplayPreferences() } };
 }
-function backupParts(value: unknown): { favorites?: FavoritesData; study?: StudyData; terms?: TermStudyData; preferences?: UserPreferences; display?: DisplayPreferences } | null {
+function backupParts(value: unknown): { favorites?: FavoritesData; study?: StudyData; terms?: TermStudyData; preferences?: UserPreferences; display?: SavedDisplay } | null {
   // Keep accepting the study-only files exported by earlier versions.
   if (isStudyData(value)) return { study: value };
   if (isFavoritesData(value)) return { favorites: value };

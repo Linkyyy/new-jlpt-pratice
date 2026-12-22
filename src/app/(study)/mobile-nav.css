@@ -1,144 +1,239 @@
-/* The shared navigation handles docking and popover dismissal on both sites.
-   Keep the illustrated controls scoped to the study shell. */
+/* The classic site keeps the navigation in panels.css. The study designs
+   share its native popover behavior, safe-area insets and scroll docking. */
 @media (max-width: 840px) {
+  .jl11 .mobile-primary-nav {
+    --nav-x: max(18px, var(--mobile-nav-right));
+    --nav-y: calc(var(--mobile-nav-bottom) + 6px);
+    --nav-space: calc(100vw - var(--nav-x) - max(12px, env(safe-area-inset-left)));
+    --nav-dim: 14%;
+    --toggle-size: 46px;
+    --nav-shadow: 0 6px 24px #0d213621, 0 1px 5px #0d21360b;
+  }
   .jl11 .mobile-nav-trigger {
-    background: linear-gradient(145deg, #59c6ff -5%, #367afa 45%, #2149ec 78%, #1735aa);
-    border: 1px solid #ffffff8c;
-    box-shadow: inset 0 2px 3px #ffffff4d, inset 0 -3px 4px #0f33aa40,
-      0 4px 12px #193ca73b, 0 1px 3px #0b2c7930;
+    right: var(--nav-x);
+    bottom: var(--nav-y);
+    width: 90px;
+    height: var(--toggle-size);
+    border-radius: 25px;
+    border: none;
+    background: var(--jl-brand);
+    color: var(--jl-on-brand);
+    box-shadow: 0 3px 14px #152b5026, 0 1px 3px #152b500d;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
   }
-  .jl-menu-mark {
-    filter: drop-shadow(0 1px 1px #0a369b66);
-  }
-  .jl-menu-mark g {
-    transform-origin: center;
-  }
-  .jl-menu-mark g:last-child {
-    opacity: 0;
-    transform: rotate(-45deg) scale(.55);
-  }
-  .jl11 .mobile-primary-nav:not(:has(.mobile-nav-menu:is(:popover-open, .\:popover-open)))
-    .mobile-nav-trigger[data-docked]:not(:focus-visible) .jl-menu-mark {
-    width: 18px;
+  .jl11 .mobile-nav-trigger:lang(ja) { width: 106px; }
+  .jl-menu-mark { display: flex; align-items: center; gap: 7px; }
+  .jl-menu-mark svg > *, .jl-menu-check { display: none; }
+
+  .jl11 .mobile-primary-nav:not(:has(.mobile-nav-menu:is(:popover-open, .\:popover-open))) {
+    .mobile-nav-trigger[data-docked]:not(:focus-visible) {
+      .jl-menu-mark span { display: none; }
+      .jl-menu-mark svg { width: 19px; height: 19px; }
+    }
   }
   .jl11 .mobile-primary-nav:has(.mobile-nav-menu:is(:popover-open, .\:popover-open)) {
-    /* Catch outside taps below the trigger so they can't launch a drill. */
+    /* Shield controls underneath when tapping outside to dismiss. */
     &::before {
       content: "";
       position: fixed;
       inset: 0;
       z-index: 34;
-      background: #0b214629;
+      background: color-mix(in srgb, var(--overlay) var(--nav-dim), transparent);
     }
-    .jl-menu-mark g:first-of-type {
-      opacity: 0;
-      transform: rotate(45deg) scale(.55);
-    }
-    .jl-menu-mark g:last-child {
-      opacity: 1;
-      transform: none;
-    }
+    .mobile-nav-trigger { width: var(--toggle-size); border-radius: 50%; }
+    .jl-menu-mark span, .jl-menu-mark svg > * { display: none; }
+    .jl-menu-mark svg { width: 23px; height: 23px; }
+    .jl-menu-mark .jl-menu-close { display: block; }
   }
 
   .jl11 .mobile-nav-menu {
-    --tile-top: 10%;
-    --tile-bottom: 3%;
-    --tile-edge: 18%;
-    width: min(244px, 100vw - var(--mobile-nav-right) - max(12px, env(safe-area-inset-left)));
-    max-height: calc(100dvh - var(--mobile-nav-clearance) - max(12px, env(safe-area-inset-top)));
-    padding: 12px;
-    border-radius: 24px;
-    border: 1px solid var(--jl-line);
-    box-shadow: 0 16px 42px #0b215c2b, 0 3px 8px #09265f12;
+    right: var(--nav-x);
+    bottom: var(--menu-bottom, calc(var(--nav-y) + 57px));
+    max-height: calc(100dvh - var(--menu-bottom, var(--mobile-nav-clearance)) - max(10px, env(safe-area-inset-top)));
+    border: none;
     background: var(--jl-card);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    box-shadow: var(--nav-shadow);
+    border-radius: 18px;
+    grid-template-columns: minmax(0, 1fr);
   }
-  .jl11 .mobile-nav-menu:is(:popover-open, .\:popover-open) {
-    display: grid;
-  }
+  .jl11 .mobile-nav-menu:is(:popover-open, .\:popover-open) { display: grid; }
   .jl11 .mobile-nav-item {
-    --art: #347df8;
     position: relative;
-    justify-content: center;
+    min-height: 46px;
+    padding: 0 17px;
+    gap: 14px;
     color: var(--jl-ink);
-    font-size: 14px;
-    font-weight: 650;
+    font-size: 15px;
+    font-weight: 500;
     line-height: 1.35;
-    border-radius: 15px;
+    border-radius: 11px;
   }
-  .jl11 [data-section="history"] { --art: #8063ef; }
-  .jl11 [data-section="favorites"] { --art: #ff9b21; }
-  .jl11 [data-section="settings"] { --art: #0bb4aa; }
-  .jl11 a.mobile-nav-item {
-    flex-direction: column;
-    min-height: 88px;
-    padding: 9px 4px;
-    gap: 4px;
-    background: linear-gradient(155deg,
-      color-mix(in srgb, var(--art) var(--tile-top), var(--jl-card)),
-      color-mix(in srgb, var(--art) var(--tile-bottom), var(--jl-card)));
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--art) var(--tile-edge), var(--jl-card));
-  }
-  .jl11 a.mobile-nav-item span::first-letter {
-    text-transform: uppercase;
-  }
-  .jl-menu-art {
-    flex: none;
-    filter: drop-shadow(0 3px 2px color-mix(in srgb, var(--art) 20%, transparent));
-  }
+  .jl-menu-art { flex: none; }
+  .jl11 a.mobile-nav-item span::first-letter { text-transform: uppercase; }
   .jl11 .mobile-nav-item[aria-current] {
     color: var(--accent-text);
-    box-shadow: inset 0 0 0 1.5px var(--jl-brand);
-  }
-  .jl-menu-check {
-    position: absolute;
-    top: 7px;
-    right: 7px;
-    color: var(--jl-on-brand);
-    background: var(--jl-brand);
-    border-radius: 50%;
-  }
-  .jl11 button.mobile-nav-item {
-    grid-column: 1 / -1;
-    min-height: 48px;
-    background: var(--jl-bg);
-    gap: 9px;
-    padding: 6px 15px 6px 10px;
-  }
-  .jl11 button.mobile-nav-item .jl-menu-art {
-    width: 32px;
-    height: 32px;
-  }
-  .jl11 button.mobile-nav-item::after {
-    content: "";
-    flex: none;
-    width: 8px;
-    height: 8px;
-    transform: rotate(45deg);
-    border: solid var(--jl-sub);
-    border-width: 1.7px 1.7px 0 0;
-    margin-left: auto;
-  }
-  html[data-theme="dark"] .jl11 .mobile-nav-menu {
-    --tile-top: 25%;
-    --tile-bottom: 7%;
-    --tile-edge: 32%;
-    box-shadow: 0 14px 38px #020b207d;
-  }
-  html[data-theme="monochrome"] .jl11 :is(.mobile-nav-trigger, .mobile-nav-menu) {
-    filter: grayscale(1);
+    background: var(--jl-tint);
+    font-weight: 600;
   }
   .jl11 .mobile-nav-item:active { transform: scale(.97); }
+  .jl11 .mobile-nav-item:focus-visible { outline-offset: -3px; }
+
+  html:is([data-design="1"], [data-design="2"]) .jl11 {
+    .mobile-nav-trigger { --toggle-size: 52px; width: var(--toggle-size); }
+    .jl-menu-mark span { display: none; }
+    .jl-menu-mark svg { width: 24px; height: 24px; }
+  }
+  /* Short list. */
+  html[data-design="1"] .jl11 {
+    .jl-menu-bars { display: block; }
+    .mobile-nav-menu {
+      --menu-bottom: calc(var(--nav-y) + 62px);
+      width: min(174px, var(--nav-space));
+      padding: 8px;
+    }
+    .jl-menu-check {
+      display: block;
+      margin-left: auto;
+      flex: none;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    button.mobile-nav-item {
+      margin-top: 8px;
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -4px 9px auto;
+        height: 1px;
+        background: var(--jl-line);
+      }
+    }
+  }
+  html:is([data-design="2"], [data-design="10"]) .jl11 {
+    .mobile-nav-menu { border-radius: 20px; }
+    .mobile-nav-item {
+      justify-content: center;
+      flex-direction: column;
+      min-height: 57px;
+      gap: 5px;
+      padding: 0;
+      font-size: 12px;
+    }
+    button.mobile-nav-item span { max-width: 100%; }
+  }
+  /* Horizontal strip beside the close button. */
+  html[data-design="2"] .jl11 {
+    .mobile-primary-nav { --nav-x: var(--mobile-nav-right); --nav-dim: 7%; }
+    .mobile-nav-trigger {
+      border-radius: 17px;
+      border: 1px solid var(--jl-line);
+      color: var(--accent-text);
+      background: var(--jl-card);
+    }
+    .jl-menu-grid { display: block; }
+    .mobile-nav-menu {
+      --menu-bottom: var(--mobile-nav-bottom);
+      right: calc(var(--nav-x) + 62px);
+      width: min(370px, var(--nav-space) - 62px);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding: 5px;
+    }
+    .mobile-nav-item { border-radius: 16px; }
+    /* Give longer labels the full width on narrow phones. */
+    @media (max-width: 400px) {
+      &:not(:lang(zh)) .mobile-nav-menu {
+        --menu-bottom: calc(var(--nav-y) + 62px);
+        width: min(370px, var(--nav-space));
+        right: var(--nav-x);
+      }
+      &:lang(ja) .mobile-nav-item { font-size: 11px; }
+    }
+  }
+  /* Focus mode, also the default before the saved design loads. */
+  html:is([data-design="7"], :not([data-design])) .jl11 {
+    .mobile-primary-nav { --nav-dim: 19%; }
+    .jl-menu-up { display: block; }
+    .mobile-nav-menu {
+      width: min(108px, var(--nav-space));
+      padding: 0;
+      gap: 9px;
+      border-radius: 24px;
+      background: transparent;
+      box-shadow: none;
+      filter: drop-shadow(0 2px 5px #132a4321);
+    }
+    &:not(:lang(zh)) .mobile-nav-menu { width: min(136px, var(--nav-space)); }
+    .mobile-nav-item {
+      justify-content: center;
+      padding: 0 12px;
+      gap: 11px;
+      background: var(--jl-card);
+      border-radius: 24px;
+      font-size: 14px;
+    }
+    .mobile-nav-item[aria-current] {
+      color: var(--jl-on-brand);
+      background: var(--jl-brand);
+    }
+  }
+  /* Account card. */
+  html[data-design="10"] .jl11 {
+    .jl-menu-mark { flex-direction: row-reverse; }
+    .jl-menu-lines { display: block; }
+    .mobile-nav-menu {
+      width: min(270px, var(--nav-space));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      reading-flow: grid-rows;
+      padding: 13px 12px;
+    }
+    &:lang(zh) a.mobile-nav-item { font-size: 13px; }
+    button.mobile-nav-item {
+      grid-area: 1 / 1 / 2 / -1;
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 12px;
+      padding: 0 8px 12px;
+      border-radius: 0;
+      margin-bottom: 9px;
+      min-height: 49px;
+      border-bottom: 1px solid var(--jl-line);
+      font-size: 15px;
+      .jl-menu-art {
+        width: 36px;
+        height: 36px;
+        padding: 8px;
+        color: var(--accent-text);
+        background: var(--jl-tint);
+        border-radius: 50%;
+      }
+      &::after {
+        content: "";
+        flex: none;
+        width: 8px;
+        height: 8px;
+        margin-left: auto;
+        border: solid var(--jl-sub);
+        border-width: 1.5px 1.5px 0 0;
+        transform: rotate(45deg);
+      }
+    }
+  }
 }
-@media (max-width: 840px) and (max-height: 380px) {
-  .jl11 .mobile-nav-menu { padding: 8px; gap: 6px; border-radius: 19px; }
-  .jl11 a.mobile-nav-item { min-height: 66px; padding-block: 5px; gap: 2px; }
-  .jl-menu-art { width: 32px; height: 32px; }
-  .jl11 button.mobile-nav-item { min-height: 44px; }
+@media (max-width: 840px) and (max-height: 355px) {
+  html:is([data-design="1"], [data-design="7"], :not([data-design])) .jl11 {
+    .mobile-nav-menu { gap: 3px; padding: 3px; }
+    .mobile-nav-item { min-height: 44px; }
+  }
+  html[data-design="1"] .jl11 {
+    .mobile-nav-menu { gap: 0; }
+    button.mobile-nav-item { margin-top: 4px; }
+    button.mobile-nav-item::before { top: -2px; }
+  }
 }
 @media (max-width: 840px) and (prefers-reduced-motion: no-preference) {
-  .jl-menu-mark { transition: width 160ms ease-out; }
-  .jl-menu-mark g { transition: transform 200ms ease, opacity 140ms ease; }
   .jl11 .mobile-nav-item { transition: transform 130ms ease; }
 }
