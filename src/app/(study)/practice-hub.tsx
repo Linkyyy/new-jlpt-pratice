@@ -1,4 +1,6 @@
-import { type ComponentType, useMemo, useState, useTransition } from "react";
+"use client";
+
+import { useMemo, useState, useTransition } from "react";
 import { useStudyRouter } from "@/components/v11-link";
 import ClassicLink from "next/link";
 import Link from "@/components/v11-link";
@@ -15,18 +17,12 @@ import { importedBankSummary } from "@/data/bank-catalog";
 import { Icon } from "./icons";
 import { freshPaper, matchesPaper, resolveSelection, type Selection } from "./selection";
 import PaperPicker from "./paper-picker";
-import type { QuestionType } from "@/data/practice-papers";
+import { StudyArt, ToolIcon } from "./study-art";
 import SkyFlight from "./sky-flight";
 import "./home.css";
 import "./paper-picker.css";
 
-export type StudyScene = Exclude<QuestionType, "all"> | "paper" | "exam";
-export type ToolSymbol = "time" | "back" | "chart" | "vocabulary";
-
-export default function PracticeHub({ StudyArt, ToolIcon }: {
-  StudyArt: ComponentType<{ name: StudyScene }>;
-  ToolIcon: ComponentType<{ name: ToolSymbol }>;
-}) {
+export default function PracticeHub() {
   const { t, locale } = useI18n();
   const router = useStudyRouter();
   const [starting, start] = useTransition();

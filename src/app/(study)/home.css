@@ -1,3 +1,21 @@
+.jl11.jl11-home {
+  --jl-shadow: 0 2px 4px #14294f05, 0 8px 22px #14294f06;
+  --tile-light: 10%;
+  --tile-edge: 18%;
+  --tile-base: 2%;
+}
+html[data-theme="dark"] .jl11.jl11-home {
+  --tile-light: 20%;
+  --tile-edge: 29%;
+  --tile-base: 5%;
+}
+.jl11-home .jl-bar nav a svg {
+  fill: color-mix(in srgb, currentColor 9%, transparent);
+}
+.jl11-home .jl-bar nav a[aria-current] svg {
+  fill: currentColor;
+  stroke-width: 1.4;
+}
 .jl-hub {
   padding-top: 28px;
 }
@@ -157,6 +175,7 @@ html[data-theme="dark"] .jl-sky::before {
 }
 html[data-theme="monochrome"] .jl-sky,
 html[data-theme="monochrome"] .jl-practice svg,
+html[data-theme="monochrome"] :is(.jl-drills, .jl-papers, .jl-tools i),
 html[data-theme="monochrome"] .jl-logo img {
   filter: grayscale(1);
 }
@@ -240,23 +259,27 @@ html[data-theme="monochrome"] .jl-logo img {
 .jl-drills button,
 .jl-papers button {
   border-radius: 17px;
-  background-color: color-mix(in srgb, var(--art, #3287ff) 9%, var(--jl-card));
+  --art: #347df8;
   transition:
     transform 0.16s ease,
     box-shadow 0.16s ease;
   min-width: 0;
 }
 .jl-drills button {
+  --tint: color-mix(in srgb, var(--art) var(--tile-light), var(--jl-card));
+  --base: color-mix(in srgb, var(--art) var(--tile-base), var(--jl-card));
+  background: linear-gradient(160deg, var(--tint), var(--base) 74%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--art) var(--tile-edge), var(--jl-card));
   padding: 15px 3px 17px;
 }
 .jl-drills [data-kind="grammar"] {
-  --art: #9061fa;
+  --art: #8063ef;
 }
 .jl-drills [data-kind="reading"] {
-  --art: #04b5ae;
+  --art: #0bb4aa;
 }
 .jl-drills [data-kind="listening"] {
-  --art: #ff9137;
+  --art: #408adf;
 }
 .jl-drills svg {
   display: block;
@@ -277,11 +300,17 @@ html[data-theme="monochrome"] .jl-logo img {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .jl-papers button {
-  background: var(--jl-card);
+  background: linear-gradient(105deg, color-mix(in srgb, var(--art) 7%, var(--jl-card)), var(--jl-card) 58%);
   border: 1px solid var(--jl-line);
   padding: 16px;
   gap: 12px;
   text-align: left;
+}
+.jl-papers button + button {
+  --art: #7364ec;
+}
+.jl-illustration {
+  filter: drop-shadow(0 4px 3px color-mix(in srgb, var(--art) 16%, transparent));
 }
 .jl-papers button > svg:first-child {
   width: 62px;
@@ -394,7 +423,8 @@ html[data-theme="monochrome"] .jl-logo img {
 .jl-tools i {
   width: 36px;
   height: 36px;
-  border-radius: 11px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 8%, transparent);
   color: var(--jl-brand);
   background: var(--jl-tint);
 }
@@ -404,11 +434,17 @@ html[data-theme="monochrome"] .jl-logo img {
 }
 .jl-tools a:nth-of-type(3) i {
   background: color-mix(in srgb, #8a90fa 15%, var(--jl-card));
-  color: #7276d2;
+  color: #7363d4;
 }
 .jl-tools a:nth-of-type(4) i {
   background: color-mix(in srgb, #15b8a6 13%, var(--jl-card));
   color: #0b9486;
+}
+html[data-theme="dark"] .jl-tools a:nth-of-type(3) i {
+  color: #b4a6ff;
+}
+html[data-theme="dark"] .jl-tools a:nth-of-type(4) i {
+  color: #5ce1d6;
 }
 .jl-tools a > svg,
 .jl-notices a > svg {
@@ -456,11 +492,29 @@ html[data-theme="monochrome"] .jl-logo img {
     color: var(--jl-brand);
     background: var(--jl-card);
   }
-  .jl-drills button:enabled:hover,
-  .jl-papers button:enabled:hover,
+  :is(.jl-drills, .jl-papers) button:enabled:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--art) 42%, transparent),
+      0 6px 16px color-mix(in srgb, var(--art) 12%, transparent);
+  }
   .jl-launch:enabled:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 18px #1d53a615;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jl11-home :is(.jl-illustration, .jl-pen, .jl-card-back, .jl-wave path) {
+    transform-origin: center;
+    transform-box: fill-box;
+    transition: transform .25s ease-out;
+  }
+  .jl11-home button:active .jl-illustration { transform: scale(.94); }
+  @media (hover: hover) {
+    .jl11-home button:enabled:hover:not(:active) .jl-illustration { transform: translateY(-2px) scale(1.045); }
+    .jl11-home button:hover .jl-pen { transform: translate(3px, -4px); }
+    .jl11-home button:hover .jl-card-back { transform: translateX(3px) rotate(8deg); }
+    .jl11-home button:hover .jl-wave path { transform: scaleY(1.75); }
+    .jl11-home button:hover .jl-wave path:nth-child(2) { transform: scaleY(.62); }
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -511,6 +565,11 @@ html[data-theme="monochrome"] .jl-logo img {
   }
   .jl-card {
     padding: 20px;
+  }
+  /* Keep the report and recent-attempt links clear of the floating menu. */
+  .jl-card > .jl-split {
+    justify-content: flex-start;
+    gap: 14px;
   }
   .jl-sky {
     min-height: 210px;
@@ -594,10 +653,8 @@ html[data-theme="monochrome"] .jl-logo img {
   }
   .jl-drills button,
   .jl-papers button {
-    background: var(--jl-card);
     border: none;
     border-radius: 16px;
-    box-shadow: var(--jl-shadow);
   }
   .jl-drills button {
     padding: 12px 1px;
@@ -611,6 +668,7 @@ html[data-theme="monochrome"] .jl-logo img {
   }
   .jl-papers button {
     gap: 8px;
+    box-shadow: var(--jl-shadow);
     padding: 15px 10px;
   }
   .jl-papers button > svg:first-child {
@@ -629,7 +687,8 @@ html[data-theme="monochrome"] .jl-logo img {
     border-radius: 17px;
   }
   .jl-days {
-    margin-block: 16px;
+    /* Inset Sunday past the menu even on short phones. */
+    margin: 16px 32px;
   }
   .jl-numbers {
     padding-top: 14px;

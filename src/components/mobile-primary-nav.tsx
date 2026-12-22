@@ -1,31 +1,34 @@
 "use client";
 
-import Link from "./v11-link";
+import Link, { useV11 } from "./v11-link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, type ComponentProps } from "react";
 import { useI18n } from "@/lib/i18n";
 import ActionLabel from "./action-label";
 import { CloudAccountButton } from "./cloud-account";
 
-const tabs = [
-  { href: "/", label: "练习", icon: "practice" },
-  { href: "/history", label: "数据", icon: "history" },
-  { href: "/favorites", label: "收藏", icon: "favorites" },
-  { href: "/settings", label: "设置", icon: "settings" },
-] as const;
-
-export default function MobilePrimaryNav() {
+export default function MobilePrimaryNav({ home = "/", onReselect }: {
+  home?: string;
+  onReselect?: ComponentProps<typeof Link>["onNavigate"];
+}) {
+  const modern = useV11();
   const path = usePathname().replace(/^\/old(?=\/|$)/, "") || "/";
   const { t } = useI18n();
   const menuId = useId();
   const menu = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const tabs = [
+    { href: home, label: "练习", icon: "practice" },
+    { href: "/history", label: "数据", icon: "history" },
+    { href: "/favorites", label: "收藏", icon: "favorites" },
+    { href: "/settings", label: "设置", icon: "settings" },
+  ] as const;
   const activeTab = tabs.find(({ href }) => path === href || (href === "/settings" || href === "/history") && path.startsWith(`${href}/`));
 
   useEffect(() => {
     const button = trigger.current;
     if (!button) return;
-    const desktop = window.matchMedia("(min-width: 1024px)");
+    const mobile = window.matchMedia(modern ? "(max-width: 840px)" : "(max-width: 1023px)");
     let anchor = window.scrollY;
     const onScroll = () => {
       // Ignore elastic overscroll and small reversals while coasting to a stop.
@@ -45,7 +48,7 @@ export default function MobilePrimaryNav() {
     const onViewportChange = () => {
       anchor = window.scrollY;
       button.removeAttribute("data-docked");
-      if (desktop.matches) {
+      if (!mobile.matches) {
         window.removeEventListener("scroll", onScroll);
         menu.current?.hidePopover?.();
       } else {
@@ -53,14 +56,15 @@ export default function MobilePrimaryNav() {
       }
     };
     onViewportChange();
-    desktop.addEventListener("change", onViewportChange);
+    mobile.addEventListener("change", onViewportChange);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      desktop.removeEventListener("change", onViewportChange);
+      mobile.removeEventListener("change", onViewportChange);
     };
-  }, [path]);
+  }, [modern, path]);
 
-  if (!activeTab) return null;
+  // The study shell also provides navigation on pages without a tab, such as /frequency.
+  if (!modern && !activeTab) return null;
 
   return <div key={path} className="mobile-primary-nav">
     <button ref={trigger} type="button" className="mobile-nav-trigger" popoverTarget={menuId} aria-controls={menuId} aria-label={t("主导航")}>
@@ -72,7 +76,10 @@ export default function MobilePrimaryNav() {
     </button>
     <nav ref={menu} id={menuId} popover="auto" className="mobile-nav-menu" aria-label={t("主导航")}>
       <p className="mobile-nav-brand text-sm font-bold tracking-widest text-indigo-600">JLPT Practice</p>
-      {tabs.map(tab => <Link key={tab.href} href={tab.href} className="mobile-nav-item" aria-current={activeTab === tab ? "page" : undefined} onClick={() => menu.current?.hidePopover?.()}>
+      {tabs.map(tab => <Link key={tab.href} href={tab.href} className="mobile-nav-item"
+        aria-current={activeTab === tab ? "page" : undefined}
+        onNavigate={path === tab.href ? onReselect : undefined}
+        onClick={() => menu.current?.hidePopover?.()}>
         <ActionLabel icon={tab.icon} alwaysShowText>{t(tab.label)}</ActionLabel>
       </Link>)}
       <CloudAccountButton className="mobile-nav-item" beforeOpen={() => {

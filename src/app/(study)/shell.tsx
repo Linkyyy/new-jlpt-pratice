@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import Link, { V11Context } from "@/components/v11-link";
 import { CloudAccountButton } from "@/components/cloud-account";
+import MobilePrimaryNav from "@/components/mobile-primary-nav";
 import { useI18n } from "@/lib/i18n";
 import { setDisplayPreferences, useDisplayPreferences } from "@/lib/display-preferences";
 import { Icon } from "./icons";
@@ -18,6 +19,13 @@ const tabs = (home: string) => [
 function PendingTab() {
   const { pending } = useLinkStatus();
   return pending ? <i className="jl-tab-progress" aria-hidden="true" /> : null;
+}
+
+function scrollToTop(event: { preventDefault(): void }) {
+  if (window.location.search || window.location.hash) return;
+  event.preventDefault();
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
 }
 
 function Navigation({ route }: { route: string }) {
@@ -47,12 +55,7 @@ function Navigation({ route }: { route: string }) {
             <Link
               key={href}
               href={href}
-              onNavigate={(event) => {
-                if (route !== href || window.location.search || window.location.hash) return;
-                event.preventDefault();
-                const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-                window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
-              }}
+              onNavigate={route === href ? scrollToTop : undefined}
               aria-current={route === href || route.startsWith(href + "/") ? "page" : undefined}
             >
               <Icon name={icon} />
@@ -75,6 +78,7 @@ function Navigation({ route }: { route: string }) {
           <CloudAccountButton className="jl-user" />
         </div>
       </div>
+      <MobilePrimaryNav home={home} onReselect={scrollToTop} />
     </header>
   );
 }
@@ -93,7 +97,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           : "library";
   return (
     <V11Context value={true}>
-      <div className={`jl11 jl11-${area}`} data-home={route === "/v1" ? "v1" : undefined}>
+      <div className={`jl11 jl11-${area}`}>
         {!session && <Navigation route={route} />}
         {children}
       </div>

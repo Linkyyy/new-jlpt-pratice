@@ -23,11 +23,19 @@ async function redirect(path, target, status = 308) {
 const hub = await page("/");
 const variant = await page("/v1");
 const notice = "网站所有功能永久开源免费，禁止拿来出售盈利。";
-assert.doesNotMatch(hub, /data-home="v1"|class="jl-illustration"/);
-assert.match(variant, /data-home="v1"/);
-assert.equal(variant.match(/class="jl-illustration"/g)?.length, 6);
-assert.match(variant, /<a [^>]*aria-current="page"[^>]*href="\/v1"/);
-for (const home of [hub, variant]) {
+function checkMenu(html, home, prefix = "") {
+  assert.match(html, /<button [^>]*class="mobile-nav-trigger"[^>]*popoverTarget=/i);
+  const menu = html.match(/<nav [^>]*class="mobile-nav-menu"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(menu, "Missing floating navigation");
+  const links = [...menu.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(links, [home, prefix + "/history", prefix + "/favorites", prefix + "/settings"]);
+  assert.match(menu, /<button [^>]*aria-haspopup="dialog"/);
+}
+for (const [home, href] of [[hub, "/"], [variant, "/v1"]]) {
+  checkMenu(home, href);
+  assert.equal(home.match(/class="jl-illustration"/g)?.length, 6);
+  assert.match(home, /<linearGradient [^>]*id="[^"]+-cover"/);
+  assert.equal(home.match(/<a [^>]*aria-current="page"[^>]*href="([^"]+)"/)?.[1], href);
   assert.match(home, /class="jl11 jl11-home"/);
   assert.match(home, /class="jl-papers"/);
   assert.ok(!home.includes(notice), "The free-use notice belongs in Help");
@@ -40,6 +48,7 @@ for (const home of [hub, variant]) {
 }
 assert.match(await page("/v1.1/flight.svg"), /<svg/);
 const settings = await page("/settings");
+checkMenu(settings, "/");
 assert.ok(settings.includes('href="/old"'));
 assert.equal(settings.match(/<button[^>]+aria-controls="jl-resource-panel"/g)?.length, 2);
 assert.match(settings, /<dialog[^>]+id="jl-resource-panel"/);
@@ -49,6 +58,7 @@ assert.ok(help.indexOf(notice) > help.indexOf("mailto:"), "Missing free-use noti
 assert.match(await page("/settings/tools"), /href="\/frequency"/);
 
 const classic = await page("/old");
+checkMenu(classic, "/old", "/old");
 assert.match(classic, /name="level"/);
 assert.match(classic, /action="\/old\/practice"/);
 assert.doesNotMatch(classic, /class="jl11 /);
@@ -59,9 +69,12 @@ for (const [prefix, home] of [["", hub], ["/old", classic]]) {
     assert.ok(home.includes(`href="${href}"`), href);
   }
   const paper = await page(prefix + "/practice?source=imported&level=N2&year=202412&type=vocabulary");
+  assert.doesNotMatch(paper, /class="mobile-nav-trigger"/);
   assert.ok(paper.includes("imported:202412:N2:1:1:1"), "Missing question files for " + prefix + "/practice");
   const path = prefix + "/frequency?level=N2";
-  assert.doesNotMatch(await page(path), /id="activation-title"/);
+  const frequency = await page(path);
+  assert.doesNotMatch(frequency, /id="activation-title"/);
+  if (!prefix) checkMenu(frequency, "/");
   await redirect(prefix + "/access?returnTo=" + encodeURIComponent(path), path, 307);
 }
 

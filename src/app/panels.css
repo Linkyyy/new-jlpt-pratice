@@ -1,10 +1,12 @@
 body:has(dialog:modal) { overflow: hidden; }
 .mobile-primary-nav { display: none; }
 @media (max-width: 1023px) {
-  body:has(> .mobile-primary-nav) {
+  body:has(> .mobile-primary-nav), .jl11 {
     --mobile-nav-bottom: calc(12px + env(safe-area-inset-bottom));
     --mobile-nav-right: max(12px, env(safe-area-inset-right));
     --mobile-nav-clearance: calc(var(--mobile-nav-bottom) + 60px);
+  }
+  body:has(> .mobile-primary-nav) {
     padding-bottom: var(--mobile-nav-clearance);
   }
   .mobile-primary-nav { display: block; }
