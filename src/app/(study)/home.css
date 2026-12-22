@@ -471,7 +471,8 @@ html[data-design="10"] {
   .jl-columns h2 { font-size: 18px; }
 }
 @media (max-width: 840px) {
-  .jl-hub { padding-block: 8px 30px; }
+  .jl11-home { --home-inset: 8px; --home-pad: 20px; }
+  .jl-hub { padding-block: 12px 30px; }
   .jl-hub footer { display: none; }
   .jl-columns { display: flex; flex-direction: column; align-items: stretch; }
   .jl-columns, html:is([data-design="1"], [data-design="7"]) .jl-columns { gap: var(--home-gap); }
@@ -482,11 +483,12 @@ html[data-design="10"] {
   .jl-numbers { padding-top: 15px; }
   .jl-numbers strong { font-size: 22px; }
   .jl-split :is(span,a), .jl-days, .jl-tools span { font-size: 13px; }
-  .jl-hub .jl-week { padding-top: 12px; }
+  .jl11-home .jl-hub .jl-week { padding-top: 12px; }
   .jl-sky h1 { font-size: 29px; }
   .jl-kicker, .jl-today, .jl-sky-note { font-size: 13px; }
   .jl-launch { min-height: 44px; padding-inline: 18px; font-size: 14px; }
   .jl-drills, .jl-papers { gap: 10px; }
+  .jl-papers button { gap: 8px; }
   .jl-tools a { min-height: 54px; }
   .jl-practice strong { font-size: 15px; }
   .jl-practice small, .jl-numbers > div { font-size: 12px; }
@@ -494,12 +496,15 @@ html[data-design="10"] {
   html:is([data-design="2"], [data-design="10"]) {
     .jl-sky { padding: 21px; }
     .jl-sky-note { margin-top: 3px; }
+    .jl-practice > :is(.jl-split, h2) { padding-inline: var(--home-inset); }
+    .jl-tools, .jl-recent, .jl-notices { padding-bottom: 14px; }
   }
   html:is([data-design="1"], [data-design="7"]) {
+    .jl-practice, .jl-card { padding-inline: var(--home-inset); }
     .jl-week { border-top: 1px solid var(--jl-line); }
   }
   html[data-design="1"] {
-    .jl-sky { padding: 15px 5px 5px 0; }
+    .jl-sky { padding: 15px var(--home-inset) 5px; }
     .jl-sky h1 { font-size: 34px; }
     .jl-launch { margin-top: 12px; }
     .jl-ring { width: 105px; }
@@ -520,11 +525,14 @@ html[data-design="10"] {
     .jl-launch { width: 204px; }
     .jl-practice > .jl-split { margin-bottom: 8px; }
     .jl-practice > h2 { margin-top: 12px; }
+    .jl-drills { column-gap: 6px; }
+    .jl-drills button { padding-inline: 2px; }
     .jl-drills .jl-symbol { width: 46px; height: 46px; }
   }
   html[data-design="10"] {
     .jl-sky h1 { font-size: 27px; }
     .jl-launch { margin-top: 13px; }
+    .jl-drills { padding: 6px var(--home-inset); }
     .jl-drills button { padding: 11px 12px; column-gap: 12px; min-height: 80px; }
     .jl-drills .jl-symbol { width: 38px; height: 38px; border-radius: 12px; }
   }
@@ -543,6 +551,7 @@ html[data-design="10"] {
   html[data-design="2"] .jl-drills { padding-block: 10px; }
 }
 @media (max-width: 380px) {
+  .jl11-home { --home-inset: 6px; --home-pad: 18px; }
   .jl-papers button { padding: 13px 10px; gap: 7px; }
   .jl-papers button > svg { display: none; }
   html[data-design="10"] .jl-drills button { column-gap: 8px; padding-inline: 8px; }
