@@ -1,4 +1,5 @@
-import { createHash } from "node:crypto";
+import { dateLabel, dayMs, digest, jstDay, prepareAnalyticsTable, uuid } from "./analytics-storage.server";
+import { loginReport } from "./login-analytics.server";
 import { loadFavoriteQuestions } from "@/data/imported-papers.server";
 import type { AnalyticsAnswer, AnalyticsQuestion, AnalyticsReport, AnalyticsTotals } from "./analytics";
 import { features, pages, type Feature, type Page } from "./analytics-features";
@@ -7,12 +8,6 @@ import { cloudJson, CloudServiceError, handleCloudRequest, queryCloudDatabase, r
 import { isFeedbackQuestionId } from "./question-feedback";
 import { feedbackInput, requireFeedbackAdmin } from "./question-feedback.server";
 import { checkApiRateLimit } from "./request-limits";
-
-const dayMs = 86400000;
-const jstDay = (ms: number) => Math.floor((ms + 9 * 3600000) / dayMs);
-const dateLabel = (day: number) => new Date(day * dayMs).toISOString().slice(0, 10);
-const digest = (text: string) => createHash("sha256").update(text).digest("base64url").slice(0, 22);
-const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 
 // Also provided in migrations/0003-analytics.sql for offline setup. The primary
 // key clusters rows by day without a second index or one write per click.
@@ -27,19 +22,9 @@ const createTable = `CREATE TABLE IF NOT EXISTS analytics_batches (
   answers TEXT NOT NULL,
   PRIMARY KEY (day, batch)
 ) WITHOUT ROWID`;
-let setup: Promise<unknown> | undefined;
-let nextSweep = 0;
-async function prepare(now: number) {
-  setup ??= queryCloudDatabase(createTable).catch(error => { setup = undefined; throw error; });
-  await setup;
-  if (now >= nextSweep) {
-    nextSweep = now + 15 * 60000;
-    // Limit the cleanup transaction and use the same day index as the report.
-    await queryCloudDatabase(`DELETE FROM analytics_batches WHERE (day, batch) IN (
-      SELECT day, batch FROM analytics_batches WHERE day < ? ORDER BY day, batch LIMIT 250
-    )`, [jstDay(now) - 29]);
-  }
-}
+const prepare = prepareAnalyticsTable(createTable, `DELETE FROM analytics_batches WHERE (day, batch) IN (
+  SELECT day, batch FROM analytics_batches WHERE day < ? ORDER BY day, batch LIMIT 250
+)`);
 
 function invalid(): never {
   throw new CloudServiceError(400, "统计数据格式无效。");
@@ -163,12 +148,13 @@ export function analyticsReport(request: Request) {
     if (!["1", "7", "30"].includes(interval)) throw new CloudServiceError(400, "统计时间范围无效。");
     const now = Date.now(), days = Number(interval), last = jstDay(now), first = last - days + 1;
     await prepare(now);
-    const [activity, scores] = await Promise.all([
+    const [activity, scores, login] = await Promise.all([
       queryCloudDatabase<UsageRow>(usageSql, [first, last]),
       queryCloudDatabase<ScoreRow>(scoresSql, [first, last]),
+      loginReport(now, days).catch(() => null),
     ]);
     const report: AnalyticsReport = {
-      days, from: dateLabel(first), to: dateLabel(last), totals: emptyTotals(), features: [], pages: [], questions: [],
+      login, days, from: dateLabel(first), to: dateLabel(last), totals: emptyTotals(), features: [], pages: [], questions: [],
       daily: Array.from({ length: days }, (_, i) => ({ day: dateLabel(first + i), ...emptyTotals() })),
     };
     for (const row of activity) {

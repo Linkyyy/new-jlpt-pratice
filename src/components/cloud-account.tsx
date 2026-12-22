@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useId, useMemo, useRef, useState,
 import { useI18n } from "@/lib/i18n";
 import Link from "next/link";
 import { useStudyHistory } from "@/lib/study-store";
+import { watchLoginActivity } from "@/lib/analytics-client";
 import { CloudSync, SESSION_EVENT } from "@/lib/cloud-sync";
 import { requestCloudBackup as api, CloudRequestError as RequestError, type CloudState } from "@/lib/cloud-backup-client";
 import { CloudSyncPanel, SyncWatcher } from "./cloud-sync-panel";
@@ -190,6 +191,9 @@ export default function CloudAccountProvider({ children }: { children: ReactNode
   }
 
   const signedIn = state?.user;
+  useEffect(() => {
+    if (signedIn) return watchLoginActivity(() => api("/auth"));
+  }, [signedIn]);
   const canAuthenticate = state?.configured === true && !busy;
   const close = t("关闭");
   return <AccountContext.Provider value={{ id, username: signedIn?.username, admin: signedIn?.admin, sync, open }}>

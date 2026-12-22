@@ -52,6 +52,20 @@
   .usage-tabs { gap: 24px; border-bottom: 1px solid var(--line); }
   .usage-tabs button { padding: 4px 1px 14px; font-size: 16px; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; }
   .usage-tabs button[aria-pressed=true] { border-color: var(--accent-solid); color: var(--accent-text); }
+  .usage-views { margin-bottom: 18px; }
+  .usage-login-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .usage-login-cards strong { overflow-wrap: anywhere; }
+  .usage-login { grid-template-columns: 1.3fr 1fr; }
+  .usage-login p { font-size: 13px; line-height: 1.7; }
+  .usage-login .usage-trend { display: flex; flex-direction: column; gap: 10px; }
+  .usage-login .usage-bars { flex: 1 0 144px; }
+  .usage-login .usage-range { margin: 14px 0; }
+  .usage-login .usage-range button { flex: 1; padding-inline: 0; font-size: 13px; }
+  .usage-devices { display: grid; gap: 13px; }
+  .usage-devices span + span { color: var(--muted); }
+  .usage-devices b { margin-right: 8px; }
+  .usage-devices li > div:last-child { height: 6px; border-radius: 6px; background: var(--soft-surface); margin-top: 6px; }
+  .usage-devices i { display: block; height: 100%; border-radius: inherit; background: var(--accent-solid); }
   .usage-controls { flex-wrap: wrap; margin: 18px 0; }
   input, select { padding: 8px 11px; min-height: 42px; min-width: 0; }
   input { flex: 1 1 140px; max-width: 360px; }
@@ -77,6 +91,9 @@
   .usage-pager { margin-top: 15px; font-size: 13px; }
   .usage-empty { text-align: center; padding-block: 38px; }
 }
+@media(min-width: 741px) and (max-width: 919px) {
+  .usage-board .usage-login-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media(max-width: 740px) {
   .usage-board {
     padding: 19px 14px 32px;
@@ -92,6 +109,13 @@
     .usage-bars { height: 78px; }
     .usage-tabs { justify-content: space-between; gap: 5px; }
     .usage-tabs button { font-size: 14px; }
+    .usage-views { margin-bottom: 14px; gap: 22px; justify-content: start; }
+    .usage-views button { font-size: 15px; padding-bottom: 10px; }
+    .usage-login-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .usage-login-cards button { padding: 11px 8px; text-align: center; }
+    .usage-login-cards span { justify-content: center; font-size: 13px; }
+    .usage-login-cards strong { margin-top: 4px; font-size: 20px; }
+    .usage-login .usage-bars { flex-basis: 100px; margin-top: 4px; }
     .usage-controls { gap: 6px; margin-block: 12px; }
     input, select { padding-inline: 6px; font-size: 13px; }
     input { flex-basis: 100%; max-width: none; font-size: 16px; }

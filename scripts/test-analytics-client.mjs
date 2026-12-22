@@ -16,6 +16,7 @@ const makeStorage = () => Object.create({
 function client(storage = makeStorage()) {
   const loaded = new Map(), calls = [];
   const navigator = { onLine: true };
+  const document = new EventTarget(), window = Object.assign(new EventTarget(), { localStorage: storage });
   let now = Date.parse("2026-05-01T14:59:58Z"), status = 200;
   function load(id) {
     if (!id.startsWith("./")) return require(id);
@@ -28,7 +29,7 @@ function client(storage = makeStorage()) {
     const exports = {};
     loaded.set(id, exports);
     vm.runInNewContext(cache.get(id), {
-      window: { localStorage: storage }, localStorage: storage, navigator, crypto, URLSearchParams, Intl,
+      window, document, localStorage: storage, navigator, crypto, URLSearchParams, Intl,
       exports, require: load, AbortController, setTimeout, clearTimeout,
       Date: class extends Date { static now() { return now; } },
       fetch: async (path, opts) => {
@@ -41,7 +42,7 @@ function client(storage = makeStorage()) {
   }
   return {
     api: load("./analytics-client"), tracker: load("./analytics-tracker"), store: load("./study-store"),
-    calls, storage, navigator, batches: () => Object.keys(storage).filter(key => key.startsWith(prefix)),
+    calls, storage, navigator, document, batches: () => Object.keys(storage).filter(key => key.startsWith(prefix)),
     tick(ms) { now += ms; }, respond(code) { status = code; },
   };
 }
@@ -164,4 +165,55 @@ test("only newly committed practice answers and completed exam answers count, ne
   assert.equal(record(failing,"active",true).ok,false);
   await c.api.flushAnalytics();
   assert.equal(c.calls.length, 2);
+});
+
+test("device IDs are persisted only after sign-in and kept separate from UV and anonymous usage", async () => {
+  const c = client(), key = "jlpt-practice.metrics.login-device";
+  c.navigator.doNotTrack = "1";
+  assert.equal(c.api.loginDeviceHeaders()["X-JLPT-Device"], undefined);
+  c.navigator.doNotTrack = "0";
+  c.navigator.maxTouchPoints = 5;
+  c.navigator.userAgent = "Macintosh";
+  const headers = c.api.loginDeviceHeaders(), id = headers["X-JLPT-Device"];
+  assert.equal(headers["X-JLPT-Touch-Mac"], "1");
+  assert.equal(c.storage.getItem(key), null);
+  c.api.confirmLoginDevice(id);
+  assert.equal(c.storage.getItem(key), id);
+  const otherTab = client(c.storage);
+  assert.equal(otherTab.api.loginDeviceHeaders()["X-JLPT-Device"], id);
+  c.api.trackPage("home");
+  await c.api.flushAnalytics();
+  assert.notEqual(c.calls[0].data.visitor, id);
+  assert.ok(!JSON.stringify(c.calls[0]).includes(id));
+  c.api.setAnalyticsEnabled(false);
+  otherTab.api.confirmLoginDevice(id);
+  assert.equal(c.storage.getItem(key), null);
+  assert.equal(otherTab.api.loginDeviceHeaders()["X-JLPT-Device"], undefined);
+  c.api.setAnalyticsEnabled(true);
+  assert.notEqual(c.api.loginDeviceHeaders()["X-JLPT-Device"], id);
+});
+
+test("a long-lived signed-in tab rechecks only on use after a JST day change or opt-in", async () => {
+  const c = client();
+  let calls = 0;
+  const stop = c.api.watchLoginActivity(async () => { calls++; });
+  c.document.dispatchEvent(new Event("click"));
+  c.tick(3000);
+  c.document.hidden = true;
+  c.document.dispatchEvent(new Event("visibilitychange"));
+  assert.equal(calls, 0);
+  c.document.hidden = false;
+  c.document.dispatchEvent(new Event("visibilitychange"));
+  c.document.dispatchEvent(new Event("keydown"));
+  assert.equal(calls, 1);
+  c.api.setAnalyticsEnabled(false);
+  c.tick(86400000);
+  c.document.dispatchEvent(new Event("click"));
+  assert.equal(calls, 1);
+  c.api.setAnalyticsEnabled(true);
+  assert.equal(calls, 2);
+  stop();
+  c.tick(86400000);
+  c.document.dispatchEvent(new Event("click"));
+  assert.equal(calls, 2);
 });

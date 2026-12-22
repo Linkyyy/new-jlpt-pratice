@@ -131,7 +131,7 @@ Cloudflare D1 支持账号密码登录（注册时需确认密码）、自动同
 
 题库反馈入口位于答题设置，管理员查看页面为 `/feedback`，首次启用需要反馈表及管理员允许名单，详见 [题目反馈配置](docs/question-feedback.md)。可以重复运行 `npm run setup:feedback` 创建新表，不会删除云备份。新反馈表迁移为 [0002-question-feedback.sql](migrations/0002-question-feedback.sql)。
 
-管理员在 `/feedback/analytics` 查看独立访客、功能点击和题目正确率。统计与账号分开，支持关闭，按批次写入 D1，首次使用时自动建表。详见[统计口径与后台使用说明](docs/analytics.md)。
+管理员在 `/feedback/analytics` 查看独立访客、功能点击和题目正确率，在「登录与设备」查看登录用户数、活跃账号、注册、登录次数、跨设备使用及设备类型、系统、浏览器分布。匿名使用记录与登录统计分开存储，支持在设置中关闭。首次使用时自动在 D1 建表。详见[统计口径与后台使用说明](docs/analytics.md)。
 
 题库图片/音频可使用 `npm run check:resources` 检查引用，或加 `--remote` 检查公开URL；默认限制100个远端资源，详见 [资源检查](docs/resource-check.md)。API 已加入IP/会话突发限流、持久账号限流及实际请求体大小限制；R2直连资源需Cloudflare自定义域名和边缘规则防刷，代码范围及配置见 [请求限流](docs/request-limits.md)。
 

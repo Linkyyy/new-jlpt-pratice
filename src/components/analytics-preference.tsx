@@ -6,9 +6,9 @@ import { useI18n } from "@/lib/i18n";
 import SettingSwitch from "./setting-switch";
 
 const copy = {
-  zh: ["匿名使用统计", "统计本浏览器的页面访问、功能点击和已提交的答题结果。提交的选项仅用于判分，不关联账号。关闭会清除待上传的统计。", "无法保存偏好，请检查浏览器存储权限。"],
-  ja: ["匿名の利用統計", "このブラウザの閲覧、機能の利用、提出した回答の結果を集計します。選択肢は採点にのみ使用し、アカウントには紐付けません。オフにすると未送信の統計を消去します。", "設定を保存できませんでした。ブラウザの保存権限を確認してください。"],
-  en: ["Anonymous usage statistics", "Count page views, feature clicks and submitted answers in this browser. Choices are used only for grading. Statistics are separate from your account. Turning this off clears unsent statistics.", "Unable to save. Check your browser storage settings."],
+  zh: ["使用统计", "浏览、点击和答题结果不关联账号，所选答案仅用于判分。登录与设备另行统计，按账号和浏览器随机标识的摘要去重。关闭会清除本机统计标识和待上传数据。", "无法保存偏好，请检查浏览器存储权限。"],
+  ja: ["利用統計", "閲覧、クリック、回答結果はアカウントに紐付けません。選択肢は採点のみに使用します。ログインと端末の統計は別に集計し、アカウントIDとブラウザのランダムIDのハッシュで重複を除きます。オフにすると端末内の統計用IDと未送信の統計を消去します。", "設定を保存できませんでした。ブラウザの保存権限を確認してください。"],
+  en: ["Usage statistics", "Views, clicks and answer results stay separate from your account. Choices are used only for grading. Sign-ins and devices are counted separately using hashes of account IDs and random browser IDs. Turning this off clears local analytics IDs and unsent statistics.", "Unable to save. Check your browser storage settings."],
 };
 
 export default function AnalyticsPreference() {

@@ -1,4 +1,5 @@
 import type { OptionId } from "@/data/practice-question";
+import type { LoginReport } from "./login-analytics";
 import type { Feature, Page } from "./analytics-features";
 
 export type AnalyticsAnswer = {
@@ -43,6 +44,7 @@ export type AnalyticsQuestion = AnswerCounts & {
 };
 
 export type AnalyticsReport = {
+  login: LoginReport | null;
   days: number;
   from: string;
   to: string;

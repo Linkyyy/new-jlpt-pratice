@@ -5,6 +5,7 @@ import { features, pages, type Feature, type Page } from "./analytics-features";
 import { isFeedbackQuestionId } from "./question-feedback";
 
 const enabledKey = "jlpt-practice.metrics.enabled";
+const deviceKey = "jlpt-practice.metrics.login-device";
 const visitorKey = "jlpt-practice.metrics.visitor";
 const prefix = "jlpt-practice.metrics.batch.";
 const day = 86400000;
@@ -12,6 +13,7 @@ export const batchInterval = 120000;
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
 const listeners = new Set<() => void>();
 let disabledHere = false;
+let pendingDevice: string | undefined;
 let active: AnalyticsBatch | null = null;
 let inFlight: Promise<void> | null = null;
 let sending: AbortController | null = null;
@@ -33,9 +35,11 @@ function pendingKeys() {
 }
 function clearQueue() {
   active = null;
+  pendingDevice = undefined;
   sending?.abort();
   try {
     localStorage.removeItem(visitorKey);
+    localStorage.removeItem(deviceKey);
     for (const key of pendingKeys()) localStorage.removeItem(key);
   } catch { /* Storage permission may have been revoked. */ }
 }
@@ -52,6 +56,26 @@ export function analyticsStorageChanged(event: StorageEvent) {
   disabledHere = false;
   if (!analyticsEnabled()) clearQueue();
   listeners.forEach(notify => notify());
+}
+
+// Use a different ID for authenticated activity. Persist it only after the
+// server confirms a valid session. No device ID goes into anonymous batches.
+export function loginDeviceHeaders(): Record<string, string> {
+  if (!analyticsEnabled()) return {};
+  try {
+    const stored = localStorage.getItem(deviceKey);
+    const device = stored && uuid.test(stored) ? stored : (pendingDevice ??= crypto.randomUUID());
+    const headers: Record<string, string> = { "X-JLPT-Device": device };
+    if (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent)) headers["X-JLPT-Touch-Mac"] = "1";
+    return headers;
+  } catch { return {}; }
+}
+export function confirmLoginDevice(device: string) {
+  if (!pendingDevice || pendingDevice !== device || !analyticsEnabled()) return;
+  try {
+    localStorage.setItem(deviceKey, device);
+    pendingDevice = undefined;
+  } catch { /* Keep a stable ID for this tab if storage is full. */ }
 }
 
 // No account/cookie linkage. Rotate even on a device that is used continuously.
@@ -90,6 +114,34 @@ function readBatch(key: string) {
   return null;
 }
 function jstDay(at: number) { return Math.floor((at + 9 * 3600000) / day); }
+
+// A signed-in tab can stay open for days. Recheck its session on actual use
+// after midnight in Japan or after opting back in, without a polling timer.
+export function watchLoginActivity(checkSession: () => Promise<unknown>) {
+  let checked = analyticsEnabled() ? jstDay(Date.now()) : null;
+  let retryAt = 0;
+  function resume() {
+    const now = Date.now(), today = jstDay(now);
+    if (checked === today || now < retryAt || document.hidden || !navigator.onLine || !analyticsEnabled()) return;
+    checked = today;
+    void checkSession().catch(() => {
+      checked = null;
+      retryAt = Date.now() + 60000;
+    });
+  }
+  const unsubscribe = subscribeAnalyticsPreference(() => {
+    if (!analyticsEnabled()) checked = null;
+    else resume();
+  });
+  const events = ["visibilitychange", "click", "keydown"];
+  for (const event of events) document.addEventListener(event, resume, { capture: true });
+  window.addEventListener("online", resume);
+  return () => {
+    unsubscribe();
+    for (const event of events) document.removeEventListener(event, resume, { capture: true });
+    window.removeEventListener("online", resume);
+  };
+}
 
 // Each tab owns its open batch. Other tabs may retry only after its mutation window closes.
 // Another request always uses a new UUID, even if the previous acknowledgement was lost.

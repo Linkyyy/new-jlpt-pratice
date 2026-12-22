@@ -123,16 +123,28 @@ export function feedbackAdminUsers() {
 function publicUser(username: string) {
   return feedbackAdminUsers().includes(username) ? { username, admin: true } : { username };
 }
-export function cloudStatus(request: Request) {
+// Only the server can assert the account and event after successful verification.
+type LoginEvent = "visit" | "login" | "register";
+export type LoginObserver = (userId: string, event: LoginEvent) => void;
+
+function notifyLogin(observe: LoginObserver | undefined, userId: string, event: LoginEvent) {
+  // A failure to schedule the optional analytics task must not discard the session cookie.
+  try { observe?.(userId, event); }
+  catch { console.warn("Login statistics could not be scheduled."); }
+}
+
+export function cloudStatus(request: Request, observe?: LoginObserver) {
   return handle(async () => {
     const limited = limitCloudRequest(request, "cloud-status", 120, 60);
     if (limited) return limited;
     if (!config()) return json({ configured: false, user: null, backup: null });
     const user = await session(request);
-    return json({ configured: true, user: user ? publicUser(user.username) : null, backup: user ? await metadata(user.id) : null });
+    const response = json({ configured: true, user: user ? publicUser(user.username) : null, backup: user ? await metadata(user.id) : null });
+    if (user) notifyLogin(observe, user.id, "visit");
+    return response;
   });
 }
-export function cloudAuth(request: Request) {
+export function cloudAuth(request: Request, observe?: LoginObserver) {
   return handle(async () => {
     const limited = limitCloudRequest(request, "cloud-auth", 30);
     if (limited) return limited;
@@ -172,7 +184,9 @@ export function cloudAuth(request: Request) {
     const token = randomBytes(32).toString("base64url");
     await query("DELETE FROM cloud_sessions WHERE expires_at <= ?", [Date.now()]);
     await query("INSERT INTO cloud_sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)", [hash(token), user.id, Date.now() + SESSION_SECONDS * 1000]);
-    return json({ configured: true, user: publicUser(user.username), backup: await metadata(user.id) }, 200, { "Set-Cookie": `${COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_SECONDS}${new URL(request.url).protocol === "https:" ? "; Secure" : ""}` });
+    const response = json({ configured: true, user: publicUser(user.username), backup: await metadata(user.id) }, 200, { "Set-Cookie": `${COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_SECONDS}${new URL(request.url).protocol === "https:" ? "; Secure" : ""}` });
+    notifyLogin(observe, user.id, body.action);
+    return response;
   });
 }
 export function cloudRead(request: Request) {

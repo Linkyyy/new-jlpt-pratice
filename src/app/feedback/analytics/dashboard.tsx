@@ -6,6 +6,7 @@ import { SESSION_EVENT } from "@/lib/cloud-sync";
 import { Icon } from "../../(study)/icons";
 import LoadingSkeleton from "@/components/loading-skeleton";
 import type { AnalyticsQuestion, AnalyticsReport, AnalyticsTotals } from "@/lib/analytics";
+import type { LoginReport } from "@/lib/login-analytics";
 import { flushAnalytics } from "@/lib/analytics-client";
 import { features, pages } from "@/lib/analytics-features";
 import { levels, questionCategories } from "@/data/practice-question";
@@ -26,11 +27,35 @@ const metrics = [
   ["clicks", "功能点击", "target"], ["completed", "完成题次", "check"],
 ] as const;
 
+type TrendPoint = { day: string; value: number };
+function DailyTrend({ points, label, hint }: { points: TrendPoint[]; label: string; hint?: string }) {
+  const [selected, setSelected] = useState(points.length - 1);
+  const focus = points[selected];
+  const max = Math.max(0, ...points.map(point => point.value));
+  return <section className="usage-trend">
+    <div className="usage-row">
+      <h2>{label}{points.length > 1 && "趋势"}</h2>
+      {focus && <output>{focus.day.slice(5).replace("-", "/")}　<b>{num(focus.value)}</b></output>}
+    </div>
+    {hint && <p>{hint}</p>}
+    {points.length <= 1
+      ? <p className="usage-empty">切换到近 7 天或 30 天查看每日变化。</p>
+      : !max ? <p className="usage-empty">所选时段内该指标每天均为 0。</p>
+      : <div className="usage-bars" role="group" aria-label={label + "每日数据"}>
+          {points.map(({ day, value }, index) => <button key={day} type="button"
+            aria-label={day + " " + label + " " + num(value)}
+            aria-pressed={index === selected}
+            onClick={() => setSelected(index)} onFocus={() => setSelected(index)} onMouseEnter={() => setSelected(index)}>
+            <i style={{height: value ? Math.max(2, value / max * 100) + "%" : 0}} />
+            {(points.length === 7 || [0, 7, 14, 21, 29].includes(index)) && <small>{day.slice(8)}</small>}
+          </button>)}
+        </div>}
+  </section>;
+}
+
 function Overview({ report }: { report: AnalyticsReport }) {
   const [metric, setMetric] = useState<(typeof metrics)[number][0]>("visitors");
-  const [selected, setSelected] = useState(report.days - 1);
-  const { totals, daily } = report, focus = daily[selected];
-  const max = Math.max(1, ...daily.map(day => day[metric]));
+  const { totals, daily } = report;
   const label = metrics.find(([key]) => key === metric)![1];
   return <>
     <div className="usage-cards">
@@ -40,23 +65,7 @@ function Overview({ report }: { report: AnalyticsReport }) {
       </button>)}
     </div>
     <div className="usage-overview">
-      <section>
-        <div className="usage-row">
-          <h2>{label}{report.days === 1 ? "" : "趋势"}</h2>
-          <output>{focus.day.slice(5).replace("-", "/")}　<b>{num(focus[metric])}</b></output>
-        </div>
-        {report.days === 1
-          ? <p className="usage-empty">切换到近 7 天或 30 天查看每日变化。</p>
-          : <div className="usage-bars" role="group" aria-label={label + "每日数据"}>
-              {daily.map((datum, index) => <button key={datum.day} type="button"
-                aria-label={datum.day + " " + label + " " + num(datum[metric])}
-                aria-pressed={index === selected}
-                onClick={() => setSelected(index)} onFocus={() => setSelected(index)} onMouseEnter={() => setSelected(index)}>
-                <i style={{height: datum[metric] ? Math.max(2, datum[metric] / max * 100) + "%" : 0}} />
-                {(report.days === 7 || [0, 7, 14, 21, 29].includes(index)) && <small>{datum.day.slice(8)}</small>}
-              </button>)}
-            </div>}
-      </section>
+      <DailyTrend label={label} points={daily.map(row => ({ day: row.day, value: row[metric] }))}/>
       <section>
         <div className="usage-row"><h2>作答正确率</h2><strong>{accuracy(totals)}</strong></div>
         <div className="usage-grade">
@@ -76,10 +85,76 @@ function Overview({ report }: { report: AnalyticsReport }) {
   </>;
 }
 
+const loginMetrics = [
+  ["loginUsers", "登录用户数", "成功登录的账号数。同一账号多次登录只算一次，不含注册后自动登录或保持登录状态的访问。"],
+  ["activeUsers", "活跃账号数", "包含成功登录、新注册，以及保持登录状态访问网站的账号。"],
+  ["logins", "登录次数", "每次成功登录计一次。注册后自动登录和保持登录状态访问不增加次数。"],
+  ["registrations", "新注册账号", "所选时段内成功注册的账号数。"],
+  ["devices", "登录设备数", "有账号登录、注册或保持登录状态访问的设备数。同一设备使用多个账号只算一次。"],
+  ["multiDeviceUsers", "多设备账号", "使用至少两个设备的活跃账号数。每日趋势只计当天使用多个设备的账号。"],
+] as const;
+const dimensions = [["deviceTypes", "设备类型"], ["systems", "操作系统"], ["browsers", "浏览器"]] as const;
+type LoginFilter = { metric: (typeof loginMetrics)[number][0]; dimension: (typeof dimensions)[number][0] };
+
+function DeviceBreakdown({ rows, total }: { rows: LoginReport["deviceTypes"]; total: number }) {
+  const [page, go] = useState(1);
+  const pageSize = 4;
+  if (!total || !rows.length) return <p className="usage-empty">所选时段内暂无登录设备记录。</p>;
+  return <>
+    <ul className="usage-devices">
+      {rows.slice((page - 1) * pageSize, page * pageSize).map(({ label, devices }) => {
+        const share = devices / total * 100;
+        return <li key={label}>
+          <div className="usage-row">
+            <span>{label}</span>
+            <span><b>{num(devices)}</b> {share < 0.1 ? "<0.1" : share.toFixed(1).replace(/\.0$/, "")}%</span>
+          </div>
+          <div aria-hidden="true"><i style={{width: share + "%"}} /></div>
+        </li>;
+      })}
+    </ul>
+    {rows.length > pageSize && <Pager count={rows.length} page={page} go={go} pageSize={pageSize}/>}
+  </>;
+}
+
+function LoginOverview({ report, filter, onChange }: {
+  report: LoginReport | null; filter: LoginFilter; onChange: (value: LoginFilter) => void;
+}) {
+  if (!report) return <section role="status">
+    <p className="usage-empty">暂时无法读取登录与设备数据，请稍后刷新。其他站点数据仍可查看。</p>
+  </section>;
+  const { totals, daily } = report;
+  const { metric, dimension } = filter;
+  const [, label, hint] = loginMetrics.find(([key]) => key === metric)!;
+  return <>
+    <div className="usage-cards usage-login-cards" role="group" aria-label="登录统计指标">
+      {loginMetrics.map(([key, text]) => <button type="button" key={key} aria-pressed={metric === key}
+        onClick={() => onChange({ ...filter, metric: key })}>
+        <span>{text}</span><strong>{num(totals[key])}</strong>
+      </button>)}
+    </div>
+    <div className="usage-overview usage-login">
+      <DailyTrend label={label} hint={hint} points={daily.map(row => ({ day: row.day, value: row[metric] }))}/>
+      <section>
+        <div className="usage-row"><h2>设备分布</h2><p>共 {num(totals.devices)} 个设备</p></div>
+        <div className="usage-range" role="group" aria-label="设备统计维度">
+          {dimensions.map(([key, text]) => <button type="button" key={key} aria-pressed={dimension === key}
+            onClick={() => onChange({ ...filter, dimension: key })}>{text}</button>)}
+        </div>
+        <DeviceBreakdown key={dimension} rows={report[dimension]} total={totals.devices}/>
+      </section>
+    </div>
+    <footer>
+      仅包含开启「使用统计」的浏览器。账号和设备在所选时段内分别去重，趋势图按天去重。<br/>
+      设备按浏览器本地标识区分。切换浏览器或清除本地数据可能增加设备数。设备类型、系统和浏览器均以该设备在统计期内最近一次记录为准。
+    </footer>
+  </>;
+}
+
 const size = 12;
-function Pager({ count, page, go }: { count: number; page: number; go: (page: number) => void }) {
+function Pager({ count, page, go, pageSize = size }: { count: number; page: number; go: (page: number) => void; pageSize?: number }) {
   if (count === 0) return <p className="usage-empty">这个范围内还没有记录。</p>;
-  const last = Math.ceil(count / size);
+  const last = Math.ceil(count / pageSize);
   return <div className="usage-row usage-pager">
     <span>共 {num(count)} 条</span>
     {last > 1 && <div className="usage-inline">
@@ -183,6 +258,8 @@ function Questions({ questions }: { questions: AnalyticsQuestion[] }) {
 
 export default function AnalyticsDashboard() {
   const [days, setDays] = useState(7), [version, setVersion] = useState(0);
+  const [view, setView] = useState<"usage" | "login">("usage");
+  const [loginFilter, setLoginFilter] = useState<LoginFilter>({ metric: "loginUsers", dimension: "deviceTypes" });
   const [tab, setTab] = useState<"pages" | "features" | "questions">("features");
   const [data, setData] = useState<AnalyticsReport | null>(null), [error, setError] = useState("");
   const loading = !data && !error;
@@ -247,8 +324,13 @@ export default function AnalyticsDashboard() {
         <button type="button" className="usage-refresh" disabled={loading} onClick={() => refresh(days)}><Icon name="back" size={16}/>刷新</button>
       </div>
     </header>
+    <div className="usage-tabs usage-views" role="group" aria-label="数据分类">
+      <button type="button" aria-pressed={view === "usage"} onClick={() => setView("usage")}>使用概览</button>
+      <button type="button" aria-pressed={view === "login"} onClick={() => setView("login")}>登录与设备</button>
+    </div>
     {loading ? <LoadingSkeleton label="正在读取站点数据……"/> : !data
       ? <section role="alert"><p>{error}</p><Link className="usage-back" href="/">返回首页登录管理员账号 →</Link></section>
+      : view === "login" ? <LoginOverview report={data.login} filter={loginFilter} onChange={setLoginFilter}/>
       : <>
         <Overview report={data} />
         <section>
@@ -258,7 +340,7 @@ export default function AnalyticsDashboard() {
           </div>
           {tab === "questions" ? <Questions questions={data.questions}/> : <Reach key={tab} kind={tab} report={data}/>}
         </section>
-        <footer>仅汇总开启匿名统计的浏览器，数据可能延迟数分钟。同一浏览器在统计期内按随机标识去重，标识每 30 天更换。
+        <footer>仅汇总开启使用统计的浏览器，数据可能延迟数分钟。独立访客按浏览器随机标识去重，标识每 30 天更换。
           功能点击按入口和控件操作统计。练习提交或考试交卷后，同一份作答中的同一道题只计一次。正确率仅计算有标准答案的已提交题目。</footer>
       </>}
   </div></main>;
