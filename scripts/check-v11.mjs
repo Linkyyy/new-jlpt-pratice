@@ -34,9 +34,10 @@ function checkMenu(html, home, prefix = "") {
   if (prefix === "/old") {
     assert.doesNotMatch(html, /class="jl-menu-(?:mark|art)"/);
   } else {
-    const picker = html.match(/<div [^>]*class="jl-mode-menu"[^>]*>([\s\S]*?)<\/div>/)?.[1];
-    assert.ok(picker, "Missing header display mode picker");
-    assert.deepEqual([...picker.matchAll(/<button [^>]*data-mode="([^"]+)"/g)].map(match => match[1]), displayModes);
+    const toggle = html.match(/<button [^>]*class="jl-theme"[^>]*>[\s\S]*?<\/button>/)?.[0];
+    assert.ok(toggle, "Missing header mode toggle");
+    assert.doesNotMatch(toggle, /popoverTarget/i);
+    assert.deepEqual([...toggle.matchAll(/data-mode="([^"]+)"/g)].map(match => match[1]), displayModes);
     assert.match(html, /class="jl-menu-mark"/);
     assert.equal(menu.match(/class="jl-menu-art"/g)?.length, 5);
     assert.equal(menu.match(/class="jl-menu-check"/g)?.length ?? 0, menu.includes('aria-current="page"') ? 1 : 0);

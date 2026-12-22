@@ -807,6 +807,7 @@ export const messages: readonly (readonly [string, string, string])[] = [
   ["晴空轻版", "青空ライト", "Clear sky"],
   ["默认", "初期設定", "Default"],
   ["显示模式", "表示モード", "Display mode"],
+  ["当前为{0}模式，切换到{1}模式", "現在は{0}モード。{1}モードに切り替える", "Current mode is {0}. Switch to {1}."],
   ["每个主题会记住上次使用的显示模式。", "テーマごとに前回の表示モードを記憶します。", "Each theme remembers its last display mode."],
   ["菜单", "メニュー", "Menu"],
   ["上次练习", "前回の練習", "Last practice"],

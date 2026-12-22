@@ -151,7 +151,6 @@ html[data-design="7"][data-theme="light"] .jl11 {
 .jl-bar .jl-user { min-width: 44px; justify-content: center; }
 .jl-bar .jl-user svg { display: none; }
 .jl-theme {
-  anchor-name: --jl-mode-trigger;
   color: var(--jl-ink);
   width: 44px;
   height: 44px;
@@ -164,52 +163,6 @@ html[data-design="7"][data-theme="light"] .jl11 {
 html[data-theme="light"] .jl-theme [data-mode="light"],
 html[data-theme="dark"] .jl-theme [data-mode="dark"],
 html[data-theme="green"] .jl-theme [data-mode="green"] { display: block; }
-.jl-theme:has(+ .jl-mode-menu:is(:popover-open, .\:popover-open)) {
-  background: var(--jl-tint);
-  color: var(--accent-text);
-}
-.jl-mode-menu {
-  position: absolute;
-  inset: 66px max(18px, calc((100% - 1140px) / 2)) auto auto;
-  margin: 0;
-  width: 166px;
-  padding: 6px;
-  border: 1px solid var(--jl-line);
-  border-radius: 16px;
-  background: var(--jl-card);
-  color: var(--jl-ink);
-  box-shadow: 0 8px 28px #1327441a, 0 2px 6px #1327440a;
-  z-index: 36;
-}
-.jl-mode-menu:lang(en) { width: 180px; }
-@supports (top: anchor(bottom)) {
-  .jl-mode-menu {
-    position-anchor: --jl-mode-trigger;
-    top: calc(anchor(bottom) + 6px);
-    right: anchor(right);
-  }
-}
-@supports not selector(:popover-open) {
-  .jl-mode-menu:not(.\:popover-open) { display: none; }
-}
-.jl-mode-menu button {
-  display: flex;
-  width: 100%;
-  min-height: 44px;
-  align-items: center;
-  gap: 10px;
-  padding-inline: 11px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 500;
-}
-.jl-mode-menu button[aria-pressed="true"] {
-  background: var(--jl-tint);
-  color: var(--accent-text);
-  font-weight: 600;
-}
-.jl-mode-menu button svg + svg { margin-left: auto; }
-.jl11 .jl-mode-menu button:focus-visible { outline-offset: -3px; }
 .jl-bar nav { gap: clamp(4px, 1.1vw, 18px); }
 .jl-bar nav a {
   position: relative;
@@ -234,7 +187,6 @@ html:is([data-design="1"], [data-design="7"]) .jl-bar nav a[aria-current]::after
   border-radius: 2px;
 }
 @media (hover: hover) {
-  .jl-mode-menu button[aria-pressed="false"]:hover { background: var(--soft-surface); }
   .jl-theme:hover, .jl-bar nav a:hover { color: var(--jl-brand); background: var(--jl-tint); }
   .jl-user:hover { text-decoration: underline; }
 }

@@ -158,21 +158,6 @@ export default function PracticeHub() {
                 })}
               </section>
             )}
-            {showStudySuggestions && notices.length > 0 && (
-              <section className="jl-card jl-notices">
-                <h2>{t("考试日程")}</h2>
-                {notices.map((n) => (
-                  <a key={n.label} target="_blank" rel="noreferrer" href={n.href}>
-                    <span>
-                      {n.label}
-                      <strong>{n.title}</strong>
-                      <small>{n.detail}</small>
-                    </span>
-                    <Icon name="external" size={17} />
-                  </a>
-                ))}
-              </section>
-            )}
           </div>
           <section className="jl-practice">
             <div className="jl-levels" role="group" aria-label={t("日语等级")}>
@@ -332,6 +317,21 @@ export default function PracticeHub() {
               <Icon name="external" size={17} />
             </a>
           </section>
+          {showStudySuggestions && notices.length > 0 && (
+            <section className="jl-card jl-notices">
+              <h2>{t("考试日程")}</h2>
+              {notices.map((n) => (
+                <a key={n.label} target="_blank" rel="noreferrer" href={n.href}>
+                  <span>
+                    {n.label}
+                    <strong>{n.title}</strong>
+                    <small>{n.detail}</small>
+                  </span>
+                  <Icon name="external" size={17} />
+                </a>
+              ))}
+            </section>
+          )}
         </aside>
       </div>
       <footer>
